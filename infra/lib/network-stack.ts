@@ -402,6 +402,10 @@ function handler(event) {
 				? {
 						domainNames: [props.domainName],
 						certificate,
+						// #5122: CDK 既定値と同じ値を明示する (template は変わらない)。設計書 14 §2.1 の宣言をコードに持たせる。
+						// TLSv1.3_2025 は耐量子化の効果が無く (CloudFront は全ポリシーで ML-KEM ハイブリッド有効)、
+						// TLS 1.2 しか使えない端末を切り捨てるだけなので採らない。固定: cloudfront-tls-policy-5122.test.ts
+						minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
 					}
 				: {}),
 			priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
@@ -615,6 +619,8 @@ function handler(event) {
 					? {
 							domainNames: [demoDomainName],
 							certificate: demoCertificate,
+							// #5122: 本番と同じ (上の CDN のコメント参照)
+							minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
 						}
 					: {}),
 				priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
