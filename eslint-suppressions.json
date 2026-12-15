@@ -52,11 +52,6 @@
       "count": 1
     }
   },
-  "src/lib/features/admin/components/AiSuggestCheerPanel.svelte": {
-    "svelte/no-navigation-without-resolve": {
-      "count": 1
-    }
-  },
   "src/lib/features/admin/components/AiSuggestPanel.svelte": {
     "svelte/no-navigation-without-resolve": {
       "count": 1
@@ -166,11 +161,6 @@
   "src/lib/features/character/CharacterTabs.svelte": {
     "svelte/no-navigation-without-resolve": {
       "count": 1
-    }
-  },
-  "src/lib/features/child-home/BabyHomePage.stories.svelte": {
-    "svelte/prefer-svelte-reactivity": {
-      "count": 3
     }
   },
   "src/lib/features/demo/DemoBanner.svelte": {
