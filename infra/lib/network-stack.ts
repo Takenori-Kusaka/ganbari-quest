@@ -301,12 +301,6 @@ function handler(event) {
 				// 読み手がいなくなり、残すと CloudWatch の有料 metric だけが発生し続ける。
 			});
 			this.staticAssetsBucket = staticAssetsBucket;
-			// #5109 Deploy-1 (2-deploy strangler、#3850 と同型): OpsStack は S3 origin alarm を撤去して
-			// この bucket を参照しなくなったが、本番の Ops はまだ旧 export を import している。
-			// cdk deploy は Network → Ops の順に更新するため、export を同時に消すと
-			// 「in use by GanbariQuestOps」で Network の deploy が止まる。export だけ明示的に残し、
-			// Ops の import 消失が本番に反映された後の PR で次の 1 行を消す。
-			this.exportValue(staticAssetsBucket.bucketName);
 
 			// content-hash 付きで immutable。prune:false で旧 hash を残し、deploy window 中に
 			// 旧 HTML (Lambda 由来) が参照する旧 chunk が 403 にならないようにする。
