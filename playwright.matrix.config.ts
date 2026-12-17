@@ -89,8 +89,11 @@ export default defineConfig({
 			extraHTTPHeaders: { Origin: `http://localhost:${s.port}` },
 		},
 	})),
+	// `--bypass-lock`: vite 8.4 以降は同じ project の dev server を 2 本目から起動拒否する
+	// (`vite:command-lock`)。シナリオごとに port と env を分けて 4 本同時起動するのは設計どおり。
+	// 固定: tests/unit/infra/playwright-webserver-vite-lock.test.ts
 	webServer: SCENARIOS.map((s) => ({
-		command: `npm run dev -- --port ${s.port}`,
+		command: `npm run dev -- --port ${s.port} --bypass-lock`,
 		port: s.port,
 		reuseExistingServer: !process.env.CI,
 		// #2874: CI runner で dev server 4 本同時起動すると 60s では cold start が間に合わず
