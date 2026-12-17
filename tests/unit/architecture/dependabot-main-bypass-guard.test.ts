@@ -111,6 +111,7 @@ describe('#4544 dependabot の main 直行 guard に fail-open を作らない',
 		const jobs = Object.values(wf.jobs);
 		expect(jobs).toHaveLength(1);
 		const [job] = jobs;
+		if (!job) throw new Error(`${BASE_CHANGE_WORKFLOW} に job が無い`);
 		// 本文編集では起動しない (changes.base で絞る) / main に変わったときだけ動く。
 		expect(job.if).toMatch(/github\.event\.changes\.base\s*!=\s*null/);
 		expect(job.if).toMatch(/github\.event\.pull_request\.base\.ref\s*==\s*'main'/);
