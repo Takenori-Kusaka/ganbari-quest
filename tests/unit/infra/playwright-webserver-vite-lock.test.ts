@@ -47,7 +47,9 @@ describe('E2E の複数 webServer が vite の command lock で起動拒否さ�
 		for (const ci of [true, false]) {
 			it(`${config.name} (${ci ? 'CI' : 'ローカル'}) — 同時起動する vite server は全て --bypass-lock を渡す`, async () => {
 				const servers = await loadWebServers(config.path, ci);
-				const viteServers = servers.filter((s) => /npm run (dev|preview)\b|vite (dev|preview)\b/.test(s.command));
+				const viteServers = servers.filter((s) =>
+					/npm run (dev|preview)\b|vite (dev|preview)\b/.test(s.command),
+				);
 
 				// 前提: この config は vite server を 2 本以上同時に起動する (1 本なら lock は衝突しない)。
 				// 前提が崩れたら本 test の対象から外すべきなので、黙って通さず落とす。
