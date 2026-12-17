@@ -82,11 +82,23 @@ jobs:
       #
       # なお #4532 で auto-merge が武装しなかったのは「人の commit を検出したから」という偶然の
       # 副作用であり base を見た結果ではない。bot-only の通常 bump なら武装していた。
-      - name: Skip auto-merge for non-develop base (#4544)
+      #
+      # #5097: 「武装しない」だけでは足りない。develop の時点で武装した auto-merge は、Dependabot が
+      # 作り直し (force-push) と同時に base を main に戻しても GitHub が解除しない。その synchronize を
+      # 受けたここで、既に有効な auto-merge を**解除**する (base 変更単体の edited は
+      # pr-base-change-guard.yml が受ける)。
+      - name: Skip auto-merge for non-develop base (#4544 / #5097)
         if: github.event.pull_request.base.ref != 'develop'
         env:
           BASE_REF: ${{ github.event.pull_request.base.ref }}
+          AUTO_MERGE_ENABLED: ${{ github.event.pull_request.auto_merge != null }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${AUTO_MERGE_ENABLED}" = "true" ]; then
+            gh pr merge --disable-auto "$PR_URL"
+            echo "::warning::base=${BASE_REF} の PR に有効な auto-merge が残っていたため解除しました (#5097)。"
+          fi
           echo "::notice::base=${BASE_REF} は develop ではないため auto-merge の対象外 (依存更新は develop 軽量レーン経由、branch-strategy.md §7)。main 向けなら 'gh pr edit ${{ github.event.pull_request.number }} --base develop' で retarget してください。"
 
       - name: Enable auto-merge for minor and patch updates
