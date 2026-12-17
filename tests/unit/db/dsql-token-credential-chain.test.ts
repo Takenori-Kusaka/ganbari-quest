@@ -1,4 +1,5 @@
 // @vitest-environment node
+// cspell:ignore AKIAIOSFODNN IMDS — AWS 公式ドキュメントの例示用アクセスキー ID (実在しない) と、EC2 の Instance Metadata Service の略
 // tests/unit/db/dsql-token-credential-chain.test.ts
 //
 // DSQL への接続トークン生成が、インストール済みの AWS SDK の組み合わせで実際に動くことを固定する。
@@ -17,8 +18,8 @@
 // 実行する (署名はローカル計算で、ネットワークには出ない)。SDK の版の食い違いで credential chain の
 // 構築が壊れれば、ここで同じ TypeError になる。
 
-import { DsqlSigner } from '@aws-sdk/dsql-signer';
 import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
+import { DsqlSigner } from '@aws-sdk/dsql-signer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // 実在しないダミーの cluster endpoint。署名はホスト名を入力にするだけで、名前解決も接続もしない。
