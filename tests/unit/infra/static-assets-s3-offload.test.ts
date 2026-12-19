@@ -263,15 +263,15 @@ describe('#3087 解決策 B — /_app/immutable/* S3 origin offload', () => {
 			).toBeUndefined();
 		});
 
-		// #5109 Deploy-1: 本番の OpsStack は旧 template でこの bucket 名を import している。
-		// Network が先に更新されるため、export を同時に消すと in-use で deploy が止まる。
-		// Ops の import 消失が本番に反映されたら、network-stack.ts の exportValue と本 test を消す。
-		it('#5109: Ops が import していた bucket 名の export を Deploy-1 の間は残す', () => {
+		// #5110 (#5109 の Deploy-2): Ops は S3 origin alarm の撤去で bucket 名を import しなくなり、
+		// その template は本番に反映済み。読み手のいない export は、次に誰かが import すると
+		// 「in use」で消せなくなる (#3850) ため、残さない。
+		it('#5110: static-assets bucket 名を export しない (読み手の Ops alarm は #5109 で撤去済み)', () => {
 			const outputs = onTemplate.findOutputs('*');
 			const exportNames = Object.values(outputs)
 				.map((o) => (o as { Export?: { Name?: string } }).Export?.Name ?? '')
 				.filter((n) => /:ExportsOutputRefStaticAssetsBucket/.test(n));
-			expect(exportNames).toHaveLength(1);
+			expect(exportNames).toEqual([]);
 		});
 
 		it('#3402-2: 本番 CDN が BucketDeployment(upload) に依存し、更新順序で 403 propagation 窓を塞ぐ', () => {

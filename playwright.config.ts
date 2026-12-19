@@ -174,10 +174,15 @@ export default defineConfig({
 	// `workerBaseURL` (`http://localhost:${BASE_PORT + parallelIndex}`) を読む。
 	// 他 spec は引き続き `use.baseURL` (= port 5190) を使うため事実上 worker[0] にのみ
 	// 振り分けられる (Phase B で順次 fixtures 経由に切替予定)。
+	//
+	// `--bypass-lock`: vite 8.4 以降は同じ project の dev / preview を 2 本目から起動拒否する
+	// (`vite:command-lock`、port が違っても拒否)。worker ごとに port と DB を分けて複数起動するのは
+	// 設計どおりなので lock を外す。無いと 2 本目が起動できず E2E が 1 本も走らない (#5132 で発生)。
+	// 固定: tests/unit/infra/playwright-webserver-vite-lock.test.ts
 	webServer: Array.from({ length: WORKER_COUNT }, (_, i) => ({
 		command: process.env.CI
-			? `npm run preview -- --port ${BASE_PORT + i}`
-			: `npm run dev -- --port ${BASE_PORT + i}`,
+			? `npm run preview -- --port ${BASE_PORT + i} --bypass-lock`
+			: `npm run dev -- --port ${BASE_PORT + i} --bypass-lock`,
 		port: BASE_PORT + i,
 		reuseExistingServer: !process.env.CI,
 		timeout: 30_000,

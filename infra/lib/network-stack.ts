@@ -301,12 +301,6 @@ function handler(event) {
 				// 読み手がいなくなり、残すと CloudWatch の有料 metric だけが発生し続ける。
 			});
 			this.staticAssetsBucket = staticAssetsBucket;
-			// #5109 Deploy-1 (2-deploy strangler、#3850 と同型): OpsStack は S3 origin alarm を撤去して
-			// この bucket を参照しなくなったが、本番の Ops はまだ旧 export を import している。
-			// cdk deploy は Network → Ops の順に更新するため、export を同時に消すと
-			// 「in use by GanbariQuestOps」で Network の deploy が止まる。export だけ明示的に残し、
-			// Ops の import 消失が本番に反映された後の PR で次の 1 行を消す。
-			this.exportValue(staticAssetsBucket.bucketName);
 
 			// content-hash 付きで immutable。prune:false で旧 hash を残し、deploy window 中に
 			// 旧 HTML (Lambda 由来) が参照する旧 chunk が 403 にならないようにする。
@@ -402,6 +396,10 @@ function handler(event) {
 				? {
 						domainNames: [props.domainName],
 						certificate,
+						// #5122: CDK 既定値と同じ値を明示する (template は変わらない)。設計書 14 §2.1 の宣言をコードに持たせる。
+						// TLSv1.3_2025 は耐量子化の効果が無く (CloudFront は全ポリシーで ML-KEM ハイブリッド有効)、
+						// TLS 1.2 しか使えない端末を切り捨てるだけなので採らない。固定: cloudfront-tls-policy-5122.test.ts
+						minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
 					}
 				: {}),
 			priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
@@ -615,6 +613,8 @@ function handler(event) {
 					? {
 							domainNames: [demoDomainName],
 							certificate: demoCertificate,
+							// #5122: 本番と同じ (上の CDN のコメント参照)
+							minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
 						}
 					: {}),
 				priceClass: cloudfront.PriceClass.PRICE_CLASS_100,

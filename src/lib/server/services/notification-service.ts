@@ -2,7 +2,7 @@
 // Web Push 通知サービス — VAPID + web-push ライブラリ
 // ローカルモード (AUTH_MODE=local) ではログ出力のみ
 
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { formatChildName } from '$lib/domain/child-display';
 import {
 	ACHIEVEMENT_NOTIFICATION_TYPES,
