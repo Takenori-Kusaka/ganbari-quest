@@ -300,7 +300,7 @@ async function handleChildSelectionConfirm(result: 'all' | ChildId[]) {
 			headers: ADMIN_ACTION_FETCH_HEADERS,
 			body: formData,
 		});
-		// #4693: 判定を ActionResult の type に統一 (fail() は HTTP status に現れない)。
+		// #4693: 判定を ActionResult の type に統一 (HTTP status は SvelteKit の版で振る舞いが変わる、#5096)。
 		const actionResult = await readAdminActionResult(resp);
 		if (actionResult.ok) {
 			const data = actionResult.data;

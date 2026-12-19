@@ -219,7 +219,8 @@ export async function notifyApiError(res: Response, opts?: NotifyOpts): Promise<
 /**
  * form action が失敗 (`fail()`) を返したことをユーザに通知する (#4693)。
  *
- * `fail()` の失敗は HTTP status に現れないため `notifyApiError(res)` では拾えない。
+ * `fail()` の失敗は ActionResult の type で判定する (`notifyApiError(res)` の HTTP status 判定には寄せない。
+ * SvelteKit 2 では HTTP 200 のまま返り、3 では fail() の status が HTTP status にも載る、#5096)。
  * 内部メッセージを露出せず、年齢帯に合った汎用文言だけを出す (ADR-0062)。
  */
 export function notifyActionFailure(

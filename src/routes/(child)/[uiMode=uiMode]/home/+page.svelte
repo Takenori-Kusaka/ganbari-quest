@@ -471,8 +471,8 @@ async function handlePinToggle() {
 	//   error 文言を使う (DESIGN.md §8)。form action の raw fetch でも !res.ok で汎用文言にフォールバック。
 	const errorLabels = getErrorNotifyLabels(data.uiMode ?? 'preschool');
 	try {
-		// #4693: form action の失敗 (fail()) は HTTP status に現れないため、ActionResult の
-		// type で判定する。旧実装は `!res.ok` で分岐しており、サーバーが拒否しても
+		// #4693: form action の失敗 (fail()) は ActionResult の type で判定する (HTTP status は
+		// SvelteKit の版で振る舞いが変わる、#5096)。旧実装は `!res.ok` で分岐しており、サーバーが拒否しても
 		// 子供には何も出ない (無音の失敗) 経路だった。
 		const res = await fetch('?/togglePin', {
 			method: 'POST',
