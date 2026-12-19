@@ -39,7 +39,7 @@ function gotoTutorialPage(page: TutorialPage): Promise<void> {
 			return unreachable;
 		}
 	}
-}// ── localStorage persistence keys ──
+} // ── localStorage persistence keys ──
 //
 // #4651 (a): 進捗 key は **章セットごとに分離**する。旧実装は全ガイドが同じ 2 key を共有し、
 // 同一端末で別のガイドを中断すると「前回の途中から続けますか？」が無関係なガイドで出た。
