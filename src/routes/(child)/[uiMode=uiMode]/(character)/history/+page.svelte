@@ -1,5 +1,4 @@
 <script lang="ts">
-import { goto } from '$app/navigation';
 import {
 	jstDateOfEpochSeconds,
 	jstDateOfIso,
@@ -15,6 +14,7 @@ import { getModeVariant } from '#lib/features/child-home/variants/index.ts';
 import Card from '#lib/ui/primitives/Card.svelte';
 import Tabs from '#lib/ui/primitives/Tabs.svelte';
 import { soundService } from '#lib/ui/sound/index.ts';
+import { goto } from '$app/navigation';
 
 let { data } = $props();
 
@@ -43,6 +43,14 @@ const periodTabs = $derived([
 	{ value: 'month', label: t.historyTabMonth },
 ]);
 
+// SvelteKit 3 (#5096) で goto の noScroll / keepFocus は `reset` 1 つにまとまった。
+// 旧挙動 (フォーカスはタブに残し、スクロールだけ先頭へ戻す) は reset では表せないため、
+// reset: false でフォーカスとスクロールを両方残し、スクロールだけ自前で先頭へ戻す。
+async function replaceKeepingFocus(search: string) {
+	await goto(search, { replace: true, reset: false });
+	window.scrollTo(0, 0);
+}
+
 function handleKindChange(details: { value: string }) {
 	soundService.play('tap');
 	const search = new URLSearchParams();
@@ -50,7 +58,7 @@ function handleKindChange(details: { value: string }) {
 	if (data.period && details.value === 'activities') {
 		search.set('period', data.period);
 	}
-	goto(`?${search.toString()}`, { replaceState: true, keepFocus: true });
+	replaceKeepingFocus(`?${search.toString()}`);
 }
 
 function handlePeriodChange(details: { value: string }) {
@@ -58,7 +66,7 @@ function handlePeriodChange(details: { value: string }) {
 	const search = new URLSearchParams();
 	search.set('kind', 'activities');
 	search.set('period', details.value);
-	goto(`?${search.toString()}`, { replaceState: true, keepFocus: true });
+	replaceKeepingFocus(`?${search.toString()}`);
 }
 
 const logsByDate = $derived(() => {

@@ -69,7 +69,7 @@ vi.mock('#lib/server/auth/factory.ts', () => ({
 }));
 
 // hooks.server.ts の残り依存モジュールをモック化（並列実行時のモジュール解決高速化）
-vi.mock('$app/environment', () => ({ building: false }));
+vi.mock('$app/env', () => ({ building: false }));
 
 vi.mock('#lib/server/debug-plan.ts', () => ({
 	applyDebugPlanOverride: (ctx: unknown) => ctx,

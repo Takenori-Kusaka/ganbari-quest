@@ -7,7 +7,7 @@
 // `component` 指定時は Storybook が args で component を描画するため、**meta 既定 args を必ず与える**
 // (与えないと `cardEntries` 等が undefined のまま mount され render error になる。同じ轍: #4538)。
 // play 関数で「文体が実際に描画される」ことまで assert し、args 欠落で無言に壊れないようにする。
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, screen, waitFor } from 'storybook/test';
 import { getChildStampLabels, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import StampPressOverlay from './StampPressOverlay.svelte';

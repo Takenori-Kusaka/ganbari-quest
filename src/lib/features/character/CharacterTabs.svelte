@@ -1,5 +1,4 @@
 <script lang="ts">
-import { page } from '$app/state';
 import {
 	getChildStatusIcon,
 	ICON_ACHIEVEMENTS,
@@ -8,6 +7,7 @@ import {
 } from '#lib/domain/icons.ts';
 // #4715: 年齢モード別ラベルの SSOT は icons.ts から labels.ts へ移設済 (旧 getModeLabels)。
 import { FEATURES_LABELS, getChildNavModeLabels } from '#lib/domain/labels.ts';
+import { page } from '$app/state';
 
 interface Props {
 	uiMode: string;
@@ -74,7 +74,7 @@ const tabs = $derived(tabsByMode[uiMode] ?? tabsByMode.preschool);
 		{@const active = page.url.pathname.endsWith(`/${tab.path}`)}
 		<a
 			href="/{uiMode}/{tab.path}"
-			data-sveltekit-noscroll
+			data-sveltekit-reset="false"
 			class="character-tab"
 			class:active
 			aria-current={active ? 'page' : undefined}

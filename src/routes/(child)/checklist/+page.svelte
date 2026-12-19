@@ -1,6 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
 import { jstDayOfWeek } from '#lib/domain/date-utils.ts';
 import {
 	APP_LABELS,
@@ -9,6 +7,7 @@ import {
 	getChildNavModeLabels,
 } from '#lib/domain/labels.ts';
 import { formatPointValueWithSign } from '#lib/domain/point-display.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import type { CelebrationType } from '#lib/ui/components/CelebrationEffect.svelte';
 import CelebrationEffect from '#lib/ui/components/CelebrationEffect.svelte';
 import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
@@ -17,6 +16,7 @@ import Card from '#lib/ui/primitives/Card.svelte';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import { soundService } from '#lib/ui/sound/index.ts';
 import { setChildGuidePresence } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { invalidateAll } from '$app/navigation';
 
 let { data } = $props();
 

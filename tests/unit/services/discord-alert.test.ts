@@ -3,10 +3,17 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// mock env
-vi.mock('$env/dynamic/private', () => ({
-	env: {
-		DISCORD_ALERT_WEBHOOK_URL: 'https://discord.com/api/webhooks/test/test',
+// mock env (SvelteKit 3: `$app/env/private` は名前付き export。test ごとに差し替えるため getter で返す)
+const envState = vi.hoisted(() => ({
+	DISCORD_ALERT_WEBHOOK_URL: 'https://discord.com/api/webhooks/test/test' as string | undefined,
+	DISCORD_WEBHOOK_INCIDENT: undefined as string | undefined,
+}));
+vi.mock('$app/env/private', () => ({
+	get DISCORD_ALERT_WEBHOOK_URL() {
+		return envState.DISCORD_ALERT_WEBHOOK_URL;
+	},
+	get DISCORD_WEBHOOK_INCIDENT() {
+		return envState.DISCORD_WEBHOOK_INCIDENT;
 	},
 }));
 
@@ -114,18 +121,17 @@ describe('discord-alert', () => {
 	});
 
 	it('does not send alert when webhook URL is not set', async () => {
-		// Override env to have no webhook
-		const { env } = await import('$app/env/private');
-		const original = env.DISCORD_ALERT_WEBHOOK_URL;
-		env.DISCORD_ALERT_WEBHOOK_URL = '';
-		(env as Record<string, string | undefined>).DISCORD_WEBHOOK_INCIDENT = undefined;
-
-		await sendDiscordAlert({ level: 'error', message: 'no webhook' });
-		// fetch should not have been called for this specific test
-		// But the mock env is module-level, so this test checks the empty string path
-		// In practice, getAlertWebhookUrl returns '' which is falsy
-
-		env.DISCORD_ALERT_WEBHOOK_URL = original;
+		// webhook 未設定 (空文字 / undefined) なら送らない
+		const original = envState.DISCORD_ALERT_WEBHOOK_URL;
+		envState.DISCORD_ALERT_WEBHOOK_URL = '';
+		envState.DISCORD_WEBHOOK_INCIDENT = undefined;
+		mockFetch.mockClear();
+		try {
+			await sendDiscordAlert({ level: 'error', message: 'no webhook' });
+			expect(mockFetch).not.toHaveBeenCalled();
+		} finally {
+			envState.DISCORD_ALERT_WEBHOOK_URL = original;
+		}
 	});
 
 	it('attack scenario: 大量の同一 stripe error 発火でも Discord rate limit を保護 (#2738)', async () => {

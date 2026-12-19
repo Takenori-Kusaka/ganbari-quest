@@ -1,5 +1,3 @@
-import type { ActionResult } from '$app/forms';
-
 // src/lib/ui/error-notify.ts
 // #3218 (EPIC #3217): 統一エラー通知 helper。
 //
@@ -18,6 +16,7 @@ import type { ActionResult } from '$app/forms';
 import { MAX_SERVER_MESSAGE_LENGTH as MAX_SERVER_MESSAGE_LENGTH_SSOT } from '#lib/domain/errors.ts';
 import { ERROR_NOTIFY_LABELS, type ErrorNotifyLabelSet } from '#lib/domain/labels.ts';
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import type { ActionResult } from '$app/forms';
 
 /**
  * notify 系 helper の共通オプション。

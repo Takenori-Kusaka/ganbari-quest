@@ -9,9 +9,6 @@
 //
 // 既存 (#2268): CRUD + 命名訂正 + 検索 + grant→add リネーム + 申請タブ削除
 
-import { deserialize, enhance } from '$app/forms';
-import { goto, invalidateAll } from '$app/navigation';
-import { resolve } from '$app/paths';
 import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
 import { getActionErrorDisplay, getErrorMessage } from '#lib/domain/errors.ts';
 import { asChildId, type ChildId } from '#lib/domain/ids.ts';
@@ -40,6 +37,7 @@ import ImportNeedsChildNotice from '#lib/features/admin/components/ImportNeedsCh
 import { resolveImportFeedback } from '#lib/marketplace/ui/import-feedback.ts';
 import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
 import { budoux } from '#lib/ui/actions/budoux.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import FeatureGate from '#lib/ui/components/FeatureGate.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import ChildSelectionDialog, {
@@ -53,6 +51,9 @@ import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 // admin/activities (#2745/#2748 fix) と同型の 2 層防御 — Toast (`role="alert"`) を primary、
 // in-page banner (`role="status"`) を Toast micro-task race の保険として同期 set する。
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { deserialize } from '$app/forms';
+import { goto, invalidateAll } from '$app/navigation';
+import { resolve } from '$app/paths';
 
 // #2362 PR-4: hardcoded text 排除 (ADR-0045) — CHILD_TERMS.honorific を template literal で参照
 const CHILD_HONORIFIC_LABEL = CHILD_TERMS.honorific;

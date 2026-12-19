@@ -1,7 +1,7 @@
 // tests/e2e/app-csp.spec.ts
 // #3829 (EPIC #3408 slice C): アプリ側 CSP `script-src 'unsafe-inline'` 撤廃の回帰検証。
 //
-// アプリ側 (SvelteKit) の CSP は svelte.config.js `kit.csp` (hash mode) に一本化した。
+// アプリ側 (SvelteKit) の CSP は vite.config.ts の `sveltekit({ csp })` (hash mode) に一本化した。
 // SvelteKit が hydration bootstrap の inline `<script>` を sha256 hash 化して `script-src` に
 // 自動注入するため、`script-src 'unsafe-inline'` を撤廃できる (#3112 構造リスク 1 の根治)。
 //

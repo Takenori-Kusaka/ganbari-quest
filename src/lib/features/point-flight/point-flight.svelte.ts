@@ -20,8 +20,8 @@
 // この module を import する将来の test すべてに matchMedia polyfill を強いるより、
 // 補間 10 行を持つ方が安い。easing だけ `svelte/easing` から借りる。
 import { cubicOut } from 'svelte/easing';
-import { browser } from '$app/env';
 import type { PointSettings } from '#lib/domain/point-display.ts';
+import { browser } from '$app/env';
 import type { BalanceChangePlan, FlightPoint, FlightRect } from './point-flight-plan';
 import { POINT_FLIGHT_COUNT_MS, POINT_FLIGHT_FLY_MS, planBalanceChange } from './point-flight-plan';
 

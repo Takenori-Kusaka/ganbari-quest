@@ -3,8 +3,6 @@
 // ↑ `@zag-js/dismissable` は実在の package 名。英語としては dismissible が正しいが、
 //   参照している実装の名前なので綴りは変えない (global words には足さない = file scope)。
 import { tick } from 'svelte';
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
 import { parseDisplayConfig } from '#lib/domain/display-config.ts';
 import { type ActivityId, asChildId, type CategoryId, type ChildId } from '#lib/domain/ids.ts';
 import {
@@ -46,6 +44,7 @@ import type { FlightRect } from '#lib/features/point-flight/point-flight-plan.ts
 // Issue #2084: 本番 ProductionDashboardService を Context に再注入 (todayRecorded を含む正しい snapshot)
 import { setDashboardService } from '#lib/services/context.ts';
 import { createProductionDashboardService } from '#lib/services/production/DashboardService.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import AdventureStartOverlay from '#lib/ui/components/AdventureStartOverlay.svelte';
 import type { CelebrationType } from '#lib/ui/components/CelebrationEffect.svelte';
 import CelebrationEffect from '#lib/ui/components/CelebrationEffect.svelte';
@@ -58,6 +57,7 @@ import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
 import { soundService } from '#lib/ui/sound/index.ts';
 import { setChildActivityPresence } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { invalidateAll } from '$app/navigation';
 
 let { data } = $props();
 

@@ -15,7 +15,6 @@
 	silent 化するため)。
 -->
 <script lang="ts">
-import { enhance } from '$app/forms';
 import { joinIcon, splitIcon } from '#lib/domain/icon-utils.ts';
 import type { CategoryId } from '#lib/domain/ids.ts';
 import {
@@ -27,6 +26,7 @@ import {
 	DAILY_LIMIT_OPTIONS,
 	SUB_ICON_PRESETS,
 } from '#lib/features/admin/components/activity-types.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';

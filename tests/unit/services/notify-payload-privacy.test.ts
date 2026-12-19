@@ -8,7 +8,17 @@
 
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
+vi.mock('$app/env/private', () => ({
+	DISCORD_ALERT_WEBHOOK_URL: undefined,
+	DISCORD_WEBHOOK_INCIDENT: undefined,
+	DISCORD_WEBHOOK_INQUIRY: undefined,
+	FEEDBACK_DISCORD_WEBHOOK_URL: undefined,
+	SES_SENDER_EMAIL: undefined,
+	SES_CONFIG_SET_NAME: undefined,
+	APP_BASE_URL: undefined,
+	PRICING_TRIGGER_MIN_PAID_USERS: undefined,
+	SKIP_LOCAL_EMAIL_PREVIEW: undefined,
+}));
 vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));

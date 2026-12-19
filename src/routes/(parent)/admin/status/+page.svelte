@@ -1,7 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
-import { resolve } from '$app/paths';
 import { clampBenchmarkAge, getBenchmarkGuideRange } from '#lib/domain/benchmark-defaults.ts';
 import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { APP_LABELS, formatAge, PAGE_TITLES, STATUS_LABELS } from '#lib/domain/labels.ts';
@@ -12,12 +9,15 @@ import {
 	calcDeviationScore,
 	getComparisonLabel,
 } from '#lib/domain/validation/status.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import { SuccessAlert } from '#lib/ui/components/index.ts';
 import RadarChart from '#lib/ui/components/RadarChart.svelte';
 import { notifyActionError } from '#lib/ui/error-notify.ts';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
+import { invalidateAll } from '$app/navigation';
+import { resolve } from '$app/paths';
 
 let { data } = $props();
 

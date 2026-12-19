@@ -19,7 +19,7 @@
  *
  * 関連: CX-DoR #8 / #2544 / DESIGN.md §5 / §10 / ADR-0006
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import { STORYBOOK_LABELS, UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 import Dialog from './Dialog.svelte';

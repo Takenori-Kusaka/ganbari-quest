@@ -5,10 +5,41 @@ import {
 	CHILD_HOME_GUIDE_PAGE,
 	type ChildChapterBuilder,
 	type TutorialChapter,
+	type TutorialPage,
 	type TutorialStep,
 } from './tutorial-types';
 
-// ── localStorage persistence keys ──
+/**
+ * step の画面へ遷移する。SvelteKit 3 (#5096) の `resolve()` は `/` 始まりの引数を route ID として扱うため、
+ * TutorialPage (`page.url.pathname` と比べる pathname) は `/` を外したリテラルで渡す。
+ * 引数を union のまま渡すと `resolve` の型が解けず、eslint `svelte/no-navigation-without-resolve` は
+ * `goto` の引数が `resolve()` 呼び出しであることを要求するため、画面ごとにリテラルで書く
+ * (TutorialPage に画面を足すと、ここが網羅されていないことを型検査が落とす)。
+ */
+function gotoTutorialPage(page: TutorialPage): Promise<void> {
+	switch (page) {
+		case '/admin':
+			return goto(resolve('admin'));
+		case '/admin/activities':
+			return goto(resolve('admin/activities'));
+		case '/admin/cheer':
+			return goto(resolve('admin/cheer'));
+		case '/admin/children':
+			return goto(resolve('admin/children'));
+		case '/admin/points':
+			return goto(resolve('admin/points'));
+		case '/admin/reports':
+			return goto(resolve('admin/reports'));
+		case '/admin/rewards':
+			return goto(resolve('admin/rewards'));
+		case '/admin/settings':
+			return goto(resolve('admin/settings'));
+		default: {
+			const unreachable: never = page;
+			return unreachable;
+		}
+	}
+}// ── localStorage persistence keys ──
 //
 // #4651 (a): 進捗 key は **章セットごとに分離**する。旧実装は全ガイドが同じ 2 key を共有し、
 // 同一端末で別のガイドを中断すると「前回の途中から続けますか？」が無関係なガイドで出た。
@@ -454,7 +485,7 @@ async function activateChapter(chapterId: number) {
 
 	const step = getCurrentStep();
 	if (step?.page) {
-		await goto(resolve(step.page));
+		await gotoTutorialPage(step.page);
 	}
 }
 
@@ -483,7 +514,7 @@ export async function resumeTutorial() {
 
 	const step = getCurrentStep();
 	if (step?.page) {
-		await goto(resolve(step.page));
+		await gotoTutorialPage(step.page);
 	}
 }
 
@@ -523,7 +554,7 @@ export async function nextStep() {
 	if (step?.page && typeof window !== 'undefined') {
 		const currentPath = window.location.pathname;
 		if (currentPath !== step.page) {
-			await goto(resolve(step.page));
+			await gotoTutorialPage(step.page);
 		}
 	}
 }
@@ -546,7 +577,7 @@ export async function prevStep() {
 	if (step?.page && typeof window !== 'undefined') {
 		const currentPath = window.location.pathname;
 		if (currentPath !== step.page) {
-			await goto(resolve(step.page));
+			await gotoTutorialPage(step.page);
 		}
 	}
 }
@@ -561,7 +592,7 @@ export async function skipToChapter(chapterId: number) {
 
 	const step = getCurrentStep();
 	if (step?.page) {
-		await goto(resolve(step.page));
+		await gotoTutorialPage(step.page);
 	}
 }
 

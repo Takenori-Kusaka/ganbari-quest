@@ -39,7 +39,6 @@
     AnonymousAuth + DATA_SOURCE=demo 経由で表示する設計に統一 (ADR-0048)。
 -->
 <script lang="ts">
-import { enhance } from '$app/forms';
 import type { parseDisplayConfig } from '#lib/domain/display-config.ts';
 import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 import { getChildHomeLabels } from '#lib/domain/labels.ts';
@@ -47,6 +46,7 @@ import { CATEGORY_DEFS, getCategoryById } from '#lib/domain/validation/activity.
 import type { UiMode } from '#lib/domain/validation/age-tier.ts';
 import type { CategoryXpInfo } from '#lib/server/services/status-service.ts';
 import { getDashboardService } from '#lib/services/context.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import ActivityCard from '#lib/ui/components/ActivityCard.svelte';
 import ActivityEmptyState from '#lib/ui/components/ActivityEmptyState.svelte';
 import CategorySection from '#lib/ui/components/CategorySection.svelte';

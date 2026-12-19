@@ -1,6 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { resolve } from '$app/paths';
 import { calculateAgeFromBirthDate } from '#lib/domain/date-utils.ts';
 import {
 	APP_LABELS,
@@ -11,10 +9,12 @@ import {
 } from '#lib/domain/labels.ts';
 import { AGE_TIER_CONFIG, getDefaultUiMode } from '#lib/domain/validation/age-tier.ts';
 import TrialStartedNotice from '#lib/features/admin/components/TrialStartedNotice.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
 import BirthdayInput from '#lib/ui/primitives/BirthdayInput.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
+import { resolve } from '$app/paths';
 
 let { data, form } = $props();
 let submitting = $state(false);

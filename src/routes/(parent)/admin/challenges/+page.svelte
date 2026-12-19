@@ -1,5 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
 import { todayDateJST } from '#lib/domain/date-utils.ts';
 import type { ChildId } from '#lib/domain/ids.ts';
 import {
@@ -14,6 +13,7 @@ import {
 // CX-DoR #9・#11: empty state を共通 SSOT に統一 (NN/G #4 consistency)
 import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
 import type { ChildChallenge, ChildChallengeGroup } from '#lib/server/db/types/index.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import SiblingChallengeComparison from '#lib/ui/features/admin/SiblingChallengeComparison.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';

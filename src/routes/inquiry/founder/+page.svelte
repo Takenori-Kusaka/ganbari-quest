@@ -1,11 +1,11 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { page } from '$app/state';
 import { APP_LABELS, FOUNDER_INQUIRY_LABELS, LP_COMMON_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
+import { page } from '$app/state';
 
 let { form } = $props();
 

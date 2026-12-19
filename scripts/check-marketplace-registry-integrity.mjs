@@ -208,7 +208,7 @@ function checkTypeModules(typeCodes) {
 				typeCode: code,
 				kind: 'missing-strategy-import',
 				message: `${relPath} に Strategy import (\`../strategies/${code}-strategy\`) が無い`,
-				fix: `${relPath} に \`import { ${camelCase(code)}Strategy } from '$lib/marketplace/strategies/${code}-strategy.js';\` を追加`,
+				fix: `${relPath} に \`import { ${camelCase(code)}Strategy } from '#lib/marketplace/strategies/${code}-strategy.ts';\` を追加`,
 			});
 		}
 
@@ -221,7 +221,7 @@ function checkTypeModules(typeCodes) {
 				typeCode: code,
 				kind: 'missing-schema-import',
 				message: `${relPath} に Schema import (\`../schemas/${code}-schema\`) が無い`,
-				fix: `${relPath} に \`import { ${pascalCase(code)}PayloadSchema } from '$lib/marketplace/schemas/${code}-schema.js';\` を追加`,
+				fix: `${relPath} に \`import { ${pascalCase(code)}PayloadSchema } from '#lib/marketplace/schemas/${code}-schema.ts';\` を追加`,
 			});
 		}
 

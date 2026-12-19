@@ -9,9 +9,9 @@
  * 直接復元 (`api/v1/import`) とクラウド取込 (`api/v1/import/cloud`) の 2 経路が同じ文言 / 同じ
  * 導線を出すよう component に切り出す (2 箇所に同じ markup を書くと片方だけ直る)。
  */
-import { resolve } from '$app/paths';
-import { PLAN_UPGRADE_URL } from '#lib/domain/errors.ts';
+
 import { PLAN_GATE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { resolve } from '$app/paths';
 
 interface Props {
 	/** 復元対象だったオリジナル活動の行数 (= activated + archived) */
@@ -42,7 +42,7 @@ let { total, activated, archived, message, upgradeUrl, testid }: Props = $props(
 				archived,
 			)}{message ? ` — ${message}` : ''}{:else}{message}{/if}
 		{#if upgradeUrl}
-			<a class="quota-archived__link" href={resolve(PLAN_UPGRADE_URL)}
+			<a class="quota-archived__link" href={resolve('/(parent)/admin/subscription') /* = PLAN_UPGRADE_URL。SvelteKit 3 の resolve は / 始まりを route ID として型検査する */}
 				>{PLAN_GATE_LABELS.upgradeLinkLabel}</a
 			>
 		{/if}

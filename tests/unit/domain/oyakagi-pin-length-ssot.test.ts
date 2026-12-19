@@ -146,7 +146,7 @@ describe('#4661 おやカギコードの桁数は 1 つの SSOT から出る', (
 		for (const rel of PIN_CALLSITES) {
 			const source = fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8');
 			expect(source, `${rel} が おやカギ桁数の SSOT を参照していない`).toMatch(
-				/from '\$lib\/domain\/constants\/oyakagi'/,
+				/from '[$#]lib\/domain\/constants\/oyakagi(?:\.ts)?'/,
 			);
 		}
 	});

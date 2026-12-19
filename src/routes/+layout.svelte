@@ -1,7 +1,5 @@
 <script lang="ts">
 import '#lib/ui/styles/app.css';
-import { building } from '$app/env';
-import { page } from '$app/state';
 import { APP_LABELS } from '#lib/domain/labels.ts';
 import DemoBanner from '#lib/features/demo/DemoBanner.svelte';
 import {
@@ -10,6 +8,8 @@ import {
 } from '#lib/features/demo/screenshot-mode.ts';
 import NavigationProgress from '#lib/ui/components/NavigationProgress.svelte';
 import Toast from '#lib/ui/primitives/Toast.svelte';
+import { building } from '$app/env';
+import { page } from '$app/state';
 
 let { children, data } = $props();
 

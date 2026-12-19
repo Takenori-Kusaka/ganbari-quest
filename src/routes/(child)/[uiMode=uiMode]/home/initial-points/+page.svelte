@@ -1,6 +1,6 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
 import { APP_LABELS, BABY_HOME_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';

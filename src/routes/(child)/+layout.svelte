@@ -1,8 +1,5 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import { goto, invalidateAll } from '$app/navigation';
-import { page } from '$app/state';
-import { navigating } from '$app/state';
 import {
 	AUTO_SLEEP_ACTIVE_MS,
 	AUTO_SLEEP_BATTLE_GRACE_MS,
@@ -47,6 +44,8 @@ import {
 	setChildGuidePage,
 	startTutorial,
 } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { goto, invalidateAll } from '$app/navigation';
+import { navigating, page } from '$app/state';
 
 let { data, children } = $props();
 

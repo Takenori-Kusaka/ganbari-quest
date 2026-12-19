@@ -1,6 +1,5 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { page } from '$app/state';
 import AdminLayout from '#lib/features/admin/components/AdminLayout.svelte';
 import ArchivedResourceBanner from '#lib/features/admin/components/ArchivedResourceBanner.svelte';
 import DeletionGraceBanner from '#lib/features/admin/components/DeletionGraceBanner.svelte';
@@ -12,6 +11,7 @@ import TrialStartedNotice from '#lib/features/admin/components/TrialStartedNotic
 import { startParentGateInactivityRedirect } from '#lib/features/admin/parent-gate-inactivity.ts';
 import type { OnboardingProgress } from '#lib/server/services/onboarding-service.ts';
 import DebugPlanIndicator from '#lib/ui/components/DebugPlanIndicator.svelte';
+import { page } from '$app/state';
 
 interface Props {
 	data: {

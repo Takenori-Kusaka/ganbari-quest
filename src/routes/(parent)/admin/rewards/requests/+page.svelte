@@ -4,8 +4,6 @@
 // 子#2 (#2268) で /admin/rewards から申請タブ表示を削除。
 // 本画面で承認/却下フローを専用 URL に分離 (CRUD と承認フローの責務分離)。
 
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
 import { formatJSTDateTime } from '#lib/domain/date-utils.ts';
 import {
 	ADMIN_REWARDS_REQUESTS_LABELS,
@@ -14,10 +12,12 @@ import {
 	formatJstDate,
 	formatRewardWithQuantity,
 } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
+import { invalidateAll } from '$app/navigation';
 
 let { data, form } = $props();
 

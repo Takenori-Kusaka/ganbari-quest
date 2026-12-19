@@ -4,7 +4,7 @@
 // 実環境 (`DATA_SOURCE=demo`) では描画できない — demo の子供にはいずれも活動が配られており、
 // `ProdDashboardSections.svelte` の `{#if activities.length === 0}` に入らないため。
 // 本 story が preschool (ひらがな) / senior (漢字) の視覚証跡になる。
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, screen } from 'storybook/test';
 import { getChildActivityEmptyLabels } from '#lib/domain/labels.ts';
 import ActivityEmptyState from './ActivityEmptyState.svelte';

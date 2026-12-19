@@ -1,6 +1,5 @@
 <script lang="ts">
 import QRCode from 'qrcode';
-import { page } from '$app/state';
 import type { ChildId } from '#lib/domain/ids.ts';
 import { APP_LABELS, formatJstDate, MEMBERS_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
 import { notifyApiError, notifyNetworkError } from '#lib/ui/error-notify.ts';
@@ -8,6 +7,7 @@ import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
 import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
+import { page } from '$app/state';
 
 // #4704: 招待の可否 (メンバー + 未受諾の招待が上限内か) を server から受け取る
 const memberLimit = $derived(

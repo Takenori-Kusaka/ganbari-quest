@@ -1,9 +1,7 @@
-// @migration-task `rewriteRelativeImportExtensions` causes subpath imports with a `.ts` extension (`#lib/index.ts`) to report a type error (TS2877) and should be removed
 {
 	// strict 系フラグの採用 / 見送り判断は docs/design/typescript-strictness-policy.md が SSOT (#3877)。
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"rewriteRelativeImportExtensions": true,
 		"sourceMap": true,
 		"strict": true,
 		"noUncheckedIndexedAccess": true,
@@ -13,5 +11,7 @@
 		"allowUnreachableCode": false,
 		"allowUnusedLabels": false
 	},
-	"include": ["src", "vite.config.ts", "drizzle.config.ts", "playwright.config.ts", "tests"]
+	"include": ["src", "vite.config.ts", "drizzle.config.ts", "playwright.config.ts", "tests"],
+	// service worker は WebWorker lib で別 project として型検査する (src/service-worker/tsconfig.json、SvelteKit 3)
+	"exclude": ["src/service-worker"]
 }

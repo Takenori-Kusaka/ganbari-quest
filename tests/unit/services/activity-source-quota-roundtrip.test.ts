@@ -31,8 +31,8 @@ vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
-// #2919: resolvePlanTier が debug-plan 経由で $app/environment.dev を参照するため mock
-vi.mock('$app/environment', () => ({ dev: false }));
+// #2919: resolvePlanTier が debug-plan 経由で $app/env の dev を参照するため mock
+vi.mock('$app/env', () => ({ dev: false }));
 
 // resolveFullPlanTier が依存する trial-service は本 test の対象外のため固定 mock
 vi.mock('#lib/server/services/trial-service.ts', () => ({

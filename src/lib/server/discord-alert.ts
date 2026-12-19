@@ -11,9 +11,9 @@
 // tenantId 付きで出しており、alert に載る `requestId` から CloudWatch Logs で引ける。
 // redaction の実装は `#lib/server/notify-privacy.ts` に単一化してある (callsite 依存にしない)。
 
-import { DISCORD_ALERT_WEBHOOK_URL, DISCORD_WEBHOOK_INCIDENT } from '$app/env/private';
 import { logger } from '#lib/server/logger.ts';
 import { redactNotificationText, redactPathIds } from '#lib/server/notify-privacy.ts';
+import { DISCORD_ALERT_WEBHOOK_URL, DISCORD_WEBHOOK_INCIDENT } from '$app/env/private';
 
 export interface AlertOptions {
 	level: 'error' | 'critical';

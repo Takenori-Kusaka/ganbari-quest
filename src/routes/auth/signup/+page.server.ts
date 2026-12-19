@@ -33,7 +33,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// (Google 登録は COGNITO_USER_POOL_ID 未設定で 500)。デモを気に入った見込み客をそのまま
 	// 本番の申込画面へ送る (ADR-0048: demo は read-only fixture、申込は本番 host が担う)。
 	if (locals.isDemo) {
-		redirect(302, DEMO_LABELS.signupHref);
+		// デモ (demo.ganbari-quest.com) から本番へ出す外部 redirect。SvelteKit 3 は明示が要る (#5096)
+		redirect(302, DEMO_LABELS.signupHref, { external: ['https://ganbari-quest.com'] });
 	}
 
 	// local モードやdevモードでは登録不要

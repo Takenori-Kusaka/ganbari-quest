@@ -3,9 +3,9 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// $app/environment.dev をモックで切り替えられるようにする
+// $app/env の dev をモックで切り替えられるようにする
 const devState = { dev: true };
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	get dev() {
 		return devState.dev;
 	},

@@ -14,8 +14,8 @@
     案内する (AC4、claim ボタンは戻さない = #3333 の二重導線排除を維持)。
 -->
 <script lang="ts">
-import { enhance } from '$app/forms';
 import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';
 
 interface Props {

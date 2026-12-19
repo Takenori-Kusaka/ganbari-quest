@@ -1,7 +1,6 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
-import { json, type RequestEvent, redirect } from '@sveltejs/kit';
 import { randomUUID } from 'node:crypto';
-import { building } from '$app/env';
+import { json, type RequestEvent, redirect } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
 import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 import { carryTrialStartedQuery } from '#lib/domain/trial-started-notice.ts';
@@ -54,6 +53,7 @@ import {
 	isSetupWizardInProgress,
 	shouldBlockSetupAccess,
 } from '#lib/server/services/setup-service.ts';
+import { building } from '$app/env';
 
 // Epic #2525 Phase 7 Step 0 PR-L0 (#2806): license key 完全全廃 (#2788) の expand 起点。
 // 旧来の `assertLicenseKeyConfigured()` 起動時呼び出し (AWS_LICENSE_SECRET 未設定時に
@@ -341,24 +341,22 @@ async function isTenantSoftDeleted(tenantId: string): Promise<boolean> {
 	}
 }
 
-// #3829 (EPIC #3408 slice C): アプリ側 CSP は SvelteKit 標準 CSP (svelte.config.js kit.csp、
+// #3829 (EPIC #3408 slice C): アプリ側 CSP は SvelteKit 標準 CSP (vite.config.ts の sveltekit({ csp })、
 // hash mode) に一本化した。SvelteKit が hydration bootstrap の inline script を sha256 hash 化して
 // `script-src` に自動注入するため `script-src 'unsafe-inline'` を撤廃できる (stored-XSS の script
 // ベクタ最終防壁化、#3112 構造リスク 1)。旧 `buildCspHeader()` / `CSP_HEADER` / 下記
 // `response.headers.set('Content-Security-Policy', ...)` は clobber (二重付与) を避けるため撤去済。
-// directive 値の SSOT は svelte.config.js kit.csp。「外部送信ゼロ」の connect-src 'self' 固定も
+// directive 値の SSOT は vite.config.ts の sveltekit({ csp })。「外部送信ゼロ」の connect-src 'self' 固定も
 // 同 config に引き継いでいる (ADR-0067 / ADR-0023 §3.4)。
 // clickjacking 防御 (下記 `X-Frame-Options: DENY`) は resolve(event) を通る SSR / 動的レスポンス
 // 全てに付与される。対話 HTML ページは全て SSR のため確実に効く。prerender ページ (唯一 sitemap.xml、
 // 非対話 XML) は build 時に静的化され hooks を経由しないため X-Frame-Options を持たないが、iframe 埋込
 // による clickjacking の実害は無い (QM runtime 検証 #3833 で実挙動を確認)。
 
-export const handle: Handle = (
-	{ event, resolve },
+export const handle: Handle = ({ event, resolve }) =>
 	// #788: リクエスト境界でコンテキストを張る。resolveFullPlanTier / getTrialStatus が
 	// このリクエスト内で初回呼び出し時に DB を叩き、以降は memoize された値を返す。
 	// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: 複雑なビジネスロジックのため、別 Issue でリファクタ予定
-) =>
 	runWithRequestContext(async () => {
 		const start = Date.now();
 		const path = event.url.pathname;
@@ -857,7 +855,7 @@ export const handle: Handle = (
 		}
 
 		// 3) セキュリティヘッダ付与
-		// Content-Security-Policy は SvelteKit 標準 CSP (svelte.config.js kit.csp) が
+		// Content-Security-Policy は SvelteKit 標準 CSP (vite.config.ts の sveltekit({ csp })) が
 		// ページレスポンスに付与するため、ここでは set しない (#3829、clobber 除去)。
 		// X-Frame-Options は SSR / 動的レスポンス全てに付与し、対話 HTML の clickjacking を防ぐ。
 		// prerender ページ (sitemap.xml、非対話 XML) は静的化され本 hooks を経由しないため
@@ -911,7 +909,18 @@ export const handle: Handle = (
 	});
 
 // サーバーエラーハンドラ: 500エラーの詳細をログに記録 + Discord 障害通知
-export const handleError: HandleServerError = ({ error, event, status, message }) => {
+//
+// SvelteKit 3 (#5096) から、`error(status, ...)` で投げた想定内のエラー (kind: 'app') も handleError を通る。
+// SvelteKit 2 ではここに来なかったため、ログ・通知の対象にせず、何も返さずに既定 (error() に渡した status /
+// message) のまま返す。ここで拾うと、認可で弾いた 403 や存在しない id の 404 が全件 error ログになる。
+export const handleError: HandleServerError = (input) => {
+	if (input.kind === 'app') return;
+	const { event } = input;
+	const error: unknown = input.error;
+	// 想定外の例外 (kind: 'unknown') は SvelteKit 2 と同じく 500 / 'Internal Error' として扱う。
+	// 'framework' (ルート無しの 404 等) と 'validation' は SvelteKit が決めた status / message を使う。
+	const status = input.kind === 'unknown' ? 500 : input.error.status;
+	const message = input.kind === 'unknown' ? 'Internal Error' : input.error.message;
 	const method = event.request.method;
 	const path = event.url.pathname;
 	const requestId = event.locals.requestId ?? 'unknown';

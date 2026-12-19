@@ -522,7 +522,7 @@ function collectHandlers(): MutationHandler[] {
 function serviceImportNames(source: string): string[] {
 	const names: string[] = [];
 	for (const m of source.matchAll(
-		/import\s*\{([^}]*)\}\s*from\s*['"]\$lib\/server\/services\/[^'"]+['"]/g,
+		/import\s*\{([^}]*)\}\s*from\s*['"][$#]lib\/server\/services\/[^'"]+['"]/g,
 	)) {
 		for (const raw of (m[1] ?? '').split(',')) {
 			const name = raw

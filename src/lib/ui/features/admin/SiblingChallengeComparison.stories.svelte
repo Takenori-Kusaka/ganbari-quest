@@ -4,7 +4,7 @@
 // フォールバックが出る条件は「children 一覧から引けない childId を参照している」= データ不整合で、
 // 通常運用でも demo 環境 (DATA_SOURCE=demo) でも発生しない。実画面での撮影が原理的にできないため、
 // **見た目の確認はこの story で行う** (SS gate の `ss-render-impossible` 宣言が指す先)。
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import type { ChildId } from '#lib/domain/ids.ts';
 import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import type { Child, ChildChallenge } from '#lib/server/db/types/index.ts';

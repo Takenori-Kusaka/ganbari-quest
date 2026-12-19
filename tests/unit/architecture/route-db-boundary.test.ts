@@ -38,24 +38,24 @@ const FORBIDDEN_IMPORT_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
 	{
 		// `db/schema` module 本体のみ (table 定義)。`db/schema-validator` 等の
 		// 別 module を巻き込まないよう module 末尾 (quote / slash) を anchor する。
-		pattern: /\$lib\/server\/db\/schema(?=['"/])/,
+		pattern: /[$#]lib\/server\/db\/schema(?=\.ts['"]|['"/])/,
 		reason: 'テーブル定義 (db/schema) を route で直接 import',
 	},
 	{
-		pattern: /\$lib\/server\/db\/client/,
+		pattern: /[$#]lib\/server\/db\/client/,
 		reason: '生 DB client (db/client) を route で直接 import',
 	},
 	{
-		pattern: /\$lib\/server\/db\/sqlite\//,
+		pattern: /[$#]lib\/server\/db\/sqlite\//,
 		reason:
 			'backend 固有実装 (db/sqlite/*) を route で直接 import (facade `#lib/server/db/*` 経由にする)',
 	},
 	{
-		pattern: /\$lib\/server\/db\/dsql\//,
+		pattern: /[$#]lib\/server\/db\/dsql\//,
 		reason: 'backend 固有実装 (db/dsql/*) を route で直接 import (facade 経由にする)',
 	},
 	{
-		pattern: /\$lib\/server\/db\/demo\//,
+		pattern: /[$#]lib\/server\/db\/demo\//,
 		reason: 'backend 固有実装 (db/demo/*) を route で直接 import (facade 経由にする)',
 	},
 ];

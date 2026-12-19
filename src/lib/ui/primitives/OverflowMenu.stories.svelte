@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
 import { OVERFLOW_MENU_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import OverflowMenu from './OverflowMenu.svelte';

@@ -3,7 +3,6 @@
 // ローカルモード (AUTH_MODE=local) ではログ出力のみ
 
 import { SESClient, SendEmailCommand, SendRawEmailCommand } from '@aws-sdk/client-ses';
-import { SES_SENDER_EMAIL, SES_CONFIG_SET_NAME, APP_BASE_URL } from '$app/env/private';
 import {
 	DELETION_COMPLETE_EMAIL_LABELS,
 	DELETION_RESERVED_EMAIL_LABELS,
@@ -17,6 +16,12 @@ import {
 // #2057: 「管理画面」 → 「ご家族の見守り画面」 rename atom 参照
 import { ADMIN_VIEW_TERMS, CANCEL_TERMS, PLAN_FULL_TERMS } from '#lib/domain/terms.ts';
 import { logger } from '#lib/server/logger.ts';
+import {
+	APP_BASE_URL,
+	SES_CONFIG_SET_NAME,
+	SES_SENDER_EMAIL,
+	SKIP_LOCAL_EMAIL_PREVIEW,
+} from '$app/env/private';
 import { EMPTY_HTML, type HtmlSafe, html, joinHtml } from './email-html';
 import { generateUnsubscribeToken, type UnsubscribeKind } from './unsubscribe-token';
 
@@ -206,7 +211,7 @@ async function writeLocalEmailPreview(params: {
 	listUnsubscribeUrl?: string;
 }): Promise<void> {
 	if (process.env.NODE_ENV === 'test') return;
-	if (process.env.SKIP_LOCAL_EMAIL_PREVIEW === 'true') return;
+	if (SKIP_LOCAL_EMAIL_PREVIEW === 'true') return;
 	try {
 		const fs = await import('node:fs/promises');
 		const path = await import('node:path');

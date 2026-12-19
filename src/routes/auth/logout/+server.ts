@@ -25,7 +25,8 @@ async function handleLogout(cookies: import('@sveltejs/kit').Cookies): Promise<n
 			const logoutUrl = buildLogoutUrl();
 			// COGNITO_DOMAIN 未設定時のフォールバック URL を検出してスキップ
 			if (logoutUrl && !logoutUrl.includes('localhost')) {
-				redirect(302, logoutUrl);
+				// Cognito Hosted UI (設定由来の外部 URL) へのログアウト。SvelteKit 3 は明示が要る (#5096)
+				redirect(302, logoutUrl, { external: true });
 			}
 		} catch {
 			// buildLogoutUrl 失敗時は Cookie 削除済みなのでログインへ

@@ -22,11 +22,11 @@ const DSQL_DIR = resolve(REPO_ROOT, 'src/lib/server/db/dsql');
 // 将来の dsql client factory / backend 固有 client)。repo は tx handle を引数で受ける。
 const FORBIDDEN_IMPORT_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
 	{
-		pattern: /\$lib\/server\/db\/client|['"`]\.\.\/client['"`]/,
+		pattern: /[$#]lib\/server\/db\/client|['"`]\.\.\/client(?:\.ts)?['"`]/,
 		reason: 'sqlite 生 client (db/client) を dsql repo で import',
 	},
 	{
-		pattern: /\$lib\/server\/db\/dsql\/client|['"`]\.\/client['"`]/,
+		pattern: /[$#]lib\/server\/db\/dsql\/client|['"`]\.\/client(?:\.ts)?['"`]/,
 		reason:
 			'dsql client (module-level db) を repo で直結 import (tx は必須引数で受ける、fitness#8)',
 	},

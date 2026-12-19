@@ -60,6 +60,21 @@ describe('check-no-direct-env-access (#1210 拡張)', () => {
 			const r = detectEnvAccessInLine("import { env } from '$env/dynamic/public';") as LineHit;
 			expect(r?.kind).toBe('$env-import');
 		});
+
+		// SvelteKit 3 (#5096) の後継 module。ここを見落とすと移行後の直接参照が素通りする
+		it("'$app/env/private' import を検出する (SvelteKit 3)", () => {
+			const r = detectEnvAccessInLine("} from '$app/env/private';") as LineHit;
+			expect(r?.kind).toBe('$env-import');
+		});
+
+		it("'$app/env/public' import を検出する (SvelteKit 3)", () => {
+			const r = detectEnvAccessInLine('import { PUBLIC_X } from "$app/env/public";') as LineHit;
+			expect(r?.kind).toBe('$env-import');
+		});
+
+		it("'$app/env' (building / dev 等の環境フラグ) は env 読込ではないので検出しない", () => {
+			expect(detectEnvAccessInLine("import { building } from '$app/env';")).toBeNull();
+		});
 	});
 
 	describe('detectEnvAccessInLine — false positive 回避', () => {

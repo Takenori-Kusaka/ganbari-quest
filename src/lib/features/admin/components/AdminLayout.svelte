@@ -1,6 +1,5 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { navigating, page } from '$app/state';
 // #4715: nav の label / icon は画面名 registry を SSOT にする (nav = title = 見出し)。
 import { ADMIN_SCREENS } from '#lib/domain/admin-screens.ts';
 import {
@@ -28,6 +27,7 @@ import { startPageGuide } from '#lib/ui/tutorial/page-guide-store.svelte.ts';
 // #2375: v1 PageHelpButton + handleStartTutorial fallback 撤去 (P4)。
 // AC-V2-5 のため v2 PageGuide 起動時に v1 tutorial を強制終了する目的で endTutorial のみ import。
 import { endTutorial } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { navigating, page } from '$app/state';
 
 interface NavItem {
 	href: string;

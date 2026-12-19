@@ -1,8 +1,8 @@
 <script lang="ts">
-import { resolve } from '$app/paths';
 import { APP_LABELS, AUTH_INVITE_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
 import InviteRelocationConfirmCard from '#lib/features/auth/InviteRelocationConfirmCard.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
+import { resolve } from '$app/paths';
 
 let { data, form } = $props();
 </script>

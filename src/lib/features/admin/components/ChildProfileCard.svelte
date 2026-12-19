@@ -1,6 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
 import { calculateAgeFromBirthDate } from '#lib/domain/date-utils.ts';
 import type { ChildId } from '#lib/domain/ids.ts';
 import {
@@ -16,6 +14,7 @@ import {
 	getUnitLabel,
 } from '#lib/domain/point-display.ts';
 import type { CategoryDef } from '#lib/domain/validation/activity.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import { imageError } from '#lib/ui/actions/image-error.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import BirthdayInput from '#lib/ui/primitives/BirthdayInput.svelte';
@@ -25,6 +24,7 @@ import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
 import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 import Select from '#lib/ui/primitives/Select.svelte';
+import { invalidateAll } from '$app/navigation';
 
 interface PointSettings {
 	mode: PointUnitMode;

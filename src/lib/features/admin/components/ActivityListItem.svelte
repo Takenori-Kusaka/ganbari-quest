@@ -1,5 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
 import {
 	ACTIVITY_PRIORITY_FORM_LABELS,
 	ADMIN_ACTIVITIES_PAGE_LABELS,
@@ -10,6 +9,7 @@ import {
 	getActivityDisplayNameForAdult,
 	getCategoryById,
 } from '#lib/domain/validation/activity.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
 import Badge from '#lib/ui/primitives/Badge.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';

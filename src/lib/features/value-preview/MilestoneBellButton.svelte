@@ -1,9 +1,9 @@
 <script lang="ts">
-import { browser } from '$app/env';
-import { goto } from '$app/navigation';
 import type { ChildId } from '#lib/domain/ids.ts';
 import { MILESTONE_LABELS } from '#lib/domain/labels.ts';
 import type { MilestoneId } from '#lib/server/services/value-preview-service.ts';
+import { browser } from '$app/env';
+import { goto } from '$app/navigation';
 
 interface MilestoneAchievement {
 	id: MilestoneId;

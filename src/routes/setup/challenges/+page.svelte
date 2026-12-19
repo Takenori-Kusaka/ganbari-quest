@@ -1,8 +1,8 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { resolve } from '$app/paths';
 import { APP_LABELS, PAGE_TITLES, SETUP_CHALLENGES_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Button from '#lib/ui/primitives/Button.svelte';
+import { resolve } from '$app/paths';
 
 let { data } = $props();
 

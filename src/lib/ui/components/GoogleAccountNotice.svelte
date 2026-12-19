@@ -8,9 +8,10 @@
  * まま待たせ続けてしまう。よって **全員に常時** 出す案内としてここに切り出す
  * (特定アカウントの存在を漏らさずに dead-end を解消する)。
  */
-import { resolve } from '$app/paths';
+
 import { FORGOT_PASSWORD_LABELS } from '#lib/domain/labels.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
+import { resolve } from '$app/paths';
 
 interface Props {
 	class?: string;

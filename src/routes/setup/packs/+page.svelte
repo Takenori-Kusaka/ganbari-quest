@@ -1,6 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { resolve } from '$app/paths';
 import {
 	APP_LABELS,
 	formatCount,
@@ -8,8 +6,10 @@ import {
 	SETUP_LABELS,
 	SETUP_PACKS_LABELS,
 } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import SetupNoScriptNotice from '#lib/ui/components/SetupNoScriptNotice.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
+import { resolve } from '$app/paths';
 
 let { data } = $props();
 

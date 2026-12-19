@@ -6,10 +6,10 @@ import { asChildId } from '#lib/domain/ids.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // #2919: resolvePlanTier が getDebugPlanTier (debug-plan.ts) を参照するようになったため、
-// debug-plan が import する $app/environment.dev を切替可能に mock する
+// debug-plan が import する $app/env の dev を切替可能に mock する
 // (tests/unit/server/debug-plan.test.ts と同パターン)。
 const devState = { dev: true };
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	get dev() {
 		return devState.dev;
 	},

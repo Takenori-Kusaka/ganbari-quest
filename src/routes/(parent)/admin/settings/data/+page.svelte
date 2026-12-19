@@ -2,8 +2,6 @@
 // #2323 (EPIC #2319 ④): data グループ — data / cloud / clear (Danger Zone)
 // 旧 /admin/settings/+page.svelte 行 1188 (data) / 1473 (cloud) / 1695 (clear) を移行。
 
-import { enhance } from '$app/forms';
-import { page } from '$app/state';
 import type { CloudExportStoredRow } from '#lib/domain/cloud-export-quota.ts';
 import { todayDateJST } from '#lib/domain/date-utils.ts';
 import type { ChildId } from '#lib/domain/ids.ts';
@@ -19,6 +17,7 @@ import {
 } from '#lib/domain/labels.ts';
 import CloudExportStoredList from '#lib/features/admin/components/CloudExportStoredList.svelte';
 import ImportQuotaArchivedNotice from '#lib/features/admin/components/ImportQuotaArchivedNotice.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
 import PremiumBadge from '#lib/ui/components/PremiumBadge.svelte';
 // #3285 uiux-1: 生 err.message 露出を撤去し error-notify SSOT (500=汎用 / 4xx=sanitize) 経由に統一
@@ -33,6 +32,7 @@ import ChildSelectionDialog from '#lib/ui/primitives/ChildSelectionDialog.svelte
 import FormField from '#lib/ui/primitives/FormField.svelte';
 // #4767 QM should: 削除完了の 2 層フィードバック (Toast + 画面内 banner) の Toast 側。
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { page } from '$app/state';
 
 type DuplicateEntry = { label: string; reason: ImportSkipReason };
 

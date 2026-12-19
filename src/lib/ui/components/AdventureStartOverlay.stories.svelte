@@ -14,7 +14,7 @@
 //
 // `component` 指定時は Storybook が args で component を描画するため、**meta 既定 args を必ず与える**
 // (与えないと必須 props が undefined のまま mount される。同じ轍: #4538 / #4841)。
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, screen, waitFor } from 'storybook/test';
 import { getChildAdventureStartLabels, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import AdventureStartOverlay from './AdventureStartOverlay.svelte';

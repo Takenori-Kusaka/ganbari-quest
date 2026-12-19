@@ -4,8 +4,6 @@
 // 旧 /admin/settings/+page.svelte 行 682 (OYAKAGI) / 1908 (accountDelete) / 2047 (logout) を移行。
 // GitHub Danger Zone パターン (赤枠 + ページ最下部 + 3-step 確認) を `accountDelete` に適用。
 
-import { enhance } from '$app/forms';
-import { page } from '$app/state';
 import { DELETION_GRACE_PERIOD_DAYS } from '#lib/domain/constants/deletion-grace.ts';
 import { PIN_LENGTH } from '#lib/domain/constants/oyakagi.ts';
 import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
@@ -15,12 +13,14 @@ import { CANCEL_TERMS } from '#lib/domain/terms.ts';
 import { LOGIN_REASON_CODES } from '#lib/domain/validation/login-redirect.ts';
 import AccountDeletionExportPanel from '#lib/features/admin/components/AccountDeletionExportPanel.svelte';
 import DeletionGraceBanner from '#lib/features/admin/components/DeletionGraceBanner.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
 import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
+import { page } from '$app/state';
 
 let { form } = $props();
 const errorMessage = $derived(getErrorMessage(form?.error));

@@ -1,9 +1,9 @@
 <script lang="ts">
-import { resolve } from '$app/paths';
-import { page } from '$app/state';
 import { SETUP_LABELS } from '#lib/domain/labels.ts';
 import Logo from '#lib/ui/components/Logo.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
+import { resolve } from '$app/paths';
+import { page } from '$app/state';
 
 let { children } = $props();
 
@@ -137,27 +137,11 @@ const showLeaveWizard = $derived(
 		transition: background-color 0.2s, color 0.2s;
 	}
 
-	.step--active {
-		background: var(--color-brand-600);
-		color: var(--color-text-inverse);
-	}
+	.step--active { background: var(--color-brand-600); color: var(--color-text-inverse); }
+	.step--done { background: var(--color-success); color: var(--color-text-inverse); }
 
-	.step--done {
-		background: var(--color-success);
-		color: var(--color-text-inverse);
-	}
-
-	.step-line {
-		flex: 1 1 4px;
-		min-width: 4px;
-		max-width: 24px;
-		height: 2px;
-		background: var(--color-neutral-200);
-	}
-
-	.step-line--done {
-		background: var(--color-success);
-	}
+	.step-line { flex: 1 1 4px; min-width: 4px; max-width: 24px; height: 2px; background: var(--color-neutral-200); }
+	.step-line--done { background: var(--color-success); }
 
 	.step-caption {
 		display: flex;

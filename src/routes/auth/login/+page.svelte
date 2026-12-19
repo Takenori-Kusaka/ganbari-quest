@@ -1,19 +1,19 @@
 <script lang="ts">
 import { onDestroy } from 'svelte';
-import { enhance } from '$app/forms';
-import { page } from '$app/state';
 import { APP_LABELS, AUTH_FORM_LABELS, LOGIN_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
 import {
 	encodeNextParam,
 	LOGIN_NEXT_PARAM,
 	resolveLoginNotice,
 } from '#lib/domain/validation/login-redirect.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import GoogleSignInButton from '#lib/ui/components/GoogleSignInButton.svelte';
 import Logo from '#lib/ui/components/Logo.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import Divider from '#lib/ui/primitives/Divider.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
+import { page } from '$app/state';
 
 let { data, form } = $props();
 
@@ -73,7 +73,7 @@ let confirmStep = $derived((f()?.confirmStep as boolean) ?? false);
 
 // #4701: ログイン画面に戻された理由 (registered / confirmed / passwordReset / error=* / reason=*) を
 // 顧客向け文言にマップして表示する。mapping SSOT は login-redirect.ts (送り側 4 種 + 汎用)
-const notice = $derived(resolveLoginNotice(page.url.searchParams));
+const notice = $derived(resolveLoginNotice(new URLSearchParams(page.url.search)));
 // #4701: ログイン後の戻り先 (server 側で検証済み。Google ボタン / 各 form の hidden input で往復する)
 const nextPath = $derived((data.next as string | null | undefined) ?? null);
 

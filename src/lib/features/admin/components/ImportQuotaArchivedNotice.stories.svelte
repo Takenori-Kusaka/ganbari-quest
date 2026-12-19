@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, within } from 'storybook/test';
 import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
 import ImportQuotaArchivedNotice from './ImportQuotaArchivedNotice.svelte';

@@ -1,11 +1,11 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
 import { formatChildName } from '#lib/domain/child-display.ts';
 import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import CelebrationEffect from '#lib/ui/components/CelebrationEffect.svelte';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import { soundService } from '#lib/ui/sound/index.ts';
+import { invalidateAll } from '$app/navigation';
 
 interface Props {
 	open: boolean;

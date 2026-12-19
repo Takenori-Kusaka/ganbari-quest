@@ -1,7 +1,7 @@
 <script lang="ts">
-import { resolve } from '$app/paths';
 import { APP_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
 import JoinBlockedCard from '#lib/features/auth/JoinBlockedCard.svelte';
+import { resolve } from '$app/paths';
 
 let { data, form } = $props();
 </script>

@@ -5,8 +5,6 @@
 // 競合フォーム research: 単一フォーム + intent セレクタ + 段階表示 (progressive disclosure) が支配的。
 // founder 直接相談の独立ページ (/inquiry/founder) は LP / ライセンス導線から到達するため存続。
 
-import { browser } from '$app/env';
-import { enhance } from '$app/forms';
 import {
 	APP_LABELS,
 	PAGE_TITLES,
@@ -16,6 +14,7 @@ import {
 import BackupHealthCard from '#lib/features/admin/components/BackupHealthCard.svelte';
 import PwaInstallGuide from '#lib/features/pwa/PwaInstallGuide.svelte';
 import { detectPwaPlatform, type PwaInstallPlatform } from '#lib/features/pwa/pwa-install.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
@@ -23,6 +22,7 @@ import Card from '#lib/ui/primitives/Card.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
 import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 import { APP_VERSION } from '#lib/version.ts';
+import { browser } from '$app/env';
 
 let { form, data } = $props();
 

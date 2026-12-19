@@ -43,5 +43,6 @@ export const GET: RequestHandler = async ({ cookies, url: requestUrl }) => {
 	}
 
 	const url = buildAuthorizeUrl(cookies, 'Google');
-	redirect(302, url);
+	// Cognito の authorize endpoint (設定由来の外部 URL)。SvelteKit 3 は明示が要る (#5096)
+	redirect(302, url, { external: true });
 };

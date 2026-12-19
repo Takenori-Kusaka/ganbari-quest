@@ -1,16 +1,16 @@
 <script lang="ts">
 import { onDestroy } from 'svelte';
-import { enhance } from '$app/forms';
-import { page } from '$app/state';
 import { APP_LABELS, PAGE_TITLES, SIGNUP_LABELS } from '#lib/domain/labels.ts';
 import { SIGNUP_CODE_EXPIRY_MINUTES } from '#lib/domain/validation/auth.ts';
 import { parseSignupPlanParam } from '#lib/domain/validation/signup-plan.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import GoogleSignInButton from '#lib/ui/components/GoogleSignInButton.svelte';
 import Logo from '#lib/ui/components/Logo.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import Divider from '#lib/ui/primitives/Divider.svelte';
 import FormField from '#lib/ui/primitives/FormField.svelte';
+import { page } from '$app/state';
 
 let { form } = $props();
 

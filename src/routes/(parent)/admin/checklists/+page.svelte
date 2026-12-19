@@ -1,6 +1,4 @@
 <script lang="ts">
-import { deserialize, enhance } from '$app/forms';
-import { goto, invalidateAll } from '$app/navigation';
 import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
 import { getActionErrorDisplay } from '#lib/domain/errors.ts';
 import { asChildId, type ChildId } from '#lib/domain/ids.ts';
@@ -25,6 +23,7 @@ import ImportNeedsChildNotice from '#lib/features/admin/components/ImportNeedsCh
 // CX-DoR #9・#11 横展開 (Round 18): empty state を共通 SSOT に統一 (NN/G #4 consistency)
 import { resolveImportFeedback } from '#lib/marketplace/ui/import-feedback.ts';
 import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import ChildSelectionDialog, {
@@ -44,6 +43,8 @@ import { showToast } from '#lib/ui/primitives/Toast.svelte';
 import VisibilityChipGroup, {
 	type VisibilityChild,
 } from '#lib/ui/primitives/VisibilityChipGroup.svelte';
+import { deserialize } from '$app/forms';
+import { goto, invalidateAll } from '$app/navigation';
 
 let { data, form } = $props();
 

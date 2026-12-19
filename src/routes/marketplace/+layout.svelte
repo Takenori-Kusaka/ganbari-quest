@@ -1,6 +1,5 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { page } from '$app/state';
 import { FEATURES_LABELS } from '#lib/domain/labels.ts';
 import PageGuideOverlay from '#lib/ui/components/PageGuideOverlay.svelte';
 import IconButton from '#lib/ui/primitives/IconButton.svelte';
@@ -13,6 +12,7 @@ import {
 } from '#lib/ui/tutorial/page-guide-registry.ts';
 import { startPageGuide } from '#lib/ui/tutorial/page-guide-store.svelte.ts';
 import { endTutorial } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { page } from '$app/state';
 
 // #3263 (EPIC #3260 F2): marketplace は AdminLayout 非使用のため、ページガイド機構
 // (? trigger + PageGuideOverlay) をここで独自配線する。機構は AdminLayout と同一

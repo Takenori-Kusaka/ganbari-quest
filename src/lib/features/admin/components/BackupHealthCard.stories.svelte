@@ -5,7 +5,7 @@
 // **SS 撮影に使う demo 環境 (`DATA_SOURCE=demo`) では原理的に描画されない**。
 // Storybook なら component 単体で描画できるため、3 状態の見た目を誰も確認できないまま
 // merge される事態を避けられる (PO 決裁 2026-08-01)。
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import type { BackupHealthVerdict } from '#lib/domain/backup-health.ts';
 import BackupHealthCard from './BackupHealthCard.svelte';
 

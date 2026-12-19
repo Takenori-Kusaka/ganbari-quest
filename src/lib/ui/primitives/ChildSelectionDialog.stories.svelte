@@ -18,7 +18,7 @@
  *
  * 関連: #2544 / #2459 / ADR-0007 (EPIC-merge tier) / ADR-0006 (assertion 弱体化禁止)
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 // ChildSelectionDialog は Ark UI Dialog primitive を内包し `<Portal>` 経由で document.body
 // 直下に content を render する。canvasElement (Story 描画コンテナ) には届かないため、
 // `screen` (document.body 起点の Testing Library query) を使う。

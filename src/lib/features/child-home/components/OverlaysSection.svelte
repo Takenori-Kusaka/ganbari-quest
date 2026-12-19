@@ -1,5 +1,4 @@
 <script lang="ts">
-import { resolve } from '$app/paths';
 import type { CategoryId } from '#lib/domain/ids.ts';
 import { normalizeUiMode } from '#lib/domain/validation/age-tier-types.ts';
 import BirthdayModal from '#lib/features/birthday/BirthdayModal.svelte';
@@ -13,6 +12,7 @@ import SpecialRewardOverlay from '#lib/ui/components/SpecialRewardOverlay.svelte
 import StampPressOverlay from '#lib/ui/components/StampPressOverlay.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { resolve } from '$app/paths';
 
 interface StampCardEntry {
 	slot: number;

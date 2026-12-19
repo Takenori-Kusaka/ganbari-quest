@@ -24,27 +24,21 @@ vi.mock('$app/forms', () => ({
 	enhance: () => ({ destroy: () => {} }),
 }));
 
-// $app/stores の page store を最小 store contract (subscribe + set) で mock する。
-// component は `$page.data.authMode === 'cognito'` のみ参照するため、test ごとに
-// authMode を set して cloud セクションの表示 / 非表示を切り替える。
+// SvelteKit 3 (#5096): `$app/stores` は廃止され、component は `$app/state` の `page` を読む。
+// component は `page.data.authMode === 'cognito'` のみ参照し、各 test は render 前に authMode を
+// set するので、reactive でない plain object の `page` で足りる (set は名前を旧 test と揃えている)。
 const { pageStore } = vi.hoisted(() => {
-	let value: { data: { authMode: string } } = { data: { authMode: 'local' } };
-	const subs = new Set<(v: typeof value) => void>();
+	const page: { data: { authMode: string } } = { data: { authMode: 'local' } };
 	return {
 		pageStore: {
-			subscribe(fn: (v: typeof value) => void) {
-				subs.add(fn);
-				fn(value);
-				return () => subs.delete(fn);
-			},
-			set(v: typeof value) {
-				value = v;
-				for (const fn of subs) fn(value);
+			page,
+			set(v: { data: { authMode: string } }) {
+				page.data = v.data;
 			},
 		},
 	};
 });
-vi.mock('$app/stores', () => ({ page: pageStore }));
+vi.mock('$app/state', () => ({ page: pageStore.page }));
 
 // #4767 QM should: 削除完了の 2 層フィードバックのうち Toast 側を観測するための seam。
 // Toast primitive は module-level $state を持つ .svelte で、page 側の import (alias) と

@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { INVITE_RELOCATION_LABELS } from '#lib/domain/labels.ts';
 import InviteRelocationConfirmCard from './InviteRelocationConfirmCard.svelte';
 

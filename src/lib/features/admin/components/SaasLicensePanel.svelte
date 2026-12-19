@@ -24,8 +24,6 @@
  * 親コンポーネント: /admin/subscription/+page.svelte (薄ラッパー、子#2331)
  */
 
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
 import { PIN_PATTERN } from '#lib/domain/constants/oyakagi.ts';
 import {
 	PORTAL_FALLBACK_CONTEXT,
@@ -66,11 +64,13 @@ import { shouldOpenDowngradeSelector } from '#lib/features/admin/downgrade-dialo
 import ChurnPreventionModal from '#lib/features/loyalty/ChurnPreventionModal.svelte';
 import LoyaltyBadge from '#lib/features/loyalty/LoyaltyBadge.svelte';
 import type { TrialStatusView } from '#lib/server/services/trial-service.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { invalidateAll } from '$app/navigation';
 
 let { data } = $props();
 

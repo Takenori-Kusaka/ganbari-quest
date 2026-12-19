@@ -1,5 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
 import { calculateAgeFromBirthDate } from '#lib/domain/date-utils.ts';
 import { getErrorMessage } from '#lib/domain/errors.ts';
 import {
@@ -13,6 +12,7 @@ import { computeOptimisticChildLimit } from '#lib/features/admin/child-limit-opt
 import ArchivedChildrenSection from '#lib/features/admin/components/ArchivedChildrenSection.svelte';
 import ChildListCard from '#lib/features/admin/components/ChildListCard.svelte';
 import ChildProfileCard from '#lib/features/admin/components/ChildProfileCard.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import BirthdayInput from '#lib/ui/primitives/BirthdayInput.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';

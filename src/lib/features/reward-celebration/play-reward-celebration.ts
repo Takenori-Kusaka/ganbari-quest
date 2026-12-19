@@ -11,8 +11,8 @@
 //
 // 関連 Issue: #2154 EPIC / #2158 RS-4
 
-import { browser } from '$app/env';
 import { soundService } from '#lib/ui/sound/index.ts';
+import { browser } from '$app/env';
 
 interface CelebrationOptions {
 	/** 視覚演出を発火するか (デフォルト true) */

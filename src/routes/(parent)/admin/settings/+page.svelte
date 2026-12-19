@@ -6,7 +6,6 @@
 // Material Design / Apple HIG / NN/G Common Region 原則 + GitHub (organization >
 // repo > personal 3 階層) prior art 整合。
 
-import { page } from '$app/state';
 import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 import {
 	APP_LABELS,
@@ -18,6 +17,7 @@ import { CONCEPT_ICONS } from '#lib/domain/terms.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
+import { page } from '$app/state';
 
 // #2319: グループカードの構造化
 interface GroupCard {

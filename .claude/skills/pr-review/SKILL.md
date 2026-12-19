@@ -75,7 +75,7 @@ A〜I のレビューに入る前に、本 PR が **PO 決裁対象か** を判�
 - [ ] hex 直書き禁止（routes/features 内）
 - [ ] プリミティブ再実装禁止
 - [ ] 内部コード UI 露出禁止
-- [ ] 用語ハードコード禁止（labels 層 = `$lib/domain/labels` 経由）
+- [ ] 用語ハードコード禁止（labels 層 = `#lib/domain/labels.ts` 経由）
 - [ ] インラインスタイル禁止（動的値以外）
 
 ### F. 設計書同期

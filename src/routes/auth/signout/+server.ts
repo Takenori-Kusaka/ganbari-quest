@@ -22,7 +22,8 @@ export const GET: RequestHandler = async ({ cookies, url }) => {
 
 	// Cognito 本番モードの場合は Cognito ログアウト URL にリダイレクト（dev モードは除外）
 	if (getAuthMode() === 'cognito' && !isCognitoDevMode()) {
-		redirect(302, buildLogoutUrl());
+		// Cognito Hosted UI (設定由来の外部 URL) へのログアウト。SvelteKit 3 は明示が要る (#5096)
+		redirect(302, buildLogoutUrl(), { external: true });
 	}
 
 	// ローカル or dev モードの場合はログインページへ。

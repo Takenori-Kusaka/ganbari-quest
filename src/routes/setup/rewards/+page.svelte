@@ -1,6 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { resolve } from '$app/paths';
 import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	APP_LABELS,
@@ -10,9 +8,11 @@ import {
 	SETUP_REWARDS_LABELS,
 } from '#lib/domain/labels.ts';
 import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import { ErrorAlert } from '#lib/ui/components/index.ts';
 import SetupNoScriptNotice from '#lib/ui/components/SetupNoScriptNotice.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
+import { resolve } from '$app/paths';
 
 let { data, form } = $props();
 

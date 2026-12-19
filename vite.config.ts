@@ -1,9 +1,8 @@
-import adapter from '@sveltejs/adapter-node';
-
 /// <reference types="vitest/config" />
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { svelteTesting } from '@testing-library/svelte/vite';
@@ -62,18 +61,12 @@ export default defineConfig({
 		tailwindcss(),
 		sveltekit({
 			adapter: adapter({ out: 'build' }),
-			// #2125 / PR #2124 fix commit d828a8f2 完了:
-			// path alias は `tsconfig.json` の baseUrl/paths ではなく **必ず `kit.alias` に書く**
-			// (SvelteKit 公式推奨、CI auto-gen tsconfig warning 回避)。
-			// kit.alias は SvelteKit が .svelte-kit/tsconfig.json paths + vite resolve.alias の
-			// 両方に自動同期するため、ts / build / vitest / playwright で一貫した解決が得られる。
-			// tsconfig.json 側に baseUrl / paths を追加すると SvelteKit が
-			// "tsconfig.json paths interferes with kit-generated paths" warning を出す。
+			// SvelteKit 3 で `$lib` は廃止され、`#lib` (package.json の `imports`) に置き換わった (#5096)。
+			// `alias` 自体も SvelteKit 3 で deprecated。残っているのは tests/unit/infra/ が bare import する
+			// CDK 依存 2 つだけで、subpath imports では bare specifier を差し替えられないため alias に残す。
+			// #2097 ADR-0048 week 4: CDK 依存は infra/node_modules にのみ存在し、root devDeps に重複導入すると
+			// lockfile 不整合 (jsonschema 1.4.1 vs 1.5.0) になるため、alias で infra 側を解決させる。
 			alias: {
-				$lib: 'src/lib',
-				// #2097 ADR-0048 week 4: CDK 依存は infra/node_modules にのみ存在し
-				// root devDeps に重複導入すると lockfile 不整合 (jsonschema 1.4.1 vs 1.5.0)。
-				// kit.alias 経由で tests/unit/infra/ から `aws-cdk-lib` を resolve させる。
 				'aws-cdk-lib': 'infra/node_modules/aws-cdk-lib',
 				constructs: 'infra/node_modules/constructs',
 			},

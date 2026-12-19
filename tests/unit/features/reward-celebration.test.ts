@@ -31,7 +31,7 @@ vi.mock('#lib/ui/sound/index.ts', () => ({
 	},
 }));
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	get browser() {
 		return mocks.browserValue.current;
 	},

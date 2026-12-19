@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import BirthdayInput from './BirthdayInput.svelte';
 

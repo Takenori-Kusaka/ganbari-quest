@@ -1,11 +1,11 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
 import { FEATURES_LABELS } from '#lib/domain/labels.ts';
 import { POINT_TERMS } from '#lib/domain/terms.ts';
 import {
 	getActivityDisplayNameForAdult,
 	getCategoryById,
 } from '#lib/domain/validation/activity.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
 import type { ActivityItem } from './activity-types';
 

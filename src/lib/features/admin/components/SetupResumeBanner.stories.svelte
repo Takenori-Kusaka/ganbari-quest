@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, within } from 'storybook/test';
 import { PAGE_TITLES, SETUP_RESUME_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import SetupResumeBanner from './SetupResumeBanner.svelte';

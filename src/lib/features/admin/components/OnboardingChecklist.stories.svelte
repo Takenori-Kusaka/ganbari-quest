@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { PAGE_TITLES } from '#lib/domain/labels.ts';
 import OnboardingChecklist from './OnboardingChecklist.svelte';
 

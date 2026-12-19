@@ -8,9 +8,9 @@
 // AdminLayout は触らない (settings 専用 +layout で完結、影響範囲を局所化)。
 
 import type { Snippet } from 'svelte';
-import { page } from '$app/state';
 import { SETTINGS_NAV_LABELS } from '#lib/domain/labels.ts';
 import { CONCEPT_ICONS } from '#lib/domain/terms.ts';
+import { page } from '$app/state';
 
 interface Props {
 	children: Snippet;

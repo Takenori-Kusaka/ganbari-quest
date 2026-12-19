@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, waitFor, within } from 'storybook/test';
 import { asActivityId, asChildId } from '#lib/domain/ids.ts';
 import { SETUP_FIRST_ADVENTURE_LABELS } from '#lib/domain/labels.ts';

@@ -13,7 +13,6 @@
 // この旗は `withParentGate` (単一の seam) が立てるので、**どの画面のどの action で
 // 起きても同じ体験になる** (各 page が `form?.error` を描いているとは限らない)。
 
-import { resolve } from '$app/paths';
 import { PIN_LENGTH } from '#lib/domain/constants/oyakagi.ts';
 import { OYAKAGI_LABELS } from '#lib/domain/labels.ts';
 import { resolvePinVerifyError } from '#lib/features/parent-gate/pin-verify-error.ts';
@@ -21,6 +20,7 @@ import Alert from '#lib/ui/primitives/Alert.svelte';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import PinInput from '#lib/ui/primitives/PinInput.svelte';
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { resolve } from '$app/paths';
 
 interface Props {
 	open: boolean;

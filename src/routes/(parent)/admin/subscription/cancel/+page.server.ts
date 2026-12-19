@@ -166,7 +166,8 @@ export const actions: Actions = withParentGate({
 						buildPortalFallbackLocation(PORTAL_FALLBACK_CONTEXT.CANCEL, portalResult.flowFallback),
 					);
 				}
-				throw redirect(303, portalResult.url);
+				// SvelteKit 3 は外部 URL への redirect を既定で拒否する (#5096)。Stripe カスタマーポータルだけを許可する
+				throw redirect(303, portalResult.url, { external: ['https://billing.stripe.com'] });
 			}
 			// #4329: ここは portal を **1 度も開けていない**経路。旧実装は無言で thanks へ落とし、
 			// 顧客は「ありがとうございました」だけを見て解約できたと思い込んだまま課金が続いた

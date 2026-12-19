@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
 import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import FeatureGate from './FeatureGate.svelte';

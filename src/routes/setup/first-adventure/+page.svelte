@@ -1,7 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { goto } from '$app/navigation';
-import { resolve } from '$app/paths';
 import { formatChildName } from '#lib/domain/child-display.ts';
 import type { ActivityId } from '#lib/domain/ids.ts';
 import {
@@ -14,8 +11,11 @@ import { POINT_TERMS } from '#lib/domain/terms.ts';
 // #4908: server が返す levelUp の実体は LevelUpInfo (oldLevel/newLevel)。型で結び、
 // フィールド名の無音の食い違い (levelBefore/levelAfter) を二度と作らない。
 import type { LevelUpInfo } from '#lib/server/services/status-service.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import { ErrorAlert } from '#lib/ui/components/index.ts';
 import Button from '#lib/ui/primitives/Button.svelte';
+import { goto } from '$app/navigation';
+import { resolve } from '$app/paths';
 
 let { data, form } = $props();
 let submitting = $state(false);

@@ -18,7 +18,7 @@ ARG APP_MAJOR_VERSION=1
 # ensuring the build actually runs and stamps a fresh APP_VERSION date.
 ARG BUILD_TIMESTAMP=unknown
 # NUC LAN デプロイ時は docker-compose.yml から "true" が渡され、
-# svelte.config.js の csrf.checkOrigin を無効化する (#962)。
+# vite.config.ts の sveltekit({ csrf: { trustedOrigins } }) で origin 検査を無効化する (#962)。
 ARG DISABLE_CSRF_ORIGIN_CHECK=false
 ENV APP_MAJOR_VERSION=${APP_MAJOR_VERSION}
 ENV DISABLE_CSRF_ORIGIN_CHECK=${DISABLE_CSRF_ORIGIN_CHECK}

@@ -18,7 +18,6 @@
  *   - DESIGN.md §10 (Hick's Law / EPIC #2253 bridge ルール)
  */
 
-import { enhance } from '$app/forms';
 import type { ChildId } from '#lib/domain/ids.ts';
 import { UNIFIED_IMPORT_HUB_LABELS } from '#lib/domain/labels.ts';
 // #2370: browser-safe な client-types のみ import (server services を巻き込まない)
@@ -30,6 +29,7 @@ import {
 } from '#lib/marketplace/client-types.ts';
 // #3247: 陳列対象 (browseable) 判定 SSOT。types.ts は type-only import で browser-safe。
 import { isBrowseableMarketplaceType } from '#lib/marketplace/types.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Button from '#lib/ui/primitives/Button.svelte';
 
 type MarketplaceTypeCode = MarketplaceTypeCodeClient;

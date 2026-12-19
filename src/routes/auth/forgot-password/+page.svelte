@@ -1,6 +1,5 @@
 <script lang="ts">
 import { onDestroy } from 'svelte';
-import { enhance } from '$app/forms';
 import {
 	APP_LABELS,
 	AUTH_FORM_LABELS,
@@ -8,6 +7,7 @@ import {
 	PAGE_TITLES,
 } from '#lib/domain/labels.ts';
 import { PASSWORD_RESET_CODE_EXPIRY_MINUTES } from '#lib/domain/validation/auth.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import GoogleAccountNotice from '#lib/ui/components/GoogleAccountNotice.svelte';
 import Logo from '#lib/ui/components/Logo.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';

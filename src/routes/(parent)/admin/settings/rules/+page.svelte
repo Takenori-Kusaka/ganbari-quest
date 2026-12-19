@@ -1,9 +1,5 @@
 <script lang="ts">
 import { tick } from 'svelte';
-import { enhance } from '$app/forms';
-import { invalidateAll, goto } from '$app/navigation';
-import { resolve } from '$app/paths';
-import { page } from '$app/state';
 import { toJSTDateString } from '#lib/domain/date-utils.ts';
 import { ADMIN_RULES_PAGE_LABELS, APP_LABELS, UI_LABELS } from '#lib/domain/labels.ts';
 // #2895: marketplace 陳列の in-page browse UI / OverflowMenu / help-restore-export dialog を撤去し、
@@ -11,11 +7,15 @@ import { ADMIN_RULES_PAGE_LABELS, APP_LABELS, UI_LABELS } from '#lib/domain/labe
 // marketplace 詳細 → `?import=<presetId>` の bonus auto-import 経路は bonus 取込導線として維持する。
 // UnifiedEmptyState は SSOT 維持 (CX-DoR #11、NN/G #4 consistency)。
 import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Badge from '#lib/ui/primitives/Badge.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { goto, invalidateAll } from '$app/navigation';
+import { resolve } from '$app/paths';
+import { page } from '$app/state';
 
 let { data, form } = $props();
 
@@ -182,7 +182,7 @@ $effect(() => {
 
 async function cleanupImportQueryParam() {
 	if (typeof window === 'undefined') return;
-	const u = new URL(page.url);
+	const u = new URL(page.url.href);
 	if (!u.searchParams.has('import')) return;
 	u.searchParams.delete('import');
 	// $effect は mount 直後に fire するため初回は router 未初期化で replaceState が throw する。

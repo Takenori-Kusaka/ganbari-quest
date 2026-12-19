@@ -1,5 +1,4 @@
 import { redirect } from '@sveltejs/kit';
-import { dev } from '$app/env';
 import { formIdString } from '#lib/domain/form-value.ts';
 import { asChildId } from '#lib/domain/ids.ts';
 import { SWITCH_PAGE_LABELS } from '#lib/domain/labels.ts';
@@ -13,6 +12,7 @@ import {
 	type OnboardingProgress,
 } from '#lib/server/services/onboarding-service.ts';
 import { PARENT_SESSION_COOKIE_NAME } from '#lib/server/services/parent-gate-session.ts';
+import { dev } from '$app/env';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

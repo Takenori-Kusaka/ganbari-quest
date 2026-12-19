@@ -57,7 +57,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	// #4712: demo Lambda には Cognito が無く、ログインフォームを出しても送信が write no-op に
 	// なるだけ (「何も起きない」着地)。本番 host のログイン画面へ送る (signup と同型)。
 	if (locals.isDemo) {
-		redirect(302, DEMO_LABELS.loginHref);
+		// デモ (demo.ganbari-quest.com) から本番へ出す外部 redirect。SvelteKit 3 は明示が要る (#5096)
+		redirect(302, DEMO_LABELS.loginHref, { external: ['https://ganbari-quest.com'] });
 	}
 
 	// local モードではログイン不要 → /admin へ

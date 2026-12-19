@@ -15,11 +15,16 @@ vi.mock('@aws-sdk/client-ses', () => ({
 	},
 }));
 
-vi.mock('$env/dynamic/private', () => ({
-	env: {
-		SES_SENDER_EMAIL: 'noreply@ganbari-quest.com',
-		SES_CONFIG_SET_NAME: 'ganbari-quest-config',
-	},
+vi.mock('$app/env/private', () => ({
+	DISCORD_ALERT_WEBHOOK_URL: undefined,
+	DISCORD_WEBHOOK_INCIDENT: undefined,
+	DISCORD_WEBHOOK_INQUIRY: undefined,
+	FEEDBACK_DISCORD_WEBHOOK_URL: undefined,
+	SES_SENDER_EMAIL: 'noreply@ganbari-quest.com',
+	SES_CONFIG_SET_NAME: 'ganbari-quest-config',
+	APP_BASE_URL: undefined,
+	PRICING_TRIGGER_MIN_PAID_USERS: undefined,
+	SKIP_LOCAL_EMAIL_PREVIEW: undefined,
 }));
 
 vi.mock('#lib/server/logger.ts', () => ({

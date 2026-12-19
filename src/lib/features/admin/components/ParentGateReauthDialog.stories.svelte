@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, screen, waitFor } from 'storybook/test';
 import { OYAKAGI_LABELS } from '#lib/domain/labels.ts';
 import ParentGateReauthDialog from './ParentGateReauthDialog.svelte';

@@ -168,7 +168,7 @@ describe('plan price SSOT (#4533)', () => {
 		];
 
 		it.each(CONSUMERS)('%s が constants/plan-price から import している', (rel) => {
-			expect(readSrc(rel)).toMatch(/from '\$lib\/domain\/constants\/plan-price'/);
+			expect(readSrc(rel)).toMatch(/from '[$#]lib\/domain\/constants\/plan-price(?:\.ts)?'/);
 		});
 
 		it.each(CONSUMERS)('%s に単価の数値 literal が残っていない', (rel) => {

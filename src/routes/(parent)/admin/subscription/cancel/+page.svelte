@@ -1,5 +1,4 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
 import type { DowngradePreview } from '#lib/domain/downgrade-types.ts';
 import {
 	APP_LABELS,
@@ -15,6 +14,7 @@ import {
 	fetchDowngradePreview,
 } from '#lib/features/admin/downgrade-client.ts';
 import { shouldOpenDowngradeSelector } from '#lib/features/admin/downgrade-dialog-policy.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';

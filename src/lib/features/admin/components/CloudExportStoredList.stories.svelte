@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 import { SETTINGS_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import CloudExportStoredList from './CloudExportStoredList.svelte';

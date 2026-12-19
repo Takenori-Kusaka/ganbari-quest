@@ -19,7 +19,7 @@
  *     `canvasElement` には届かない。`screen` (document.body 起点) で query する。
  *   - 表示テキストの mock は `STORYBOOK_LABELS` 経由 (docs/DESIGN.md §6 Storybook ラベル方針)。
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import { PLAN_HISTORY_RETENTION_DAYS } from '#lib/domain/constants/plan-retention.ts';
 import type { DowngradePreview } from '#lib/domain/downgrade-types.ts';

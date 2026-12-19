@@ -1,5 +1,4 @@
 <script lang="ts">
-import { goto, invalidateAll } from '$app/navigation';
 import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
 import { CATEGORY_CODE_TO_ID } from '#lib/domain/categories.ts';
 import { getActionErrorDisplay } from '#lib/domain/errors.ts';
@@ -41,6 +40,7 @@ import FormField from '#lib/ui/primitives/FormField.svelte';
 // 既存 actionMessage (in-page banner) は他 action (clear / copy / bulk / restore) で使用するため残置し、
 // import 系のみ Toast primitive 経由に切替 (Anti-engagement / 3 秒自動消滅、DESIGN.md §5)。
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { goto, invalidateAll } from '$app/navigation';
 
 // #2362 PR-3 Phase 7c: hardcoded text 排除 (ADR-0045) — CHILD_TERMS.honorific を template literal で参照
 const CHILD_HONORIFIC_LABEL = CHILD_TERMS.honorific;

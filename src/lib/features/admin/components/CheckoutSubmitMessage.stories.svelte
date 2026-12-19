@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, screen, waitFor } from 'storybook/test';
 import { CHECKOUT_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import { TOKUSHOHO_TERMS } from '#lib/domain/terms.ts';
