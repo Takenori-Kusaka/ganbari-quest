@@ -28,8 +28,11 @@ on:
   pull_request:
     types: [edited]
 
+# contents: write は dependabot-auto-merge.yml の `gh pr merge --auto` と揃える。auto-merge の
+# 有効化 / 解除 (GraphQL enable/disablePullRequestAutoMerge) に contents の権限が要るかは
+# 実イベントで確認できていないため、既に動作実績のある権限集合に合わせる (#5136 Platform レビュー)。
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 
 jobs:
@@ -46,12 +49,26 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           FROM_BASE: ${{ github.event.changes.base.ref.from }}
-          AUTO_MERGE_ENABLED: ${{ github.event.pull_request.auto_merge != null }}
         run: |
           set -euo pipefail
-          if [ "${AUTO_MERGE_ENABLED}" = "true" ]; then
-            gh pr merge "${PR_NUMBER}" --disable-auto
-            disabled="有効だった auto-merge を解除しました。"
+          # payload の auto_merge / base はイベント発生時の値で、別 workflow が後から有効化・解除
+          # していることがある (#5097 では 2 分後に有効化された)。実行時点の PR を見る。
+          # 取得失敗を空文字の判定に紛れさせない (process substitution だと set -e が効かない)。
+          state=$(gh pr view "${PR_NUMBER}" --json baseRefName,autoMergeRequest \
+            --jq '"\(.baseRefName) \(.autoMergeRequest != null)"')
+          read -r base armed <<< "${state}"
+          if [ "${base}" != "main" ]; then
+            echo "::notice::base は既に ${base} に戻っているため何もしない。"
+            exit 0
+          fi
+          if [ "${armed}" = "true" ]; then
+            # dependabot-auto-merge.yml と同時に解除しようとして解除済みを叩くことがある。
+            # その失敗で止めない (止めるとコメントも残らない)。
+            if gh pr merge "${PR_NUMBER}" --disable-auto; then
+              disabled="有効だった auto-merge を解除しました。"
+            else
+              disabled="auto-merge の解除に失敗しました（別 workflow が先に解除した可能性）。\`gh pr view ${PR_NUMBER} --json autoMergeRequest\` で状態を確認してください。"
+            fi
           else
             disabled="auto-merge は有効になっていませんでした。"
           fi

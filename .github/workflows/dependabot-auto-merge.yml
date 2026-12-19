@@ -30,6 +30,48 @@ jobs:
     # PR 作成者で判定する (actor だと人間が触れた瞬間に判定が反転するため、#4133)。
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
+      # #4544: **base=develop の PR にしか auto-merge を仕掛けない**。
+      # dependabot の security 更新は dependabot.yml の target-branch を無視して default branch
+      # (= main) に PR を作る (GitHub 仕様、設定では直せない)。main 向け PR は ci.yml の
+      # `main-pr-base-guard` が fail-close するため今すぐ merge されはしないが、**auto-merge を
+      # 武装したまま置く**と「guard の条件が変わった / 誰かが retarget した」瞬間に、監査を通らない
+      # まま main へ merge = 本番 deploy が走る。武装そのものを base で止める (defense in depth)。
+      # なお #4532 で武装しなかったのは「人の commit を検出したから」という偶然の副作用であり、
+      # base を見た結果ではない。
+      #
+      # #5097: 「武装しない」だけでは足りない。develop の時点で武装した auto-merge は、Dependabot が
+      # 作り直し (force-push) と同時に base を main に戻しても GitHub が解除しない。ここで解除する
+      # (base 変更単体の edited は pr-base-change-guard.yml が受ける)。
+      #
+      # 判定は **event payload ではなく実行時点の PR** を見る。#5097 では作り直しで本 workflow が
+      # 2 run 起動し、payload の base が main / develop に分かれていた。payload の base=develop の run は
+      # 実際の base が main になって 2 分後に有効化を実行している。payload の auto_merge も同じ理由で
+      # 古い可能性がある。job の先頭に置くのは、後続 step (metadata 等) の失敗で解除が飛ばないため。
+      - name: Disable auto-merge when the current base is not develop (#4544 / #5097)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          # 取得失敗を空文字の判定に紛れさせない (process substitution だと set -e が効かない)。
+          state=$(gh pr view "$PR_URL" --json baseRefName,autoMergeRequest \
+            --jq '"\(.baseRefName) \(.autoMergeRequest != null)"')
+          read -r base armed <<< "${state}"
+          if [ "${base}" = "develop" ]; then
+            exit 0
+          fi
+          if [ "${armed}" = "true" ]; then
+            # 別 workflow と同時に解除しようとして、こちらが解除済みの PR を叩くことがある。
+            # その失敗で job を止めない (解除できていれば目的は果たしている)。
+            if gh pr merge --disable-auto "$PR_URL"; then
+              echo "::warning::base=${base} の PR に有効な auto-merge が残っていたため解除しました (#5097)。"
+            else
+              echo "::warning::auto-merge の解除に失敗しました (既に解除済みの可能性)。gh pr view ${PR_NUMBER} --json autoMergeRequest で確認してください。"
+            fi
+          fi
+          echo "::notice::base=${base} は develop ではないため auto-merge の対象外 (依存更新は develop 軽量レーン経由、branch-strategy.md §7)。main 向けなら 'gh pr edit ${PR_NUMBER} --base develop' で retarget してください。"
+
       # #4422: 人が dependabot branch を rebase / 追記すると dependabot の commit signature が
       # 失われ (rewrite すると committer が人間になり verification.reason=unsigned になる)、
       # fetch-metadata が「Dependabot's commit signature is not verified」で **job を fail** させる。
@@ -73,41 +115,23 @@ jobs:
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
 
-      # #4544: **base=develop の PR にしか auto-merge を仕掛けない**。
-      # dependabot の security 更新は dependabot.yml の target-branch を無視して default branch
-      # (= main) に PR を作る (GitHub 仕様、設定では直せない)。main 向け PR は ci.yml の
-      # `main-pr-base-guard` が fail-close するため今すぐ merge されはしないが、**auto-merge を
-      # 武装したまま置く**と「guard の条件が変わった / 誰かが retarget した」瞬間に、監査を通らない
-      # まま main へ merge = 本番 deploy が走る。武装そのものを base で止める (defense in depth)。
-      #
-      # なお #4532 で auto-merge が武装しなかったのは「人の commit を検出したから」という偶然の
-      # 副作用であり base を見た結果ではない。bot-only の通常 bump なら武装していた。
-      #
-      # #5097: 「武装しない」だけでは足りない。develop の時点で武装した auto-merge は、Dependabot が
-      # 作り直し (force-push) と同時に base を main に戻しても GitHub が解除しない。その synchronize を
-      # 受けたここで、既に有効な auto-merge を**解除**する (base 変更単体の edited は
-      # pr-base-change-guard.yml が受ける)。
-      - name: Skip auto-merge for non-develop base (#4544 / #5097)
-        if: github.event.pull_request.base.ref != 'develop'
-        env:
-          BASE_REF: ${{ github.event.pull_request.base.ref }}
-          AUTO_MERGE_ENABLED: ${{ github.event.pull_request.auto_merge != null }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ "${AUTO_MERGE_ENABLED}" = "true" ]; then
-            gh pr merge --disable-auto "$PR_URL"
-            echo "::warning::base=${BASE_REF} の PR に有効な auto-merge が残っていたため解除しました (#5097)。"
-          fi
-          echo "::notice::base=${BASE_REF} は develop ではないため auto-merge の対象外 (依存更新は develop 軽量レーン経由、branch-strategy.md §7)。main 向けなら 'gh pr edit ${{ github.event.pull_request.number }} --base develop' で retarget してください。"
-
       - name: Enable auto-merge for minor and patch updates
         if: >-
           github.event.pull_request.base.ref == 'develop' &&
           steps.authorship.outputs.human-commits == '0' &&
           (steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
           steps.metadata.outputs.update-type == 'version-update:semver-patch')
-        run: gh pr merge --auto --squash "$PR_URL"
+        # #5097: if の base は payload (イベント発生時) の値。実際の base が main に変わった後でも
+        # 通るため、有効化の直前に現在の base を取り直す。取り直しと有効化の間 (1 秒未満) に base が
+        # 変わる窓は残るが、その edited を受ける pr-base-change-guard.yml が解除する。
+        run: |
+          set -euo pipefail
+          base=$(gh pr view "$PR_URL" --json baseRefName --jq .baseRefName)
+          if [ "${base}" != "develop" ]; then
+            echo "::notice::現在の base=${base} のため auto-merge を有効化しない (#5097)。"
+            exit 0
+          fi
+          gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -117,18 +117,40 @@ describe('#4544 dependabot の main 直行 guard に fail-open を作らない',
 		expect(job.if).toMatch(/github\.event\.pull_request\.base\.ref\s*==\s*'main'/);
 		const runs = job.steps.map((s) => s.run ?? '').join('\n');
 		expect(runs, 'auto-merge を解除していない').toMatch(/gh pr merge\b[^\n]*--disable-auto/);
+		// payload の auto_merge は古いことがある (#5097: 別 run が 2 分後に有効化した)。実行時点の値を見る。
+		expect(runs, '実行時点の auto-merge 状態を取り直していない').toMatch(
+			/gh pr view\b[^\n]*autoMergeRequest/,
+		);
+		expect(
+			JSON.stringify(job.steps),
+			'payload の pull_request.auto_merge で解除を判定している (#5136 Platform レビュー)',
+		).not.toMatch(/pull_request\.auto_merge/);
 	});
 
-	it('[G3] dependabot の作り直し (synchronize) で base が develop 以外なら auto-merge を解除する (#5097)', () => {
+	it('[G3] dependabot-auto-merge.yml は job の先頭で、実行時点の base が develop 以外なら auto-merge を解除する (#5097)', () => {
+		const wf = loadWorkflow(AUTO_MERGE_WORKFLOW);
+		const [job] = Object.values(wf.jobs);
+		if (!job) throw new Error(`${AUTO_MERGE_WORKFLOW} に job が無い`);
+		const [first] = job.steps;
+		// 先頭に置くのは、後続 step (fetch-metadata 等) の失敗で解除が飛ばないため。
+		expect(first?.run ?? '', '先頭 step が auto-merge を解除していない').toMatch(
+			/gh pr merge\b[^\n]*--disable-auto/,
+		);
+		expect(first?.if, '解除 step を payload の条件で絞っている').toBeUndefined();
+		expect(first?.run ?? '', '実行時点の base を取り直していない').toMatch(
+			/gh pr view\b[^\n]*baseRefName/,
+		);
+	});
+
+	it('[G3] auto-merge の有効化は直前に実行時点の base を取り直す (#5097)', () => {
 		const wf = loadWorkflow(AUTO_MERGE_WORKFLOW);
 		const steps = Object.values(wf.jobs).flatMap((j) => j.steps);
-		const skip = steps.find((s) =>
-			s.if?.match(/github\.event\.pull_request\.base\.ref\s*!=\s*'develop'/),
-		);
-		expect(skip, 'base != develop を扱う step が無い').toBeDefined();
-		expect(
-			skip?.run ?? '',
-			'base が develop 以外の PR に武装済みの auto-merge を残している (#5097)',
-		).toMatch(/gh pr merge\b[^\n]*--disable-auto/);
+		const enable = steps.find((s) => /gh pr merge\b[^\n]*--auto\b/.test(s.run ?? ''));
+		if (!enable?.run) throw new Error('auto-merge を有効化する step が無い');
+		// #5097: payload の base=develop の run が、実際の base が main になった 2 分後に有効化した。
+		const view = enable.run.search(/gh pr view\b[^\n]*baseRefName/);
+		const arm = enable.run.search(/gh pr merge\b[^\n]*--auto\b/);
+		expect(view, '有効化の前に現在の base を取り直していない').toBeGreaterThanOrEqual(0);
+		expect(view).toBeLessThan(arm);
 	});
 });
