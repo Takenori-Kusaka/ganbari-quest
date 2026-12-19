@@ -91,7 +91,7 @@
 		"setup:stripe-portal": "npx tsx scripts/stripe-setup-portal.ts"
 	},
 	"devDependencies": {
-		"@anthropic-ai/sdk": "^0.133.0",
+		"@anthropic-ai/sdk": "^1.21.0",
 		"@axe-core/playwright": "^4.14.1",
 		"@biomejs/biome": "2.4.10",
 		"@browserbasehq/stagehand": "^4.5.0",
