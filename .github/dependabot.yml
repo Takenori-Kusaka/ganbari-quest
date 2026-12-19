@@ -69,6 +69,13 @@ updates:
       #     例外的に外して取り込み、@storybook/addon-vitest 側は --legacy-peer-deps 等で別途対処する。
       #   ※ 対象は @storybook/addon-vitest の peer に縛られる 3 package に限定する (@vitest/* 全体を
       #     ignore しない。peer に縛られない @vitest/* package の major は通常どおり提案させる)。
+      # #5134 監査 Blocking: PGlite 0.6.0 で同梱の PostgreSQL が 18 → 19 に上がり、NUC 本番の既存データ
+      # (data/pglite、PostgreSQL 18 で作成) を開けず起動しなくなる。データディレクトリは同じ PostgreSQL
+      # major でしか開けない。0.5.x (PostgreSQL 18) の patch だけを受け取る。
+      # 【解除条件】書き出し → 新しい版で読み込み の NUC データ移行手順を用意した PR で、本 ignore と
+      #   tests/unit/db/pglite-nuc-data-compat.test.ts の NUC_DATA_PG_MAJOR を同時に更新する。
+      - dependency-name: "@electric-sql/pglite"
+        versions: [">= 0.6.0"]
       - dependency-name: "vitest"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/coverage-v8"
@@ -82,6 +89,9 @@ updates:
         # (#3302 SIGSEGV regression guard / scripts/check-native-dep-pin.mjs と同期)。
         exclude-patterns:
           - "better-sqlite3"
+          # #5134: grouped update は per-dependency ignore をすり抜ける (#3311 と同 class)。
+          # PGlite は NUC 本番データの PostgreSQL major を決めるため、単独 PR で上げる。
+          - "@electric-sql/pglite"
         update-types:
           - "minor"
           - "patch"
