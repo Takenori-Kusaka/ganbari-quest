@@ -1,0 +1,87 @@
+name: PR Base Change Guard
+
+# #5097: PR の base を後から main に変えても、CI は再評価されず、auto-merge も解除されない。
+#
+#   - ci.yml は `edited` を購読しない (#4171: 本文編集のたびに 16〜20 分の重量レーンを回さないため。
+#     tests/unit/architecture/pr-trigger-lane-guard.test.ts が機械で固定している)。
+#     したがって develop 向けで走った CI の結果 (main-pr-base-guard は skipped / 重量 job は不発火) が
+#     同じ head SHA のまま main の required checks を満たしてしまう。
+#   - auto-merge は base=develop の時点で有効化されると、base が main に変わっても GitHub は解除しない。
+#
+# 実例 (#5097): QM が develop へ retarget → auto-merge が有効化 → Dependabot が作り直しで
+# base を main に戻す → develop レーンの緑のまま approve を引き金に main へ auto-merge された。
+#
+# 本 workflow は「base が main に**変わった**」という commit を伴わないイベントだけに反応し、
+# 1. 有効な auto-merge を解除する (main への自動 merge 経路を断つ)
+# 2. CI の再評価 (close → reopen) を求めるコメントを残す
+# だけを行う。ci.yml の購読 type には触れない (#4171 の性質を保つ)。
+#
+# fail させない理由: 本 workflow は reopened / synchronize を購読しないため、fail を残すと
+# CI を再評価した後もその head SHA に赤が残り続ける。止める手段は auto-merge 解除で足りており、
+# main 向けの正しい判定は reopen 後の ci.yml (main-pr-base-guard / 重量レーン) が担う。
+#
+# 自動で close → reopen しない理由: GITHUB_TOKEN で起こしたイベントは workflow を起動しない。
+# GitHub App token は Dependabot 起動の run からは secrets として読めない (base を戻すのは
+# Dependabot 自身であることが多い) ため、確実に動く手段にならない。
+
+on:
+  pull_request:
+    types: [edited]
+
+# contents: write は dependabot-auto-merge.yml の `gh pr merge --auto` と揃える。auto-merge の
+# 有効化 / 解除 (GraphQL enable/disablePullRequestAutoMerge) に contents の権限が要るかは
+# 実イベントで確認できていないため、既に動作実績のある権限集合に合わせる (#5136 Platform レビュー)。
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  base-change-guard:
+    name: base を main に変えた PR の auto-merge 解除
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    # `changes.base` は base ref が変わった edited イベントにだけ載る (本文・タイトル編集では null)。
+    if: github.event.changes.base != null && github.event.pull_request.base.ref == 'main'
+    steps:
+      - name: Disable auto-merge and ask for a CI re-run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          FROM_BASE: ${{ github.event.changes.base.ref.from }}
+        run: |
+          set -euo pipefail
+          # payload の auto_merge / base はイベント発生時の値で、別 workflow が後から有効化・解除
+          # していることがある (#5097 では 2 分後に有効化された)。実行時点の PR を見る。
+          # 取得失敗を空文字の判定に紛れさせない (process substitution だと set -e が効かない)。
+          state=$(gh pr view "${PR_NUMBER}" --json baseRefName,autoMergeRequest \
+            --jq '"\(.baseRefName) \(.autoMergeRequest != null)"')
+          read -r base armed <<< "${state}"
+          if [ "${base}" != "main" ]; then
+            echo "::notice::base は既に ${base} に戻っているため何もしない。"
+            exit 0
+          fi
+          if [ "${armed}" = "true" ]; then
+            # dependabot-auto-merge.yml と同時に解除しようとして解除済みを叩くことがある。
+            # その失敗で止めない (止めるとコメントも残らない)。
+            if gh pr merge "${PR_NUMBER}" --disable-auto; then
+              disabled="有効だった auto-merge を解除しました。"
+            else
+              disabled="auto-merge の解除に失敗しました（別 workflow が先に解除した可能性）。\`gh pr view ${PR_NUMBER} --json autoMergeRequest\` で状態を確認してください。"
+            fi
+          else
+            disabled="auto-merge は有効になっていませんでした。"
+          fi
+          echo "::warning::base が ${FROM_BASE} → main に変わりました。${disabled} CI は再評価されていません。"
+          gh pr comment "${PR_NUMBER}" --body "$(cat <<EOF
+          <!-- pr-base-change-guard -->
+          ⚠️ この PR の base が \`${FROM_BASE}\` → \`main\` に変わりました。${disabled}
+
+          CI は base 変更では再実行されません（ci.yml は \`edited\` を購読しない、#4171）。いま表示されている check は \`${FROM_BASE}\` 向けとして評価された結果で、main 向けの検査（\`main-pr-base-guard\` / 重量レーン）は走っていません。
+
+          - main 向けが誤りなら: \`gh pr edit ${PR_NUMBER} --base develop\`
+          - main 向けが正しいなら: PR を close → reopen して CI を main 向けで走らせ直してから merge 判断する
+
+          背景: #5097（retarget 後に base が main に戻り、develop レーンの緑のまま main へ auto-merge された）
+          EOF
+          )"

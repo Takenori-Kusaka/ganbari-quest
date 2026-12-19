@@ -169,7 +169,8 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 | `pr-author-guard.yml` | 全 PR lane（`pull_request_target`） | `enforce-pr-author` | なし（dependabot/renovate exempt） | 軽量 |
 | `labeler.yml` | 全 PR lane（`pull_request_target`） | — | なし | 軽量 |
 | `pr-lane-smoke.yml` | feature+integration（`branches:[main,develop]`）+ dispatch | —（comment-only、block しない） | あり（`uses: ./actions/pr-lane` の動作実証専用、#2943 AC4） | 軽量 |
-| `dependabot-auto-merge.yml` | dependabot（`pull_request`、actor=`dependabot[bot]`、**base=`develop` のみ auto-merge 武装**、#4544） | — | なし（`BOT_ACTORS` SSOT を参照し inline 判定。composite action は overhead 回避で不採用、#2947） | 軽量 |
+| `dependabot-auto-merge.yml` | dependabot（`pull_request`、actor=`dependabot[bot]`、**base=`develop` のみ auto-merge 武装**、#4544。base が develop 以外なら武装済みの auto-merge を解除、#5097） | — | なし（`BOT_ACTORS` SSOT を参照し inline 判定。composite action は overhead 回避で不採用、#2947） | 軽量 |
+| `pr-base-change-guard.yml` | 全 PR lane（`pull_request` の `edited` のうち `changes.base` があり base=`main` に変わったもの） | —（block しない。auto-merge 解除 + CI 再評価を求めるコメント） | なし | 軽量 |
 | `lp-visual-regression.yml` | integration+hotfix（`branches:[main]`）+ push[main] | — | なし（develop PR で skip＝重量レーン、VR hard-fail） | 重量 |
 | `child-home-visual-regression.yml` | integration+hotfix（`branches:[main]`）+ push[main] | — | なし（develop PR で skip、VR warn） | 重量 |
 | `app-visual-regression.yml` | integration+hotfix（`branches:[main]`）+ push[main] | — | なし（develop PR で skip、VR warn） | 重量 |
