@@ -20,7 +20,7 @@ import type {
 import { CHECKOUT_RECONCILIATION_LABELS } from '#lib/domain/labels.ts';
 import Alert from '#lib/ui/primitives/Alert.svelte';
 import Button from '#lib/ui/primitives/Button.svelte';
-import { goto, invalidateAll } from '$app/navigation';
+import { invalidateAll, replaceState } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { page } from '$app/state';
 
@@ -72,7 +72,10 @@ onMount(() => {
 	const currentUrl: typeof page.url | undefined = page.url;
 	if (!terminal || !currentUrl?.searchParams.has('session_id')) return;
 	pinned = status;
-	goto(resolve('admin/subscription'), { shallow: true, replace: true, state: page.state });
+	// SvelteKit 3 は replaceState を非推奨とし goto(url, { shallow: true, replace: true }) を勧めるが、
+	// invalidateAll と並走する shallow goto でページが固まる (#5096、demo E2E で再現)。挙動が確定するまで
+	// 移行前と同じ replaceState を使う。
+	replaceState(resolve('admin/subscription'), page.state);
 	void invalidateAll();
 });
 </script>

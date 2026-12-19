@@ -13,7 +13,7 @@ import Button from '#lib/ui/primitives/Button.svelte';
 import Card from '#lib/ui/primitives/Card.svelte';
 import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import { showToast } from '#lib/ui/primitives/Toast.svelte';
-import { goto, invalidateAll } from '$app/navigation';
+import { goto, invalidateAll, replaceState } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { page } from '$app/state';
 
@@ -189,7 +189,10 @@ async function cleanupImportQueryParam() {
 	// tick() で 1 回 microtask を待つと router init が完了するため安全に呼べる。
 	await tick();
 	try {
-		goto(u, { shallow: true, replace: true, state: page.state ?? {} });
+		// SvelteKit 3 は replaceState を非推奨とし goto(url, { shallow: true, replace: true }) を勧めるが、
+		// invalidateAll と並走する shallow goto でページが固まる (#5096、demo E2E で再現)。挙動が確定するまで
+		// 移行前と同じ replaceState を使う。
+		replaceState(u, page.state ?? {});
 	} catch {
 		window.history.replaceState(window.history.state, '', u.toString());
 	}
