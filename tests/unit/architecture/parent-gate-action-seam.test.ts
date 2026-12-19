@@ -96,7 +96,7 @@ describe('[S2] admin の form action は全部 withParentGate を通る', () => 
 					'ここを素通りさせると PIN 無しで家庭の設定を書き換えられる',
 			).toMatch(/export const actions[^=]*=\s*withParentGate\(\{/);
 			expect(file.source).toContain(
-				"import { withParentGate } from '$lib/server/auth/parent-gate';",
+				"import { withParentGate } from '#lib/server/auth/parent-gate.ts';",
 			);
 			// **内側の `satisfies Actions` を必須にする。** `withParentGate` の型引数の制約は
 			// route 固有 `Actions` を受けるために緩めてあり、contextual type をここから

@@ -1,8 +1,8 @@
 <script lang="ts">
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { APP_LABELS, CERTIFICATES_PAGE_LABELS, PAGE_TITLES } from '$lib/domain/labels';
-import CertificateCard from '$lib/features/certificate/CertificateCard.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { APP_LABELS, CERTIFICATES_PAGE_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
+import CertificateCard from '#lib/features/certificate/CertificateCard.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 let { data } = $props();
 

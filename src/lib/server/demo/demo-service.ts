@@ -6,22 +6,22 @@
  * No DB access, no external API calls.
  */
 
-import { selectDailyEnemy } from '$lib/domain/battle-enemies';
-import { scaleEnemyStats } from '$lib/domain/battle-engine';
-import { convertToBattleStats, getAgeScaling } from '$lib/domain/battle-stat-calculator';
-import type { BattleStats, Enemy } from '$lib/domain/battle-types';
-import { jstDayOfWeek } from '$lib/domain/date-utils';
-import { type ActivityId, asCategoryId, asChildId, type ChildId } from '$lib/domain/ids';
-import { DEFAULT_POINT_SETTINGS, type PointSettings } from '$lib/domain/point-display';
-import { CATEGORY_DEFS, getActivityDisplayName } from '$lib/domain/validation/activity';
-import type { UiMode } from '$lib/domain/validation/age-tier-types';
-import { calcLevelFromXp, calcXpToNextLevel } from '$lib/domain/validation/status';
-import type { Activity, Child } from '$lib/server/db/types/index.js';
-import { computeMustCompletionBonus } from '$lib/server/services/activity-service';
-import type { TodayChecklist } from '$lib/server/services/checklist-service';
-import type { DailyMissionStatus } from '$lib/server/services/daily-mission-service';
-import type { LoginBonusStatus } from '$lib/server/services/login-bonus-service';
-import type { ChildStatus, StatusDetail } from '$lib/server/services/status-service';
+import { selectDailyEnemy } from '#lib/domain/battle-enemies.ts';
+import { scaleEnemyStats } from '#lib/domain/battle-engine.ts';
+import { convertToBattleStats, getAgeScaling } from '#lib/domain/battle-stat-calculator.ts';
+import type { BattleStats, Enemy } from '#lib/domain/battle-types.ts';
+import { jstDayOfWeek } from '#lib/domain/date-utils.ts';
+import { type ActivityId, asCategoryId, asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { DEFAULT_POINT_SETTINGS, type PointSettings } from '#lib/domain/point-display.ts';
+import { CATEGORY_DEFS, getActivityDisplayName } from '#lib/domain/validation/activity.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier-types.ts';
+import { calcLevelFromXp, calcXpToNextLevel } from '#lib/domain/validation/status.ts';
+import type { Activity, Child } from '#lib/server/db/types/index.js';
+import { computeMustCompletionBonus } from '#lib/server/services/activity-service.ts';
+import type { TodayChecklist } from '#lib/server/services/checklist-service.ts';
+import type { DailyMissionStatus } from '#lib/server/services/daily-mission-service.ts';
+import type { LoginBonusStatus } from '#lib/server/services/login-bonus-service.ts';
+import type { ChildStatus, StatusDetail } from '#lib/server/services/status-service.ts';
 import {
 	DEMO_ACTIVITIES,
 	DEMO_ACTIVITY_LOGS,

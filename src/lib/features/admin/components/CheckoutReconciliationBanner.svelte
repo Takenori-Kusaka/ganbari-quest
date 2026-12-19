@@ -13,16 +13,16 @@
  * 内部事情 (webhook 未達 / Stripe API / session_id) は顧客に露出させない。
  */
 import { onMount } from 'svelte';
-import { invalidateAll, replaceState } from '$app/navigation';
+import { invalidateAll, goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { page } from '$app/state';
 import type {
 	CheckoutReconciliationResult,
 	CheckoutReconciliationStatus,
-} from '$lib/domain/checkout-reconciliation';
-import { CHECKOUT_RECONCILIATION_LABELS } from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+} from '#lib/domain/checkout-reconciliation.ts';
+import { CHECKOUT_RECONCILIATION_LABELS } from '#lib/domain/labels.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 let { result }: { result: CheckoutReconciliationResult | null } = $props();
 
@@ -72,7 +72,7 @@ onMount(() => {
 	const currentUrl: URL | undefined = page.url;
 	if (!terminal || !currentUrl?.searchParams.has('session_id')) return;
 	pinned = status;
-	replaceState(resolve('/admin/subscription'), page.state);
+	goto(resolve('admin/subscription'), { shallow: true, replace: true, state: page.state });
 	void invalidateAll();
 });
 </script>

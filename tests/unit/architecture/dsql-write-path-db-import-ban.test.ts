@@ -94,10 +94,10 @@ describe('fitness#8 (lint): dsql write-path repo の module db 直結 import 禁
 	it('静的 / 動的 import の違反 fixture を検出する (guard 自体の動作確認)', () => {
 		const samples = [
 			"import { db } from './client';",
-			"import { db } from '$lib/server/db/client';",
-			"import { db } from '$lib/server/db/dsql/client';",
+			"import { db } from '#lib/server/db/client.ts';",
+			"import { db } from '#lib/server/db/dsql/client';",
 			"const { db } = await import('./client');",
-			"const { db } = require('$lib/server/db/dsql/client');",
+			"const { db } = require('#lib/server/db/dsql/client');",
 		];
 		for (const sample of samples) {
 			expect(isImportLike(sample), `走査対象から漏れている: ${sample}`).toBe(true);

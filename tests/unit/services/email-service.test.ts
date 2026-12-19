@@ -22,7 +22,7 @@ vi.mock('$env/dynamic/private', () => ({
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -39,7 +39,7 @@ import {
 	sendMemberJoinedEmail,
 	sendMemberRemovedEmail,
 	sendWelcomeEmail,
-} from '$lib/server/services/email-service';
+} from '#lib/server/services/email-service.ts';
 
 describe('email-service', () => {
 	beforeEach(() => {

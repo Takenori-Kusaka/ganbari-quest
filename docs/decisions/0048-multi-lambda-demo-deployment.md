@@ -133,7 +133,7 @@
 
 demo/本番 UI 統合 3 部作 (0046 → 0047 → 0048) のうち、#2097 EPIC 完遂で経緯 record 化した 2 件を削除し (git 履歴で追跡)、現役の決定核のみ本 ADR に集約する:
 
-- **Service Interface + Context DI (旧 ADR-0046)**: `$lib/services/types.ts` の `ChildDashboardService` interface + `context.ts` の `setContext`/`getContext` (symbol key) DI は本番 routes で現役。demo Lambda は env (`DATA_SOURCE=demo`) で `DemoDashboardService` を選択し同一 UI を駆動する。`if (isDemo)` 分岐の UI 混入は本パターンで構造的に禁止。ADR-0052 (MarketplaceTypeRegistry) の Registry 配布も同型パターンを再利用する
+- **Service Interface + Context DI (旧 ADR-0046)**: `#lib/services/types.ts` の `ChildDashboardService` interface + `context.ts` の `setContext`/`getContext` (symbol key) DI は本番 routes で現役。demo Lambda は env (`DATA_SOURCE=demo`) で `DemoDashboardService` を選択し同一 UI を駆動する。`if (isDemo)` 分岐の UI 混入は本パターンで構造的に禁止。ADR-0052 (MarketplaceTypeRegistry) の Registry 配布も同型パターンを再利用する
 - **UI Contract / ViewModel 型強制 (旧 ADR-0047)**: production / demo 両 Service が `toViewModel()` で同一 `ChildHomeViewModel` shape に正規化する (§2 Anti-Corruption Layer)。逃げ語 12 語の禁止語 SSOT は [forbidden-escape-language.md](forbidden-escape-language.md) が独立保持
 - POC 経緯 / 5 phase 計画 / PO 13 質問回答などの narrative は git 履歴 (旧 `0046-svelte5-service-interface-context-di.md` / `0047-demo-prod-ui-contract-ssot.md`) 参照
 

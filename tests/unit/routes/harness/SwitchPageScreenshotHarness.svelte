@@ -6,7 +6,10 @@
 // `?screenshot=all` 相当の overlay 表示 / 非表示を prop から駆動できるようにする。
 // 検証対象の `+page.svelte` 自体には一切手を入れない (テスト用の複製を作らない)。
 import type { Component } from 'svelte';
-import { type ScreenshotMode, setScreenshotModeContext } from '$lib/features/demo/screenshot-mode';
+import {
+	type ScreenshotMode,
+	setScreenshotModeContext,
+} from '#lib/features/demo/screenshot-mode.ts';
 import SwitchPageRaw from '../../../../src/routes/switch/+page.svelte';
 
 let { mode, data }: { mode: ScreenshotMode; data: unknown } = $props();

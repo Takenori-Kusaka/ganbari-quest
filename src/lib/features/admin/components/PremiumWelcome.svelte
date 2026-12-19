@@ -1,6 +1,6 @@
 <script lang="ts">
-import { FEATURES_LABELS, PLAN_SHORT_LABELS } from '$lib/domain/labels';
-import { getUnlockedFeatures } from '$lib/domain/plan-features';
+import { FEATURES_LABELS, PLAN_SHORT_LABELS } from '#lib/domain/labels.ts';
+import { getUnlockedFeatures } from '#lib/domain/plan-features.ts';
 
 interface Props {
 	planTier: 'standard' | 'family';

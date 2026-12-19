@@ -30,10 +30,10 @@
 // `grace-period-service` / `ui-mode-change-notice-service` と同じ settings KV の前例に従う。
 // settings repo に削除 API が無いため、**既読は空文字 upsert で表す** (前例と同じ)。
 
-import type { ChildId } from '$lib/domain/ids';
-// 型の SSOT は client 側に置く (client から `$lib/server/**` は import できないため)。
-import type { HabitCertificateNotice } from '$lib/features/child-home/habit-certificate-notice';
-import { getRepos } from '$lib/server/db/factory';
+import type { ChildId } from '#lib/domain/ids.ts';
+// 型の SSOT は client 側に置く (client から `#lib/server/**` は import できないため)。
+import type { HabitCertificateNotice } from '#lib/features/child-home/habit-certificate-notice.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
 
 export type { HabitCertificateNotice };
 

@@ -19,11 +19,11 @@
 //
 // Discord は運用者の機器ではなく外部 SaaS で、embed はチャットログとして永続化される。
 // 通知は「起きた」を伝えるのが役割で、「誰に起きた」は認証された場所 (ログ / DB) で引く。
-// 送出直前の redaction は `$lib/server/notify-privacy` に単一化してある。
+// 送出直前の redaction は `#lib/server/notify-privacy.ts` に単一化してある。
 
 import { env } from '$env/dynamic/private';
-import { logger } from '$lib/server/logger';
-import { redactNotificationText, redactPathIds } from '$lib/server/notify-privacy';
+import { logger } from '#lib/server/logger.ts';
+import { redactNotificationText, redactPathIds } from '#lib/server/notify-privacy.ts';
 
 type DiscordChannel = 'inquiry' | 'incident';
 
@@ -43,6 +43,7 @@ const WEBHOOK_ENV_MAP: Record<DiscordChannel, string> = {
 
 // レガシー互換: FEEDBACK_DISCORD_WEBHOOK_URL → inquiry
 function getWebhookUrl(channel: DiscordChannel): string | undefined {
+	// @migration-task Rewrite dynamic env lookup manually.
 	const primary = env[WEBHOOK_ENV_MAP[channel]];
 	if (primary) return primary;
 	if (channel === 'inquiry') return env.FEEDBACK_DISCORD_WEBHOOK_URL;

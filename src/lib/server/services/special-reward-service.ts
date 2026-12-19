@@ -1,10 +1,10 @@
 import * as v from 'valibot';
-import type { ChildId } from '$lib/domain/ids';
-import type { RewardCategory } from '$lib/domain/validation/special-reward';
-import { rewardTemplatesArraySchema } from '$lib/domain/validation/special-reward';
-import { findChildById } from '$lib/server/db/point-repo';
-import { hasPendingByReward } from '$lib/server/db/reward-redemption-repo';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
+import type { ChildId } from '#lib/domain/ids.ts';
+import type { RewardCategory } from '#lib/domain/validation/special-reward.ts';
+import { rewardTemplatesArraySchema } from '#lib/domain/validation/special-reward.ts';
+import { findChildById } from '#lib/server/db/point-repo.ts';
+import { hasPendingByReward } from '#lib/server/db/reward-redemption-repo.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
 import {
 	deleteSpecialReward,
 	findSpecialRewards,
@@ -12,8 +12,8 @@ import {
 	insertSpecialReward,
 	markRewardShown as markRewardShownRepo,
 	updateSpecialReward,
-} from '$lib/server/db/special-reward-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/special-reward-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 // --- 定数 ---
 

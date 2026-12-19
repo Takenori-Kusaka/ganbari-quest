@@ -10,7 +10,7 @@ vi.mock('jose', () => ({
 }));
 
 // logger モック
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		warn: vi.fn(),
 		error: vi.fn(),
@@ -30,23 +30,23 @@ beforeEach(() => {
 
 describe('#4643 email_verified を boolean に正規化する', () => {
 	it('文字列 "false" を false として扱う (fail-closed 判定をすり抜けさせない)', async () => {
-		const { normalizeEmailVerified } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { normalizeEmailVerified } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(normalizeEmailVerified('false')).toBe(false);
 	});
 
 	it('文字列 "true" を true として扱う (federated IdP は文字列で載せることがある)', async () => {
-		const { normalizeEmailVerified } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { normalizeEmailVerified } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(normalizeEmailVerified('true')).toBe(true);
 	});
 
 	it('boolean はそのまま通す', async () => {
-		const { normalizeEmailVerified } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { normalizeEmailVerified } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(normalizeEmailVerified(true)).toBe(true);
 		expect(normalizeEmailVerified(false)).toBe(false);
 	});
 
 	it('判定できない形は undefined (claim を持たない provider との後方互換)', async () => {
-		const { normalizeEmailVerified } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { normalizeEmailVerified } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(normalizeEmailVerified(undefined)).toBeUndefined();
 		expect(normalizeEmailVerified(null)).toBeUndefined();
 		expect(normalizeEmailVerified(1)).toBeUndefined();
@@ -66,7 +66,7 @@ describe('#4643 email_verified を boolean に正規化する', () => {
 			protectedHeader: { alg: 'RS256' },
 			// biome-ignore lint/suspicious/noExplicitAny: jose の戻り値型を最小 stub で満たす
 		} as any);
-		const { verifyIdentityToken } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { verifyIdentityToken } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		const claims = await verifyIdentityToken('dummy');
 		expect(claims?.email_verified).toBe(false);
 	});
@@ -297,49 +297,49 @@ describe('verifyIdentityToken', () => {
 // 判定できない (claim 欠落 / 非配列) 場合は false = 拒否 (fail-closed)。
 describe('#4266 hasMfaAmr — amr claim から MFA 済を判定する', () => {
 	it('amr に "mfa" を含めば true', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr(['pwd', 'mfa'])).toBe(true);
 	});
 
 	it('amr に "software_token_mfa" (TOTP) を含めば true', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr(['pwd', 'software_token_mfa'])).toBe(true);
 	});
 
 	it('amr に "sms_mfa" を含めば true', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr(['sms_mfa'])).toBe(true);
 	});
 
 	// 本アプリの email OTP は Cognito MFA ではなくアプリ層の機構 (auth-stack.ts)。
 	// otp 系を MFA 済と誤認すると「二要素を経ていないセッション」が /ops を通る。
 	it('amr が "otp" のみは false (単要素の可能性がある綴りは受理しない)', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr(['otp'])).toBe(false);
 	});
 
 	it('amr が "email_otp" のみは false', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr(['pwd', 'email_otp'])).toBe(false);
 	});
 
 	it('大文字表記 (SOFTWARE_TOKEN_MFA) でも true', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr(['PWD', 'SOFTWARE_TOKEN_MFA'])).toBe(true);
 	});
 
 	it('password のみは false', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr(['pwd'])).toBe(false);
 	});
 
 	it('claim 欠落 (undefined) は false (fail-closed)', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr(undefined)).toBe(false);
 	});
 
 	it('空配列は false', async () => {
-		const { hasMfaAmr } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { hasMfaAmr } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		expect(hasMfaAmr([])).toBe(false);
 	});
 });
@@ -358,7 +358,7 @@ describe('#4266 verifyIdentityToken が amr claim を伝搬する', () => {
 			protectedHeader: { alg: 'RS256' },
 			// biome-ignore lint/suspicious/noExplicitAny: jose の戻り値型を最小 stub で満たす
 		} as any);
-		const { verifyIdentityToken } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { verifyIdentityToken } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		const claims = await verifyIdentityToken('dummy');
 		expect(claims?.amr).toEqual(['pwd', 'mfa']);
 	});
@@ -376,7 +376,7 @@ describe('#4266 verifyIdentityToken が amr claim を伝搬する', () => {
 			protectedHeader: { alg: 'RS256' },
 			// biome-ignore lint/suspicious/noExplicitAny: jose の戻り値型を最小 stub で満たす
 		} as any);
-		const { verifyIdentityToken } = await import('$lib/server/auth/providers/cognito-jwt');
+		const { verifyIdentityToken } = await import('#lib/server/auth/providers/cognito-jwt.ts');
 		const claims = await verifyIdentityToken('dummy');
 		expect(claims?.amr).toBeUndefined();
 	});

@@ -1,6 +1,6 @@
-import { asChildId } from '$lib/domain/ids';
-import { REDEMPTION_QUANTITY_MAX } from '$lib/domain/validation/special-reward';
-import { insertRedemptionForRestore } from '$lib/server/db/reward-redemption-repo';
+import { asChildId } from '#lib/domain/ids.ts';
+import { REDEMPTION_QUANTITY_MAX } from '#lib/domain/validation/special-reward.ts';
+import { insertRedemptionForRestore } from '#lib/server/db/reward-redemption-repo.ts';
 // tests/unit/services/reward-redemption-service.test.ts
 // ごほうびショップ交換申請サービスのユニットテスト (#1335)
 
@@ -16,12 +16,12 @@ import {
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -30,8 +30,8 @@ vi.mock('$lib/server/db/client', () => ({
 // #4722 (QM): 減算が **throw** した場合の補償を検証するための注入口。
 // 既定は素通し (実 repo)。`spendThrow.message` を立てた 1 回だけ throw する。
 const spendThrow = vi.hoisted(() => ({ message: null as string | null }));
-vi.mock('$lib/server/db/point-repo', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/server/db/point-repo')>();
+vi.mock('#lib/server/db/point-repo.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/server/db/point-repo.ts')>();
 	return {
 		...actual,
 		spendPointsAtomic: async (...args: Parameters<typeof actual.spendPointsAtomic>) => {

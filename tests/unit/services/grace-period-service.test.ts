@@ -25,7 +25,7 @@ const mockListAllTenants = vi.fn().mockResolvedValue([]);
 const mockUpdateTenantStripe = vi.fn();
 const mockFindTenantMembers = vi.fn().mockResolvedValue([{ userId: 'owner-1', role: 'owner' }]);
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		settings: {
 			getSettings: mockGetSettings,
@@ -42,7 +42,7 @@ vi.mock('$lib/server/db/factory', () => ({
 // #3695: purge の実削除経路 (dynamic import) を spy 化して self-limiting を検証する
 const mockDeleteOwnerOnlyAccount = vi.fn().mockResolvedValue(undefined);
 const mockDeleteOwnerFullDelete = vi.fn().mockResolvedValue(undefined);
-vi.mock('$lib/server/services/account-deletion-service', () => ({
+vi.mock('#lib/server/services/account-deletion-service.ts', () => ({
 	deleteOwnerOnlyAccount: mockDeleteOwnerOnlyAccount,
 	deleteOwnerFullDelete: mockDeleteOwnerFullDelete,
 }));
@@ -51,19 +51,19 @@ vi.mock('$lib/server/services/account-deletion-service', () => ({
 const { mockEnv } = vi.hoisted(() => ({
 	mockEnv: {} as Record<string, string | undefined>,
 }));
-vi.mock('$lib/runtime/env', () => ({ env: mockEnv }));
+vi.mock('#lib/runtime/env.ts', () => ({ env: mockEnv }));
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: vi.fn().mockResolvedValue({
 		isTrialActive: false,
 		trialUsed: false,
@@ -75,12 +75,12 @@ vi.mock('$lib/server/services/trial-service', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	getRequestContext: () => null,
 	buildPlanTierCacheKey: (...args: unknown[]) => args.join(':'),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -88,7 +88,7 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 import {
 	DELETION_GRACE_PERIOD_DAYS,
 	DELETION_WARNING_SENT_KEY,
@@ -98,7 +98,7 @@ import {
 	purgeExpiredSoftDeletedTenants,
 	restoreSoftDeletedTenant,
 	softDeleteTenant,
-} from '$lib/server/services/grace-period-service';
+} from '#lib/server/services/grace-period-service.ts';
 
 describe('grace-period-service', () => {
 	beforeEach(() => {

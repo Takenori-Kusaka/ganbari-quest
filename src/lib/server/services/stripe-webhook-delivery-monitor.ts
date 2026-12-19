@@ -59,10 +59,10 @@
 //            docs/runbooks/silent-failure-alert-response.md (一次対応)
 
 import type Stripe from 'stripe';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { notifyStripeAlertAsync } from '$lib/server/stripe/alert';
-import { getStripeClient, isStripeEnabled } from '$lib/server/stripe/client';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { notifyStripeAlertAsync } from '#lib/server/stripe/alert.ts';
+import { getStripeClient, isStripeEnabled } from '#lib/server/stripe/client.ts';
 
 /**
  * event 作成から何分経過したものを「滞留」とみなすか。

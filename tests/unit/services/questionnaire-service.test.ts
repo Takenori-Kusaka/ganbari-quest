@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/questionnaire-service.test.ts
 // questionnaire-service ユニットテスト
 
@@ -9,12 +9,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockCreateTemplate = vi.fn();
 const mockAddTemplateItem = vi.fn();
 
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	createTemplate: (...args: unknown[]) => mockCreateTemplate(...args),
 	addTemplateItem: (...args: unknown[]) => mockAddTemplateItem(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -23,7 +23,7 @@ import {
 	getActivityDisplayCount,
 	getRecommendedCategories,
 	getRecommendedPresets,
-} from '$lib/server/services/questionnaire-service';
+} from '#lib/server/services/questionnaire-service.ts';
 
 // ---- Constants ----
 

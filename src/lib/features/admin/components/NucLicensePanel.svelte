@@ -14,8 +14,8 @@
  *
  * 親コンポーネント: /admin/subscription/+page.svelte (薄ラッパー、子#2331)
  */
-import { APP_LABELS, NUC_LICENSE_LABELS, PAGE_TITLES } from '$lib/domain/labels';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { APP_LABELS, NUC_LICENSE_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 interface PanelData {
 	planStats: {

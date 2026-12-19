@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/reward-set-import-service.test.ts
 // #2136 MP-1: reward-set-import-service unit tests
 //
@@ -13,12 +13,12 @@ import type { RewardSetItem } from '../../../src/lib/server/services/reward-set-
 const mockFindSpecialRewards = vi.fn();
 const mockInsertSpecialReward = vi.fn();
 
-vi.mock('$lib/server/db/special-reward-repo', () => ({
+vi.mock('#lib/server/db/special-reward-repo.ts', () => ({
 	findSpecialRewards: (...args: unknown[]) => mockFindSpecialRewards(...args),
 	insertSpecialReward: (...args: unknown[]) => mockInsertSpecialReward(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

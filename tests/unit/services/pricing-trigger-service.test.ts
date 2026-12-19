@@ -11,18 +11,18 @@ const mockListAllTenants = vi.fn<() => Promise<Tenant[]>>();
 const mockIsStripeEnabled = vi.fn<() => boolean>();
 const mockNotifyDiscord = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { listAllTenants: mockListAllTenants },
 	}),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => mockIsStripeEnabled(),
 	getStripeClient: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

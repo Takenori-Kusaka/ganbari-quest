@@ -3,20 +3,20 @@
 //   form action は $lib/server/services/activity-service 経由で priority を含めた更新を行う。
 
 import { error, fail, redirect } from '@sveltejs/kit';
-import { formIdString } from '$lib/domain/form-value';
-import { asActivityId, asCategoryId } from '$lib/domain/ids';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asActivityId, asCategoryId } from '#lib/domain/ids.ts';
 // #4512: form action のエラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { ADMIN_ACTIVITIES_PAGE_LABELS, ADMIN_FORM_ERROR_LABELS } from '$lib/domain/labels';
+import { ADMIN_ACTIVITIES_PAGE_LABELS, ADMIN_FORM_ERROR_LABELS } from '#lib/domain/labels.ts';
 import {
 	CATEGORY_DEFS,
 	getCategoryById,
 	sanitizeActivityNameField,
 	sanitizeDailyLimit,
-} from '$lib/domain/validation/activity';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { logger } from '$lib/server/logger';
-import { getActivityById, updateActivity } from '$lib/server/services/activity-service';
+} from '#lib/domain/validation/activity.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getActivityById, updateActivity } from '#lib/server/services/activity-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params }) => {

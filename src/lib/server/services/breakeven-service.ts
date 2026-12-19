@@ -4,12 +4,15 @@
 // 19-プライシング戦略書.md §6 の損益分岐点分析に準拠。
 // Stripe 売上 + AWS Cost Explorer データを統合して事業採算性を算出。
 
-import { PLAN_MRR_UNIT_YEN } from '$lib/domain/constants/plan-price';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { jstYearMonth, monthKeyJST } from '$lib/domain/date-utils';
-import { logger } from '$lib/server/logger';
-import { type AWSCostData, getAWSCostData } from '$lib/server/services/ops-service';
-import { getStripeMetrics, type StripeMetrics } from '$lib/server/services/stripe-metrics-service';
+import { PLAN_MRR_UNIT_YEN } from '#lib/domain/constants/plan-price.ts';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { jstYearMonth, monthKeyJST } from '#lib/domain/date-utils.ts';
+import { logger } from '#lib/server/logger.ts';
+import { type AWSCostData, getAWSCostData } from '#lib/server/services/ops-service.ts';
+import {
+	getStripeMetrics,
+	type StripeMetrics,
+} from '#lib/server/services/stripe-metrics-service.ts';
 
 // ============================================================
 // Types

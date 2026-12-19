@@ -2,11 +2,11 @@
 // データエクスポートサービスのユニットテスト
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId, asChildId, type CategoryId, type ChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId, type CategoryId, type ChildId } from '#lib/domain/ids.ts';
 import { EXPORT_FORMAT, EXPORT_VERSION } from '../../../src/lib/domain/export-format';
 
 // モック定義
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
@@ -258,22 +258,22 @@ const mockChecklistLogs = [
 ];
 
 // 全リポジトリファサードをモック
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: vi.fn(() => Promise.resolve(mockChildren)),
 }));
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: vi.fn(() => Promise.resolve(mockActivities)),
 	findActivityLogs: vi.fn((childId: ChildId) =>
 		childId === '1' ? Promise.resolve(mockActivityLogs) : Promise.resolve([]),
 	),
 }));
-vi.mock('$lib/server/db/title-repo', () => ({
+vi.mock('#lib/server/db/title-repo', () => ({
 	findAllTitles: vi.fn(() => Promise.resolve(mockTitles)),
 	findUnlockedTitles: vi.fn((childId: ChildId) =>
 		childId === '1' ? Promise.resolve(mockUnlockedTitles) : Promise.resolve([]),
 	),
 }));
-vi.mock('$lib/server/db/achievement-repo', () => ({
+vi.mock('#lib/server/db/achievement-repo', () => ({
 	findAllAchievements: vi.fn(() => Promise.resolve(mockAchievements)),
 	findUnlockedAchievements: vi.fn((childId: ChildId) =>
 		childId === '1' ? Promise.resolve(mockUnlockedAchievements) : Promise.resolve([]),
@@ -288,35 +288,35 @@ const defaultFindLogsByChild = (childId: ChildId) =>
 	childId === '1' ? Promise.resolve(mockChecklistLogs) : Promise.resolve([]);
 const mockFindTemplatesByChild = vi.fn(defaultFindTemplatesByChild);
 const mockFindLogsByChild = vi.fn(defaultFindLogsByChild);
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...(args as [ChildId])),
 	findTemplateItems: vi.fn(() => Promise.resolve(mockChecklistItems)),
 	findLogsByChild: (...args: unknown[]) => mockFindLogsByChild(...(args as [ChildId])),
 	// #3329: per-child チェックリスト日次 override (export が呼ぶ)。本 test では空で十分。
 	findOverridesByChild: vi.fn(() => Promise.resolve([])),
 }));
-vi.mock('$lib/server/db/evaluation-repo', () => ({
+vi.mock('#lib/server/db/evaluation-repo.ts', () => ({
 	findEvaluationsByChild: vi.fn((childId: ChildId) =>
 		childId === '1' ? Promise.resolve(mockEvaluations) : Promise.resolve([]),
 	),
 	// #3329: per-child おやすみ日 (export が呼ぶ)。本 test では空で十分。
 }));
-vi.mock('$lib/server/db/login-bonus-repo', () => ({
+vi.mock('#lib/server/db/login-bonus-repo.ts', () => ({
 	findStreak: vi.fn((childId: ChildId) =>
 		childId === '1' ? Promise.resolve(mockLoginStreak) : Promise.resolve(undefined),
 	),
 }));
-vi.mock('$lib/server/db/point-repo', () => ({
+vi.mock('#lib/server/db/point-repo.ts', () => ({
 	findPointHistory: vi.fn((childId: ChildId) =>
 		childId === '1' ? Promise.resolve(mockPointHistory) : Promise.resolve([]),
 	),
 }));
-vi.mock('$lib/server/db/special-reward-repo', () => ({
+vi.mock('#lib/server/db/special-reward-repo.ts', () => ({
 	findSpecialRewards: vi.fn((childId: ChildId) =>
 		childId === '1' ? Promise.resolve(mockSpecialRewards) : Promise.resolve([]),
 	),
 }));
-vi.mock('$lib/server/db/status-repo', () => ({
+vi.mock('#lib/server/db/status-repo.ts', () => ({
 	findStatuses: vi.fn((childId: ChildId) =>
 		childId === '1' ? Promise.resolve(mockStatuses) : Promise.resolve([]),
 	),
@@ -554,7 +554,7 @@ describe('exportFamilyData', () => {
 	});
 
 	it('子供が0人でもエクスポートが成功する', async () => {
-		const { findAllChildren } = await import('$lib/server/db/child-repo');
+		const { findAllChildren } = await import('#lib/server/db/child-repo.ts');
 		vi.mocked(findAllChildren).mockResolvedValueOnce([]);
 
 		const result = await exportFamilyData({ tenantId: 'empty-tenant' });

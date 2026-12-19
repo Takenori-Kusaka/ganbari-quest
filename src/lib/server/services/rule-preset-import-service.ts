@@ -1,11 +1,11 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/rule-preset-import-service.ts
 //
 // @deprecated Issue #2368 / EPIC #2362 P3 / ADR-0052:
-//   本 service は新 `rulePresetStrategy` (`$lib/marketplace/strategies/rule-preset-strategy`)
+//   本 service は新 `rulePresetStrategy` (`#lib/marketplace/strategies/rule-preset-strategy.ts`)
 //   に置き換えられた。新 callsite は `marketplaceRegistry.get('rule-preset').strategy` 経由で
 //   呼ぶこと。本 service は Strangler Fig 期間 (1 release) の後方互換のみを目的とし、
-//   bonus state KVS の SSOT は `$lib/marketplace/strategies/rule-preset/bonus-state` に
+//   bonus state KVS の SSOT は `#lib/marketplace/strategies/rule-preset/bonus-state.ts` に
 //   移動済 — 本 service の `loadBonusOverrides` / `saveBonusOverrides` /
 //   `setBonusPresetEnabled` / `removeBonusPreset` は新 SSOT への薄い re-export に縮退。
 //
@@ -21,7 +21,7 @@ import type { ChildId } from '$lib/domain/ids';
 //
 // 重複検出: bonus / exchange 共通で sourcePresetId を利用 (#1254 G1)。
 
-import type { RulePresetPayload } from '$lib/domain/marketplace-item';
+import type { RulePresetPayload } from '#lib/domain/marketplace-item.ts';
 import {
 	BONUS_OVERRIDES_KEY as BONUS_OVERRIDES_KEY_NEW,
 	type BonusOverridesState,
@@ -31,8 +31,8 @@ import {
 	removeBonusPreset as removeBonusPresetNew,
 	saveBonusOverrides as saveBonusOverridesNew,
 	setBonusPresetEnabled as setBonusPresetEnabledNew,
-} from '$lib/marketplace/strategies/rule-preset/bonus-state';
-import { RULE_PRESET_WARNINGS_KEY as RULE_PRESET_WARNINGS_KEY_NEW } from '$lib/marketplace/strategies/rule-preset/warning-log';
+} from '#lib/marketplace/strategies/rule-preset/bonus-state.ts';
+import { RULE_PRESET_WARNINGS_KEY as RULE_PRESET_WARNINGS_KEY_NEW } from '#lib/marketplace/strategies/rule-preset/warning-log.ts';
 
 /** @deprecated test ガード用、本番 import path は新 SSOT を使う */
 const DEPRECATION_WARNED = new Set<string>();
@@ -41,7 +41,7 @@ function warnDeprecated(symbol: string): void {
 	DEPRECATION_WARNED.add(symbol);
 	console.warn(
 		`[DEPRECATED #2368] rule-preset-import-service.${symbol} は @deprecated です。` +
-			'$lib/marketplace/strategies/rule-preset-strategy / $lib/marketplace/strategies/rule-preset/bonus-state 経由に移行してください。',
+			'#lib/marketplace/strategies/rule-preset-strategy / $lib/marketplace/strategies/rule-preset/bonus-state 経由に移行してください。',
 	);
 }
 
@@ -49,10 +49,10 @@ function warnDeprecated(symbol: string): void {
 // 設定 KVS キー (SSOT は新 module、本 service は re-export のみ)
 // ============================================================
 
-/** @deprecated #2368: `$lib/marketplace/strategies/rule-preset/bonus-state` に移動 */
+/** @deprecated #2368: `#lib/marketplace/strategies/rule-preset/bonus-state.ts` に移動 */
 export const BONUS_OVERRIDES_KEY = BONUS_OVERRIDES_KEY_NEW;
 
-/** @deprecated #2368: `$lib/marketplace/strategies/rule-preset/warning-log` に移動 */
+/** @deprecated #2368: `#lib/marketplace/strategies/rule-preset/warning-log.ts` に移動 */
 export const RULE_PRESET_WARNINGS_KEY = RULE_PRESET_WARNINGS_KEY_NEW;
 
 // ============================================================
@@ -117,7 +117,7 @@ export async function previewRulePresetImport(
 ): Promise<RulePresetImportPreview> {
 	warnDeprecated('previewRulePresetImport');
 	const { rulePresetStrategy } = await import(
-		'$lib/marketplace/strategies/rule-preset-strategy.js'
+		'#lib/marketplace/strategies/rule-preset-strategy.js'
 	);
 	return rulePresetStrategy.previewRulePreset({ presetId, presetName, presetIcon }, payload, {
 		tenantId,
@@ -146,7 +146,7 @@ export async function importRulePreset(
 ): Promise<RulePresetImportResult> {
 	warnDeprecated('importRulePreset');
 	const { rulePresetStrategy } = await import(
-		'$lib/marketplace/strategies/rule-preset-strategy.js'
+		'#lib/marketplace/strategies/rule-preset-strategy.js'
 	);
 	return rulePresetStrategy.applyRulePreset({ presetId, presetName, presetIcon }, payload, {
 		tenantId,
@@ -159,13 +159,13 @@ export async function importRulePreset(
 // (@deprecated #2368: SSOT は $lib/marketplace/strategies/rule-preset/bonus-state)
 // ============================================================
 
-/** @deprecated #2368: `$lib/marketplace/strategies/rule-preset/bonus-state.loadBonusOverrides` を使ってください */
+/** @deprecated #2368: `#lib/marketplace/strategies/rule-preset/bonus-state.loadBonusOverrides` を使ってください */
 export async function loadBonusOverrides(tenantId: string): Promise<BonusOverridesState> {
 	warnDeprecated('loadBonusOverrides');
 	return loadBonusOverridesNew(tenantId);
 }
 
-/** @deprecated #2368: `$lib/marketplace/strategies/rule-preset/bonus-state.saveBonusOverrides` を使ってください */
+/** @deprecated #2368: `#lib/marketplace/strategies/rule-preset/bonus-state.saveBonusOverrides` を使ってください */
 export async function saveBonusOverrides(
 	state: BonusOverridesState,
 	tenantId: string,
@@ -174,7 +174,7 @@ export async function saveBonusOverrides(
 	return saveBonusOverridesNew(state, tenantId);
 }
 
-/** @deprecated #2368: `$lib/marketplace/strategies/rule-preset/bonus-state.setBonusPresetEnabled` を使ってください */
+/** @deprecated #2368: `#lib/marketplace/strategies/rule-preset/bonus-state.setBonusPresetEnabled` を使ってください */
 export async function setBonusPresetEnabled(
 	presetId: string,
 	enabled: boolean,
@@ -184,7 +184,7 @@ export async function setBonusPresetEnabled(
 	return setBonusPresetEnabledNew(presetId, enabled, tenantId);
 }
 
-/** @deprecated #2368: `$lib/marketplace/strategies/rule-preset/bonus-state.removeBonusPreset` を使ってください */
+/** @deprecated #2368: `#lib/marketplace/strategies/rule-preset/bonus-state.removeBonusPreset` を使ってください */
 export async function removeBonusPreset(presetId: string, tenantId: string): Promise<void> {
 	warnDeprecated('removeBonusPreset');
 	return removeBonusPresetNew(presetId, tenantId);

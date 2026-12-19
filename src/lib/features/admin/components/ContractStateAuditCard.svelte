@@ -6,10 +6,10 @@
 //     Storybook なら 3 状態 (正常 / 問題あり / 上限超過) を目で確認できる (#4087)
 //   - `/ops` の template が既に長く、section 単位で読めるようにする
 
-import { OPS_LABELS } from '$lib/domain/labels';
-import type { ContractStateAuditResult } from '$lib/server/services/contract-state-audit-service';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { OPS_LABELS } from '#lib/domain/labels.ts';
+import type { ContractStateAuditResult } from '#lib/server/services/contract-state-audit-service.ts';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { audit }: { audit: ContractStateAuditResult } = $props();
 

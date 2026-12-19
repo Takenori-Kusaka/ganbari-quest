@@ -6,16 +6,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockGetAllChildren = vi.fn();
 const mockGetArchivedChildren = vi.fn();
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 	getArchivedChildren: (...args: unknown[]) => mockGetArchivedChildren(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: vi.fn() },
 }));
 
-import { isSetupRequired } from '$lib/server/services/setup-service';
+import { isSetupRequired } from '#lib/server/services/setup-service.ts';
 
 describe('setup-service', () => {
 	beforeEach(() => {

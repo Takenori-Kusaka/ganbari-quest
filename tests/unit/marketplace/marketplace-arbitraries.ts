@@ -3,7 +3,7 @@
 //
 // 設計原則 (ADR-0066 / ADR-0061 shift-left):
 //   - **generator は値域 SSOT 定数から導出する**。各 domain validation file
-//     (`$lib/domain/validation/{activity,special-reward,checklist,challenge-set,rule-preset}.ts`)
+//     (`#lib/domain/validation/{activity,special-reward,checklist,challenge-set,rule-preset}.ts`)
 //     が export する `*_MIN` / `*_MAX` 定数 + picklist SSOT (CATEGORY_CODES / GRADE_LEVELS /
 //     REWARD_CATEGORIES / SHOP_CATEGORIES / CATEGORY_NUMERIC_IDS / CHECKLIST_TIMINGS / RULE_TYPES)
 //     を直接参照して値域を作る。literal 直書きは #3132 値域ドリフトの root class のため禁止。
@@ -21,8 +21,8 @@
 // 全て `\u` escape で明示する (ZWJ = U+200D、variation selector = U+FE0F、skin tone = U+1F3FD)。
 
 import * as fc from 'fast-check';
-import { CATEGORY_NUMERIC_IDS } from '$lib/domain/categories';
-import { SHOP_CATEGORIES } from '$lib/domain/shop-category';
+import { CATEGORY_NUMERIC_IDS } from '#lib/domain/categories.ts';
+import { SHOP_CATEGORIES } from '#lib/domain/shop-category.ts';
 import {
 	ACTIVITY_AGE_MAX,
 	ACTIVITY_AGE_MIN,
@@ -34,7 +34,7 @@ import {
 	ACTIVITY_TRIGGER_HINT_MAX,
 	CATEGORY_CODES,
 	GRADE_LEVELS,
-} from '$lib/domain/validation/activity';
+} from '#lib/domain/validation/activity.ts';
 import {
 	CHALLENGE_BASE_TARGET_MAX,
 	CHALLENGE_BASE_TARGET_MIN,
@@ -46,12 +46,12 @@ import {
 	CHALLENGE_REWARD_POINTS_MIN,
 	CHALLENGE_TITLE_MAX,
 	CHALLENGE_TITLE_MIN,
-} from '$lib/domain/validation/challenge-set';
+} from '#lib/domain/validation/challenge-set.ts';
 import {
 	CHECKLIST_LABEL_MAX,
 	CHECKLIST_LABEL_MIN,
 	CHECKLIST_ORDER_MIN,
-} from '$lib/domain/validation/checklist';
+} from '#lib/domain/validation/checklist.ts';
 import {
 	RULE_DESCRIPTION_MAX,
 	RULE_DESCRIPTION_MIN,
@@ -59,7 +59,7 @@ import {
 	RULE_POINT_MIN,
 	RULE_TITLE_MAX,
 	RULE_TITLE_MIN,
-} from '$lib/domain/validation/rule-preset';
+} from '#lib/domain/validation/rule-preset.ts';
 import {
 	REWARD_CATEGORIES,
 	REWARD_DESCRIPTION_MAX,
@@ -67,8 +67,12 @@ import {
 	REWARD_POINTS_MIN,
 	REWARD_TITLE_MAX,
 	REWARD_TITLE_MIN,
-} from '$lib/domain/validation/special-reward';
-import { CHECKLIST_TIMINGS, type MarketplaceTypeId, RULE_TYPES } from '$lib/marketplace/schemas';
+} from '#lib/domain/validation/special-reward.ts';
+import {
+	CHECKLIST_TIMINGS,
+	type MarketplaceTypeId,
+	RULE_TYPES,
+} from '#lib/marketplace/schemas/index.ts';
 
 const ZWJ = '‍';
 

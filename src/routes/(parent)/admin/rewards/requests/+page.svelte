@@ -6,18 +6,18 @@
 
 import { enhance } from '$app/forms';
 import { invalidateAll } from '$app/navigation';
-import { formatJSTDateTime } from '$lib/domain/date-utils';
+import { formatJSTDateTime } from '#lib/domain/date-utils.ts';
 import {
 	ADMIN_REWARDS_REQUESTS_LABELS,
 	ADMIN_SHOP_REQUEST_LABELS,
 	APP_LABELS,
 	formatJstDate,
 	formatRewardWithQuantity,
-} from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+} from '#lib/domain/labels.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 
 let { data, form } = $props();
 

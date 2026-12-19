@@ -6,8 +6,8 @@
 // 書き手ごとにずれると「書いたのに次のリクエストで読めない」が起きるため 1 箇所に集約する。
 
 import type { Cookies } from '@sveltejs/kit';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
 
 export const SELECTED_CHILD_COOKIE = 'selectedChildId';
 

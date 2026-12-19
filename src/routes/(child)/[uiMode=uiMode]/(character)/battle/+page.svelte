@@ -1,8 +1,8 @@
 <script lang="ts">
 import { enhance } from '$app/forms';
-import type { BattleResult } from '$lib/domain/battle-types';
-import { APP_LABELS, PAGE_TITLES } from '$lib/domain/labels';
-import BattlePage from '$lib/features/battle/BattlePage.svelte';
+import type { BattleResult } from '#lib/domain/battle-types.ts';
+import { APP_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
+import BattlePage from '#lib/features/battle/BattlePage.svelte';
 
 let { data } = $props();
 

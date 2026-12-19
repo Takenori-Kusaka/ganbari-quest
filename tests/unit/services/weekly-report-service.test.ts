@@ -1,29 +1,29 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 
 const mockCountActivitiesByCategory = vi.fn();
 const mockFindStatuses = vi.fn();
 const mockFindAllAchievements = vi.fn();
 const mockFindUnlockedAchievements = vi.fn();
 
-vi.mock('$lib/server/db/evaluation-repo', () => ({
+vi.mock('#lib/server/db/evaluation-repo.ts', () => ({
 	countActivitiesByCategory: (...args: unknown[]) => mockCountActivitiesByCategory(...args),
 }));
 
-vi.mock('$lib/server/db/status-repo', () => ({
+vi.mock('#lib/server/db/status-repo.ts', () => ({
 	findStatuses: (...args: unknown[]) => mockFindStatuses(...args),
 }));
 
-vi.mock('$lib/server/db/achievement-repo', () => ({
+vi.mock('#lib/server/db/achievement-repo', () => ({
 	findAllAchievements: (...args: unknown[]) => mockFindAllAchievements(...args),
 	findUnlockedAchievements: (...args: unknown[]) => mockFindUnlockedAchievements(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-import { generateWeeklyReport } from '$lib/server/services/weekly-report-service';
+import { generateWeeklyReport } from '#lib/server/services/weekly-report-service.ts';
 
 const TENANT = 'test-tenant';
 

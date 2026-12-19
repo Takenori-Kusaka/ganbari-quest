@@ -1,5 +1,5 @@
 <script lang="ts">
-import { APP_LABELS, PAGE_TITLES, UI_LABELS } from '$lib/domain/labels';
+import { APP_LABELS, PAGE_TITLES, UI_LABELS } from '#lib/domain/labels.ts';
 </script>
 
 <!-- #0262: PIN設定はセットアップから除去。サーバーで /setup/children にリダイレクト -->

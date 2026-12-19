@@ -38,12 +38,12 @@ vi.mock('$env/dynamic/private', () => ({
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-import { DELETION_WARNING_EMAIL_LABELS } from '$lib/domain/labels';
-import { sendDeletionWarningEmail } from '$lib/server/services/email-service';
+import { DELETION_WARNING_EMAIL_LABELS } from '#lib/domain/labels.ts';
+import { sendDeletionWarningEmail } from '#lib/server/services/email-service.ts';
 
 function lastSentBodies(): { html: string; text: string; subject: string } {
 	const params = sendEmailCalls[sendEmailCalls.length - 1] as {

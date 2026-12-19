@@ -9,7 +9,7 @@
 // (与えないと必須 props が undefined のまま mount される。同じ轍: #4538 / 本 PR の StampPressOverlay)。
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, screen, waitFor } from 'storybook/test';
-import { getChildParentMessageLabels, STORYBOOK_LABELS } from '$lib/domain/labels';
+import { getChildParentMessageLabels, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import ParentMessageOverlay from './ParentMessageOverlay.svelte';
 
 const L = STORYBOOK_LABELS.parentMessageOverlay;

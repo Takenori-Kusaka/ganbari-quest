@@ -9,20 +9,20 @@
 // `allSiblingsActiveToday` ctx field は撤去済 (本番 activity-log-service が常に false 固定だった)。
 
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId } from '$lib/domain/ids';
+import { asCategoryId } from '#lib/domain/ids.ts';
 
 // ---------- Top-level mocks ----------
 
 const mockLoadBonusOverrides = vi.fn();
 
 // #2368 (ADR-0052 P3): bonus state SSOT が marketplace strategy 配下に移動したため新 path を mock。
-// bonus-hook-service.ts は `$lib/marketplace/strategies/rule-preset/bonus-state` から
+// bonus-hook-service.ts は `#lib/marketplace/strategies/rule-preset/bonus-state.ts` から
 // loadBonusOverrides を import するため、ここで同じ specifier に対して mock を当てる。
-vi.mock('$lib/marketplace/strategies/rule-preset/bonus-state', () => ({
+vi.mock('#lib/marketplace/strategies/rule-preset/bonus-state.ts', () => ({
 	loadBonusOverrides: (...args: unknown[]) => mockLoadBonusOverrides(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

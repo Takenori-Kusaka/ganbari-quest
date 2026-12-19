@@ -21,21 +21,21 @@ import {
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import { getChildActivities } from '../../../src/lib/server/services/activity-service';
 import { clearAllFamilyData } from '../../../src/lib/server/services/data-service';
 import { exportFamilyData } from '../../../src/lib/server/services/export-service';

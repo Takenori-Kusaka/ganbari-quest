@@ -1,9 +1,9 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, screen, waitFor } from 'storybook/test';
-import { CHECKOUT_LABELS, STORYBOOK_LABELS } from '$lib/domain/labels';
-import { TOKUSHOHO_TERMS } from '$lib/domain/terms';
-import Alert from '$lib/ui/primitives/Alert.svelte';
+import { CHECKOUT_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
+import { TOKUSHOHO_TERMS } from '#lib/domain/terms.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
 
 const L = STORYBOOK_LABELS.checkoutSubmitMessage;
 

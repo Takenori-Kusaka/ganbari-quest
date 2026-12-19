@@ -21,14 +21,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	carryTrialStartedQuery,
 	resolveTrialStartedNoticeEndDate,
-} from '$lib/domain/trial-started-notice';
+} from '#lib/domain/trial-started-notice.ts';
 
 const mockStartTrial = vi.fn();
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	startTrial: (...args: unknown[]) => mockStartTrial(...args),
 	TRIAL_TIER: 'premium',
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 

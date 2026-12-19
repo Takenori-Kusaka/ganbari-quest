@@ -3,16 +3,16 @@
 // 旧 /admin/settings/+page.svelte 行 771 (decay) / 813 (defaultChild) / 868 (sibling) / 1086 (point) を移行。
 
 import { enhance } from '$app/forms';
-import { getErrorMessage } from '$lib/domain/errors';
-import { APP_LABELS, PAGE_TITLES, SETTINGS_LABELS } from '$lib/domain/labels';
-import type { CurrencyCode, PointUnitMode } from '$lib/domain/point-display';
-import { CURRENCY_CODES, CURRENCY_DEFS, formatPointValue } from '$lib/domain/point-display';
-import { ErrorAlert, SuccessAlert } from '$lib/ui/components';
-import { notifyActionError, notifyApiError, notifyNetworkError } from '$lib/ui/error-notify';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
+import { getErrorMessage } from '#lib/domain/errors.ts';
+import { APP_LABELS, PAGE_TITLES, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import type { CurrencyCode, PointUnitMode } from '#lib/domain/point-display.ts';
+import { CURRENCY_CODES, CURRENCY_DEFS, formatPointValue } from '#lib/domain/point-display.ts';
+import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
+import { notifyActionError, notifyApiError, notifyNetworkError } from '#lib/ui/error-notify.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 
 let { data, form } = $props();
 

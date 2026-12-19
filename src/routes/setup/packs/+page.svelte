@@ -7,9 +7,9 @@ import {
 	PAGE_TITLES,
 	SETUP_LABELS,
 	SETUP_PACKS_LABELS,
-} from '$lib/domain/labels';
-import SetupNoScriptNotice from '$lib/ui/components/SetupNoScriptNotice.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+} from '#lib/domain/labels.ts';
+import SetupNoScriptNotice from '#lib/ui/components/SetupNoScriptNotice.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 let { data } = $props();
 
@@ -65,10 +65,13 @@ $effect(() => {
 	<title>{PAGE_TITLES.setupPacks}{APP_LABELS.setupPageTitleSuffix}</title>
 </svelte:head>
 
-<h2 class="text-lg font-bold text-[var(--color-text)] mb-2">{SETUP_PACKS_LABELS.pageTitle}</h2>
-<p class="text-sm text-[var(--color-text-muted)] mb-4">
-	{SETUP_PACKS_LABELS.pageDesc}
-</p>
+<h2
+	class="text-lg font-bold text-[var(--color-text)] mb-2"
+>{SETUP_PACKS_LABELS.pageTitle}</h2>
+
+<p
+	class="text-sm text-[var(--color-text-muted)] mb-4"
+>{SETUP_PACKS_LABELS.pageDesc}</p>
 
 <SetupNoScriptNotice />
 
@@ -203,7 +206,7 @@ $effect(() => {
 		     (戻ると step 2 を飛ばして step 1 に着く)。全 step の戻り先は
 		     tests/unit/architecture/setup-wizard-back-links.test.ts が layout の steps と突合する。 -->
 		<a
-			href={resolve('/setup/questionnaire')}
+			href={resolve('setup/questionnaire')}
 			class="flex-1 py-2 text-center text-sm font-bold text-[var(--color-text-muted)] bg-[var(--color-surface-muted-strong)] rounded-lg hover:bg-[var(--color-neutral-200)] transition-colors"
 		>
 			&larr; {SETUP_PACKS_LABELS.backButton}

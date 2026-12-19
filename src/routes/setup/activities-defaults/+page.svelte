@@ -6,8 +6,8 @@ import {
 	formatSetupImportNotice,
 	PAGE_TITLES,
 	SETUP_ACTIVITIES_DEFAULTS_LABELS,
-} from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
+} from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 let { data } = $props();
 
@@ -19,12 +19,13 @@ let skipMode = $state(false);
 	<title>{PAGE_TITLES.setupActivitiesDefaults}{APP_LABELS.setupPageTitleSuffix}</title>
 </svelte:head>
 
-<h2 class="text-lg font-bold text-[var(--color-text)] mb-2">
-	{SETUP_ACTIVITIES_DEFAULTS_LABELS.pageTitle}
-</h2>
-<p class="text-sm text-[var(--color-text-muted)] mb-4">
-	{SETUP_ACTIVITIES_DEFAULTS_LABELS.pageDesc}
-</p>
+<h2
+	class="text-lg font-bold text-[var(--color-text)] mb-2"
+>{SETUP_ACTIVITIES_DEFAULTS_LABELS.pageTitle}</h2>
+
+<p
+	class="text-sm text-[var(--color-text-muted)] mb-4"
+>{SETUP_ACTIVITIES_DEFAULTS_LABELS.pageDesc}</p>
 
 <!-- #4912: 直前の step (ルール取込) の結果を出す。飛ばした/何も入らなかった人には出さない。 -->
 {#if data.rulesImported > 0 || data.rulesSkipped > 0}
@@ -87,7 +88,7 @@ let skipMode = $state(false);
 
 	<div class="flex gap-3">
 		<a
-			href={resolve('/setup/rules')}
+			href={resolve('setup/rules')}
 			class="flex-1 py-2 text-center text-sm font-bold text-[var(--color-text-muted)] bg-[var(--color-surface-muted-strong)] rounded-lg hover:bg-[var(--color-neutral-200)] transition-colors"
 		>
 			&larr; {SETUP_ACTIVITIES_DEFAULTS_LABELS.backButton}

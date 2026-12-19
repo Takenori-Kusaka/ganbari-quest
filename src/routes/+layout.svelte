@@ -1,15 +1,15 @@
 <script lang="ts">
-import '$lib/ui/styles/app.css';
-import { building } from '$app/environment';
-import { page } from '$app/stores';
-import { APP_LABELS } from '$lib/domain/labels';
-import DemoBanner from '$lib/features/demo/DemoBanner.svelte';
+import '#lib/ui/styles/app.css';
+import { building } from '$app/env';
+import { page } from '$app/state';
+import { APP_LABELS } from '#lib/domain/labels.ts';
+import DemoBanner from '#lib/features/demo/DemoBanner.svelte';
 import {
 	resolveScreenshotMode,
 	setScreenshotModeContext,
-} from '$lib/features/demo/screenshot-mode';
-import NavigationProgress from '$lib/ui/components/NavigationProgress.svelte';
-import Toast from '$lib/ui/primitives/Toast.svelte';
+} from '#lib/features/demo/screenshot-mode.ts';
+import NavigationProgress from '#lib/ui/components/NavigationProgress.svelte';
+import Toast from '#lib/ui/primitives/Toast.svelte';
 
 let { children, data } = $props();
 
@@ -22,7 +22,7 @@ let { children, data } = $props();
 // legacy-url-map redirect (308 to 本番 path) 完了済のため通常 false に評価されるが、
 // redirect 失敗時 (例: 未登録 sub path) の防御 + アクセスログ等で `/demo/*` URL が
 // 出る期間の保険として残置 (cleanup は別 Issue)。
-const isLegacyDemoPath = $derived($page.url?.pathname?.startsWith('/demo') ?? false);
+const isLegacyDemoPath = $derived(page.url?.pathname?.startsWith('/demo') ?? false);
 
 // #2097 EPIC PR-B1 (2026-05-17): LP SS 撮影時 (`?screenshot=all` / `?screenshot=1`) は
 // DemoBanner を抑止する。Multi-Lambda demo Lambda 上で本番ルートを撮影する際に
@@ -35,7 +35,7 @@ const isLegacyDemoPath = $derived($page.url?.pathname?.startsWith('/demo') ?? fa
 // ? false : …` と同じく building 時は 'off' 固定にする。prerender された HTML が hydrate された
 // 後はクライアント側で通常どおり評価されるので、`?screenshot=*` の挙動は変わらない。
 const screenshotKind = $derived(
-	building ? 'off' : resolveScreenshotMode($page.url?.searchParams?.get('screenshot') ?? null),
+	building ? 'off' : resolveScreenshotMode(page.url?.searchParams?.get('screenshot') ?? null),
 );
 const isScreenshotMode = $derived(screenshotKind !== 'off');
 
@@ -51,7 +51,7 @@ setScreenshotModeContext(
 );
 
 const isDemo = $derived(
-	!isLegacyDemoPath && !isScreenshotMode && (data?.isDemo ?? $page.data?.isDemo ?? false),
+	!isLegacyDemoPath && !isScreenshotMode && (data?.isDemo ?? page.data?.isDemo ?? false),
 );
 
 // #702: E2E hydration marker. $effect は SSR では走らずクライアント mount 後にのみ
@@ -71,7 +71,7 @@ $effect(() => {
 </svelte:head>
 
 <NavigationProgress />
-<DemoBanner {isDemo} />
+<DemoBanner isDemo={isDemo} />
 <Toast />
 {@render children()}
 

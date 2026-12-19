@@ -5,10 +5,10 @@
 //
 // #4767 QM must: 削除は S3 の全バージョンを消す **取り消せない** 操作なので、押した瞬間には実行せず
 // Dialog primitive (DESIGN.md §5) で「何が消えるのか」「元に戻せない」ことを確認してから実行する。
-import { type CloudExportStoredRow, cloudRowStateLabel } from '$lib/domain/cloud-export-quota';
-import { formatJstDate, SETTINGS_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
+import { type CloudExportStoredRow, cloudRowStateLabel } from '#lib/domain/cloud-export-quota.ts';
+import { formatJstDate, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
 
 interface Props {
 	exports: CloudExportStoredRow[];

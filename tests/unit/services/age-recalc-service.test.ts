@@ -1,4 +1,4 @@
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/age-recalc-service.test.ts
 // #1381: 子供の年齢自動インクリメントサービスのユニットテスト
 //
@@ -7,7 +7,7 @@ import { asChildId, type ChildId } from '$lib/domain/ids';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -16,7 +16,7 @@ const mockListAllTenants = vi.fn();
 const mockFindAllChildren = vi.fn();
 const mockUpdateChild = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			listAllTenants: mockListAllTenants,
@@ -30,18 +30,18 @@ vi.mock('$lib/server/db/factory', () => ({
 
 // #4313: uiMode 切替の告知記録サービスをモック（本 service の責務境界の外）
 const mockRecordUiModeChangeNotice = vi.fn();
-vi.mock('$lib/server/services/ui-mode-change-notice-service', () => ({
+vi.mock('#lib/server/services/ui-mode-change-notice-service.ts', () => ({
 	recordUiModeChangeNotice: (...args: unknown[]) => mockRecordUiModeChangeNotice(...args),
 }));
 
 // date-utils モック — 今日の日付を固定
-vi.mock('$lib/domain/date-utils', async (importOriginal) => ({
+vi.mock('#lib/domain/date-utils.ts', async (importOriginal) => ({
 	// 部分 mock。今日だけを固定し、他の JST ヘルパは実装をそのまま使う (#4127)
-	...(await importOriginal<typeof import('$lib/domain/date-utils')>()),
+	...(await importOriginal<typeof import('#lib/domain/date-utils.ts')>()),
 	todayDateJST: () => '2026-04-25',
 }));
 
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 import { recalcAllChildrenAges } from '../../../src/lib/server/services/age-recalc-service';
 
 // ============================================================

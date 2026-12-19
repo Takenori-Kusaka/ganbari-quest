@@ -6,7 +6,7 @@
 // 本 story が preschool (ひらがな) / senior (漢字) の視覚証跡になる。
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, screen } from 'storybook/test';
-import { getChildActivityEmptyLabels } from '$lib/domain/labels';
+import { getChildActivityEmptyLabels } from '#lib/domain/labels.ts';
 import ActivityEmptyState from './ActivityEmptyState.svelte';
 
 const baseArgs = { uiMode: 'elementary' };

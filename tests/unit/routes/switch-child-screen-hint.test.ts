@@ -20,20 +20,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockGetOnboardingProgress = vi.fn();
 
-vi.mock('$lib/server/services/onboarding-service', () => ({
+vi.mock('#lib/server/services/onboarding-service.ts', () => ({
 	getOnboardingProgress: (...args: unknown[]) => mockGetOnboardingProgress(...args),
 }));
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn(async () => [{ id: 'c-1', nickname: 'まさと' }]),
 }));
-vi.mock('$lib/server/services/auth-service', () => ({
+vi.mock('#lib/server/services/auth-service.ts', () => ({
 	isPinConfigured: vi.fn(async () => true),
 }));
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 	requireTenantId: () => 't-1',
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 

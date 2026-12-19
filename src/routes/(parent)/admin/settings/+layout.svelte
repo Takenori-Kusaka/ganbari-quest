@@ -8,9 +8,9 @@
 // AdminLayout は触らない (settings 専用 +layout で完結、影響範囲を局所化)。
 
 import type { Snippet } from 'svelte';
-import { page } from '$app/stores';
-import { SETTINGS_NAV_LABELS } from '$lib/domain/labels';
-import { CONCEPT_ICONS } from '$lib/domain/terms';
+import { page } from '$app/state';
+import { SETTINGS_NAV_LABELS } from '#lib/domain/labels.ts';
+import { CONCEPT_ICONS } from '#lib/domain/terms.ts';
 
 interface Props {
 	children: Snippet;
@@ -27,8 +27,18 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-	{ href: '/admin/settings', label: SETTINGS_NAV_LABELS.hub, icon: '🏠' },
-	{ href: '/admin/settings/account', label: SETTINGS_NAV_LABELS.account, icon: '🔑' },
+	{
+		href: '/admin/settings',
+		label: SETTINGS_NAV_LABELS.hub,
+		icon: '🏠',
+	},
+
+	{
+		href: '/admin/settings/account',
+		label: SETTINGS_NAV_LABELS.account,
+		icon: '🔑',
+	},
+
 	{
 		href: '/admin/settings/activities',
 		label: SETTINGS_NAV_LABELS.activities,
@@ -42,8 +52,18 @@ const navItems: NavItem[] = [
 	{ href: '/admin/settings/data', label: SETTINGS_NAV_LABELS.data, icon: '💾' },
 	// #3954: hub カードと同じ順序で並べる (hub とサブナビで並びが違うと、
 	// どちらを見たかで場所の記憶が食い違う — NN/G #4 consistency)。
-	{ href: '/admin/settings/rules', label: SETTINGS_NAV_LABELS.rules, icon: CONCEPT_ICONS.reward },
-	{ href: '/admin/settings/support', label: SETTINGS_NAV_LABELS.support, icon: '💬' },
+	{
+		href: '/admin/settings/rules',
+		label: SETTINGS_NAV_LABELS.rules,
+		icon: CONCEPT_ICONS.reward,
+	},
+
+	{
+		href: '/admin/settings/support',
+		label: SETTINGS_NAV_LABELS.support,
+		icon: '💬',
+	},
+
 	{
 		href: '/admin/subscription',
 		label: SETTINGS_NAV_LABELS.plan,
@@ -53,7 +73,7 @@ const navItems: NavItem[] = [
 ];
 
 function isActive(item: NavItem): boolean {
-	const path = $page.url.pathname;
+	const path = page.url.pathname;
 	if (item.href === '/admin/settings') {
 		return path === '/admin/settings' || path === '/admin/settings/';
 	}

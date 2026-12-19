@@ -2,8 +2,8 @@
 // プリセット報酬カタログのスキーマ整合性テスト (#581)
 
 import { describe, expect, it } from 'vitest';
-import { getAllPresetRewards, PRESET_REWARD_GROUPS } from '$lib/data/preset-rewards';
-import { REWARD_CATEGORIES } from '$lib/domain/validation/special-reward';
+import { getAllPresetRewards, PRESET_REWARD_GROUPS } from '#lib/data/preset-rewards.ts';
+import { REWARD_CATEGORIES } from '#lib/domain/validation/special-reward.ts';
 
 describe('PRESET_REWARD_GROUPS', () => {
 	it('4グループ存在する', () => {

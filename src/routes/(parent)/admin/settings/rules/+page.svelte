@@ -1,21 +1,21 @@
 <script lang="ts">
 import { tick } from 'svelte';
 import { enhance } from '$app/forms';
-import { invalidateAll, replaceState } from '$app/navigation';
+import { invalidateAll, goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { page } from '$app/state';
-import { toJSTDateString } from '$lib/domain/date-utils';
-import { ADMIN_RULES_PAGE_LABELS, APP_LABELS, UI_LABELS } from '$lib/domain/labels';
+import { toJSTDateString } from '#lib/domain/date-utils.ts';
+import { ADMIN_RULES_PAGE_LABELS, APP_LABELS, UI_LABELS } from '#lib/domain/labels.ts';
 // #2895: marketplace 陳列の in-page browse UI / OverflowMenu / help-restore-export dialog を撤去し、
 // 本画面は「取込済 bonus ルールの確認 + ON/OFF + 削除」に簡素化。
 // marketplace 詳細 → `?import=<presetId>` の bonus auto-import 経路は bonus 取込導線として維持する。
 // UnifiedEmptyState は SSOT 維持 (CX-DoR #11、NN/G #4 consistency)。
-import UnifiedEmptyState from '$lib/marketplace/ui/UnifiedEmptyState.svelte';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 
 let { data, form } = $props();
 
@@ -139,7 +139,7 @@ type ImportMessage = {
 };
 let importMessage = $state<ImportMessage | null>(null);
 // 正規経路 link の base (svelte/no-navigation-without-resolve: href は resolve() 起点で組む)
-const rewardsImportBase = resolve('/admin/rewards');
+const rewardsImportBase = resolve('admin/rewards');
 
 $effect(() => {
 	if (!form) return;
@@ -189,7 +189,7 @@ async function cleanupImportQueryParam() {
 	// tick() で 1 回 microtask を待つと router init が完了するため安全に呼べる。
 	await tick();
 	try {
-		replaceState(u, page.state ?? {});
+		goto(u, { shallow: true, replace: true, state: page.state ?? {} });
 	} catch {
 		window.history.replaceState(window.history.state, '', u.toString());
 	}
@@ -279,45 +279,45 @@ function formatImportedAt(iso: string): string {
 	<!-- #3339: ごほうび交換のしかた（即時交換 / 親承認）。settings KVS reward_auto_approve、既定=承認必須。 -->
 	<Card padding="lg" variant="elevated">
 		{#snippet children()}
-		<!-- #3954: ページガイド (settings-rules-approval) の anchor。常在セクション。 -->
-		<section
-			class="space-y-3"
-			data-testid="rules-reward-approval-section"
-			data-tutorial="rules-reward-approval"
-		>
+			<!-- #3954: ページガイド (settings-rules-approval) の anchor。常在セクション。 -->
+			<section
+				class="space-y-3"
+				data-testid="rules-reward-approval-section"
+				data-tutorial="rules-reward-approval"
+			>
 			<h2 class="text-sm font-bold text-[var(--color-text-primary)]">
-				{ADMIN_RULES_PAGE_LABELS.rewardApprovalSectionTitle}
-			</h2>
-			<p class="text-xs text-[var(--color-text-tertiary)]">
-				{ADMIN_RULES_PAGE_LABELS.rewardApprovalSectionDesc}
-			</p>
+					{ADMIN_RULES_PAGE_LABELS.rewardApprovalSectionTitle}
+				</h2>
+				<p class="text-xs text-[var(--color-text-tertiary)]">
+					{ADMIN_RULES_PAGE_LABELS.rewardApprovalSectionDesc}
+				</p>
 			<div class="flex items-start gap-3 justify-between flex-wrap">
-				<div class="flex-1 min-w-0 space-y-1">
-					<div class="flex items-center gap-2">
-						{#if data.rewardAutoApprove}
-							<Badge variant="info" size="sm">
-								{ADMIN_RULES_PAGE_LABELS.rewardApprovalInstantState}
-							</Badge>
-						{:else}
-							<Badge variant="success" size="sm">
-								{ADMIN_RULES_PAGE_LABELS.rewardApprovalRequireState}
-							</Badge>
-						{/if}
+					<div class="flex-1 min-w-0 space-y-1">
+						<div class="flex items-center gap-2">
+							{#if data.rewardAutoApprove}
+								<Badge variant="info" size="sm">
+									{ADMIN_RULES_PAGE_LABELS.rewardApprovalInstantState}
+								</Badge>
+							{:else}
+								<Badge variant="success" size="sm">
+									{ADMIN_RULES_PAGE_LABELS.rewardApprovalRequireState}
+								</Badge>
+							{/if}
+						</div>
+						<p class="text-xs text-[var(--color-text-secondary)]">
+							{data.rewardAutoApprove
+								? ADMIN_RULES_PAGE_LABELS.rewardApprovalInstantDesc
+								: ADMIN_RULES_PAGE_LABELS.rewardApprovalRequireDesc}
+						</p>
 					</div>
-					<p class="text-xs text-[var(--color-text-secondary)]">
-						{data.rewardAutoApprove
-							? ADMIN_RULES_PAGE_LABELS.rewardApprovalInstantDesc
-							: ADMIN_RULES_PAGE_LABELS.rewardApprovalRequireDesc}
-					</p>
-				</div>
-				<form
-					method="POST"
-					action="?/setRewardAutoApprove"
-					use:enhance={({ formElement, formData, cancel }) => {
-						// #4023 AC1 / AC2: 承認必須を外す方向 (承認必須 → 即時交換 = enabled true) だけ確認する。
-						// 承認必須に戻す安全側の操作は 1 クリックのまま遅くしない。
-						// 方向判定は submit される値 (formData) から取る。`data` を本 callback 内で読むと
-						// use:enhance の parameter 式が reactive になり action の再セットアップを招くため。
+					<form
+						method="POST"
+						action="?/setRewardAutoApprove"
+						use:enhance={({ formElement, formData, cancel }) => {
+							// #4023 AC1 / AC2: 承認必須を外す方向 (承認必須 → 即時交換 = enabled true) だけ確認する。
+							// 承認必須に戻す安全側の操作は 1 クリックのまま遅くしない。
+							// 方向判定は submit される値 (formData) から取る。`data` を本 callback 内で読むと
+							// use:enhance の parameter 式が reactive になり action の再セットアップを招くため。
 						if (
 							formData.get('enabled') === 'true' &&
 							!passConfirm(
@@ -327,29 +327,29 @@ function formatImportedAt(iso: string): string {
 								ADMIN_RULES_PAGE_LABELS.rewardApprovalEnableInstantButton,
 							)
 						) {
-							cancel();
-							return;
-						}
-						return async ({ update }) => {
-							await update();
-							await invalidateAll();
-						};
-					}}
-				>
-					<input type="hidden" name="enabled" value={data.rewardAutoApprove ? 'false' : 'true'} />
-					<Button
-						type="submit"
-						variant={data.rewardAutoApprove ? 'outline' : 'primary'}
-						size="sm"
-						data-testid="rules-reward-approval-toggle"
+								cancel();
+								return;
+							}
+							return async ({ update }) => {
+								await update();
+								await invalidateAll();
+							};
+						}}
 					>
-						{data.rewardAutoApprove
-							? ADMIN_RULES_PAGE_LABELS.rewardApprovalDisableInstantButton
-							: ADMIN_RULES_PAGE_LABELS.rewardApprovalEnableInstantButton}
-					</Button>
-				</form>
-			</div>
-		</section>
+					<input type="hidden" name="enabled" value={data.rewardAutoApprove ? 'false' : 'true'} />
+						<Button
+							type="submit"
+							variant={data.rewardAutoApprove ? 'outline' : 'primary'}
+							size="sm"
+							data-testid="rules-reward-approval-toggle"
+						>
+							{data.rewardAutoApprove
+								? ADMIN_RULES_PAGE_LABELS.rewardApprovalDisableInstantButton
+								: ADMIN_RULES_PAGE_LABELS.rewardApprovalEnableInstantButton}
+						</Button>
+					</form>
+				</div>
+			</section>
 		{/snippet}
 	</Card>
 
@@ -360,113 +360,120 @@ function formatImportedAt(iso: string): string {
 	{#if data.bonusPresets.length === 0}
 		<!-- 取込済が無い場合。CX-DoR #11: empty state を共通 SSOT に統一 (NN/G #4 consistency)。
 		     #2895: marketplace 陳列撤去に伴い browse link / primary CTA は出さない。 -->
-		<Card padding="lg" variant="elevated">
-			{#snippet children()}
-			<UnifiedEmptyState
-				testid="rules-empty-state"
-				noItemsText={ADMIN_RULES_PAGE_LABELS.emptyTitle}
-				descText={ADMIN_RULES_PAGE_LABELS.emptyDesc}
-				showPrimary={false}
-				canImport={false}
-			/>
-			{/snippet}
-		</Card>
-	{:else}
-		<!-- bonus preset 一覧 (確認 + ON/OFF + 削除) -->
-		<Card padding="lg" variant="elevated">
-			{#snippet children()}
-			<section class="space-y-3" data-testid="rules-bonus-section">
-				<h2 class="text-sm font-bold text-[var(--color-text-primary)]">
-					{ADMIN_RULES_PAGE_LABELS.sectionBonusTitle}
-				</h2>
-				<p class="text-xs text-[var(--color-text-tertiary)]">
-					{ADMIN_RULES_PAGE_LABELS.sectionBonusDesc}
-				</p>
+			<Card padding="lg" variant="elevated">
+				{#snippet children()}
+					<UnifiedEmptyState
+						testid="rules-empty-state"
+						noItemsText={ADMIN_RULES_PAGE_LABELS.emptyTitle}
+						descText={ADMIN_RULES_PAGE_LABELS.emptyDesc}
+						showPrimary={false}
+						canImport={false}
+					/>
+				{/snippet}
+			</Card>
+		{:else}
+			<!-- bonus preset 一覧 (確認 + ON/OFF + 削除) -->
+			<Card padding="lg" variant="elevated">
+				{#snippet children()}
+					<section
+						class="space-y-3"
+						data-testid="rules-bonus-section"
+					>
+						<h2
+							class="text-sm font-bold text-[var(--color-text-primary)]"
+						>{ADMIN_RULES_PAGE_LABELS.sectionBonusTitle}</h2>
 
-				<ul class="space-y-3">
-					{#each data.bonusPresets as preset (preset.presetId)}
-						<li
-							class="border border-[var(--color-border-default)] rounded-lg p-3 space-y-2"
-							data-testid="rules-bonus-preset-{preset.presetId}"
-						>
-							<div class="flex items-start gap-3">
-								<span class="text-3xl">{preset.presetIcon}</span>
-								<div class="flex-1 min-w-0">
-									<div class="flex items-center gap-2 flex-wrap">
+						<p class="text-xs text-[var(--color-text-tertiary)]">{ADMIN_RULES_PAGE_LABELS.sectionBonusDesc}</p>
+
+						<ul class="space-y-3">
+							{#each data.bonusPresets as preset (preset.presetId)}
+								<li
+									class="border border-[var(--color-border-default)] rounded-lg p-3 space-y-2"
+									data-testid="rules-bonus-preset-{preset.presetId}"
+								>
+									<div class="flex items-start gap-3">
+										<span class="text-3xl">{preset.presetIcon}</span>
+										<div class="flex-1 min-w-0">
+											<div class="flex items-center gap-2 flex-wrap">
 										<h3 class="text-sm font-bold text-[var(--color-text-primary)]">
 											{preset.presetName}
 										</h3>
-										{#if preset.enabled}
+												{#if preset.enabled}
 											<Badge variant="success" size="sm">
 												{ADMIN_RULES_PAGE_LABELS.enabledBadge}
 											</Badge>
-										{:else}
+												{:else}
 											<Badge variant="info" size="sm">
 												{ADMIN_RULES_PAGE_LABELS.disabledBadge}
 											</Badge>
-										{/if}
-									</div>
-									<p class="text-[10px] text-[var(--color-text-tertiary)] mt-0.5">
-										{ADMIN_RULES_PAGE_LABELS.importedAtLabel}: {formatImportedAt(preset.importedAt)}
-									</p>
-								</div>
-							</div>
-
-							<details class="text-xs">
-								<summary class="cursor-pointer text-[var(--color-text-secondary)]">
-									{ADMIN_RULES_PAGE_LABELS.rulesLabel} ({preset.rules.length})
-								</summary>
-								<ul class="mt-2 space-y-1 ml-4">
-									{#each preset.rules as rule (rule.title)}
-										<li class="flex items-start gap-2 text-xs">
-											<span>{rule.icon}</span>
-											<div class="flex-1">
-												<div class="font-medium text-[var(--color-text-primary)]">
-													{rule.title}
-													<span class="text-[var(--color-feedback-success-text)] ml-1">
-														+{rule.pointBonus}{ADMIN_RULES_PAGE_LABELS.pointBonusSuffix}
-													</span>
-												</div>
-												<p class="text-[var(--color-text-tertiary)]">{rule.description}</p>
+												{/if}
 											</div>
-										</li>
-									{/each}
-								</ul>
-							</details>
+									<p class="text-[10px] text-[var(--color-text-tertiary)] mt-0.5">
+												{ADMIN_RULES_PAGE_LABELS.importedAtLabel}: {formatImportedAt(preset.importedAt)}
+											</p>
+										</div>
+									</div>
 
-							<div class="flex items-center gap-2 justify-end">
-								<form
-									method="POST"
-									action="?/togglePreset"
-									use:enhance={() => async ({ update }) => {
-										await update();
-										await invalidateAll();
-									}}
-								>
-									<input type="hidden" name="presetId" value={preset.presetId} />
-									<input
-										type="hidden"
-										name="enabled"
-										value={preset.enabled ? 'false' : 'true'}
-									/>
-									<Button
-										type="submit"
-										variant={preset.enabled ? 'outline' : 'primary'}
-										size="sm"
-										data-testid="rules-bonus-toggle-{preset.presetId}"
-									>
-										{preset.enabled
-											? ADMIN_RULES_PAGE_LABELS.disableButton
-											: ADMIN_RULES_PAGE_LABELS.enableButton}
-									</Button>
-								</form>
-								<form
-									method="POST"
-									action="?/removePreset"
-									use:enhance={({ formElement, cancel }) => {
-										// #4023: 旧実装は onsubmit + preventDefault だったため
-										// キャンセルしても enhance 側の submit listener が走り削除が通っていた。
-										// 同一ページ内で確認機構を 1 つに揃える。
+									<details class="text-xs">
+								<summary class="cursor-pointer text-[var(--color-text-secondary)]">
+											{ADMIN_RULES_PAGE_LABELS.rulesLabel} ({preset.rules.length})
+										</summary>
+										<ul class="mt-2 space-y-1 ml-4">
+											{#each preset.rules as rule (rule.title)}
+												<li class="flex items-start gap-2 text-xs">
+													<span>{rule.icon}</span>
+													<div class="flex-1">
+												<div class="font-medium text-[var(--color-text-primary)]">
+															{rule.title}
+													<span class="text-[var(--color-feedback-success-text)] ml-1">
+																+{rule.pointBonus}{ADMIN_RULES_PAGE_LABELS.pointBonusSuffix}
+															</span>
+														</div>
+														<p class="text-[var(--color-text-tertiary)]">{rule.description}</p>
+													</div>
+												</li>
+											{/each}
+										</ul>
+									</details>
+
+									<div class="flex items-center gap-2 justify-end">
+										<form
+											method="POST"
+											action="?/togglePreset"
+											use:enhance={() => async ({ update }) => {
+												await update();
+												await invalidateAll();
+											}}
+										>
+											<input
+												type="hidden"
+												name="presetId"
+												value={preset.presetId}
+											/>
+
+											<input
+												type="hidden"
+												name="enabled"
+												value={preset.enabled ? 'false' : 'true'}
+											/>
+											<Button
+												type="submit"
+												variant={preset.enabled ? 'outline' : 'primary'}
+												size="sm"
+												data-testid="rules-bonus-toggle-{preset.presetId}"
+											>
+												{preset.enabled
+													? ADMIN_RULES_PAGE_LABELS.disableButton
+													: ADMIN_RULES_PAGE_LABELS.enableButton}
+											</Button>
+										</form>
+										<form
+											method="POST"
+											action="?/removePreset"
+											use:enhance={({ formElement, cancel }) => {
+												// #4023: 旧実装は onsubmit + preventDefault だったため
+												// キャンセルしても enhance 側の submit listener が走り削除が通っていた。
+												// 同一ページ内で確認機構を 1 つに揃える。
 										if (
 											!passConfirm(
 												formElement,
@@ -475,33 +482,33 @@ function formatImportedAt(iso: string): string {
 												ADMIN_RULES_PAGE_LABELS.removeButton,
 											)
 										) {
-											cancel();
-											return;
-										}
-										return async ({ update }) => {
-											await update();
-											await invalidateAll();
-										};
-									}}
-								>
+													cancel();
+													return;
+												}
+												return async ({ update }) => {
+													await update();
+													await invalidateAll();
+												};
+											}}
+										>
 									<input type="hidden" name="presetId" value={preset.presetId} />
-									<Button
-										type="submit"
-										variant="outline"
-										size="sm"
-										data-testid="rules-bonus-remove-{preset.presetId}"
+											<Button
+												type="submit"
+												variant="outline"
+												size="sm"
+												data-testid="rules-bonus-remove-{preset.presetId}"
 									>
 										{ADMIN_RULES_PAGE_LABELS.removeButton}
 									</Button>
-								</form>
-							</div>
-						</li>
-					{/each}
-				</ul>
-			</section>
-			{/snippet}
-		</Card>
-	{/if}
+										</form>
+									</div>
+								</li>
+							{/each}
+						</ul>
+					</section>
+				{/snippet}
+			</Card>
+		{/if}
 	</div>
 </div>
 

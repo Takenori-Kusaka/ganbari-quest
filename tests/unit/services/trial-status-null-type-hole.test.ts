@@ -18,12 +18,12 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { SUBSCRIPTION_PAGE_LABELS } from '$lib/domain/labels';
+import { SUBSCRIPTION_PAGE_LABELS } from '#lib/domain/labels.ts';
 import {
 	type TrialStatus,
 	type TrialStatusView,
 	toTrialStatusView,
-} from '$lib/server/services/trial-service';
+} from '#lib/server/services/trial-service.ts';
 
 // #4085: 本 file は src/routes ツリーを walk する repo 走査 test (registry に scope:'repo' で宣言済)。
 // unit lane の並列実行では既定 5s を超えうるため明示 timeout を置く。

@@ -6,7 +6,7 @@
  * 文言は `AI_INPUT_NOTICE_LABELS` (labels.ts SSOT) の 1 箇所定義を参照し、経路ごとに
  * コピペしない。ADR-0012 整合で hint 1 行に留め、Dialog / confirm を足さない。
  */
-import { AI_INPUT_NOTICE_LABELS } from '$lib/domain/labels';
+import { AI_INPUT_NOTICE_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	/** text = 入力文が送られる経路 / image = 画像が送られる経路 */

@@ -2,7 +2,7 @@
 // SQLite implementation of ITrialHistoryRepo (#314, #769)
 
 import { and, desc, eq, gte, isNull } from 'drizzle-orm';
-import { todayDateJST } from '$lib/domain/date-utils';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
 import { db } from '../client';
 import type {
 	InsertTrialHistoryInput,

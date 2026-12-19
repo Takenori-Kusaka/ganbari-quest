@@ -2,13 +2,16 @@
 // 価格見直しトリガー自動検知サービス (#837)
 // docs/design/19-プライシング戦略書.md §8.2 の 5 トリガーを自動判定
 
-import { env } from '$env/dynamic/private';
-import { FAMILY_PLANS } from '$lib/domain/constants/subscription-plan';
-import { isChurnedContract, SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { jstYearMonth } from '$lib/domain/date-utils';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { isStripeEnabled } from '$lib/server/stripe/client';
+import { PRICING_TRIGGER_MIN_PAID_USERS } from '$app/env/private';
+import { FAMILY_PLANS } from '#lib/domain/constants/subscription-plan.ts';
+import {
+	isChurnedContract,
+	SUBSCRIPTION_STATUS,
+} from '#lib/domain/constants/subscription-status.ts';
+import { jstYearMonth } from '#lib/domain/date-utils.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { isStripeEnabled } from '#lib/server/stripe/client.ts';
 import { getAWSCostData, getRevenueData } from './ops-service';
 
 // ============================================================
@@ -64,7 +67,7 @@ const DEFAULT_MIN_PAID_USERS = 10;
 const USD_TO_JPY_RATE = 150;
 
 function getMinPaidUsers(): number {
-	const envVal = env.PRICING_TRIGGER_MIN_PAID_USERS;
+	const envVal = PRICING_TRIGGER_MIN_PAID_USERS;
 	if (envVal) {
 		const parsed = Number.parseInt(envVal, 10);
 		if (!Number.isNaN(parsed) && parsed > 0) return parsed;

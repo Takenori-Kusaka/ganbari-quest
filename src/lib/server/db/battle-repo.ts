@@ -1,7 +1,7 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/battle-repo.ts — Facade (delegates to factory)
 
-import type { BattleOutcome, BattleStats } from '$lib/domain/battle-types';
+import type { BattleOutcome, BattleStats } from '#lib/domain/battle-types.ts';
 import { getRepos } from './factory';
 
 export async function findTodayBattle(childId: ChildId, date: string, tenantId: string) {

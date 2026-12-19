@@ -56,7 +56,7 @@
 // 詳細: docs/design/08-データベース設計書.md §8.6。
 
 import type Database from 'better-sqlite3';
-import { getEnv } from '$lib/runtime/env';
+import { getEnv } from '#lib/runtime/env.ts';
 
 /** orphan 検査対象の 1 table 定義 (core 4 table、AC6)。 */
 interface OrphanCheck {

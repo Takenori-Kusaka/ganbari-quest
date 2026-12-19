@@ -1,25 +1,25 @@
 <script lang="ts">
 import { enhance } from '$app/forms';
-import { calculateAgeFromBirthDate } from '$lib/domain/date-utils';
-import { getErrorMessage } from '$lib/domain/errors';
+import { calculateAgeFromBirthDate } from '#lib/domain/date-utils.ts';
+import { getErrorMessage } from '#lib/domain/errors.ts';
 import {
 	ADMIN_CHILDREN_PAGE_LABELS,
 	APP_LABELS,
 	getThemeOptions,
 	PAGE_TITLES,
-} from '$lib/domain/labels';
-import { formatPointValue } from '$lib/domain/point-display';
-import { computeOptimisticChildLimit } from '$lib/features/admin/child-limit-optimistic';
-import ArchivedChildrenSection from '$lib/features/admin/components/ArchivedChildrenSection.svelte';
-import ChildListCard from '$lib/features/admin/components/ChildListCard.svelte';
-import ChildProfileCard from '$lib/features/admin/components/ChildProfileCard.svelte';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import BirthdayInput from '$lib/ui/primitives/BirthdayInput.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import Select from '$lib/ui/primitives/Select.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+} from '#lib/domain/labels.ts';
+import { formatPointValue } from '#lib/domain/point-display.ts';
+import { computeOptimisticChildLimit } from '#lib/features/admin/child-limit-optimistic.ts';
+import ArchivedChildrenSection from '#lib/features/admin/components/ArchivedChildrenSection.svelte';
+import ChildListCard from '#lib/features/admin/components/ChildListCard.svelte';
+import ChildProfileCard from '#lib/features/admin/components/ChildProfileCard.svelte';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import BirthdayInput from '#lib/ui/primitives/BirthdayInput.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import Select from '#lib/ui/primitives/Select.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 
 let { data, form } = $props();
 const childLimit = $derived(

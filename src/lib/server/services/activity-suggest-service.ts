@@ -1,5 +1,5 @@
-import type { CategoryId } from '$lib/domain/ids';
-import { asCategoryId } from '$lib/domain/ids';
+import type { CategoryId } from '#lib/domain/ids.ts';
+import { asCategoryId } from '#lib/domain/ids.ts';
 
 // src/lib/server/services/activity-suggest-service.ts
 // 自然言語から活動情報を推定するサービス (#721: Bedrock Claude Haiku)
@@ -9,11 +9,11 @@ import {
 	CATEGORY_CODE_TO_ID,
 	CATEGORY_CODES,
 	type CategoryName,
-} from '$lib/domain/categories';
-import { joinIcon } from '$lib/domain/icon-utils';
-import { getCategoryByName } from '$lib/domain/validation/activity';
-import { getAiProvider, isAiAvailable } from '$lib/server/ai/factory';
-import { logger } from '$lib/server/logger';
+} from '#lib/domain/categories.ts';
+import { joinIcon } from '#lib/domain/icon-utils.ts';
+import { getCategoryByName } from '#lib/domain/validation/activity.ts';
+import { getAiProvider, isAiAvailable } from '#lib/server/ai/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export interface SuggestedActivity {
 	name: string;

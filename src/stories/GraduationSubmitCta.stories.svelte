@@ -6,7 +6,7 @@
 // SS 撮影環境 (AUTH_MODE=anonymous + DATA_SOURCE=demo、Stripe 無効) では出せない。
 // load が返す data をそのまま渡して見た目を確認する (AuthInviteError.stories.svelte と同型)。
 import { defineMeta } from '@storybook/addon-svelte-csf';
-import { GRADUATION_LABELS } from '$lib/domain/labels';
+import { GRADUATION_LABELS } from '#lib/domain/labels.ts';
 import GraduationPage from '../routes/(parent)/admin/subscription/cancel/graduation/+page.svelte';
 
 const BASE_DATA = {

@@ -4,7 +4,7 @@ import {
 	validateAudioMagicBytes,
 	validateBase64ImageMagicBytes,
 	validateImageMagicBytes,
-} from '$lib/server/security/magic-bytes';
+} from '#lib/server/security/magic-bytes.ts';
 
 describe('detectMimeType', () => {
 	it('JPEG を検出する', () => {

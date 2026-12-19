@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getActivityDisplayName, KANJI_AGE_THRESHOLD } from '$lib/domain/validation/activity';
+import { getActivityDisplayName, KANJI_AGE_THRESHOLD } from '#lib/domain/validation/activity.ts';
 
 describe('getActivityDisplayName', () => {
 	const activity = {

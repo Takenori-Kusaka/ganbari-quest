@@ -12,11 +12,11 @@
 // family 30)。free は猶予が無いため予告する時間が原理的に存在せず、standard は猶予 7 日に
 // 14 日前が収まらない。しきい値はプランごとに持ち、猶予日数より必ず小さいことを test で固定する。
 
-import { formatJSTDate, toJSTDateString } from '$lib/domain/date-utils';
-import type { Role } from '$lib/server/auth/types';
-import { createTimeBudget, type TimeBudget } from '$lib/server/cron/time-budget';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { formatJSTDate, toJSTDateString } from '#lib/domain/date-utils.ts';
+import type { Role } from '#lib/server/auth/types.ts';
+import { createTimeBudget, type TimeBudget } from '#lib/server/cron/time-budget.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import { sendDeletionWarningEmail } from './email-service';
 import {
 	DELETION_GRACE_PERIOD_DAYS,

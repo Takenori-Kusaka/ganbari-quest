@@ -95,7 +95,7 @@ describe('#4545 不可逆警告は Alert primitive で出す (色文字だけに
 			expect(
 				outside,
 				`${labelRef} が Alert の外で描画されている (色文字だけの警告は色覚多様性のある方に届かない)。` +
-					'$lib/ui/primitives/Alert.svelte の variant="danger" を使うこと',
+					'#lib/ui/primitives/Alert.svelte の variant="danger" を使うこと',
 			).toEqual([]);
 		});
 	}

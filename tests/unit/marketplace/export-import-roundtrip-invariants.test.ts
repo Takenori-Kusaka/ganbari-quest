@@ -16,11 +16,11 @@
 
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
-import { ACTIVITY_BASE_POINTS_MAX, createActivitySchema } from '$lib/domain/validation/activity';
-import { ActivityPackItemSchema } from '$lib/marketplace/schemas/activity-pack-schema';
-import { ChallengeSetItemSchema } from '$lib/marketplace/schemas/challenge-set-schema';
-import { ChecklistItemSchema } from '$lib/marketplace/schemas/checklist-schema';
-import { RewardSetItemSchema } from '$lib/marketplace/schemas/reward-set-schema';
+import { ACTIVITY_BASE_POINTS_MAX, createActivitySchema } from '#lib/domain/validation/activity.ts';
+import { ActivityPackItemSchema } from '#lib/marketplace/schemas/activity-pack-schema.ts';
+import { ChallengeSetItemSchema } from '#lib/marketplace/schemas/challenge-set-schema.ts';
+import { ChecklistItemSchema } from '#lib/marketplace/schemas/checklist-schema.ts';
+import { RewardSetItemSchema } from '#lib/marketplace/schemas/reward-set-schema.ts';
 
 // --- 各 type の代表 valid item (日本語 + 絵文字を含む = 文字種往復も兼ねる) ---
 const activityItem = (over: Record<string, unknown> = {}) => ({

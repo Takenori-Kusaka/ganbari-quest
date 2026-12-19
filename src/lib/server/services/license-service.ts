@@ -1,8 +1,8 @@
 // src/lib/server/services/license-service.ts
 // ライセンス情報取得サービス (#0130)
 
-import type { Tenant } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
+import type { Tenant } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
 
 export interface LicenseInfo {
 	plan: Tenant['plan'] | 'free';

@@ -16,7 +16,7 @@
 // (与えないと必須 props が undefined のまま mount される。同じ轍: #4538 / #4841)。
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, screen, waitFor } from 'storybook/test';
-import { getChildAdventureStartLabels, STORYBOOK_LABELS } from '$lib/domain/labels';
+import { getChildAdventureStartLabels, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import AdventureStartOverlay from './AdventureStartOverlay.svelte';
 
 const L = STORYBOOK_LABELS.adventureStartOverlay;

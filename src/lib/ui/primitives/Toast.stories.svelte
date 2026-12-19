@@ -16,8 +16,8 @@ import {
 	getErrorNotifyLabels,
 	STORYBOOK_LABELS,
 	UI_PRIMITIVES_LABELS,
-} from '$lib/domain/labels';
-import { notifyActionFailure } from '$lib/ui/error-notify';
+} from '#lib/domain/labels.ts';
+import { notifyActionFailure } from '#lib/ui/error-notify.ts';
 import Button from './Button.svelte';
 import Toast, { showToast } from './Toast.svelte';
 

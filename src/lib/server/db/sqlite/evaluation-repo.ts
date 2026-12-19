@@ -2,7 +2,7 @@
 // 週次評価関連のリポジトリ層
 
 import { and, desc, eq, gte, lte, sql } from 'drizzle-orm';
-import { asCategoryId, asChildId, type ChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import {
 	activityLogs,

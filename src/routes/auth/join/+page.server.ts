@@ -12,12 +12,12 @@
 // - 「新しく家族グループを作る」は明示操作のみ。冪等 (`provisionOwnTenant` が membership を再確認)。
 
 import { fail, redirect } from '@sveltejs/kit';
-import { getInviteJoinBlockedMessage } from '$lib/domain/labels';
-import { CONTEXT_COOKIE_NAME, INVITE_COOKIE_NAME } from '$lib/domain/validation/auth';
-import { provisionOwnTenant } from '$lib/server/auth/provisioning';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { previewInviteAcceptance } from '$lib/server/services/invite-service';
+import { getInviteJoinBlockedMessage } from '#lib/domain/labels.ts';
+import { CONTEXT_COOKIE_NAME, INVITE_COOKIE_NAME } from '#lib/domain/validation/auth.ts';
+import { provisionOwnTenant } from '#lib/server/auth/provisioning.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { previewInviteAcceptance } from '#lib/server/services/invite-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**

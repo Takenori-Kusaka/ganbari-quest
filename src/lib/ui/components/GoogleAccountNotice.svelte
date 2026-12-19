@@ -9,8 +9,8 @@
  * (特定アカウントの存在を漏らさずに dead-end を解消する)。
  */
 import { resolve } from '$app/paths';
-import { FORGOT_PASSWORD_LABELS } from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
+import { FORGOT_PASSWORD_LABELS } from '#lib/domain/labels.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
 
 interface Props {
 	class?: string;
@@ -19,7 +19,7 @@ interface Props {
 let { class: className = '' }: Props = $props();
 
 // svelte/no-navigation-without-resolve: base path 付きデプロイでも壊れないよう resolve() 経由にする
-const loginHref = resolve('/auth/login');
+const loginHref = resolve('auth/login');
 </script>
 
 <Alert variant="info" class={className} data-testid="forgot-password-google-notice">

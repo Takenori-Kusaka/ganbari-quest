@@ -1,15 +1,15 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/invite-service.ts
 // 招待リンクサービス (#0129)
 
-import { isEntitledStatus } from '$lib/domain/constants/subscription-status';
-import type { Invite, Membership, Tenant } from '$lib/server/auth/entities';
-import { checkInviteEmailBinding } from '$lib/server/auth/invite-email-binding';
-import { deriveTenantEntitlement } from '$lib/server/auth/tenant-entitlement';
-import type { Role } from '$lib/server/auth/types';
-import { getRepos } from '$lib/server/db/factory';
-import type { AcceptInviteFailure } from '$lib/server/db/interfaces/auth-repo.interface';
-import { logger } from '$lib/server/logger';
+import { isEntitledStatus } from '#lib/domain/constants/subscription-status.ts';
+import type { Invite, Membership, Tenant } from '#lib/server/auth/entities.ts';
+import { checkInviteEmailBinding } from '#lib/server/auth/invite-email-binding.ts';
+import { deriveTenantEntitlement } from '#lib/server/auth/tenant-entitlement.ts';
+import type { Role } from '#lib/server/auth/types.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { AcceptInviteFailure } from '#lib/server/db/interfaces/auth-repo.interface.ts';
+import { logger } from '#lib/server/logger.ts';
 import { checkFamilyMemberLimit } from './plan-limit-service';
 
 const repos = () => getRepos();
@@ -52,7 +52,7 @@ export async function getInvite(inviteCode: string): Promise<Invite | null> {
 	return invite;
 }
 
-// 宛先 email 束縛判定は `$lib/server/auth/invite-email-binding` が SSOT (#3742)。
+// 宛先 email 束縛判定は `#lib/server/auth/invite-email-binding.ts` が SSOT (#3742)。
 // 受諾 txn (`db/dsql/invite-accept.ts`) と同一関数を共有し parity を機械保証する
 // (service 層は事前 read で早期 return、txn 内は defense-in-depth の再検証)。
 // 判定結果の招待は消費せず pending のまま (正規宛先の受諾可能性を保持)。

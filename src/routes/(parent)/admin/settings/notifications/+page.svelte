@@ -7,18 +7,18 @@
 
 import { onMount } from 'svelte';
 import { enhance } from '$app/forms';
-import { APP_LABELS, PAGE_TITLES, SETTINGS_LABELS } from '$lib/domain/labels';
+import { APP_LABELS, PAGE_TITLES, SETTINGS_LABELS } from '#lib/domain/labels.ts';
 import {
 	getPushStatus,
 	getPushStatusSync,
 	type PushStatus,
 	subscribeToPush,
 	unsubscribeFromPush,
-} from '$lib/features/admin/push-subscription';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+} from '#lib/features/admin/push-subscription.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 
 let { data, form } = $props();
 

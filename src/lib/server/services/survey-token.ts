@@ -15,7 +15,7 @@
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-import { getEnv } from '$lib/runtime/env';
+import { getEnv } from '#lib/runtime/env.ts';
 
 // ============================================================
 // 内部ヘルパ

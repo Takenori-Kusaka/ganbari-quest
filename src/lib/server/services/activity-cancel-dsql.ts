@@ -15,20 +15,20 @@
 //
 // fitness#7: 本 module に runInTransaction callsite は無い (txn は core 内)。
 
-import { todayDateJST } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	CANCEL_WINDOW_MS,
 	calcMasteryBonusRefundOnCancel,
 	calcMasteryLevel,
-} from '$lib/domain/validation/activity';
-import { calcLevelFromXp, clampDecayFloor } from '$lib/domain/validation/status';
-import { findByChildAndActivity as findMastery } from '$lib/server/db/activity-mastery-repo';
-import { findActivityById, findActivityLogById } from '$lib/server/db/activity-repo';
-import { cancelActivityCore } from '$lib/server/db/dsql/cancel-activity-core';
-import { getPgTransactionRunner } from '$lib/server/db/factory';
+} from '#lib/domain/validation/activity.ts';
+import { calcLevelFromXp, clampDecayFloor } from '#lib/domain/validation/status.ts';
+import { findByChildAndActivity as findMastery } from '#lib/server/db/activity-mastery-repo.ts';
+import { findActivityById, findActivityLogById } from '#lib/server/db/activity-repo.ts';
+import { cancelActivityCore } from '#lib/server/db/dsql/cancel-activity-core.ts';
+import { getPgTransactionRunner } from '#lib/server/db/factory.ts';
 // #4686: optional 付与 (combo / mission / challenge / must / focus) の対称巻き戻し (sqlite 経路と共有)
-import { revertOptionalAwardsOnCancel } from '$lib/server/services/activity-cancel-optional';
+import { revertOptionalAwardsOnCancel } from '#lib/server/services/activity-cancel-optional.ts';
 
 /**
  * DATA_SOURCE=dsql の活動キャンセル。error 契約 (NOT_FOUND / CANCEL_EXPIRED) と

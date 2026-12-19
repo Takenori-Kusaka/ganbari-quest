@@ -2,13 +2,13 @@
 // 認証不要。トークンの有効性のみ検証。
 
 import { error } from '@sveltejs/kit';
-import { resolveChildLevel } from '$lib/domain/child-metrics';
-import { asCategoryId, type CategoryId } from '$lib/domain/ids';
-import { VIEW_PAGE_LABELS } from '$lib/domain/labels';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { getPointBalance } from '$lib/server/services/point-service';
-import { getChildStatus } from '$lib/server/services/status-service';
-import { resolveViewerToken } from '$lib/server/services/viewer-token-service';
+import { resolveChildLevel } from '#lib/domain/child-metrics.ts';
+import { asCategoryId, type CategoryId } from '#lib/domain/ids.ts';
+import { VIEW_PAGE_LABELS } from '#lib/domain/labels.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { getPointBalance } from '#lib/server/services/point-service.ts';
+import { getChildStatus } from '#lib/server/services/status-service.ts';
+import { resolveViewerToken } from '#lib/server/services/viewer-token-service.ts';
 import type { PageServerLoad } from './$types';
 
 /**

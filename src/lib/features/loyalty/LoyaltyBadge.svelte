@@ -1,5 +1,5 @@
 <script lang="ts">
-import { FEATURES_LABELS } from '$lib/domain/labels';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
 
 interface Tier {
 	name: string;

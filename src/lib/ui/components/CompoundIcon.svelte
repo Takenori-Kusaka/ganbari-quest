@@ -1,5 +1,5 @@
 <script lang="ts">
-import { splitIcon } from '$lib/domain/icon-utils';
+import { splitIcon } from '#lib/domain/icon-utils.ts';
 
 interface Props {
 	icon: string;

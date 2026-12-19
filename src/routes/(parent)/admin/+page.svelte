@@ -1,9 +1,9 @@
 <script lang="ts">
 import { page } from '$app/state';
-import AdminHome from '$lib/features/admin/components/AdminHome.svelte';
-import RedemptionPendingBanner from '$lib/features/admin/components/RedemptionPendingBanner.svelte';
-import { getScreenshotModeKind } from '$lib/features/demo/screenshot-mode';
-import PwaInstallPrompt from '$lib/features/pwa/PwaInstallPrompt.svelte';
+import AdminHome from '#lib/features/admin/components/AdminHome.svelte';
+import RedemptionPendingBanner from '#lib/features/admin/components/RedemptionPendingBanner.svelte';
+import { getScreenshotModeKind } from '#lib/features/demo/screenshot-mode.ts';
+import PwaInstallPrompt from '#lib/features/pwa/PwaInstallPrompt.svelte';
 
 let { data } = $props();
 

@@ -79,7 +79,7 @@ describe('褒める軸 SSOT (#4268 AC4 / #4172 方針の両側適用)', () => {
 
 		expect(source).toContain('MONTHLY_HABIT_DAYS_THRESHOLD');
 		expect(source).toContain('STREAK_MILESTONE_DAYS');
-		expect(source).toContain("from '$lib/domain/constants/habit-milestones'");
+		expect(source).toContain("from '#lib/domain/constants/habit-milestones.ts'");
 		// 月間習慣化は「日数」で判定する (量に戻していない)
 		expect(MONTHLY_HABIT_DAYS_THRESHOLD).toBeGreaterThan(0);
 	});

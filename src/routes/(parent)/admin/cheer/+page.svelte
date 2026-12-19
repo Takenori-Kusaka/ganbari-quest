@@ -1,17 +1,17 @@
 <script lang="ts">
 import { enhance } from '$app/forms';
-import { CATEGORIES } from '$lib/domain/categories';
-import { CHEER_POINTS } from '$lib/domain/constants/cheer-points';
-import { isFreeTextMessageUnlocked } from '$lib/domain/free-text-message-gate';
-import type { ChildId } from '$lib/domain/ids';
-import { APP_LABELS, CHEER_LABELS, PAGE_TITLES } from '$lib/domain/labels';
+import { CATEGORIES } from '#lib/domain/categories.ts';
+import { CHEER_POINTS } from '#lib/domain/constants/cheer-points.ts';
+import { isFreeTextMessageUnlocked } from '#lib/domain/free-text-message-gate.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { APP_LABELS, CHEER_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
 // #4512: 既定カテゴリ名は categories.ts (SSOT) から引く (旧: 画面側に直書き)
-import { POINT_TERMS } from '$lib/domain/terms';
-import { notifyActionError } from '$lib/ui/error-notify';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { notifyActionError } from '#lib/ui/error-notify.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 
 let { data, form } = $props();
 

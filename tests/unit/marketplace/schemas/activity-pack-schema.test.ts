@@ -4,7 +4,7 @@
 
 import * as v from 'valibot';
 import { describe, expect, test } from 'vitest';
-import { ActivityPackPayloadSchema } from '$lib/marketplace/schemas/activity-pack-schema.js';
+import { ActivityPackPayloadSchema } from '#lib/marketplace/schemas/activity-pack-schema.js';
 
 describe('ActivityPackPayloadSchema', () => {
 	test('valid payload 1 件で success', () => {

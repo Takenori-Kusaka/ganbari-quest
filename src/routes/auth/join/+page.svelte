@@ -1,7 +1,7 @@
 <script lang="ts">
 import { resolve } from '$app/paths';
-import { APP_LABELS, PAGE_TITLES } from '$lib/domain/labels';
-import JoinBlockedCard from '$lib/features/auth/JoinBlockedCard.svelte';
+import { APP_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
+import JoinBlockedCard from '#lib/features/auth/JoinBlockedCard.svelte';
 
 let { data, form } = $props();
 </script>
@@ -14,7 +14,7 @@ let { data, form } = $props();
 	<JoinBlockedCard
 		message={data.message}
 		createFailed={form?.createFailed === true}
-		switchAccountHref={resolve('/auth/logout')}
+		switchAccountHref={resolve('auth/logout')}
 	/>
 </div>
 

@@ -1,9 +1,9 @@
 <script lang="ts">
 import { resolve } from '$app/paths';
-import { page } from '$app/stores';
-import { SETUP_LABELS } from '$lib/domain/labels';
-import Logo from '$lib/ui/components/Logo.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { page } from '$app/state';
+import { SETUP_LABELS } from '#lib/domain/labels.ts';
+import Logo from '#lib/ui/components/Logo.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { children } = $props();
 
@@ -24,10 +24,11 @@ const steps = [
 
 const currentStepIndex = $derived(
 	Math.max(
-		steps.findIndex((s) => $page.url.pathname === s.path),
+		steps.findIndex((s) => page.url.pathname === s.path),
 		0,
 	),
 );
+
 // steps は空にならないが、index アクセスの型を確定させるため fallback を明示する
 const currentStep = $derived(steps[currentStepIndex] ?? steps[0]);
 
@@ -46,7 +47,7 @@ const currentStep = $derived(steps[currentStepIndex] ?? steps[0]);
 // step 2〜8 に到達するには子供が 1 人以上要る (各 step の load が 0 人なら /setup/children へ
 // 送る) ので、この範囲では /switch が必ず開く = 無反応リンクにならない。
 const showLeaveWizard = $derived(
-	$page.url.pathname !== '/setup/children' && $page.url.pathname !== '/setup/complete',
+	page.url.pathname !== '/setup/children' && page.url.pathname !== '/setup/complete',
 );
 </script>
 
@@ -95,7 +96,7 @@ const showLeaveWizard = $derived(
 		{#if showLeaveWizard}
 			<p class="text-center mt-4">
 				<a
-					href={resolve('/switch')}
+					href={resolve('switch')}
 					class="text-sm text-[var(--color-text-muted)] underline hover:text-[var(--color-text-link)]"
 					data-testid="setup-leave-wizard"
 				>{SETUP_LABELS.leaveWizard}</a>
@@ -136,11 +137,27 @@ const showLeaveWizard = $derived(
 		transition: background-color 0.2s, color 0.2s;
 	}
 
-	.step--active { background: var(--color-brand-600); color: var(--color-text-inverse); }
-	.step--done { background: var(--color-success); color: var(--color-text-inverse); }
+	.step--active {
+		background: var(--color-brand-600);
+		color: var(--color-text-inverse);
+	}
 
-	.step-line { flex: 1 1 4px; min-width: 4px; max-width: 24px; height: 2px; background: var(--color-neutral-200); }
-	.step-line--done { background: var(--color-success); }
+	.step--done {
+		background: var(--color-success);
+		color: var(--color-text-inverse);
+	}
+
+	.step-line {
+		flex: 1 1 4px;
+		min-width: 4px;
+		max-width: 24px;
+		height: 2px;
+		background: var(--color-neutral-200);
+	}
+
+	.step-line--done {
+		background: var(--color-success);
+	}
 
 	.step-caption {
 		display: flex;

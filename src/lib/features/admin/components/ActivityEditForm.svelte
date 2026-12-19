@@ -16,19 +16,22 @@
 -->
 <script lang="ts">
 import { enhance } from '$app/forms';
-import { joinIcon, splitIcon } from '$lib/domain/icon-utils';
-import type { CategoryId } from '$lib/domain/ids';
-import { ACTIVITY_FORM_LABELS as L, ACTIVITY_PRIORITY_FORM_LABELS as P } from '$lib/domain/labels';
-import type { ActivityItem } from '$lib/features/admin/components/activity-types';
+import { joinIcon, splitIcon } from '#lib/domain/icon-utils.ts';
+import type { CategoryId } from '#lib/domain/ids.ts';
+import {
+	ACTIVITY_FORM_LABELS as L,
+	ACTIVITY_PRIORITY_FORM_LABELS as P,
+} from '#lib/domain/labels.ts';
+import type { ActivityItem } from '#lib/features/admin/components/activity-types.ts';
 import {
 	DAILY_LIMIT_OPTIONS,
 	SUB_ICON_PRESETS,
-} from '$lib/features/admin/components/activity-types';
-import CompoundIcon from '$lib/ui/components/CompoundIcon.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
+} from '#lib/features/admin/components/activity-types.ts';
+import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 
 let {
 	activity,

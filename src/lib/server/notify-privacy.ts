@@ -30,8 +30,8 @@
 // したがって embed に載せる field は「こちらが決めた項目だけ」に閉じ、
 // 顧客データを field 名で足さない設計 (`buildAlertEmbed` / `buildIncidentEmbed`) を併用する。
 
-import { isUuidFormat } from '$lib/server/db/dsql/pg-uuid';
-import { redactPii } from '$lib/server/stripe/pii-redaction';
+import { isUuidFormat } from '#lib/server/db/dsql/pg-uuid.ts';
+import { redactPii } from '#lib/server/stripe/pii-redaction.ts';
 
 /** 顧客識別子を落とした跡に残すマーカー。 */
 export const NOTIFY_REDACTION_MARKERS = {

@@ -11,7 +11,7 @@
 //
 // # なぜ述語を 1 本にするか
 //
-// AI 提案 (`$lib/domain/ai-suggest-gate`) と同型。enforcement (server) と表示 (UI) が
+// AI 提案 (`#lib/domain/ai-suggest-gate.ts`) と同型。enforcement (server) と表示 (UI) が
 // 別々の式で導出されると、片側だけがずれて「表示の嘘」になる (#2902 → #4506 の実例)。
 // **同じ関数を両方が import する**ことで、ずれた状態を作れなくする。
 //
@@ -27,7 +27,7 @@
 // ゲートするのは **自由テキスト (`body`)** のみ。プリセットのスタンプ / 定型応援は
 // **全プランのまま**である (LP も定型応援は全プラン共通と訴求しており、そちらが正)。
 
-import type { PlanTier } from '$lib/domain/constants/plan-tier';
+import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
 
 /**
  * 自由テキストのひとことメッセージが当該プランで送信可能か。

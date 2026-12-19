@@ -7,8 +7,8 @@
 // domain⊆wire 包含は tests/unit/architecture/schema-range-ssot.test.ts が boundary probe で機械表明する。
 
 import * as v from 'valibot';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { SHOP_CATEGORIES } from '$lib/domain/shop-category';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { SHOP_CATEGORIES } from '#lib/domain/shop-category.ts';
 // #3151 slice2 (ADR-0066): icon の値域は「grapheme 数」で判定する。grapheme 計数は activity と
 // 同一実装 (countIconGraphemes) を共有し、値でなく述語を SSOT 化する (ADR-0066 原則 2)。
 import { countIconGraphemes } from './activity';

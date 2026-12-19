@@ -3,8 +3,8 @@
 // ファクトリ経由 (getRepos()) でDBアクセスするため、ファクトリをモックしてテストする。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId, asChildId, type ChildId } from '$lib/domain/ids';
-import type { ReportDailySummary } from '$lib/server/db/types';
+import { asCategoryId, asChildId, type ChildId } from '#lib/domain/ids.ts';
+import type { ReportDailySummary } from '#lib/server/db/types/index.ts';
 
 // ---- モック定義 ----
 
@@ -22,11 +22,11 @@ const mockRepos = {
 	point: { sumEarnedPointsBetween: vi.fn() },
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => mockRepos,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -38,7 +38,7 @@ import {
 	getAllChildrenSimpleSummary,
 	getMonthlyReport,
 	getSimpleMonthSummary,
-} from '$lib/server/services/report-service';
+} from '#lib/server/services/report-service.ts';
 
 const TENANT = 'test-tenant';
 

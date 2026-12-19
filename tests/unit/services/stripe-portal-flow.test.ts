@@ -20,7 +20,7 @@
 // ユニットで担保できるのは **`create()` に渡した引数**までなので、そこを固定する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { PORTAL_FALLBACK_REASON } from '$lib/domain/constants/stripe-portal';
+import { PORTAL_FALLBACK_REASON } from '#lib/domain/constants/stripe-portal.ts';
 
 const mockFindTenantById = vi.fn();
 const mockPortalCreate = vi.fn();
@@ -28,7 +28,7 @@ const mockPortalCreate = vi.fn();
 const mockWarn = vi.fn();
 const mockStripeAlert = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { findTenantById: mockFindTenantById },
 		webhookEvent: {
@@ -42,12 +42,12 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 	getStripeClient: () => ({ billingPortal: { sessions: { create: mockPortalCreate } } }),
 }));
 
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({}),
 	planIdFromPriceId: () => null,
 	planIdFromLookupKey: () => null,
@@ -55,13 +55,13 @@ vi.mock('$lib/server/stripe/config', () => ({
 	GRACE_PERIOD_DAYS: 7,
 	CURRENCY: 'jpy',
 }));
-vi.mock('$lib/server/stripe/alert', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({
 	notifyStripeAlert: (...args: unknown[]) => mockStripeAlert(...args),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: (...args: unknown[]) => mockWarn(...args), error: vi.fn() },
 }));
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyDiscord: vi.fn(),
 	notifyIncident: vi.fn(),
 }));

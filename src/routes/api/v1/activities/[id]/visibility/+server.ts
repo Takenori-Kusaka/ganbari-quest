@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
-import { asActivityId } from '$lib/domain/ids';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { notFound, validationError } from '$lib/server/errors';
-import { getActivityById, setActivityVisibility } from '$lib/server/services/activity-service';
+import { asActivityId } from '#lib/domain/ids.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { notFound, validationError } from '#lib/server/errors.ts';
+import { getActivityById, setActivityVisibility } from '#lib/server/services/activity-service.ts';
 import type { RequestHandler } from './$types';
 
 export const PATCH: RequestHandler = async ({ params, request, locals }) => {

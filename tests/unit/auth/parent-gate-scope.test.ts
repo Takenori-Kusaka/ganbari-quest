@@ -33,18 +33,18 @@ const state = {
 	sessionValid: false,
 };
 
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => state.authMode,
 	isCognitoDevMode: () => state.cognitoDev,
 }));
-vi.mock('$lib/runtime/env', () => ({
+vi.mock('#lib/runtime/env.ts', () => ({
 	getEnv: () => ({ PARENT_GATE_FORCE_ACTIVE: state.forceActive }),
 }));
-vi.mock('$lib/server/services/parent-gate-session', () => ({
+vi.mock('#lib/server/services/parent-gate-session.ts', () => ({
 	verifyParentSession: () => state.sessionValid,
 	PARENT_SESSION_COOKIE_NAME: 'gq_parent_session',
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 

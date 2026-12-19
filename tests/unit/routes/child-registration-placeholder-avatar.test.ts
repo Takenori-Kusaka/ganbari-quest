@@ -9,7 +9,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { placeholderAvatarVersion } from '$lib/domain/placeholder-avatar';
+import { placeholderAvatarVersion } from '#lib/domain/placeholder-avatar.ts';
 
 const mockInsertChild = vi.fn();
 // #4466: 仮アバターの書き込みは条件付き (compare-and-set)。登録直後は avatar_url が無いので
@@ -17,7 +17,7 @@ const mockInsertChild = vi.fn();
 const mockUpdateChildAvatarUrlIfMatches = vi.fn();
 const mockSaveFile = vi.fn();
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: vi.fn(async () => []),
 	findArchivedChildren: vi.fn(async () => []),
 	findChildById: vi.fn(),
@@ -27,7 +27,7 @@ vi.mock('$lib/server/db/child-repo', () => ({
 	deleteChild: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/image-repo', () => ({
+vi.mock('#lib/server/db/image-repo.ts', () => ({
 	findCachedImage: vi.fn(),
 	findChildForImage: vi.fn(),
 	insertCharacterImage: vi.fn(),
@@ -35,7 +35,7 @@ vi.mock('$lib/server/db/image-repo', () => ({
 	updateChildAvatarUrlIfMatches: (...args: unknown[]) => mockUpdateChildAvatarUrlIfMatches(...args),
 }));
 
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	saveFile: (...args: unknown[]) => mockSaveFile(...args),
 	readFile: vi.fn(),
 	fileExists: vi.fn(),
@@ -44,21 +44,21 @@ vi.mock('$lib/server/storage', () => ({
 	deleteByPrefix: vi.fn(async () => 0),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 't-test',
 }));
 
-vi.mock('$lib/server/services/setup-funnel-service', () => ({
+vi.mock('#lib/server/services/setup-funnel-service.ts', () => ({
 	trackSetupFunnel: vi.fn(),
 }));
 
 // --- /admin/children が module 読み込み時に掴む周辺 service ---
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	applyRetentionFilter: vi.fn((rows: unknown) => rows),
 	checkChildLimit: vi.fn(async () => ({ allowed: true, max: null })),
 	getPlanLimits: vi.fn(() => ({ historyRetentionDays: null })),
@@ -66,13 +66,13 @@ vi.mock('$lib/server/services/plan-limit-service', () => ({
 	resolveFullPlanTier: vi.fn(async () => 'free'),
 }));
 
-vi.mock('$lib/server/services/activity-log-service', () => ({ getActivityLogs: vi.fn() }));
-vi.mock('$lib/server/services/point-service', () => ({ getPointBalance: vi.fn() }));
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({ getActivityLogs: vi.fn() }));
+vi.mock('#lib/server/services/point-service.ts', () => ({ getPointBalance: vi.fn() }));
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getChildStatus: vi.fn(),
 	updateStatus: vi.fn(),
 }));
-vi.mock('$lib/server/services/voice-service', () => ({
+vi.mock('#lib/server/services/voice-service.ts', () => ({
 	activateVoice: vi.fn(),
 	deleteVoice: vi.fn(),
 	listVoices: vi.fn(),

@@ -5,9 +5,9 @@
 // 通常運用でも demo 環境 (DATA_SOURCE=demo) でも発生しない。実画面での撮影が原理的にできないため、
 // **見た目の確認はこの story で行う** (SS gate の `ss-render-impossible` 宣言が指す先)。
 import { defineMeta } from '@storybook/addon-svelte-csf';
-import type { ChildId } from '$lib/domain/ids';
-import { STORYBOOK_LABELS } from '$lib/domain/labels';
-import type { Child, ChildChallenge } from '$lib/server/db/types';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
+import type { Child, ChildChallenge } from '#lib/server/db/types/index.ts';
 import SiblingChallengeComparison from './SiblingChallengeComparison.svelte';
 
 // 表示テキストは labels SSOT 経由 (DESIGN.md §6 Storybook ラベル言語ポリシー)。

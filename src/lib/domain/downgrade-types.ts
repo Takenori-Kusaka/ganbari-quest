@@ -1,6 +1,6 @@
 // src/lib/domain/downgrade-types.ts
 // #738: ダウングレードプレビュー — クライアント/サーバー共有型
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 
 export interface ChildPreview {
 	id: ChildId;

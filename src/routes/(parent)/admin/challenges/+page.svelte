@@ -1,7 +1,7 @@
 <script lang="ts">
 import { enhance } from '$app/forms';
-import { todayDateJST } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	ADMIN_CHALLENGES_PAGE_LABELS,
 	APP_LABELS,
@@ -10,13 +10,13 @@ import {
 	PAGE_TITLES,
 	UI_LABELS,
 	UNRESOLVED_ENTITY_LABELS,
-} from '$lib/domain/labels';
+} from '#lib/domain/labels.ts';
 // CX-DoR #9・#11: empty state を共通 SSOT に統一 (NN/G #4 consistency)
-import UnifiedEmptyState from '$lib/marketplace/ui/UnifiedEmptyState.svelte';
-import type { ChildChallenge, ChildChallengeGroup } from '$lib/server/db/types';
-import SiblingChallengeComparison from '$lib/ui/features/admin/SiblingChallengeComparison.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
+import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
+import type { ChildChallenge, ChildChallengeGroup } from '#lib/server/db/types/index.ts';
+import SiblingChallengeComparison from '#lib/ui/features/admin/SiblingChallengeComparison.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
 
 // #3195 (EPIC #3193): 親手動作成 / 競争モード / marketplace challenge-set 取込を撤去。
 // チャレンジはアプリが毎週自動生成する (child-challenge-service.getOrCreateWeeklyChildChallenge)。

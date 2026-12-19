@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, within } from 'storybook/test';
-import { SETUP_NOSCRIPT_LABELS } from '$lib/domain/labels';
+import { SETUP_NOSCRIPT_LABELS } from '#lib/domain/labels.ts';
 import SetupNoScriptNotice from './SetupNoScriptNotice.svelte';
 
 // PO 決裁 2026-09-10 決定 7: セットアップの選択画面 (パック / ごほうび / ルール) を

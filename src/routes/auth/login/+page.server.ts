@@ -4,35 +4,38 @@
 // - 本番: Cognito InitiateAuth API で直接認証（Hosted UI は使わない）
 
 import { fail, redirect } from '@sveltejs/kit';
-import { DEMO_LABELS } from '$lib/domain/labels';
-import { IDENTITY_COOKIE_NAME } from '$lib/domain/validation/auth';
+import { DEMO_LABELS } from '#lib/domain/labels.ts';
+import { IDENTITY_COOKIE_NAME } from '#lib/domain/validation/auth.ts';
 import {
 	encodeNextParam,
 	LOGIN_NEXT_PARAM,
 	resolveSafeNextPath,
-} from '$lib/domain/validation/login-redirect';
-import { getAuthMode, getAuthProvider, isCognitoDevMode } from '$lib/server/auth/factory';
+} from '#lib/domain/validation/login-redirect.ts';
+import { getAuthMode, getAuthProvider, isCognitoDevMode } from '#lib/server/auth/factory.ts';
 import {
 	CHILD_LANDING,
 	PARENT_LANDING,
 	resolvePostLoginLanding,
-} from '$lib/server/auth/post-login-landing';
-import { authenticateDevUser, listDevLoginAccounts } from '$lib/server/auth/providers/cognito-dev';
-import { signDevIdentityToken } from '$lib/server/auth/providers/cognito-dev-jwt';
+} from '#lib/server/auth/post-login-landing.ts';
+import {
+	authenticateDevUser,
+	listDevLoginAccounts,
+} from '#lib/server/auth/providers/cognito-dev.ts';
+import { signDevIdentityToken } from '#lib/server/auth/providers/cognito-dev-jwt.ts';
 import {
 	authenticateWithCognito,
 	resendConfirmationCode,
 	respondToMfaChallenge,
-} from '$lib/server/auth/providers/cognito-direct-auth';
-import { setIdentityCookie, setRefreshCookie } from '$lib/server/auth/providers/cognito-oauth';
-import type { Role } from '$lib/server/auth/types';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/auth/providers/cognito-direct-auth.ts';
+import { setIdentityCookie, setRefreshCookie } from '#lib/server/auth/providers/cognito-oauth.ts';
+import type { Role } from '#lib/server/auth/types.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	checkAccountLockout,
 	recordLoginFailure,
 	resetLoginFailures,
-} from '$lib/server/security/account-lockout';
+} from '#lib/server/security/account-lockout.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**
@@ -116,7 +119,7 @@ export const actions: Actions = {
 			});
 		}
 
-		const { confirmSignUp } = await import('$lib/server/auth/providers/cognito-direct-auth');
+		const { confirmSignUp } = await import('#lib/server/auth/providers/cognito-direct-auth.ts');
 
 		const confirmResult = await confirmSignUp(email, code);
 

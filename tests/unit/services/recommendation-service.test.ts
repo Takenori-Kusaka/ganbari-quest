@@ -9,7 +9,7 @@ import {
 	asChildId,
 	type CategoryId,
 	type ChildId,
-} from '$lib/domain/ids';
+} from '#lib/domain/ids.ts';
 import type { Activity } from '../../../src/lib/server/db/types';
 
 // --- Top-level mocks (Vitest hoists these) ---
@@ -31,12 +31,12 @@ const mockInsertPointLedger =
 		) => Promise<void>
 	>();
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: (...args: Parameters<typeof mockGetSetting>) => mockGetSetting(...args),
 	setSetting: (...args: Parameters<typeof mockSetSetting>) => mockSetSetting(...args),
 }));
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	sumPointLedgerByTypeAndDescriptionPrefix: (
 		...args: Parameters<typeof mockSumPointLedgerByTypeAndDescriptionPrefix>
 	) => mockSumPointLedgerByTypeAndDescriptionPrefix(...args),
@@ -46,9 +46,9 @@ vi.mock('$lib/server/db/activity-repo', () => ({
 		mockInsertPointLedger(...args),
 }));
 
-vi.mock('$lib/domain/date-utils', async (importOriginal) => ({
+vi.mock('#lib/domain/date-utils.ts', async (importOriginal) => ({
 	// 部分 mock。今日だけを固定し、他の JST ヘルパは実装をそのまま使う (#4127)
-	...(await importOriginal<typeof import('$lib/domain/date-utils')>()),
+	...(await importOriginal<typeof import('#lib/domain/date-utils.ts')>()),
 	todayDateJST: () => '2026-04-01',
 }));
 

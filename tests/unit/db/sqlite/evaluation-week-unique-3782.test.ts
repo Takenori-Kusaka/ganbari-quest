@@ -13,16 +13,16 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
 	},
 }));
 
-import { asChildId } from '$lib/domain/ids';
-import { children, evaluations as evaluationsTable } from '$lib/server/db/schema';
-import { insertEvaluation } from '$lib/server/db/sqlite/evaluation-repo';
+import { asChildId } from '#lib/domain/ids.ts';
+import { children, evaluations as evaluationsTable } from '#lib/server/db/schema.ts';
+import { insertEvaluation } from '#lib/server/db/sqlite/evaluation-repo.ts';
 
 const TENANT = 't-3782';
 

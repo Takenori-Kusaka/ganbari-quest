@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { CategoryId } from '$lib/domain/ids';
-import { getCategoryDisplayName } from '$lib/domain/labels';
-import { getCategoryById } from '$lib/domain/validation/activity';
-import Progress from '$lib/ui/primitives/Progress.svelte';
+import type { CategoryId } from '#lib/domain/ids.ts';
+import { getCategoryDisplayName } from '#lib/domain/labels.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
+import Progress from '#lib/ui/primitives/Progress.svelte';
 
 interface Props {
 	categoryId: CategoryId;

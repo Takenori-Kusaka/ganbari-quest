@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, screen, waitFor } from 'storybook/test';
-import { OYAKAGI_LABELS } from '$lib/domain/labels';
+import { OYAKAGI_LABELS } from '#lib/domain/labels.ts';
 import ParentGateReauthDialog from './ParentGateReauthDialog.svelte';
 
 // #4866 系 / PO 決裁 2026-09-10 決定 4(a): form action が親 PIN gate で止まったとき、

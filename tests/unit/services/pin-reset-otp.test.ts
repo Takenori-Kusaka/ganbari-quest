@@ -11,11 +11,11 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/runtime/env', () => ({
+vi.mock('#lib/runtime/env.ts', () => ({
 	getEnv: () => ({ PARENT_GATE_COOKIE_SECRET: 'unit-test-secret-1234567890', NODE_ENV: 'test' }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

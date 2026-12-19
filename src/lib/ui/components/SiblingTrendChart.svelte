@@ -1,6 +1,6 @@
 <script lang="ts">
-import type { ChildId } from '$lib/domain/ids';
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
 
 interface WeekData {
 	weekLabel: string;

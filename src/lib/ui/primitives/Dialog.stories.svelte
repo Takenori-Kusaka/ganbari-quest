@@ -21,7 +21,7 @@
  */
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, fn, screen, waitFor } from 'storybook/test';
-import { STORYBOOK_LABELS, UI_PRIMITIVES_LABELS } from '$lib/domain/labels';
+import { STORYBOOK_LABELS, UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 import Dialog from './Dialog.svelte';
 
 const L = STORYBOOK_LABELS.dialog;

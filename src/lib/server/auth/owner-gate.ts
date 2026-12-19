@@ -13,9 +13,9 @@
 // - それ以外の HttpError / 例外は re-throw (呼び出し側の責務)
 
 import { isHttpError, json } from '@sveltejs/kit';
-import { OWNER_GATE_LABELS } from '$lib/domain/labels';
-import { forbiddenForNonParent } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
+import { OWNER_GATE_LABELS } from '#lib/domain/labels.ts';
+import { forbiddenForNonParent } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
 import { requireRole } from './guards';
 
 /**

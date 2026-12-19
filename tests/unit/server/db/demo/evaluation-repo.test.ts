@@ -3,7 +3,7 @@
 // 週次レポート / グラフ表示が空にならないことを検証。
 
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import * as evaluationRepo from '../../../../../src/lib/server/db/demo/evaluation-repo';
 import { DEMO_CHILDREN, DEMO_EVALUATIONS } from '../../../../../src/lib/server/demo/demo-data';
 

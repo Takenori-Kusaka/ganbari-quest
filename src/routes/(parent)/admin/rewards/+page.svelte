@@ -12,9 +12,9 @@
 import { deserialize, enhance } from '$app/forms';
 import { goto, invalidateAll } from '$app/navigation';
 import { resolve } from '$app/paths';
-import { isAiSuggestUnlocked } from '$lib/domain/ai-suggest-gate';
-import { getActionErrorDisplay, getErrorMessage } from '$lib/domain/errors';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
+import { getActionErrorDisplay, getErrorMessage } from '#lib/domain/errors.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import {
 	ADMIN_REWARDS_PAGE_LABELS,
 	APP_LABELS,
@@ -24,35 +24,35 @@ import {
 	PAGE_TITLES,
 	PLAN_GATE_LABELS,
 	REWARDS_LABELS,
-} from '$lib/domain/labels';
+} from '#lib/domain/labels.ts';
 import {
 	CHILD_TERMS,
 	CONCEPT_ICONS,
 	POINT_TERMS,
 	REWARD_TERMS,
 	TEMPLATE_TERMS,
-} from '$lib/domain/terms';
-import AdminResourceHeader from '$lib/features/admin/components/AdminResourceHeader.svelte';
-import type { RewardPreviewData } from '$lib/features/admin/components/AiSuggestRewardPanel.svelte';
-import AiSuggestRewardPanel from '$lib/features/admin/components/AiSuggestRewardPanel.svelte';
-import ImportNeedsChildNotice from '$lib/features/admin/components/ImportNeedsChildNotice.svelte';
+} from '#lib/domain/terms.ts';
+import AdminResourceHeader from '#lib/features/admin/components/AdminResourceHeader.svelte';
+import type { RewardPreviewData } from '#lib/features/admin/components/AiSuggestRewardPanel.svelte';
+import AiSuggestRewardPanel from '#lib/features/admin/components/AiSuggestRewardPanel.svelte';
+import ImportNeedsChildNotice from '#lib/features/admin/components/ImportNeedsChildNotice.svelte';
 // CX-DoR #9・#11 横展開 (Round 18): empty state を共通 SSOT に統一 (NN/G #4 consistency)
-import { resolveImportFeedback } from '$lib/marketplace/ui/import-feedback';
-import UnifiedEmptyState from '$lib/marketplace/ui/UnifiedEmptyState.svelte';
-import { budoux } from '$lib/ui/actions/budoux';
-import FeatureGate from '$lib/ui/components/FeatureGate.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { resolveImportFeedback } from '#lib/marketplace/ui/import-feedback.ts';
+import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
+import { budoux } from '#lib/ui/actions/budoux.ts';
+import FeatureGate from '#lib/ui/components/FeatureGate.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
 import ChildSelectionDialog, {
 	type ChildOption,
-} from '$lib/ui/primitives/ChildSelectionDialog.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import Menu, { type MenuItem } from '$lib/ui/primitives/Menu.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
+} from '#lib/ui/primitives/ChildSelectionDialog.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import Menu, { type MenuItem } from '#lib/ui/primitives/Menu.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 // CX-DoR #9 NN/G #4 consistency (Round 18): 取込/copy 結果を Toast primitive で一次通知。
 // admin/activities (#2745/#2748 fix) と同型の 2 層防御 — Toast (`role="alert"`) を primary、
 // in-page banner (`role="status"`) を Toast micro-task race の保険として同期 set する。
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 
 // #2362 PR-4: hardcoded text 排除 (ADR-0045) — CHILD_TERMS.honorific を template literal で参照
 const CHILD_HONORIFIC_LABEL = CHILD_TERMS.honorific;
@@ -90,6 +90,7 @@ const selectedChildId = $derived(
 			? data.initialChildId
 			: (data.children[0]?.id ?? asChildId('')),
 );
+
 const selectedChild = $derived(data.children.find((c) => c.id === selectedChildId));
 
 // 選択中 child の per-child reward 一覧
@@ -372,7 +373,7 @@ const addMenuItems = $derived<MenuItem[]>([
 						: // #4716: 新規追加の遷移は resolve() 経由にする (svelte/no-navigation-without-resolve)。
 							// 既存 6 件は eslint-suppressions.json の baseline で凍結されており、
 							// ここで 7 件目を素で足すと baseline を超えて既存分ごと surface する。
-							() => void goto(resolve('/admin/subscription')),
+							() => void goto(resolve('admin/subscription')),
 				},
 			]
 		: []),
@@ -489,7 +490,8 @@ const overflowMenuItems = $derived<MenuItem[]>([
 		id: 'restore',
 		label: BACKUP_RESTORE_LABELS.restoreLabel,
 		icon: data.isPremium ? BACKUP_RESTORE_LABELS.restoreIcon : PLAN_GATE_LABELS.lockedItemIcon,
-		onSelect: data.isPremium ? openRestoreDialog : () => void goto(resolve('/admin/subscription')),
+
+		onSelect: data.isPremium ? openRestoreDialog : () => void goto(resolve('admin/subscription')),
 	},
 	{
 		id: 'export',
@@ -541,10 +543,14 @@ async function handleRestorePreview() {
 			body: formData,
 		});
 		const r = deserialize(await resp.text()) as
-			| { type: 'success'; data?: { total?: number; newItems?: number; duplicates?: number } }
+			| {
+					type: 'success';
+					data?: { total?: number; newItems?: number; duplicates?: number };
+			  }
 			| { type: 'failure'; data?: { error?: string } }
 			| { type: 'redirect'; location: string }
 			| { type: 'error'; error: unknown };
+
 		if (r.type === 'success' && r.data) {
 			restorePreview = {
 				total: r.data.total ?? 0,
@@ -752,7 +758,10 @@ async function handleCopyFromChild() {
 			body: formData,
 		});
 		const actionResult = deserialize(await resp.text()) as
-			| { type: 'success'; data?: { copiedCount?: number; skippedCount?: number } }
+			| {
+					type: 'success';
+					data?: { copiedCount?: number; skippedCount?: number };
+			  }
 			| { type: 'failure'; data?: { error?: string } }
 			| { type: 'redirect'; location: string }
 			| { type: 'error'; error: unknown };
@@ -1121,8 +1130,15 @@ async function handleCopyFromChild() {
 					}}
 					class="space-y-3"
 				>
-					<h3 class="text-sm font-bold text-[var(--color-text-muted)]">{REWARDS_LABELS.confirmGrantTitle}</h3>
-					<input type="hidden" name="childId" value={selectedChildId} />
+					<h3
+						class="text-sm font-bold text-[var(--color-text-muted)]"
+					>{REWARDS_LABELS.confirmGrantTitle}</h3>
+
+					<input
+						type="hidden"
+						name="childId"
+						value={selectedChildId}
+					/>
 
 					<div class="grid grid-cols-2 gap-3">
 						<FormField label={REWARDS_LABELS.titleLabel} type="text" name="title" bind:value={customTitle} disabled={!data.isPremium} required />
@@ -1217,9 +1233,14 @@ async function handleCopyFromChild() {
 			</FormField>
 		</div>
 		<div class="copy-dialog-footer">
-			<Button variant="ghost" onclick={() => { showEditDialog = false; editingReward = null; }}>
-				{ADMIN_REWARDS_PAGE_LABELS.editCancelButton}
-			</Button>
+			<Button
+				variant="ghost"
+				onclick={() => {
+					showEditDialog = false;
+					editingReward = null;
+				}}
+			>{ADMIN_REWARDS_PAGE_LABELS.editCancelButton}</Button>
+
 			<Button
 				variant="primary"
 				loading={isSavingEdit}
@@ -1253,9 +1274,14 @@ async function handleCopyFromChild() {
 			{/if}
 		{/if}
 		<div class="copy-dialog-footer">
-			<Button variant="ghost" onclick={() => { showDeleteDialog = false; deletingReward = null; }}>
-				{ADMIN_REWARDS_PAGE_LABELS.deleteCancelButton}
-			</Button>
+			<Button
+				variant="ghost"
+				onclick={() => {
+					showDeleteDialog = false;
+					deletingReward = null;
+				}}
+			>{ADMIN_REWARDS_PAGE_LABELS.deleteCancelButton}</Button>
+
 			<Button
 				variant="danger"
 				loading={isDeleting}
@@ -1300,9 +1326,14 @@ async function handleCopyFromChild() {
 			{/each}
 		</div>
 		<div class="copy-dialog-footer">
-			<Button variant="ghost" onclick={() => { showCopyFromChildDialog = false; copySourceChildId = null; }}>
-				{ADMIN_REWARDS_PAGE_LABELS.copyDialogCancel}
-			</Button>
+			<Button
+				variant="ghost"
+				onclick={() => {
+					showCopyFromChildDialog = false;
+					copySourceChildId = null;
+				}}
+			>{ADMIN_REWARDS_PAGE_LABELS.copyDialogCancel}</Button>
+
 			<Button
 				variant="primary"
 				disabled={!copySourceChildId}
@@ -1334,9 +1365,13 @@ async function handleCopyFromChild() {
 				data-testid="restore-rewards-file-input"
 			/>
 			<div class="restore-footer">
-				<Button variant="ghost" onclick={() => { showRestoreDialog = false; }}>
-					{BACKUP_RESTORE_LABELS.cancelButton}
-				</Button>
+				<Button
+					variant="ghost"
+					onclick={() => {
+						showRestoreDialog = false;
+					}}
+				>{BACKUP_RESTORE_LABELS.cancelButton}</Button>
+
 				<Button
 					variant="primary"
 					loading={restoreLoading}
@@ -1359,9 +1394,14 @@ async function handleCopyFromChild() {
 				{/if}
 			</div>
 			<div class="restore-footer">
-				<Button variant="ghost" disabled={restoreLoading} onclick={() => { restorePreview = null; }}>
-					{BACKUP_RESTORE_LABELS.backButton}
-				</Button>
+				<Button
+					variant="ghost"
+					disabled={restoreLoading}
+					onclick={() => {
+						restorePreview = null;
+					}}
+				>{BACKUP_RESTORE_LABELS.backButton}</Button>
+
 				<Button
 					variant="primary"
 					loading={restoreLoading}

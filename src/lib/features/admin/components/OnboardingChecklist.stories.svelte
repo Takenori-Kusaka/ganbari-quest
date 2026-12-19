@@ -1,6 +1,6 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
-import { PAGE_TITLES } from '$lib/domain/labels';
+import { PAGE_TITLES } from '#lib/domain/labels.ts';
 import OnboardingChecklist from './OnboardingChecklist.svelte';
 
 const basePath = '/admin';

@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
-import { STORYBOOK_LABELS } from '$lib/domain/labels';
+import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import AdminResourceHeader from './AdminResourceHeader.svelte';
 
 const L = STORYBOOK_LABELS.adminResourceHeader;

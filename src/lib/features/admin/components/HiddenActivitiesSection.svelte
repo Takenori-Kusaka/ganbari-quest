@@ -1,9 +1,12 @@
 <script lang="ts">
 import { enhance } from '$app/forms';
-import { FEATURES_LABELS } from '$lib/domain/labels';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { getActivityDisplayNameForAdult, getCategoryById } from '$lib/domain/validation/activity';
-import CompoundIcon from '$lib/ui/components/CompoundIcon.svelte';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import {
+	getActivityDisplayNameForAdult,
+	getCategoryById,
+} from '#lib/domain/validation/activity.ts';
+import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
 import type { ActivityItem } from './activity-types';
 
 interface Props {

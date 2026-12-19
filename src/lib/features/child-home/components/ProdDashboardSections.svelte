@@ -40,20 +40,20 @@
 -->
 <script lang="ts">
 import { enhance } from '$app/forms';
-import type { parseDisplayConfig } from '$lib/domain/display-config';
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
-import { getChildHomeLabels } from '$lib/domain/labels';
-import { CATEGORY_DEFS, getCategoryById } from '$lib/domain/validation/activity';
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import type { CategoryXpInfo } from '$lib/server/services/status-service';
-import { getDashboardService } from '$lib/services/context';
-import ActivityCard from '$lib/ui/components/ActivityCard.svelte';
-import ActivityEmptyState from '$lib/ui/components/ActivityEmptyState.svelte';
-import CategorySection from '$lib/ui/components/CategorySection.svelte';
-import CompoundIcon from '$lib/ui/components/CompoundIcon.svelte';
-import SiblingRanking from '$lib/ui/components/SiblingRanking.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import { soundService } from '$lib/ui/sound';
+import type { parseDisplayConfig } from '#lib/domain/display-config.ts';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
+import { getChildHomeLabels } from '#lib/domain/labels.ts';
+import { CATEGORY_DEFS, getCategoryById } from '#lib/domain/validation/activity.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import type { CategoryXpInfo } from '#lib/server/services/status-service.ts';
+import { getDashboardService } from '#lib/services/context.ts';
+import ActivityCard from '#lib/ui/components/ActivityCard.svelte';
+import ActivityEmptyState from '#lib/ui/components/ActivityEmptyState.svelte';
+import CategorySection from '#lib/ui/components/CategorySection.svelte';
+import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
+import SiblingRanking from '#lib/ui/components/SiblingRanking.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import { soundService } from '#lib/ui/sound/index.ts';
 
 /**
  * Sibling ranking data type — `SiblingRanking.svelte` の private interface に整合する形。

@@ -12,21 +12,21 @@ import {
 	buildPortalFallbackLocation,
 	PORTAL_FALLBACK_CONTEXT,
 	PORTAL_UNAVAILABLE_PARAM,
-} from '$lib/domain/constants/stripe-portal';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { getRepos } from '$lib/server/db/factory';
-import { getBalance } from '$lib/server/db/point-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/domain/constants/stripe-portal.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { getBalance } from '#lib/server/db/point-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	calculateUsagePeriodDays,
 	GRADUATION_MESSAGE_MAX_LENGTH,
 	GRADUATION_NICKNAME_MAX_LENGTH,
 	recordGraduationConsent,
-} from '$lib/server/services/graduation-service';
-import { getLicenseInfo } from '$lib/server/services/license-service';
-import { createPortalSession } from '$lib/server/services/stripe-service';
-import { isStripeEnabled } from '$lib/server/stripe/client';
+} from '#lib/server/services/graduation-service.ts';
+import { getLicenseInfo } from '#lib/server/services/license-service.ts';
+import { createPortalSession } from '#lib/server/services/stripe-service.ts';
+import { isStripeEnabled } from '#lib/server/stripe/client.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const POINTS_TO_YEN_RATE = 1; // 100 pt = 100 円換算 (1 pt = 1 円)

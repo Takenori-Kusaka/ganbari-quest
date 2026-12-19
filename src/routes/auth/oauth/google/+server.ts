@@ -6,13 +6,13 @@ import {
 	LOGIN_NEXT_PARAM,
 	OAUTH_NEXT_COOKIE_NAME,
 	resolveSafeNextPath,
-} from '$lib/domain/validation/login-redirect';
+} from '#lib/domain/validation/login-redirect.ts';
 import {
 	OAUTH_PLAN_COOKIE_NAME,
 	OAUTH_PLAN_MAX_AGE_SECONDS,
 	parseSignupPlanParam,
-} from '$lib/domain/validation/signup-plan';
-import { buildAuthorizeUrl } from '$lib/server/auth/providers/cognito-oauth';
+} from '#lib/domain/validation/signup-plan.ts';
+import { buildAuthorizeUrl } from '#lib/server/auth/providers/cognito-oauth.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ cookies, url: requestUrl }) => {

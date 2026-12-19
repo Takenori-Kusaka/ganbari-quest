@@ -54,7 +54,7 @@ export const DEMO_LABELS = {
 
 /**
  * 保護者の見守り画面ロック（旧称「PINコード」→「おやカギコード」）の UI 文言 SSOT。
- * ロジック定数（DEFAULT_PIN）は `$lib/domain/constants/oyakagi` を参照。
+ * ロジック定数（DEFAULT_PIN）は `#lib/domain/constants/oyakagi.ts` を参照。
  *
  * #2353 (PR #2325 follow-up 設計欠陥 6 点総合改修):
  *   - 設計欠陥 2 (SSOT 違反): 「おやカギコード」「ご家族の見守り画面」直書きを

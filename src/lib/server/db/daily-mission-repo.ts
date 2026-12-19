@@ -1,4 +1,4 @@
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/daily-mission-repo.ts — Facade (delegates to factory)
 
 import { getRepos } from './factory';

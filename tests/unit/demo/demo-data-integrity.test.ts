@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asActivityId } from '$lib/domain/ids';
+import { asActivityId } from '#lib/domain/ids.ts';
 import { getDefaultUiMode } from '../../../src/lib/domain/validation/age-tier';
 import { DEMO_CHILDREN, getDemoActivitiesForChild } from '../../../src/lib/server/demo/demo-data';
 

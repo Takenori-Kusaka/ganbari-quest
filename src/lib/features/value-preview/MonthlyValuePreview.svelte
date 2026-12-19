@@ -10,19 +10,19 @@
   - インフィニットスクロール / 自動再生 / 通知連打禁止
 -->
 <script lang="ts">
-import type { CategoryId } from '$lib/domain/ids';
+import type { CategoryId } from '#lib/domain/ids.ts';
 import {
 	getMilestoneLabel,
 	UNRESOLVED_ENTITY_LABELS,
 	VALUE_PREVIEW_LABELS,
-} from '$lib/domain/labels';
-import { getCategoryById } from '$lib/domain/validation/activity';
+} from '#lib/domain/labels.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
 import type {
 	ChildValuePreview,
 	MilestoneId,
 	TenantValuePreview,
-} from '$lib/server/services/value-preview-service';
-import Card from '$lib/ui/primitives/Card.svelte';
+} from '#lib/server/services/value-preview-service.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 interface Props {
 	preview: TenantValuePreview;

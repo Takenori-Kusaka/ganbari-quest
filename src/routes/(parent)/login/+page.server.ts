@@ -1,13 +1,13 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { OYAKAGI_LABELS } from '$lib/domain/labels';
+import { OYAKAGI_LABELS } from '#lib/domain/labels.ts';
 import {
 	pinSchema,
 	SESSION_COOKIE_NAME,
 	SESSION_MAX_AGE_SECONDS,
-} from '$lib/domain/validation/auth';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { login } from '$lib/server/services/auth-service';
+} from '#lib/domain/validation/auth.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { login } from '#lib/server/services/auth-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {

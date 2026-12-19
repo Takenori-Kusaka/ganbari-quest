@@ -20,20 +20,20 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { asActivityId, asChildId } from '$lib/domain/ids';
-import { DEFAULT_POINT_SETTINGS } from '$lib/domain/point-display';
-import type { Child } from '$lib/server/db/types/index.js';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
+import { DEFAULT_POINT_SETTINGS } from '#lib/domain/point-display.ts';
+import type { Child } from '#lib/server/db/types/index.js';
 import {
 	clearDemoHomeData,
 	createDemoDashboardService,
 	DemoDashboardService,
 	persistDemoHomeData,
-} from '$lib/services/demo/DashboardService';
+} from '#lib/services/demo/DashboardService.ts';
 import {
 	createProductionDashboardService,
 	ProductionDashboardService,
-} from '$lib/services/production/DashboardService';
-import type { ChildDashboardHomeData } from '$lib/services/types';
+} from '#lib/services/production/DashboardService.ts';
+import type { ChildDashboardHomeData } from '#lib/services/types.ts';
 
 const SAMPLE_SEED: ChildDashboardHomeData = {
 	child: null,
@@ -370,7 +370,7 @@ describe('ProductionDashboardService — toggleActivityPin', () => {
 	});
 
 	// PO 回答 (2026-09-03) §4 #2: API は ADR-0062 統一形 `{ error: { code, message, … } }` で返す
-	// (`$lib/server/errors` apiError)。旧 test は `{ error: 'VALIDATION_ERROR', message }` という
+	// (`#lib/server/errors.ts` apiError)。旧 test は `{ error: 'VALIDATION_ERROR', message }` という
 	// 実在しない形を fixture にしていたため、client が統一形を読めていないことを検出できなかった。
 	const adr0062 = (code: string, message: string) => ({
 		error: { code, message, userMessage: 'x', severity: 'warning', action: 'fix_input' },

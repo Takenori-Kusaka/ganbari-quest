@@ -19,8 +19,8 @@
 // 既存 pattern が無く (ops-stack.ts は AWS 標準 metric のみ、free-tier basic alarm 枠 9/10 使用済)、
 // Pre-PMF で新規機構を持ち込むより既存 log + Discord 基盤で可視化する方が導入 / 保守コストが小さい。
 
-import { sendDiscordAlert } from '$lib/server/discord-alert';
-import { logger } from '$lib/server/logger';
+import { sendDiscordAlert } from '#lib/server/discord-alert.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export type PushValidationRejectionCode = 'INVALID_ENDPOINT' | 'INVALID_KEY';
 

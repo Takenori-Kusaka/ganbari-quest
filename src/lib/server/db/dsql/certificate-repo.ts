@@ -19,7 +19,7 @@
 //   - entity 境界: Certificate は既存 sqlite backend と同一 shape (id/tenantId/childId は文字列)。
 
 import { sql } from 'drizzle-orm';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { ICertificateRepo } from '../interfaces/certificate-repo.interface';
 import type { Certificate, InsertCertificateInput } from '../types';
 import type { SqlExecutor } from './sql-executor';

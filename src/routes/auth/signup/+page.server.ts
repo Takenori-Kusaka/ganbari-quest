@@ -2,23 +2,23 @@
 // Cognito SignUp + メール認証コード確認 + 確認後の自動ログイン
 
 import { fail, redirect } from '@sveltejs/kit';
-import { DEMO_LABELS, SIGNUP_LABELS } from '$lib/domain/labels';
-import { TRIAL_STARTED_QUERY_KEY } from '$lib/domain/trial-started-notice';
-import { parseSignupPlanParam } from '$lib/domain/validation/signup-plan';
-import { getAuthMode, getAuthProvider, isCognitoDevMode } from '$lib/server/auth/factory';
-import { landingForRole } from '$lib/server/auth/post-login-landing';
+import { DEMO_LABELS, SIGNUP_LABELS } from '#lib/domain/labels.ts';
+import { TRIAL_STARTED_QUERY_KEY } from '#lib/domain/trial-started-notice.ts';
+import { parseSignupPlanParam } from '#lib/domain/validation/signup-plan.ts';
+import { getAuthMode, getAuthProvider, isCognitoDevMode } from '#lib/server/auth/factory.ts';
+import { landingForRole } from '#lib/server/auth/post-login-landing.ts';
 import {
 	authenticateWithCognito,
 	confirmSignUp,
 	resendConfirmationCode,
 	signUpWithCognito,
-} from '$lib/server/auth/providers/cognito-direct-auth';
-import { verifyIdentityToken } from '$lib/server/auth/providers/cognito-jwt';
-import { setIdentityCookie, setRefreshCookie } from '$lib/server/auth/providers/cognito-oauth';
-import type { Identity } from '$lib/server/auth/types';
-import { logger } from '$lib/server/logger';
-import { recordConsent } from '$lib/server/services/consent-service';
-import { startTrial, TRIAL_TIER } from '$lib/server/services/trial-service';
+} from '#lib/server/auth/providers/cognito-direct-auth.ts';
+import { verifyIdentityToken } from '#lib/server/auth/providers/cognito-jwt.ts';
+import { setIdentityCookie, setRefreshCookie } from '#lib/server/auth/providers/cognito-oauth.ts';
+import type { Identity } from '#lib/server/auth/types.ts';
+import { logger } from '#lib/server/logger.ts';
+import { recordConsent } from '#lib/server/services/consent-service.ts';
+import { startTrial, TRIAL_TIER } from '#lib/server/services/trial-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // #766 / #4702: `?plan=` の解釈は $lib/domain/validation/signup-plan の parseSignupPlanParam が SSOT。

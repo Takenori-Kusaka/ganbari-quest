@@ -1,8 +1,8 @@
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { getCertificatesForChild } from '$lib/server/services/certificate-service';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { isPaidTier, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { getCertificatesForChild } from '#lib/server/services/certificate-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { isPaidTier, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

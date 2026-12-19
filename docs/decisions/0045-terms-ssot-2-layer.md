@@ -102,7 +102,7 @@ labels 層 (compound): src/lib/domain/labels/<画面・機能>.ts
 
 1. **新規 atom 追加**: `terms.ts` に追加 → labels 層の compound から import 参照
 2. **compound 表示文字列**: labels 層の、`docs/DESIGN.md` §6 の配置規則が決めるファイルにのみ置く。atom 値の文字列リテラル直書き禁止（template literal で `${PLAN_FULL_TERMS.standard}以上で…` と組み立てる）
-3. **アプリ本体 (`src/**` 以外)**: labels 層の compound 定数 / 関数を入口 `$lib/domain/labels` から参照する原則は ADR-0009 から継続
+3. **アプリ本体 (`src/**` 以外)**: labels 層の compound 定数 / 関数を入口 `#lib/domain/labels.ts` から参照する原則は ADR-0009 から継続
 4. **LP / 法務 fallback**: Phase 3-4 完了まで暫定的に手動同期、それ以降は terms.ts 経由 SSOT
 
 ### 3.4 検出・強制

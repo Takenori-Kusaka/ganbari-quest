@@ -1,22 +1,22 @@
 <script lang="ts">
 import { enhance } from '$app/forms';
 import { invalidateAll } from '$app/navigation';
-import { jstDayOfWeek } from '$lib/domain/date-utils';
+import { jstDayOfWeek } from '#lib/domain/date-utils.ts';
 import {
 	APP_LABELS,
 	CHILD_CHECKLIST_TIME_SLOT_ICONS,
 	getChildChecklistLabels,
 	getChildNavModeLabels,
-} from '$lib/domain/labels';
-import { formatPointValueWithSign } from '$lib/domain/point-display';
-import type { CelebrationType } from '$lib/ui/components/CelebrationEffect.svelte';
-import CelebrationEffect from '$lib/ui/components/CelebrationEffect.svelte';
-import CompoundIcon from '$lib/ui/components/CompoundIcon.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { soundService } from '$lib/ui/sound';
-import { setChildGuidePresence } from '$lib/ui/tutorial/tutorial-store.svelte';
+} from '#lib/domain/labels.ts';
+import { formatPointValueWithSign } from '#lib/domain/point-display.ts';
+import type { CelebrationType } from '#lib/ui/components/CelebrationEffect.svelte';
+import CelebrationEffect from '#lib/ui/components/CelebrationEffect.svelte';
+import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { soundService } from '#lib/ui/sound/index.ts';
+import { setChildGuidePresence } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
 
 let { data } = $props();
 

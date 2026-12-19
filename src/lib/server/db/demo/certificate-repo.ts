@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo ICertificateRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 //
@@ -6,7 +6,7 @@ import type { ChildId } from '$lib/domain/ids';
 // `no such table: certificates` を起こし demo Lambda /admin/growth-book を 500 にしていた構造的
 // 欠陥への対策。本 Demo 実装で stateless fixture を返し growth-book LP 訴求 (証明書件数) も担保。
 
-import { DEMO_CERTIFICATES } from '$lib/server/demo/demo-data';
+import { DEMO_CERTIFICATES } from '#lib/server/demo/demo-data.ts';
 import type { Certificate, InsertCertificateInput } from '../types';
 
 export async function issueCertificate(

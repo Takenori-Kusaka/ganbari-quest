@@ -119,7 +119,7 @@ const real = process.env.REAL;`;
 		});
 
 		it('検出がゼロなら空配列を返す', () => {
-			const hits = detectEnvAccessInText("import { env } from '$lib/runtime/env';");
+			const hits = detectEnvAccessInText("import { env } from '#lib/runtime/env.ts';");
 			expect(hits).toEqual([]);
 		});
 	});

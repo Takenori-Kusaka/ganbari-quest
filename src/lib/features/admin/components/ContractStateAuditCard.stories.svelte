@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, within } from 'storybook/test';
-import { OPS_LABELS } from '$lib/domain/labels';
+import { OPS_LABELS } from '#lib/domain/labels.ts';
 import ContractStateAuditCard from './ContractStateAuditCard.svelte';
 
 // EPIC #4118 手 3。不正な契約状態 (X1-X4) は demo fixture では作れず実画面 SS が撮れないため、

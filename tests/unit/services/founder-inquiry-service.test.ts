@@ -7,7 +7,7 @@ vi.mock('$env/dynamic/private', () => ({
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -19,7 +19,7 @@ import {
 	FOUNDER_INQUIRY_LIMITS,
 	notifyFounderInquiry,
 	validateFounderInquiry,
-} from '$lib/server/services/founder-inquiry-service';
+} from '#lib/server/services/founder-inquiry-service.ts';
 
 describe('founder-inquiry-service', () => {
 	describe('validateFounderInquiry', () => {

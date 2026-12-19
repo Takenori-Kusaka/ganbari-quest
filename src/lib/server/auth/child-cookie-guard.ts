@@ -11,8 +11,8 @@
 // **dsql backend でのみ**行う (それ以外の backend で有効な数値 id を誤って弾かない)。
 
 import { type Cookies, redirect } from '@sveltejs/kit';
-import { isPgBackend } from '$lib/server/db/backend';
-import { isUuidFormat, warnInvalidUuidId } from '$lib/server/db/dsql/pg-uuid';
+import { isPgBackend } from '#lib/server/db/backend.ts';
+import { isUuidFormat, warnInvalidUuidId } from '#lib/server/db/dsql/pg-uuid.ts';
 
 /**
  * POST action 冒頭で `selectedChildId` cookie の形式を検証する。

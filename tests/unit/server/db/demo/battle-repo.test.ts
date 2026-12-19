@@ -3,7 +3,7 @@
 // /demo/lower/battle 等の RPG バトル画面が demo 環境で稼働できることを検証。
 
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import { todayDateJST } from '../../../../../src/lib/domain/date-utils';
 import * as battleRepo from '../../../../../src/lib/server/db/demo/battle-repo';
 import { DEMO_BATTLES, TODAY } from '../../../../../src/lib/server/demo/demo-data';

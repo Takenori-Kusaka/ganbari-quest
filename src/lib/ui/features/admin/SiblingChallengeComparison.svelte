@@ -8,10 +8,10 @@
 // - 全員完了で簡素な祝福バナーのみ (連続演出禁止)
 // - 同じ sourceTemplateId / (title + 期間) を共有する instance を比較
 
-import type { ChildId } from '$lib/domain/ids';
-import { ADMIN_CHALLENGES_PAGE_LABELS, UNRESOLVED_ENTITY_LABELS } from '$lib/domain/labels';
-import type { Child, ChildChallengeGroup } from '$lib/server/db/types';
-import ProgressFill from '$lib/ui/components/ProgressFill.svelte';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { ADMIN_CHALLENGES_PAGE_LABELS, UNRESOLVED_ENTITY_LABELS } from '#lib/domain/labels.ts';
+import type { Child, ChildChallengeGroup } from '#lib/server/db/types/index.ts';
+import ProgressFill from '#lib/ui/components/ProgressFill.svelte';
 
 interface Props {
 	group: ChildChallengeGroup;

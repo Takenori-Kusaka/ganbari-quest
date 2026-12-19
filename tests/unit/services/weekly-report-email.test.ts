@@ -21,12 +21,12 @@ vi.mock('$env/dynamic/private', () => ({
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-import type { WeeklyReportData } from '$lib/server/services/email-service';
-import { sendWeeklyReportEmail } from '$lib/server/services/email-service';
+import type { WeeklyReportData } from '#lib/server/services/email-service.ts';
+import { sendWeeklyReportEmail } from '#lib/server/services/email-service.ts';
 
 describe('sendWeeklyReportEmail', () => {
 	beforeEach(() => {

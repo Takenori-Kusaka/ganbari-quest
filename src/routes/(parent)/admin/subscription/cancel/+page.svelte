@@ -1,23 +1,23 @@
 <script lang="ts">
 import { enhance } from '$app/forms';
-import type { DowngradePreview } from '$lib/domain/downgrade-types';
+import type { DowngradePreview } from '#lib/domain/downgrade-types.ts';
 import {
 	APP_LABELS,
 	CANCELLATION_CATEGORY,
 	CANCELLATION_LABELS,
 	type CancellationCategory,
 	PAGE_TITLES,
-} from '$lib/domain/labels';
-import DowngradeResourceSelector from '$lib/features/admin/components/DowngradeResourceSelector.svelte';
+} from '#lib/domain/labels.ts';
+import DowngradeResourceSelector from '#lib/features/admin/components/DowngradeResourceSelector.svelte';
 import {
 	archiveDowngradeSelection,
 	type DowngradeSelection,
 	fetchDowngradePreview,
-} from '$lib/features/admin/downgrade-client';
-import { shouldOpenDowngradeSelector } from '$lib/features/admin/downgrade-dialog-policy';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+} from '#lib/features/admin/downgrade-client.ts';
+import { shouldOpenDowngradeSelector } from '#lib/features/admin/downgrade-dialog-policy.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { data, form } = $props();
 

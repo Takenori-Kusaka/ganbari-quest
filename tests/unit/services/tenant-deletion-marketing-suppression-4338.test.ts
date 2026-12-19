@@ -81,7 +81,7 @@ const mockChildRepo = {
 	deleteChild: vi.fn(),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: mockAuthRepo,
 		child: mockChildRepo,
@@ -90,46 +90,46 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 
 // #4724: 退会は purgeByPrefix (全バージョン削除) を通る
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	deleteByPrefix: vi.fn().mockResolvedValue(0),
 	purgeByPrefix: vi.fn().mockResolvedValue(0),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	deleteChildFiles: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	cancelSubscription: vi.fn().mockResolvedValue({ status: 'not_subscribed' }),
 }));
 
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendMemberRemovedEmail: vi.fn().mockResolvedValue(true),
 	sendDormantReactivationEmail: vi.fn().mockResolvedValue(true),
 	sendLicenseRenewalReminderEmail: vi.fn().mockResolvedValue(true),
 }));
 
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	invalidateRequestCaches: vi.fn(),
 }));
 
-import { deleteOwnerOnlyAccount } from '$lib/server/services/account-deletion-service';
+import { deleteOwnerOnlyAccount } from '#lib/server/services/account-deletion-service.ts';
 import {
 	sendDormantReactivationEmail,
 	sendLicenseRenewalReminderEmail,
-} from '$lib/server/services/email-service';
+} from '#lib/server/services/email-service.ts';
 import {
 	markTenantUnsubscribed,
 	runLifecycleEmails,
-} from '$lib/server/services/lifecycle-email-service';
-import { getCurrentYearKey } from '$lib/server/services/marketing-email-counter';
-import { marketingEmailCountKey } from '$lib/server/services/marketing-suppression-keys';
-import { getSettingsKeysToKeepDuringDeletion } from '$lib/server/services/soft-delete-keys';
+} from '#lib/server/services/lifecycle-email-service.ts';
+import { getCurrentYearKey } from '#lib/server/services/marketing-email-counter.ts';
+import { marketingEmailCountKey } from '#lib/server/services/marketing-suppression-keys.ts';
+import { getSettingsKeysToKeepDuringDeletion } from '#lib/server/services/soft-delete-keys.ts';
 
 const mockSendDormant = vi.mocked(sendDormantReactivationEmail);
 const mockSendRenewal = vi.mocked(sendLicenseRenewalReminderEmail);

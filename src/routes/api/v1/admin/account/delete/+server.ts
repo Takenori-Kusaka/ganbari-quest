@@ -18,24 +18,24 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { OWNER_GATE_LABELS } from '$lib/domain/labels';
-import { requireAppUserId } from '$lib/server/auth/guards';
-import { ownerGateResponse } from '$lib/server/auth/owner-gate';
-import { logger } from '$lib/server/logger';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { OWNER_GATE_LABELS } from '#lib/domain/labels.ts';
+import { requireAppUserId } from '#lib/server/auth/guards.ts';
+import { ownerGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	deleteChildAccount,
 	deleteMemberAccount,
 	deleteOwnerFullDelete,
 	deleteOwnerOnlyAccount,
 	transferOwnershipAndLeave,
-} from '$lib/server/services/account-deletion-service';
+} from '#lib/server/services/account-deletion-service.ts';
 import {
 	DELETION_GRACE_PERIOD_DAYS,
 	softDeleteTenant,
-} from '$lib/server/services/grace-period-service';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
-import { cancelSubscription } from '$lib/server/services/stripe-service';
+} from '#lib/server/services/grace-period-service.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
+import { cancelSubscription } from '#lib/server/services/stripe-service.ts';
 
 interface DeleteRequestBody {
 	pattern: 'owner-only' | 'owner-with-transfer' | 'owner-full-delete' | 'child' | 'member';

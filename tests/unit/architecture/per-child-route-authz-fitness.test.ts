@@ -514,7 +514,7 @@ function collectHandlers(): MutationHandler[] {
 }
 
 /**
- * `$lib/server/services/**` から import している名前を集める ([P9] の「渡す先」候補)。
+ * `#lib/server/services/**` から import している名前を集める ([P9] の「渡す先」候補)。
  *
  * route から DB を直接触るのは `route-db-boundary` fitness が禁じているので、行の所有者を
  * 突合できるのは service 層しかない。したがって scope の渡し先も service 関数に限定できる。
@@ -770,7 +770,7 @@ describe('per-child route 認可 fitness (/api/v1/** の家庭内 IDOR ガード
 				offenders.push(`${endpoint.file}: 戻り値を変数に受けずに呼び出している`);
 				continue;
 			}
-			// `$lib/server/services/**` から import した名前 = 突合を行う側の候補。
+			// `#lib/server/services/**` から import した名前 = 突合を行う側の候補。
 			const serviceFns = serviceImportNames(endpoint.source);
 			if (serviceFns.length === 0) {
 				offenders.push(`${endpoint.file}: service 関数を import していない (渡す先が無い)`);

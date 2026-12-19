@@ -27,17 +27,17 @@ import * as v from 'valibot';
 import {
 	type ChallengeSetPayload,
 	ChallengeSetPayloadSchema,
-} from '$lib/marketplace/schemas/challenge-set-schema.js';
+} from '#lib/marketplace/schemas/challenge-set-schema.js';
 import type {
 	ImportContext,
 	ImportPreview,
 	ImportResult,
 	ImportStrategy,
-} from '$lib/marketplace/types.js';
+} from '#lib/marketplace/types.js';
 import {
 	importChallengeSet,
 	previewChallengeSetImport,
-} from '$lib/server/services/challenge-set-import-service.js';
+} from '#lib/server/services/challenge-set-import-service.js';
 
 /**
  * challenge-set Strategy 実装 (SSOT)。

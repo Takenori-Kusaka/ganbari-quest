@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/login-bonus-service.ts
 // ログインボーナスサービス層 (#3330 案 B counter 縮約)
 //
@@ -6,15 +6,15 @@ import type { ChildId } from '$lib/domain/ids';
 // のみで status / claim を賄う。旧 O(60) 遡り再計算は O(1) 参照になる。
 // 倍率テーブル / おみくじ / point_ledger 記帳は不変 (UI から見える観測契約は不変)。
 
-import { prevDateJST, todayDateJST } from '$lib/domain/date-utils';
+import { prevDateJST, todayDateJST } from '#lib/domain/date-utils.ts';
 import {
 	calcLoginBonusPoints,
 	deriveConsecutiveDays,
 	drawOmikuji,
 	getLoginMultiplier,
-} from '$lib/domain/validation/login-bonus';
-import { claimToday, findChildById, findStreak } from '$lib/server/db/login-bonus-repo';
-import { insertPointEntry } from '$lib/server/db/point-repo';
+} from '#lib/domain/validation/login-bonus.ts';
+import { claimToday, findChildById, findStreak } from '#lib/server/db/login-bonus-repo.ts';
+import { insertPointEntry } from '#lib/server/db/point-repo.ts';
 
 /** 今日の日付をYYYY-MM-DD形式で取得 (JST) */
 const todayDate = todayDateJST;
@@ -85,7 +85,7 @@ export async function claimLoginBonus(
 	let loyaltyMultiplier = 1.0;
 	try {
 		const { getSubscriptionMonths, getLoginBonusMultiplier } = await import(
-			'$lib/server/services/loyalty-service'
+			'#lib/server/services/loyalty-service.ts'
 		);
 		const months = await getSubscriptionMonths(tenantId);
 		loyaltyMultiplier = getLoginBonusMultiplier(months);

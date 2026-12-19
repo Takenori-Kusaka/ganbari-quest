@@ -2,7 +2,7 @@
 import { untrack } from 'svelte';
 import { enhance } from '$app/forms';
 import { invalidateAll } from '$app/navigation';
-import { PIN_LENGTH } from '$lib/domain/constants/oyakagi';
+import { PIN_LENGTH } from '#lib/domain/constants/oyakagi.ts';
 import {
 	APP_LABELS,
 	formatAgeKana,
@@ -10,17 +10,17 @@ import {
 	OYAKAGI_LABELS,
 	PAGE_TITLES,
 	SWITCH_PAGE_LABELS,
-} from '$lib/domain/labels';
-import SetupResumeBanner from '$lib/features/admin/components/SetupResumeBanner.svelte';
-import { getScreenshotModeKind } from '$lib/features/demo/screenshot-mode';
-import { resolvePinVerifyError } from '$lib/features/parent-gate/pin-verify-error';
-import { imageError } from '$lib/ui/actions/image-error';
-import Logo from '$lib/ui/components/Logo.svelte';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import PinInput from '$lib/ui/primitives/PinInput.svelte';
-import { soundService } from '$lib/ui/sound/sound-service';
+} from '#lib/domain/labels.ts';
+import SetupResumeBanner from '#lib/features/admin/components/SetupResumeBanner.svelte';
+import { getScreenshotModeKind } from '#lib/features/demo/screenshot-mode.ts';
+import { resolvePinVerifyError } from '#lib/features/parent-gate/pin-verify-error.ts';
+import { imageError } from '#lib/ui/actions/image-error.ts';
+import Logo from '#lib/ui/components/Logo.svelte';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import PinInput from '#lib/ui/primitives/PinInput.svelte';
+import { soundService } from '#lib/ui/sound/sound-service.ts';
 import { NAV_TIMEOUT_MS } from './nav-timeout';
 
 let { data } = $props();

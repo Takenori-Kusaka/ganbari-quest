@@ -56,7 +56,7 @@ let itemsByTemplate: Map<string, FakeItem[]> = new Map();
 
 const childrenOf = (templateId: string) => assignments.get(templateId) ?? new Set<string>();
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	// 既定 (includeInactive=false / includeArchived=false) では archive 済を返さない。
 	// service 側が両方 true で呼んでいることを、この mock が区別して確かめる。
 	findTemplatesByChild: vi.fn(
@@ -108,7 +108,7 @@ const mockCreateTemplate = vi.fn(
 	},
 );
 
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	createTemplate: (...args: unknown[]) => mockCreateTemplate(...(args as [never])),
 	addTemplateItem: vi.fn(async (input: { templateId: string; name: string; icon?: string }) => {
 		const cur = itemsByTemplate.get(input.templateId) ?? [];
@@ -123,7 +123,7 @@ vi.mock('$lib/server/services/checklist-service', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

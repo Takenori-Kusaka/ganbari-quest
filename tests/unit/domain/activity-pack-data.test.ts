@@ -2,9 +2,9 @@
 // 活動パック JSON のスキーマ整合性テスト (#581 / #1212-A で marketplace SSOT へ移行)
 
 import { describe, expect, it } from 'vitest';
-import { getMarketplaceIndex, getMarketplaceItem } from '$lib/data/marketplace';
-import type { ActivityPackPayload } from '$lib/domain/marketplace-item';
-import { CATEGORY_CODES, GRADE_LEVELS } from '$lib/domain/validation/activity';
+import { getMarketplaceIndex, getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import type { ActivityPackPayload } from '#lib/domain/marketplace-item.ts';
+import { CATEGORY_CODES, GRADE_LEVELS } from '#lib/domain/validation/activity.ts';
 
 const activityPackMetas = getMarketplaceIndex().filter((m) => m.type === 'activity-pack');
 

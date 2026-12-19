@@ -11,7 +11,7 @@ vi.mock('$env/dynamic/private', () => ({
 }));
 
 // mock logger
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		warn: vi.fn(),
 		error: vi.fn(),
@@ -23,7 +23,7 @@ vi.mock('$lib/server/logger', () => ({
 const mockFetch = vi.fn().mockResolvedValue({ ok: true });
 vi.stubGlobal('fetch', mockFetch);
 
-import { _getThrottleMap, _resetThrottleMap, sendDiscordAlert } from '$lib/server/discord-alert';
+import { _getThrottleMap, _resetThrottleMap, sendDiscordAlert } from '#lib/server/discord-alert.ts';
 
 describe('discord-alert', () => {
 	beforeEach(() => {
@@ -115,7 +115,7 @@ describe('discord-alert', () => {
 
 	it('does not send alert when webhook URL is not set', async () => {
 		// Override env to have no webhook
-		const { env } = await import('$env/dynamic/private');
+		const { env } = await import('$app/env/private');
 		const original = env.DISCORD_ALERT_WEBHOOK_URL;
 		env.DISCORD_ALERT_WEBHOOK_URL = '';
 		(env as Record<string, string | undefined>).DISCORD_WEBHOOK_INCIDENT = undefined;

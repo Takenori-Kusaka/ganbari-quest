@@ -16,10 +16,13 @@
 import * as fc from 'fast-check';
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
-import { countIconGraphemes } from '$lib/domain/validation/activity';
-import { dispatchExport } from '$lib/marketplace/export-dispatcher';
-import { parseExportEnvelopeV2 } from '$lib/marketplace/export-schema';
-import { MarketplacePayloadSchemaMap, type MarketplaceTypeId } from '$lib/marketplace/schemas';
+import { countIconGraphemes } from '#lib/domain/validation/activity.ts';
+import { dispatchExport } from '#lib/marketplace/export-dispatcher.ts';
+import { parseExportEnvelopeV2 } from '#lib/marketplace/export-schema.ts';
+import {
+	MarketplacePayloadSchemaMap,
+	type MarketplaceTypeId,
+} from '#lib/marketplace/schemas/index.ts';
 import { ICON_EMOJI, PAYLOAD_ARBITRARIES } from './marketplace-arbitraries';
 
 /**

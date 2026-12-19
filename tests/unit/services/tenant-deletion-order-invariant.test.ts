@@ -100,7 +100,7 @@ const noopRepo = new Proxy(
 	},
 );
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () =>
 		new Proxy(
 			{ settings: settingsRepo, auth: authRepo },
@@ -113,24 +113,26 @@ vi.mock('$lib/server/db/factory', () => ({
 
 // --- 周辺依存 (本 test の関心外) ------------------------------------------
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn(), critical: vi.fn() },
 }));
 // #4724: 退会は purgeByPrefix (全バージョン削除) を通る
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	deleteByPrefix: vi.fn(async () => 0),
 	purgeByPrefix: vi.fn(async () => 0),
 }));
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	invalidateRequestCaches: vi.fn(),
 	getRequestContext: () => null,
 	buildPlanTierCacheKey: (...args: unknown[]) => args.join(':'),
 }));
-vi.mock('$lib/server/services/child-service', () => ({ deleteChildFiles: vi.fn(async () => {}) }));
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
+	deleteChildFiles: vi.fn(async () => {}),
+}));
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	cancelSubscription: vi.fn(async () => {}),
 }));
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendMemberRemovedEmail: vi.fn(async () => {}),
 }));
 vi.mock('@aws-sdk/client-cognito-identity-provider', () => ({
@@ -142,9 +144,9 @@ vi.mock('@aws-sdk/client-cognito-identity-provider', () => ({
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({ getAuthMode: () => 'local' }));
-vi.mock('$lib/server/auth/factory', () => ({ getAuthMode: () => 'local' }));
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({ getAuthMode: () => 'local' }));
+vi.mock('#lib/server/auth/factory.ts', () => ({ getAuthMode: () => 'local' }));
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: vi.fn(async () => ({
 		isTrialActive: false,
 		trialUsed: false,
@@ -155,10 +157,10 @@ vi.mock('$lib/server/services/trial-service', () => ({
 		source: null,
 	})),
 }));
-vi.mock('$lib/runtime/env', () => ({ env: {} }));
+vi.mock('#lib/runtime/env.ts', () => ({ env: {} }));
 
-import { deleteOwnerOnlyAccount } from '$lib/server/services/account-deletion-service';
-import { findExpiredSoftDeletedTenants } from '$lib/server/services/grace-period-service';
+import { deleteOwnerOnlyAccount } from '#lib/server/services/account-deletion-service.ts';
+import { findExpiredSoftDeletedTenants } from '#lib/server/services/grace-period-service.ts';
 
 const TENANT = 'tenant-4327';
 

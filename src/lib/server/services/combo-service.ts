@@ -1,13 +1,13 @@
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/combo-service.ts
 // コンボボーナスシステム - 同日の複数活動にボーナスを付与
 
-import { getCategoryById } from '$lib/domain/validation/activity';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
 import {
 	findTodayLogsWithCategory,
 	getComboPointsGranted,
 	insertPointLedger,
-} from '$lib/server/db/activity-repo';
+} from '#lib/server/db/activity-repo.ts';
 
 /** Category combo bonus table */
 const CATEGORY_COMBO_TABLE = [

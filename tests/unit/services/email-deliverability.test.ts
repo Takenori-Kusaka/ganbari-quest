@@ -47,7 +47,7 @@ const { mockLoggerError, mockLoggerInfo } = vi.hoisted(() => ({
 	mockLoggerError: vi.fn(),
 	mockLoggerInfo: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: mockLoggerInfo,
 		warn: vi.fn(),
@@ -55,7 +55,7 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-import { sendEmail, sendWelcomeEmail } from '$lib/server/services/email-service';
+import { sendEmail, sendWelcomeEmail } from '#lib/server/services/email-service.ts';
 
 describe('#2192 AC2 SES sender / config set — env 配布証跡', () => {
 	beforeEach(() => {

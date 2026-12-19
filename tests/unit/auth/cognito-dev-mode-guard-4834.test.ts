@@ -8,11 +8,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const envState: Record<string, unknown> = {};
-vi.mock('$lib/runtime/env', () => ({
+vi.mock('#lib/runtime/env.ts', () => ({
 	getEnv: () => envState,
 }));
 const mockWarn = vi.fn();
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: mockWarn, error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 

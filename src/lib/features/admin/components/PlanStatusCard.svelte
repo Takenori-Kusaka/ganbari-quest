@@ -1,8 +1,8 @@
 <script lang="ts">
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { FEATURES_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 /**
  * 本カードが読む部分だけ (SSOT は `TrialStatus` / `TrialStatusView`、trial-service.ts)。

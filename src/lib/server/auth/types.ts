@@ -1,10 +1,10 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/auth/types.ts
 // 二層セッションモデルの型定義
 
 import type { RequestEvent } from '@sveltejs/kit';
-import type { AuthLicenseStatus } from '$lib/domain/constants/auth-license-status';
-import type { SubscriptionStatus } from '$lib/domain/constants/subscription-status';
+import type { AuthLicenseStatus } from '#lib/domain/constants/auth-license-status.ts';
+import type { SubscriptionStatus } from '#lib/domain/constants/subscription-status.ts';
 
 /** 認証モードの切り替え（DATA_SOURCE パターンと同様） */
 export type AuthMode = 'local' | 'cognito' | 'anonymous';

@@ -45,22 +45,22 @@ vi.mock('$env/dynamic/private', () => ({
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/runtime/env', () => ({
+vi.mock('#lib/runtime/env.ts', () => ({
 	getEnv: () => ({ OPS_SECRET_KEY: 'test-fixed-secret', AUTH_MODE: 'cognito' }),
 	env: { OPS_SECRET_KEY: 'test-fixed-secret', AUTH_MODE: 'cognito' },
 }));
 
-import { escapeHtml, html, joinHtml } from '$lib/server/services/email-html';
+import { escapeHtml, html, joinHtml } from '#lib/server/services/email-html.ts';
 import {
 	sendMemberJoinedEmail,
 	sendMemberRemovedEmail,
 	sendWeeklyReportEmail,
 	sendWelcomeEmail,
-} from '$lib/server/services/email-service';
+} from '#lib/server/services/email-service.ts';
 
 /** 注入を試みる文字列。リンク・script・属性抜けの 3 系統を 1 本に混ぜてある。 */
 const INJECTION = `<a href="https://evil.example/steal">今すぐ確認</a><script>alert(1)</script>" onmouseover="x`;

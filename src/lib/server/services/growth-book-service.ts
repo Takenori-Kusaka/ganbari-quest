@@ -1,14 +1,14 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/growth-book-service.ts
 // 成長記録ブックサービス — 年間データの集約と構造化
 
-import { isFutureMonth } from '$lib/domain/child-metrics';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { logger } from '$lib/server/logger';
-import { getCertificatesForChild } from '$lib/server/services/certificate-service';
-import { getChildById } from '$lib/server/services/child-service';
-import { computeDetailedMonthlyReport } from '$lib/server/services/report-service';
-import { getChildStatus } from '$lib/server/services/status-service';
+import { isFutureMonth } from '#lib/domain/child-metrics.ts';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getCertificatesForChild } from '#lib/server/services/certificate-service.ts';
+import { getChildById } from '#lib/server/services/child-service.ts';
+import { computeDetailedMonthlyReport } from '#lib/server/services/report-service.ts';
+import { getChildStatus } from '#lib/server/services/status-service.ts';
 
 // ============================================================
 // Types

@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, within } from 'storybook/test';
-import { PAGE_TITLES, SETUP_RESUME_LABELS, STORYBOOK_LABELS } from '$lib/domain/labels';
+import { PAGE_TITLES, SETUP_RESUME_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import SetupResumeBanner from './SetupResumeBanner.svelte';
 
 // #2821: セットアップ離脱後の再開導線バナー。/switch・子供着地画面 (resume) と

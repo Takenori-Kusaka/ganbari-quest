@@ -12,9 +12,9 @@ const mockIsSetupRequired = vi.fn();
 // #4860 must-B: 「完了」判定を子供の人数から切り離したため、hooks は 2 つ目の問い
 // (ウィザードを歩いている最中か) も投げる。既定は「歩いていない」= 従来の挙動。
 const mockIsSetupWizardInProgress = vi.fn(() => false);
-vi.mock('$lib/server/services/setup-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/setup-service')>(
-		'$lib/server/services/setup-service',
+vi.mock('#lib/server/services/setup-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/setup-service.ts')>(
+		'#lib/server/services/setup-service.ts',
 	);
 	return {
 		isSetupRequired: () => mockIsSetupRequired(),
@@ -24,7 +24,7 @@ vi.mock('$lib/server/services/setup-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		request: vi.fn(),
 		warn: vi.fn(),
@@ -33,7 +33,7 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-vi.mock('$lib/server/security/rate-limiter', () => ({
+vi.mock('#lib/server/security/rate-limiter.ts', () => ({
 	checkApiRateLimit: () => ({ allowed: true, remaining: 99, resetAt: Date.now() + 60000 }),
 	checkAuthRateLimit: (method?: string) => {
 		const isGet = method?.toUpperCase() === 'GET' || method?.toUpperCase() === 'HEAD';
@@ -42,7 +42,7 @@ vi.mock('$lib/server/security/rate-limiter', () => ({
 }));
 
 const mockCheckConsent = vi.fn();
-vi.mock('$lib/server/services/consent-service', () => ({
+vi.mock('#lib/server/services/consent-service.ts', () => ({
 	checkConsent: (...args: unknown[]) => mockCheckConsent(...args),
 }));
 
@@ -52,14 +52,14 @@ const mockAuthorize = vi.fn();
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => currentAuthMode,
 	// #4834: hooks の rate limit / 再同意 gate の dev 除外は isCognitoDevMode() (SSOT) を読む。本結合テストは
 	// 「cognito 本番」として gate が効く側を検証するため false 固定
 	isCognitoDevMode: () => false,
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthProvider: () => ({
 		resolveIdentity: mockResolveIdentity,
 		resolveContext: mockResolveContext,
@@ -71,34 +71,34 @@ vi.mock('$lib/server/auth/factory', () => ({
 // hooks.server.ts の残り依存モジュールをモック化（並列実行時のモジュール解決高速化）
 vi.mock('$app/environment', () => ({ building: false }));
 
-vi.mock('$lib/server/debug-plan', () => ({
+vi.mock('#lib/server/debug-plan.ts', () => ({
 	applyDebugPlanOverride: (ctx: unknown) => ctx,
 }));
 
-vi.mock('$lib/server/demo/demo-plan', () => ({
+vi.mock('#lib/server/demo/demo-plan.ts', () => ({
 	applyDemoPlanToContext: (ctx: unknown) => ctx,
 	DEMO_PLAN_COOKIE: 'demo_plan',
 	isDemoPlan: () => false,
 	resolveDemoPlan: () => 'free',
 }));
 
-vi.mock('$lib/server/discord-alert', () => ({
+vi.mock('#lib/server/discord-alert.ts', () => ({
 	sendDiscordAlert: vi.fn(async () => {}),
 }));
 
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	runWithRequestContext: (fn: () => unknown) => fn(),
 	// ADR-0040 P3 (#1215): hooks.server.ts が setEvaluationContext 経由で参照する。
 	// ALS 外扱い（undefined 返却）で setEvaluationContext は no-op になる。
 	getRequestContext: () => undefined,
 }));
 
-vi.mock('$lib/server/routing/legacy-url-map', () => ({
+vi.mock('#lib/server/routing/legacy-url-map.ts', () => ({
 	findLegacyRedirect: () => null,
 	rewriteLegacyPath: () => '/',
 }));
 
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyIncident: vi.fn(async () => {}),
 }));
 
@@ -447,7 +447,7 @@ describe('hooks.server.ts handle（結合テスト）', { timeout: 30_000 }, () 
 			// biome-ignore lint/suspicious/noExplicitAny: test mock
 			await handle({ event, resolve } as any);
 
-			const { logger } = await import('$lib/server/logger');
+			const { logger } = await import('#lib/server/logger.ts');
 			expect(logger.request).not.toHaveBeenCalled();
 		});
 
@@ -533,7 +533,7 @@ describe('hooks.server.ts handle（結合テスト）', { timeout: 30_000 }, () 
 			// biome-ignore lint/suspicious/noExplicitAny: test mock
 			await handle({ event, resolve } as any);
 
-			const { logger } = await import('$lib/server/logger');
+			const { logger } = await import('#lib/server/logger.ts');
 			expect(logger.error).toHaveBeenCalledWith(
 				expect.stringContaining('auth-entitlement-db-unavailable'),
 				expect.objectContaining({
@@ -542,7 +542,7 @@ describe('hooks.server.ts handle（結合テスト）', { timeout: 30_000 }, () 
 				}),
 			);
 
-			const { sendDiscordAlert } = await import('$lib/server/discord-alert');
+			const { sendDiscordAlert } = await import('#lib/server/discord-alert.ts');
 			expect(sendDiscordAlert).toHaveBeenCalledWith(
 				expect.objectContaining({ errorSummary: 'auth-entitlement-db-unavailable', status: 503 }),
 			);
@@ -566,7 +566,7 @@ describe('hooks.server.ts handle（結合テスト）', { timeout: 30_000 }, () 
 			// biome-ignore lint/suspicious/noExplicitAny: test mock
 			await handle({ event, resolve } as any);
 
-			const { logger } = await import('$lib/server/logger');
+			const { logger } = await import('#lib/server/logger.ts');
 			const alertCall = (logger.error as ReturnType<typeof vi.fn>).mock.calls.find(([msg]) =>
 				String(msg).startsWith('[auth-alert]'),
 			);

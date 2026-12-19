@@ -3,7 +3,7 @@
 // ローカルモード (AUTH_MODE=local) ではログ出力のみ
 
 import { SESClient, SendEmailCommand, SendRawEmailCommand } from '@aws-sdk/client-ses';
-import { env } from '$env/dynamic/private';
+import { SES_SENDER_EMAIL, SES_CONFIG_SET_NAME, APP_BASE_URL } from '$app/env/private';
 import {
 	DELETION_COMPLETE_EMAIL_LABELS,
 	DELETION_RESERVED_EMAIL_LABELS,
@@ -13,10 +13,10 @@ import {
 	PAYMENT_FAILED_EMAIL_LABELS,
 	PIN_RESET_EMAIL_LABELS,
 	PMF_SURVEY_LABELS,
-} from '$lib/domain/labels';
+} from '#lib/domain/labels.ts';
 // #2057: 「管理画面」 → 「ご家族の見守り画面」 rename atom 参照
-import { ADMIN_VIEW_TERMS, CANCEL_TERMS, PLAN_FULL_TERMS } from '$lib/domain/terms';
-import { logger } from '$lib/server/logger';
+import { ADMIN_VIEW_TERMS, CANCEL_TERMS, PLAN_FULL_TERMS } from '#lib/domain/terms.ts';
+import { logger } from '#lib/server/logger.ts';
 import { EMPTY_HTML, type HtmlSafe, html, joinHtml } from './email-html';
 import { generateUnsubscribeToken, type UnsubscribeKind } from './unsubscribe-token';
 
@@ -50,11 +50,11 @@ function getSesClient(): SESClient {
 }
 
 function getSenderEmail(): string {
-	return env.SES_SENDER_EMAIL ?? 'noreply@ganbari-quest.com';
+	return SES_SENDER_EMAIL ?? 'noreply@ganbari-quest.com';
 }
 
 function getConfigSetName(): string | undefined {
-	return env.SES_CONFIG_SET_NAME ?? undefined;
+	return SES_CONFIG_SET_NAME ?? undefined;
 }
 
 function isLocalMode(): boolean {
@@ -757,7 +757,7 @@ export async function sendWeeklyReportEmail(
  * 環境変数 `APP_BASE_URL` 優先、未設定時は本番 URL にフォールバック。
  */
 function getAppBaseUrl(): string {
-	return env.APP_BASE_URL ?? 'https://ganbari-quest.com';
+	return APP_BASE_URL ?? 'https://ganbari-quest.com';
 }
 
 function buildUnsubscribeUrl(tenantId: string, kind: UnsubscribeKind): string {

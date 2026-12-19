@@ -11,10 +11,10 @@
 // と同型。SvelteKit CSRF を回避するため action handler を直接呼び出して検証する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { FREE_PLAN_QUOTA } from '$lib/domain/constants/plan-quota';
-import { asCategoryId } from '$lib/domain/ids';
-import { PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { ACTIVITY_QUOTA_TERMS } from '$lib/domain/terms';
+import { FREE_PLAN_QUOTA } from '#lib/domain/constants/plan-quota.ts';
+import { asCategoryId } from '#lib/domain/ids.ts';
+import { PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { ACTIVITY_QUOTA_TERMS } from '#lib/domain/terms.ts';
 
 // --- モック ---
 const mockRequireTenantId = vi.fn();
@@ -26,7 +26,7 @@ const mockGetAllChildren = vi.fn();
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: vi.fn(() => 'cognito'),
 	// #4866 系: admin の form action は `withParentGate` を通るため、auth-mode が
 	// 親 PIN gate の有効化条件にも使われる。本 test が測るのは**プラン上限**であって
@@ -35,14 +35,14 @@ vi.mock('$lib/server/auth/auth-mode', () => ({
 	isCognitoDevMode: vi.fn(() => true),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: mockRequireTenantId,
 	getAuthMode: vi.fn(() => 'cognito'),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return {
 		...actual,
@@ -51,25 +51,25 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 	};
 });
 
-vi.mock('$lib/marketplace', () => ({
+vi.mock('#lib/marketplace/index.ts', () => ({
 	dispatchImport: mockDispatchImport,
 }));
 
-vi.mock('$lib/marketplace/sources/marketplace-source', () => ({
+vi.mock('#lib/marketplace/sources/marketplace-source.ts', () => ({
 	loadFromMarketplace: mockLoadFromMarketplace,
 }));
 
-vi.mock('$lib/marketplace/sources/file-source', () => ({
+vi.mock('#lib/marketplace/sources/file-source.ts', () => ({
 	FileSourceError: class FileSourceError extends Error {},
 	loadActivityPackFromFile: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: mockGetAllChildren,
 }));
 
 // 取込経路は 403 で早期 return するため到達しないが、import 解決のため stub を置く。
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	createActivity: vi.fn(),
 	deleteActivityWithCleanup: vi.fn(),
 	getActivities: vi.fn(async () => []),
@@ -83,12 +83,12 @@ vi.mock('$lib/server/services/activity-service', () => ({
 	updateActivity: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/child-activity-copy-service', () => ({
+vi.mock('#lib/server/services/child-activity-copy-service.ts', () => ({
 	copyChildActivitiesToSibling: vi.fn(),
 	copyChildActivitiesToSiblings: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: vi.fn(() => ({
 		childActivity: {
 			findActivitiesByChild: vi.fn(async () => []),
@@ -97,7 +97,7 @@ vi.mock('$lib/server/db/factory', () => ({
 	})),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

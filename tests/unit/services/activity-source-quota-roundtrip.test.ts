@@ -17,17 +17,17 @@ import { closeDb, createTestDb, resetDb, type TestDb, type TestSqlite } from '..
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
@@ -35,7 +35,7 @@ vi.mock('$lib/server/logger', () => ({
 vi.mock('$app/environment', () => ({ dev: false }));
 
 // resolveFullPlanTier が依存する trial-service は本 test の対象外のため固定 mock
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: vi.fn().mockResolvedValue({
 		isTrialActive: false,
 		trialUsed: false,
@@ -49,20 +49,20 @@ vi.mock('$lib/server/services/trial-service', () => ({
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-import { countsTowardActivityQuota, PARENT_CREATED_SOURCE } from '$lib/domain/activity-source';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
-import { getRepos } from '$lib/server/db/factory';
-import { createActivity, getActivities } from '$lib/server/services/activity-service';
-import { copyChildActivitiesToSibling } from '$lib/server/services/child-activity-copy-service';
-import { checkActivityLimit } from '$lib/server/services/plan-limit-service';
+import { countsTowardActivityQuota, PARENT_CREATED_SOURCE } from '#lib/domain/activity-source.ts';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { createActivity, getActivities } from '#lib/server/services/activity-service.ts';
+import { copyChildActivitiesToSibling } from '#lib/server/services/child-activity-copy-service.ts';
+import { checkActivityLimit } from '#lib/server/services/plan-limit-service.ts';
 
 const TENANT = 't-3669';
 // AUTH_MODE=cognito + licenseStatus 'none' → free tier (maxActivities=3)

@@ -37,19 +37,19 @@ const mockGetMarketplaceItem = vi.fn();
 const mockPreviewRulePreset = vi.fn();
 const mockApplyRulePreset = vi.fn();
 
-vi.mock('$lib/server/auth/factory', () => ({ requireTenantId: () => TENANT_ID }));
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({ requireTenantId: () => TENANT_ID }));
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
-vi.mock('$lib/server/services/setup-funnel-service', () => ({ trackSetupFunnel: vi.fn() }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/services/setup-funnel-service.ts', () => ({ trackSetupFunnel: vi.fn() }));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
-vi.mock('$lib/data/marketplace', () => ({
+vi.mock('#lib/data/marketplace/index.ts', () => ({
 	getMarketplaceIndex: vi.fn(() => []),
 	getMarketplaceItem: (...args: unknown[]) => mockGetMarketplaceItem(...args),
 }));
-vi.mock('$lib/marketplace', () => ({
+vi.mock('#lib/marketplace/index.ts', () => ({
 	dispatchImport: (...args: unknown[]) => mockDispatchImport(...args),
 	marketplaceRegistry: {
 		get: () => ({

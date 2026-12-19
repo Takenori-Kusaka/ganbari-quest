@@ -5,11 +5,11 @@
 // JS 無効環境でも動作するように form action を主動線にする。
 
 import { fail } from '@sveltejs/kit';
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 import {
 	notifyFounderInquiry,
 	validateFounderInquiry,
-} from '$lib/server/services/founder-inquiry-service';
+} from '#lib/server/services/founder-inquiry-service.ts';
 import type { Actions } from './$types';
 
 const RATE_LIMIT_MS = 60 * 1000;

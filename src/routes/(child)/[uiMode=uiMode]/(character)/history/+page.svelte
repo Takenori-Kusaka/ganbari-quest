@@ -5,16 +5,16 @@ import {
 	jstDateOfIso,
 	jstDayOfWeek,
 	toJSTDateString,
-} from '$lib/domain/date-utils';
-import { asCategoryId } from '$lib/domain/ids';
-import { APP_LABELS, getMilestoneLabel, UI_LABELS } from '$lib/domain/labels';
-import { formatPointValue, formatPointValueWithSign } from '$lib/domain/point-display';
-import { getCategoryById } from '$lib/domain/validation/activity';
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import { getModeVariant } from '$lib/features/child-home/variants';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Tabs from '$lib/ui/primitives/Tabs.svelte';
-import { soundService } from '$lib/ui/sound';
+} from '#lib/domain/date-utils.ts';
+import { asCategoryId } from '#lib/domain/ids.ts';
+import { APP_LABELS, getMilestoneLabel, UI_LABELS } from '#lib/domain/labels.ts';
+import { formatPointValue, formatPointValueWithSign } from '#lib/domain/point-display.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import { getModeVariant } from '#lib/features/child-home/variants/index.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Tabs from '#lib/ui/primitives/Tabs.svelte';
+import { soundService } from '#lib/ui/sound/index.ts';
 
 let { data } = $props();
 

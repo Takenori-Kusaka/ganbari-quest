@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
-import { STORYBOOK_LABELS } from '$lib/domain/labels';
+import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import Menu from './Menu.svelte';
 import { assertPointerInteractive } from './story-play-helpers';
 

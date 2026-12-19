@@ -58,7 +58,7 @@ const mockSettingsRepo = {
 	deleteByTenantIdExcept: vi.fn(),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: mockAuthRepo,
 		child: mockChildRepo,
@@ -71,7 +71,7 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -83,7 +83,7 @@ vi.mock('$lib/server/logger', () => ({
 // #4724: 退会は **全バージョンごと物理削除**する `purgeByPrefix` を使う。
 // `deleteByPrefix` (= delete marker を立てるだけ) に戻ると、バージョニング有効の S3 で
 // 「完全削除」の約束より 30 日長く実体が残る。下の [#4724] test が経路を固定する。
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	deleteByPrefix: vi.fn().mockResolvedValue(0),
 	purgeByPrefix: vi.fn().mockResolvedValue(0),
 }));
@@ -92,15 +92,15 @@ vi.mock('./child-service', () => ({
 	deleteChildFiles: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	deleteChildFiles: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyDeletionComplete: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendDeletionCompleteEmail: vi.fn().mockResolvedValue(true),
 	sendMemberRemovedEmail: vi.fn().mockResolvedValue(true),
 }));
@@ -113,7 +113,7 @@ const { mockCancelSubscription } = vi.hoisted(() => ({
 vi.mock('./stripe-service', () => ({
 	cancelSubscription: mockCancelSubscription,
 }));
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	cancelSubscription: mockCancelSubscription,
 }));
 
@@ -139,8 +139,8 @@ import {
 	deleteOwnerOnlyAccount,
 	getOwnerDeletionInfo,
 	transferOwnershipAndLeave,
-} from '$lib/server/services/account-deletion-service';
-import { sendDeletionCompleteEmail } from '$lib/server/services/email-service';
+} from '#lib/server/services/account-deletion-service.ts';
+import { sendDeletionCompleteEmail } from '#lib/server/services/email-service.ts';
 
 /** #4338: 削除記録ログの文脈 (経路 + プラン)。本 test の関心外なので固定値。 */
 const AUDIT = { route: 'grace-expiry', planTier: 'standard' } as const;
@@ -149,7 +149,7 @@ const OWNER_ID = 'u-owner-123';
 const PARENT_ID = 'u-parent-456';
 const CHILD_USER_ID = 'u-child-789';
 
-import { purgeByPrefix } from '$lib/server/storage';
+import { purgeByPrefix } from '#lib/server/storage.ts';
 
 describe('account-deletion-service', () => {
 	beforeEach(() => {

@@ -18,8 +18,8 @@
 //     child 所有権を検証する (redemption_id は PK だが child_id も述語に加える)。
 
 import { sql } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { normalizeRedemptionQuantity } from '$lib/domain/validation/special-reward';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { normalizeRedemptionQuantity } from '#lib/domain/validation/special-reward.ts';
 import {
 	type IRewardRedemptionRepo,
 	REDEMPTION_DEDUP_WINDOW_SEC,

@@ -28,21 +28,21 @@ const mockStorageRepo = {
 	purgeByPrefix: vi.fn(),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ cloudExport: mockCloudExportRepo, storage: mockStorageRepo }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
 // build 経路 (cron) は本 test の対象外。module 読み込みだけ通す。
-vi.mock('$lib/server/services/export-service', () => ({
+vi.mock('#lib/server/services/export-service.ts', () => ({
 	exportFamilyData: vi.fn(),
 	exportFamilyDataForZip: vi.fn(),
 }));
 
-import { SETTINGS_LABELS } from '$lib/domain/labels';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
 import { DELETE } from '../../../src/routes/api/v1/export/cloud/[id]/+server';
 
 interface ApiBody {

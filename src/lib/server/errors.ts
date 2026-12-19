@@ -4,10 +4,10 @@ import {
 	IMPORT_LABELS,
 	PLAN_GATE_LABELS,
 	SETTINGS_LABELS,
-} from '$lib/domain/labels';
+} from '#lib/domain/labels.ts';
 // #2057: 「管理画面」 → 「ご家族の見守り画面」 rename atom 参照
-import { ADMIN_VIEW_TERMS, OYAKAGI_TERMS } from '$lib/domain/terms';
-import { logger } from '$lib/server/logger';
+import { ADMIN_VIEW_TERMS, OYAKAGI_TERMS } from '#lib/domain/terms.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export type ErrorCode =
 	| 'VALIDATION_ERROR'

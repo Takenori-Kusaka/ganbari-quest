@@ -90,7 +90,7 @@ Phase 7 Step 1 PR (推定 200 行) で同期更新する **13 file** を categor
 | `src/lib/server/db/schema.ts:430` (`checklist_templates.archivedReason`) | 同上 | 同上 |
 | `src/lib/server/db/schema.ts:末尾` (新規 table 追加) | `stripeWebhookEvents` table + 2 index (子 3 #2641 §3.1 SSOT、`event_id` PK / `event_type` / `processed_at` / `handler_result` / `error_message` / `retry_count` / `tenant_id`) | `npx drizzle-kit generate` で migration 生成成功 (drizzle/ output は採用しないが generate 自体は schema 検証として実施) |
 
-`ARCHIVED_REASONS` import は `import { ARCHIVED_REASONS } from '$lib/domain/archive-types'` (子 4 #2642 §2 原則 1 で新規 file)。
+`ARCHIVED_REASONS` import は `import { ARCHIVED_REASONS } from '#lib/domain/archive-types.ts'` (子 4 #2642 §2 原則 1 で新規 file)。
 
 ### 3.2 dynamodb keys (1 file、新規定数 2 個)
 
@@ -115,7 +115,7 @@ Phase 7 Step 1 PR (推定 200 行) で同期更新する **13 file** を categor
 | file | 変更内容 | AC |
 |---|---|---|
 | `src/lib/server/db/interfaces/webhook-event-repo.interface.ts` (新規) | 子 3 #2641 §3.4 の `WebhookEventRecord` 型 + `IWebhookEventRepo` interface (4 メソッド) | factory pattern (`src/lib/server/db/factory.ts`) に 1 行追加 (`webhookEvent: createWebhookEventRepo(...)`) で 4 backend 切替動作 |
-| `src/lib/server/db/interfaces/index.ts` (既存拡張) | 新規 interface を re-export | TypeScript 経路で `import { IWebhookEventRepo } from '$lib/server/db/interfaces'` 解決 |
+| `src/lib/server/db/interfaces/index.ts` (既存拡張) | 新規 interface を re-export | TypeScript 経路で `import { IWebhookEventRepo } from '#lib/server/db/interfaces/index.ts'` 解決 |
 
 ### 3.5 domain 層 (1 file 新規、子 4 #2642 §2 原則 1)
 

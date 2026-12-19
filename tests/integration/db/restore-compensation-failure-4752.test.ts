@@ -39,29 +39,29 @@ import {
 // Svelte client runtime の実体が入れ替わり render できないため、top-level で静的に読む。
 import ErrorAlert from '../../../src/lib/ui/components/ErrorAlert.svelte';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 
 // 二次故障時の運営向け alert。実 webhook を叩かず呼び出し内容だけ検証する。
-vi.mock('$lib/server/discord-alert', () => ({
+vi.mock('#lib/server/discord-alert.ts', () => ({
 	sendDiscordAlert: vi.fn(async () => {}),
 }));
 
 // route の認可ヘルパは実体 (guards.requireRole) を使う。auth/factory 全体を読み込むと
 // cognito provider 群の module 副作用を持ち込むため、必要な 1 関数だけ実体に委譲する。
-vi.mock('$lib/server/auth/factory', async () => {
+vi.mock('#lib/server/auth/factory.ts', async () => {
 	const guards = await import('../../../src/lib/server/auth/guards');
 	return { requireRole: guards.requireRole };
 });
 
 // error-notify (client 側の表示文言決定) を読むために Toast primitive (.svelte) だけ差し替える。
-vi.mock('$lib/ui/primitives/Toast.svelte', () => ({ showToast: vi.fn() }));
+vi.mock('#lib/ui/primitives/Toast.svelte', () => ({ showToast: vi.fn() }));
 
 // storage は S3 実装 (factory の pg 分岐) のため in-memory に差し替える (#4720 の integration test と同型)。
 const storageFiles = new Map<string, { data: Buffer; contentType: string }>();
 const storageFailOn = { save: false };
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	saveFile: vi.fn(async (key: string, data: Buffer, contentType: string) => {
 		if (storageFailOn.save) throw new Error('storage 障害注入');
 		storageFiles.set(key, { data, contentType });

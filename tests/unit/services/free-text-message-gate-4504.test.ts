@@ -19,25 +19,25 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
-vi.mock('$lib/server/debug-plan', () => ({
+vi.mock('#lib/server/debug-plan.ts', () => ({
 	getDebugPlanTier: () => null,
 	getDebugTrialOverride: () => null,
 }));
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({ getAuthMode: () => 'cognito' }));
-vi.mock('$lib/server/auth/factory', () => ({ getAuthMode: () => 'cognito' }));
-vi.mock('$lib/server/db/factory', () => ({ getRepos: () => ({}) }));
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({ getAuthMode: () => 'cognito' }));
+vi.mock('#lib/server/auth/factory.ts', () => ({ getAuthMode: () => 'cognito' }));
+vi.mock('#lib/server/db/factory.ts', () => ({ getRepos: () => ({}) }));
+vi.mock('#lib/server/request-context.ts', () => ({
 	getRequestContext: () => null,
 	invalidateRequestCaches: vi.fn(),
 }));
 
-import { isFreeTextMessageUnlocked } from '$lib/domain/free-text-message-gate';
-import { getPlanLimits, resolvePlanTier } from '$lib/server/services/plan-limit-service';
+import { isFreeTextMessageUnlocked } from '#lib/domain/free-text-message-gate.ts';
+import { getPlanLimits, resolvePlanTier } from '#lib/server/services/plan-limit-service.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoFile = (p: string) => readFileSync(resolve(__dirname, '../../../', p), 'utf-8');

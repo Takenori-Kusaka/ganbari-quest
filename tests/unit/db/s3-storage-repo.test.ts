@@ -34,7 +34,7 @@ vi.mock('@aws-sdk/s3-request-presigner', () => ({
 }));
 
 const { loggerError } = vi.hoisted(() => ({ loggerError: vi.fn() }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: loggerError, warn: vi.fn(), info: vi.fn() },
 }));
 
@@ -241,7 +241,7 @@ describe('s3 storage-repo purgeByPrefix (#4724)', () => {
 // logger.error に (b) fail-closed 経路で `throw new Error(summary)` に流す。(b) は
 // 呼び出し元の `error: err.message` に載るので、**ここで伏せないと上位の redact を素通りする**。
 //
-// 別 file の振る舞い test (`pin-not-logged-callsites`) は `$lib/server/db/factory` を
+// 別 file の振る舞い test (`pin-not-logged-callsites`) は `#lib/server/db/factory.ts` を
 // mock するため repo 層に 1 行も到達しない (adversarial 実測で N2/N3 が生存)。
 // この file は `@aws-sdk/client-s3` を mock しているので **repo の実コードが動く**。
 // ---------------------------------------------------------------------------

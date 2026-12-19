@@ -1,64 +1,59 @@
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { json, type RequestEvent, redirect } from '@sveltejs/kit';
 import { randomUUID } from 'node:crypto';
-import {
-	type Handle,
-	type HandleServerError,
-	json,
-	type RequestEvent,
-	redirect,
-} from '@sveltejs/kit';
-import { building } from '$app/environment';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { carryTrialStartedQuery } from '$lib/domain/trial-started-notice';
-import { can } from '$lib/policy/capabilities';
-import { env } from '$lib/runtime/env';
-import { buildEvaluationContext, setEvaluationContext } from '$lib/runtime/evaluation-context';
-import { type RuntimeMode, resolveRuntimeMode } from '$lib/runtime/runtime-mode';
-import { isCognitoDevMode } from '$lib/server/auth/auth-mode';
-import { getAuthMode, getAuthProvider } from '$lib/server/auth/factory';
-import { enforceParentGate } from '$lib/server/auth/parent-gate';
-import { TenantEntitlementUnavailableError } from '$lib/server/auth/tenant-entitlement';
-import type { AuthContext } from '$lib/server/auth/types';
-import { cronJobNameFromPath, recordCronRun } from '$lib/server/cron/cron-heartbeat';
-import { getOrInitDb } from '$lib/server/db/client';
+import { building } from '$app/env';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { carryTrialStartedQuery } from '#lib/domain/trial-started-notice.ts';
+import { can } from '#lib/policy/capabilities.ts';
+import { env } from '#lib/runtime/env.ts';
+import { buildEvaluationContext, setEvaluationContext } from '#lib/runtime/evaluation-context.ts';
+import { type RuntimeMode, resolveRuntimeMode } from '#lib/runtime/runtime-mode.ts';
+import { isCognitoDevMode } from '#lib/server/auth/auth-mode.ts';
+import { getAuthMode, getAuthProvider } from '#lib/server/auth/factory.ts';
+import { enforceParentGate } from '#lib/server/auth/parent-gate.ts';
+import { TenantEntitlementUnavailableError } from '#lib/server/auth/tenant-entitlement.ts';
+import type { AuthContext } from '#lib/server/auth/types.ts';
+import { cronJobNameFromPath, recordCronRun } from '#lib/server/cron/cron-heartbeat.ts';
+import { getOrInitDb } from '#lib/server/db/client.ts';
 // #3620 AC-C2: DATA_SOURCE=pglite の非同期 init guard 用 (import は side-effect free、
 // PGlite instance は initPgliteConnection() 呼び出し時のみ生成)。
-import { initPgliteConnection } from '$lib/server/db/pglite/connection';
-import { applyDebugPlanOverride } from '$lib/server/debug-plan';
+import { initPgliteConnection } from '#lib/server/db/pglite/connection.ts';
+import { applyDebugPlanOverride } from '#lib/server/debug-plan.ts';
 import {
 	buildDemoNoopResponseBody,
 	DEMO_WRITE_ALLOWLIST,
 	DEMO_WRITE_METHODS,
 	resolveDemoActive,
-} from '$lib/server/demo/demo-mode';
+} from '#lib/server/demo/demo-mode.ts';
 import {
 	applyDemoPlanToContext,
 	DEMO_PLAN_COOKIE,
 	isDemoPlan,
 	resolveDemoPlan,
-} from '$lib/server/demo/demo-plan';
-import { sendDiscordAlert } from '$lib/server/discord-alert';
-import { logger } from '$lib/server/logger';
-import { runWithRequestContext } from '$lib/server/request-context';
-import { findLegacyRedirect, rewriteLegacyPath } from '$lib/server/routing/legacy-url-map';
+} from '#lib/server/demo/demo-plan.ts';
+import { sendDiscordAlert } from '#lib/server/discord-alert.ts';
+import { logger } from '#lib/server/logger.ts';
+import { runWithRequestContext } from '#lib/server/request-context.ts';
+import { findLegacyRedirect, rewriteLegacyPath } from '#lib/server/routing/legacy-url-map.ts';
 import {
 	CHECKOUT_SESSION_QUERY_KEY,
 	isSetupRedirectExempt,
 	resolveSetupGateTenantId,
-} from '$lib/server/routing/setup-gate';
-import { evaluateFrontDoor, ORIGIN_VERIFY_HEADER } from '$lib/server/security/origin-verify';
-import { checkApiRateLimit, checkAuthRateLimit } from '$lib/server/security/rate-limiter';
-import { checkConsent } from '$lib/server/services/consent-service';
-import { notifyIncident } from '$lib/server/services/discord-notify-service';
-import { getGracePeriodStatus } from '$lib/server/services/grace-period-service';
-import { touchTenantLastActive } from '$lib/server/services/last-active-touch';
-import { PARENT_SESSION_COOKIE_NAME } from '$lib/server/services/parent-gate-session';
-import { applyOperatorPinResetIfRequested } from '$lib/server/services/pin-operator-reset';
+} from '#lib/server/routing/setup-gate.ts';
+import { evaluateFrontDoor, ORIGIN_VERIFY_HEADER } from '#lib/server/security/origin-verify.ts';
+import { checkApiRateLimit, checkAuthRateLimit } from '#lib/server/security/rate-limiter.ts';
+import { checkConsent } from '#lib/server/services/consent-service.ts';
+import { notifyIncident } from '#lib/server/services/discord-notify-service.ts';
+import { getGracePeriodStatus } from '#lib/server/services/grace-period-service.ts';
+import { touchTenantLastActive } from '#lib/server/services/last-active-touch.ts';
+import { PARENT_SESSION_COOKIE_NAME } from '#lib/server/services/parent-gate-session.ts';
+import { applyOperatorPinResetIfRequested } from '#lib/server/services/pin-operator-reset.ts';
 import {
 	isSetupRequired,
 	isSetupWizardInProgress,
 	shouldBlockSetupAccess,
-} from '$lib/server/services/setup-service';
+} from '#lib/server/services/setup-service.ts';
 
 // Epic #2525 Phase 7 Step 0 PR-L0 (#2806): license key 完全全廃 (#2788) の expand 起点。
 // 旧来の `assertLicenseKeyConfigured()` 起動時呼び出し (AWS_LICENSE_SECRET 未設定時に
@@ -197,10 +192,14 @@ function respondEntitlementUnavailable(
 			),
 			{
 				status: 503,
-				headers: { 'Content-Type': 'text/html; charset=utf-8', 'Retry-After': '30' },
+				headers: {
+					'Content-Type': 'text/html; charset=utf-8',
+					'Retry-After': '30',
+				},
 			},
 		);
 	}
+
 	return new Response(
 		JSON.stringify({
 			error: 'システムが一時的に混み合っています。しばらくしてから再度お試しください。',
@@ -316,6 +315,7 @@ function shouldReturnDemoNoop(method: string, path: string, mode: RuntimeMode): 
 	if (!DEMO_WRITE_METHODS.has(method)) return false;
 	const writeResult = can(buildEvaluationContext({ mode }), 'write.db');
 	if (writeResult.allowed || writeResult.reason !== 'demo-readonly') return false;
+
 	return (
 		!DEMO_WRITE_ALLOWLIST.some((prefix) => path.startsWith(prefix)) && !path.startsWith('/_app/')
 	);
@@ -353,10 +353,12 @@ async function isTenantSoftDeleted(tenantId: string): Promise<boolean> {
 // 非対話 XML) は build 時に静的化され hooks を経由しないため X-Frame-Options を持たないが、iframe 埋込
 // による clickjacking の実害は無い (QM runtime 検証 #3833 で実挙動を確認)。
 
-export const handle: Handle = ({ event, resolve }) =>
+export const handle: Handle = (
+	{ event, resolve },
 	// #788: リクエスト境界でコンテキストを張る。resolveFullPlanTier / getTrialStatus が
 	// このリクエスト内で初回呼び出し時に DB を叩き、以降は memoize された値を返す。
 	// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: 複雑なビジネスロジックのため、別 Issue でリファクタ予定
+) =>
 	runWithRequestContext(async () => {
 		const start = Date.now();
 		const path = event.url.pathname;
@@ -401,7 +403,10 @@ export const handle: Handle = ({ event, resolve }) =>
 					),
 					{
 						status: 503,
-						headers: { 'Content-Type': 'text/html; charset=utf-8', 'Retry-After': '600' },
+						headers: {
+							'Content-Type': 'text/html; charset=utf-8',
+							'Retry-After': '600',
+						},
 					},
 				);
 			}
@@ -455,6 +460,7 @@ export const handle: Handle = ({ event, resolve }) =>
 						},
 					);
 				}
+
 				return new Response(JSON.stringify({ error: 'Too Many Requests' }), {
 					status: 429,
 					headers: {

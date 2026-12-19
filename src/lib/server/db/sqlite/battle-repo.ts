@@ -2,8 +2,12 @@
 // バトルアドベンチャー SQLite リポジトリ
 
 import { and, desc, eq, sql } from 'drizzle-orm';
-import { BATTLE_LEDGER_TYPE, type BattleOutcome, type BattleStats } from '$lib/domain/battle-types';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import {
+	BATTLE_LEDGER_TYPE,
+	type BattleOutcome,
+	type BattleStats,
+} from '#lib/domain/battle-types.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import type { DailyBattleRow, EnemyCollectionRow } from '../interfaces/battle-repo.interface';
 import { dailyBattles, enemyCollection, pointLedger } from '../schema';

@@ -1,10 +1,17 @@
-import { getAllTags, getMarketplaceCounts, getMarketplaceIndex } from '$lib/data/marketplace';
-import { asChildId } from '$lib/domain/ids';
-import { getAgeTierShortLabel, type MarketplaceSortKey } from '$lib/domain/labels';
-import { AGE_BANDS, type AgeBand, type MarketplaceGender } from '$lib/domain/marketplace-item';
-import { isBrowseableMarketplaceType, MARKETPLACE_BROWSE_TYPE_CODES } from '$lib/marketplace/types';
-import { logger } from '$lib/server/logger';
-import { getChildById } from '$lib/server/services/child-service';
+import {
+	getAllTags,
+	getMarketplaceCounts,
+	getMarketplaceIndex,
+} from '#lib/data/marketplace/index.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { getAgeTierShortLabel, type MarketplaceSortKey } from '#lib/domain/labels.ts';
+import { AGE_BANDS, type AgeBand, type MarketplaceGender } from '#lib/domain/marketplace-item.ts';
+import {
+	isBrowseableMarketplaceType,
+	MARKETPLACE_BROWSE_TYPE_CODES,
+} from '#lib/marketplace/types.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getChildById } from '#lib/server/services/child-service.ts';
 import type { PageServerLoad } from './$types';
 
 const VALID_SORTS: readonly MarketplaceSortKey[] = ['popularity', 'newest', 'ageFit'] as const;

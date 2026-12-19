@@ -1,18 +1,18 @@
 import { redirect } from '@sveltejs/kit';
-import { dev } from '$app/environment';
-import { formIdString } from '$lib/domain/form-value';
-import { asChildId } from '$lib/domain/ids';
-import { SWITCH_PAGE_LABELS } from '$lib/domain/labels';
-import { getAuthMode, requireTenantId } from '$lib/server/auth/factory';
-import { setSelectedChildCookie } from '$lib/server/auth/selected-child-cookie';
-import { isPinConfigured } from '$lib/server/services/auth-service';
-import { resetChildData } from '$lib/server/services/child-data-reset-service';
-import { getAllChildren, getChildById } from '$lib/server/services/child-service';
+import { dev } from '$app/env';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { SWITCH_PAGE_LABELS } from '#lib/domain/labels.ts';
+import { getAuthMode, requireTenantId } from '#lib/server/auth/factory.ts';
+import { setSelectedChildCookie } from '#lib/server/auth/selected-child-cookie.ts';
+import { isPinConfigured } from '#lib/server/services/auth-service.ts';
+import { resetChildData } from '#lib/server/services/child-data-reset-service.ts';
+import { getAllChildren, getChildById } from '#lib/server/services/child-service.ts';
 import {
 	getOnboardingProgress,
 	type OnboardingProgress,
-} from '$lib/server/services/onboarding-service';
-import { PARENT_SESSION_COOKIE_NAME } from '$lib/server/services/parent-gate-session';
+} from '#lib/server/services/onboarding-service.ts';
+import { PARENT_SESSION_COOKIE_NAME } from '#lib/server/services/parent-gate-session.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
@@ -41,7 +41,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	// #4641: **本画面では自動スキップしない**。子供用ナビの「きりかえ」と自動スリープ (#1292) が
 	// ここへ来るため、無条件にホームへ送り返すとその 2 つが機能しなくなる (ボタンが無反応になり、
 	// 15 分の休憩導線が消える)。ログイン直後の 1 回だけをホームへ送る責務は
-	// `resolvePostLoginLanding` (`$lib/server/auth/post-login-landing.ts`) が持つ。
+	// `resolvePostLoginLanding` (`#lib/server/auth/post-login-landing.ts`) が持つ。
 
 	const authMode = getAuthMode();
 	// #4050: 親ゲート modal をクライアント側で開けるか (= 既にログイン済で /admin を要求できる状態)。

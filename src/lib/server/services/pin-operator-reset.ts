@@ -14,11 +14,11 @@
 //     (運用者フォールバックは docs/runbooks/operator-pin-reset.md の DynamoDB 手順)
 //   - settings repo (SQLite/DynamoDB/demo 抽象) 経由のため 3 形態同一コード
 
-import { env } from '$lib/runtime/env';
-import { getAuthMode } from '$lib/server/auth/factory';
-import { resolveLocalTenantId } from '$lib/server/auth/local-tenant';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
+import { env } from '#lib/runtime/env.ts';
+import { getAuthMode } from '#lib/server/auth/factory.ts';
+import { resolveLocalTenantId } from '#lib/server/auth/local-tenant.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** プロセスごとに 1 回だけ評価する (2 回目以降は同期 return で zero cost) */
 let evaluatedThisProcess = false;

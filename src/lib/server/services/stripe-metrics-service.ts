@@ -4,15 +4,21 @@
 // MRR / ARR / ARPU / 有料数 / トライアル→有料転換率 / 月次解約率 を提供。
 // 12-事業計画書.md §7.2 / 19-プライシング戦略書.md §8.1 の KPI 定義に準拠。
 
-import { PLAN_MRR_UNIT_YEN } from '$lib/domain/constants/plan-price';
-import { SUBSCRIPTION_PLAN, type SubscriptionPlan } from '$lib/domain/constants/subscription-plan';
-import { isChurnedContract, SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { monthKeyJST, shiftMonthKey } from '$lib/domain/date-utils';
-import type { Tenant } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { getStripeClient, isStripeEnabled } from '$lib/server/stripe/client';
-import { getPlans, type PlanConfig, type PlanId } from '$lib/server/stripe/config';
+import { PLAN_MRR_UNIT_YEN } from '#lib/domain/constants/plan-price.ts';
+import {
+	SUBSCRIPTION_PLAN,
+	type SubscriptionPlan,
+} from '#lib/domain/constants/subscription-plan.ts';
+import {
+	isChurnedContract,
+	SUBSCRIPTION_STATUS,
+} from '#lib/domain/constants/subscription-status.ts';
+import { monthKeyJST, shiftMonthKey } from '#lib/domain/date-utils.ts';
+import type { Tenant } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getStripeClient, isStripeEnabled } from '#lib/server/stripe/client.ts';
+import { getPlans, type PlanConfig, type PlanId } from '#lib/server/stripe/config.ts';
 
 /**
  * #2719 (Phase 7 PR-3b prerequisite): historical yearly tenant の MRR 計算用 amount map。

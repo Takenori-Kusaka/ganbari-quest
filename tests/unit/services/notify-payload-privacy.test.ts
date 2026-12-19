@@ -9,7 +9,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -18,9 +18,12 @@ import {
 	buildAlertEmbed,
 	buildThrottledAlertEmbed,
 	redactAlertOptions,
-} from '$lib/server/discord-alert';
-import { redactNotificationText, redactPathIds } from '$lib/server/notify-privacy';
-import { buildIncidentEmbed, buildInquiryEmbed } from '$lib/server/services/discord-notify-service';
+} from '#lib/server/discord-alert.ts';
+import { redactNotificationText, redactPathIds } from '#lib/server/notify-privacy.ts';
+import {
+	buildIncidentEmbed,
+	buildInquiryEmbed,
+} from '#lib/server/services/discord-notify-service.ts';
 
 /** 通知に出てはいけない値 (PO 決裁 Q3 の「載せない」列)。 */
 const CUSTOMER_IDENTIFIERS = {

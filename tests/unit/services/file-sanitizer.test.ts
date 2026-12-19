@@ -6,7 +6,7 @@ import {
 	sanitizeAudio,
 	sanitizeImage,
 	stripId3v2Tag,
-} from '$lib/server/security/file-sanitizer';
+} from '#lib/server/security/file-sanitizer.ts';
 
 describe('sanitizeImage', () => {
 	it('JPEG を re-encode できる', async () => {

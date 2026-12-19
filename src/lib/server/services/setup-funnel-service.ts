@@ -2,7 +2,7 @@
 // セットアップウィザードの離脱ファネル計測 (#0262 G6)
 // 各ステップの到達率を structured log で記録
 
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 
 export type SetupFunnelEvent =
 	| 'setup_start'

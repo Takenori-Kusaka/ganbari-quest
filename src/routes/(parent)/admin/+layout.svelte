@@ -1,17 +1,17 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
 import { page } from '$app/state';
-import AdminLayout from '$lib/features/admin/components/AdminLayout.svelte';
-import ArchivedResourceBanner from '$lib/features/admin/components/ArchivedResourceBanner.svelte';
-import DeletionGraceBanner from '$lib/features/admin/components/DeletionGraceBanner.svelte';
-import ParentGateReauthDialog from '$lib/features/admin/components/ParentGateReauthDialog.svelte';
-import SetupResumeBanner from '$lib/features/admin/components/SetupResumeBanner.svelte';
-import TrialBanner from '$lib/features/admin/components/TrialBanner.svelte';
-import TrialEndedDialog from '$lib/features/admin/components/TrialEndedDialog.svelte';
-import TrialStartedNotice from '$lib/features/admin/components/TrialStartedNotice.svelte';
-import { startParentGateInactivityRedirect } from '$lib/features/admin/parent-gate-inactivity';
-import type { OnboardingProgress } from '$lib/server/services/onboarding-service';
-import DebugPlanIndicator from '$lib/ui/components/DebugPlanIndicator.svelte';
+import AdminLayout from '#lib/features/admin/components/AdminLayout.svelte';
+import ArchivedResourceBanner from '#lib/features/admin/components/ArchivedResourceBanner.svelte';
+import DeletionGraceBanner from '#lib/features/admin/components/DeletionGraceBanner.svelte';
+import ParentGateReauthDialog from '#lib/features/admin/components/ParentGateReauthDialog.svelte';
+import SetupResumeBanner from '#lib/features/admin/components/SetupResumeBanner.svelte';
+import TrialBanner from '#lib/features/admin/components/TrialBanner.svelte';
+import TrialEndedDialog from '#lib/features/admin/components/TrialEndedDialog.svelte';
+import TrialStartedNotice from '#lib/features/admin/components/TrialStartedNotice.svelte';
+import { startParentGateInactivityRedirect } from '#lib/features/admin/parent-gate-inactivity.ts';
+import type { OnboardingProgress } from '#lib/server/services/onboarding-service.ts';
+import DebugPlanIndicator from '#lib/ui/components/DebugPlanIndicator.svelte';
 
 interface Props {
 	data: {

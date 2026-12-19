@@ -2,12 +2,12 @@
 // Cookie 削除 + Cognito ログアウト（cognito モード時）
 
 import { redirect } from '@sveltejs/kit';
-import { getAuthMode, isCognitoDevMode } from '$lib/server/auth/factory';
+import { getAuthMode, isCognitoDevMode } from '#lib/server/auth/factory.ts';
 import {
 	buildLogoutUrl,
 	revokeCognitoRefreshToken,
-} from '$lib/server/auth/providers/cognito-oauth';
-import { clearAuthSessionCookies } from '$lib/server/auth/session-cookies';
+} from '#lib/server/auth/providers/cognito-oauth.ts';
+import { clearAuthSessionCookies } from '#lib/server/auth/session-cookies.ts';
 import type { RequestHandler } from './$types';
 
 async function handleLogout(cookies: import('@sveltejs/kit').Cookies): Promise<never> {

@@ -1,3 +1,5 @@
+import type { ActionResult } from '$app/forms';
+
 // src/lib/ui/error-notify.ts
 // #3218 (EPIC #3217): 統一エラー通知 helper。
 //
@@ -13,11 +15,9 @@
 //   - error は role="alert"(assertive) の Toast (Toast.svelte 側で error は自動消滅させず
 //     手動閉じ)。重大・要決定は呼出側で Alert/Dialog を併用する。
 //   - 文言は labels.ts (ERROR_NOTIFY_LABELS) に SSOT 化。
-
-import type { ActionResult } from '@sveltejs/kit';
-import { MAX_SERVER_MESSAGE_LENGTH as MAX_SERVER_MESSAGE_LENGTH_SSOT } from '$lib/domain/errors';
-import { ERROR_NOTIFY_LABELS, type ErrorNotifyLabelSet } from '$lib/domain/labels';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+import { MAX_SERVER_MESSAGE_LENGTH as MAX_SERVER_MESSAGE_LENGTH_SSOT } from '#lib/domain/errors.ts';
+import { ERROR_NOTIFY_LABELS, type ErrorNotifyLabelSet } from '#lib/domain/labels.ts';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 
 /**
  * notify 系 helper の共通オプション。
@@ -41,7 +41,7 @@ export interface ApiErrorResult {
 
 /**
  * 4xx serverMessage の最大表示長 (#3225: layout-break / info-disclosure 余地を抑える)。
- * 実体は `$lib/domain/errors` (#4767 QM): 文を組み立てる server 側も同じ予算を見る必要があるため、
+ * 実体は `#lib/domain/errors.ts` (#4767 QM): 文を組み立てる server 側も同じ予算を見る必要があるため、
  * client 専用だった定数を domain へ移し、ここは後方互換の re-export にした。
  */
 export const MAX_SERVER_MESSAGE_LENGTH = MAX_SERVER_MESSAGE_LENGTH_SSOT;

@@ -9,7 +9,7 @@
 // play 関数で「文体が実際に描画される」ことまで assert し、args 欠落で無言に壊れないようにする。
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, screen, waitFor } from 'storybook/test';
-import { getChildStampLabels, STORYBOOK_LABELS } from '$lib/domain/labels';
+import { getChildStampLabels, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import StampPressOverlay from './StampPressOverlay.svelte';
 
 const L = STORYBOOK_LABELS.stampPressOverlay;

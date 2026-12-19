@@ -1,8 +1,8 @@
 <script lang="ts">
 import { page } from '$app/state';
-import { ICON_HOME, ICON_STATUS, ICON_SWITCH } from '$lib/domain/icons';
-import { CHILD_SHOP_LABELS, UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import { playSound } from '$lib/ui/sound/play-sound';
+import { ICON_HOME, ICON_STATUS, ICON_SWITCH } from '#lib/domain/icons.ts';
+import { CHILD_SHOP_LABELS, UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import { playSound } from '#lib/ui/sound/play-sound.ts';
 
 interface NavItem {
 	href: string;

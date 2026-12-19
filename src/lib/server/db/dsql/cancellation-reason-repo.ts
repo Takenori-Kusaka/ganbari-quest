@@ -14,8 +14,8 @@
 //     同義 (pg LIKE は case-sensitive で挙動が変わる)。
 
 import { sql } from 'drizzle-orm';
-import type { CancellationCategory } from '$lib/domain/labels';
-import { CANCELLATION_CATEGORIES } from '$lib/domain/labels';
+import type { CancellationCategory } from '#lib/domain/labels.ts';
+import { CANCELLATION_CATEGORIES } from '#lib/domain/labels.ts';
 import type {
 	CancellationReasonAggregation,
 	CancellationReasonRecord,

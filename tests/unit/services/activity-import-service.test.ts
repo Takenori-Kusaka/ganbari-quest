@@ -16,7 +16,7 @@
 // 顧客クレーム (2 人目に同パック取込 → imported:0 退行) を捕捉する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId, asChildId, type ChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId, type ChildId } from '#lib/domain/ids.ts';
 import type { ActivityPackItem } from '../../../src/lib/domain/activity-pack';
 
 // ---------- Top-level mocks ----------
@@ -29,11 +29,11 @@ const mockFindActivitiesByChild = vi.fn();
 // #2458-A1: childIds 未指定 fallback 用
 const mockFindAllChildren = vi.fn();
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: (...args: unknown[]) => mockFindActivities(...args),
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childActivity: {
 			insertActivitiesBulk: (...args: unknown[]) => mockInsertActivitiesBulk(...args),
@@ -54,11 +54,11 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: async () => ({
 		isTrialActive: false,
 		trialUsed: false,
@@ -72,15 +72,15 @@ vi.mock('$lib/server/services/trial-service', () => ({
 }));
 
 // #2458-A1: importActivities が childIds 未指定時に dynamic import する fallback
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/domain/validation/activity', () => ({
+vi.mock('#lib/domain/validation/activity.ts', () => ({
 	CATEGORY_CODES: ['undou', 'benkyou', 'seikatsu', 'kouryuu', 'souzou'],
 }));
 

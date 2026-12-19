@@ -15,13 +15,13 @@ import { CANCEL_TERMS } from '../../../src/lib/domain/terms';
 import { CONTEXT_COOKIE_NAME, INVITE_COOKIE_NAME } from '../../../src/lib/domain/validation/auth';
 
 const mockGetInvite = vi.fn();
-vi.mock('$lib/server/services/invite-service', () => ({
+vi.mock('#lib/server/services/invite-service.ts', () => ({
 	getInvite: (...args: unknown[]) => mockGetInvite(...args),
 }));
 
 const mockCheckEligibility = vi.fn();
 const mockRelocate = vi.fn();
-vi.mock('$lib/server/services/tenant-relocation-service', () => ({
+vi.mock('#lib/server/services/tenant-relocation-service.ts', () => ({
 	checkRelocationEligibility: (...args: unknown[]) => mockCheckEligibility(...args),
 	relocateToInvitedTenant: (...args: unknown[]) => mockRelocate(...args),
 }));

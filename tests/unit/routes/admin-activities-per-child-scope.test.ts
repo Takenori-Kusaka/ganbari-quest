@@ -21,29 +21,29 @@ const mockDeleteActivityWithCleanup = vi.fn();
 const mockSetActivityVisibility = vi.fn();
 const mockLoadFromMarketplace = vi.fn();
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: mockRequireTenantId,
 	getAuthMode: vi.fn(() => 'cognito'),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: mockGetAllChildren,
 }));
 
-vi.mock('$lib/marketplace', () => ({
+vi.mock('#lib/marketplace/index.ts', () => ({
 	dispatchImport: mockDispatchImport,
 }));
 
-vi.mock('$lib/marketplace/sources/marketplace-source', () => ({
+vi.mock('#lib/marketplace/sources/marketplace-source.ts', () => ({
 	loadFromMarketplace: mockLoadFromMarketplace,
 }));
 
-vi.mock('$lib/marketplace/sources/file-source', () => ({
+vi.mock('#lib/marketplace/sources/file-source.ts', () => ({
 	FileSourceError: class FileSourceError extends Error {},
 	loadActivityPackFromFile: mockLoadActivityPackFromFile,
 }));
 
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	createActivity: vi.fn(),
 	deleteActivityWithCleanup: mockDeleteActivityWithCleanup,
 	getActivities: mockGetActivities,
@@ -57,14 +57,14 @@ vi.mock('$lib/server/services/activity-service', () => ({
 	updateActivity: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/child-activity-copy-service', () => ({
+vi.mock('#lib/server/services/child-activity-copy-service.ts', () => ({
 	copyChildActivitiesToSibling: vi.fn(),
 	copyChildActivitiesToSiblings: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return {
 		...actual,
@@ -73,7 +73,7 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: vi.fn(() => ({
 		childActivity: {
 			findActivitiesByChild: vi.fn(async () => []),
@@ -82,7 +82,7 @@ vi.mock('$lib/server/db/factory', () => ({
 	})),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

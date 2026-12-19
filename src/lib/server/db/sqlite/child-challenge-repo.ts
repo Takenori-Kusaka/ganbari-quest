@@ -14,7 +14,7 @@
 // ADR-0010 Pre-PMF 過剰防衛として採らず、本コメントで非対称の根拠を明示する (#3203 QM follow-up 裁定)。
 
 import { and, eq, gte, inArray, isNull, lte } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import { childChallenges, pointLedger } from '../schema';
 import type {

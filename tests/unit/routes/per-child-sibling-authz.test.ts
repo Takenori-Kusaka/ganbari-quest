@@ -12,7 +12,7 @@
 // 403 以外なら通過とみなす — gate の先で DB が無くて落ちるのは本テストの主張ではない。
 
 import { beforeAll, describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 /** 自分 (child ロールのセッションが紐づく子供) */
 const SELF = '1';

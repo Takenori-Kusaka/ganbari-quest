@@ -1,19 +1,19 @@
 <script lang="ts">
 import { resolve } from '$app/paths';
 import { page } from '$app/state';
-import { APP_LABELS, getChildShopLabels } from '$lib/domain/labels';
-import { formatPointDisplayText, splitPointDisplay } from '$lib/domain/point-display';
+import { APP_LABELS, getChildShopLabels } from '#lib/domain/labels.ts';
+import { formatPointDisplayText, splitPointDisplay } from '#lib/domain/point-display.ts';
 // #4684 F3: 「押せるか」の判定は 1 箇所 (domain SSOT)。カードとフィルタで条件が割れないようにする。
-import { canExchangeReward, shopStatusBadge } from '$lib/domain/shop-availability';
-import type { ShopCategory } from '$lib/domain/shop-category';
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Tabs from '$lib/ui/primitives/Tabs.svelte';
-import { resolveShopGuidePresence } from '$lib/ui/tutorial/tutorial-chapters-child';
-import { setChildGuidePresence } from '$lib/ui/tutorial/tutorial-store.svelte';
+import { canExchangeReward, shopStatusBadge } from '#lib/domain/shop-availability.ts';
+import type { ShopCategory } from '#lib/domain/shop-category.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Tabs from '#lib/ui/primitives/Tabs.svelte';
+import { resolveShopGuidePresence } from '#lib/ui/tutorial/tutorial-chapters-child.ts';
+import { setChildGuidePresence } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
 import ConfirmExchangeDialog from './ConfirmExchangeDialog.svelte';
 
 let { data, form } = $props();

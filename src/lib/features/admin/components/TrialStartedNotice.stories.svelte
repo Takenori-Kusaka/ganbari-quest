@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, within } from 'storybook/test';
-import { TRIAL_LABELS } from '$lib/domain/labels';
+import { TRIAL_LABELS } from '#lib/domain/labels.ts';
 import TrialStartedNotice from './TrialStartedNotice.svelte';
 
 // PO 決裁 2026-09-10 決定 3(a): 申込経路から自動で始まった無料体験を、着地直後に 1 度だけ告げる。

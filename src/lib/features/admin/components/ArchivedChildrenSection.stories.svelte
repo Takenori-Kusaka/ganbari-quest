@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, within } from 'storybook/test';
-import { ARCHIVED_RESOURCE_LABELS } from '$lib/domain/labels';
+import { ARCHIVED_RESOURCE_LABELS } from '#lib/domain/labels.ts';
 import ArchivedChildrenSection from './ArchivedChildrenSection.svelte';
 
 // #4708: /admin/children の「非表示になっているお子さま」読み取り専用一覧。

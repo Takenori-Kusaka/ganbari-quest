@@ -1,18 +1,18 @@
 // /consent — 規約再同意ページ (#0192)
 
 import { fail, redirect } from '@sveltejs/kit';
-import { CONSENT_LABELS } from '$lib/domain/labels';
-import type { ConsentType } from '$lib/server/auth/entities';
-import { getAuthMode } from '$lib/server/auth/factory';
-import { requireAppUserId } from '$lib/server/auth/guards';
-import { logger } from '$lib/server/logger';
+import { CONSENT_LABELS } from '#lib/domain/labels.ts';
+import type { ConsentType } from '#lib/server/auth/entities.ts';
+import { getAuthMode } from '#lib/server/auth/factory.ts';
+import { requireAppUserId } from '#lib/server/auth/guards.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	CURRENT_CROSS_BORDER_VERSION,
 	CURRENT_PRIVACY_VERSION,
 	CURRENT_TERMS_VERSION,
 	checkConsent,
 	recordConsent,
-} from '$lib/server/services/consent-service';
+} from '#lib/server/services/consent-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

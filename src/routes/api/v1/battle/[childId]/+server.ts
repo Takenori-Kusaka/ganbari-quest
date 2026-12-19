@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { validationError } from '$lib/server/errors';
-import { executeDailyBattle, getTodayBattle } from '$lib/server/services/battle-service';
-import { getChildById } from '$lib/server/services/child-service';
-import { getChildStatus } from '$lib/server/services/status-service';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { validationError } from '#lib/server/errors.ts';
+import { executeDailyBattle, getTodayBattle } from '#lib/server/services/battle-service.ts';
+import { getChildById } from '#lib/server/services/child-service.ts';
+import { getChildStatus } from '#lib/server/services/status-service.ts';
 import type { RequestHandler } from './$types';
 
 interface BattleContext {

@@ -11,7 +11,7 @@ vi.mock('$app/environment', () => ({
 	},
 }));
 
-import type { AuthContext } from '$lib/server/auth/types';
+import type { AuthContext } from '#lib/server/auth/types.ts';
 import {
 	applyDebugPlanOverride,
 	getDebugPlanOverride,
@@ -19,7 +19,7 @@ import {
 	getDebugPlanTier,
 	getDebugTrialOverride,
 	isDebugPlanActive,
-} from '$lib/server/debug-plan';
+} from '#lib/server/debug-plan.ts';
 
 const ORIGINAL_ENV = { ...process.env };
 

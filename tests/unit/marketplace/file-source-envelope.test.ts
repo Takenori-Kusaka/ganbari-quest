@@ -11,16 +11,16 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { dispatchExportToJson } from '$lib/marketplace/export-dispatcher';
-import type { ActivityPackPayload } from '$lib/marketplace/schemas/activity-pack-schema';
-import type { ChecklistPayload } from '$lib/marketplace/schemas/checklist-schema';
-import type { RewardSetPayload } from '$lib/marketplace/schemas/reward-set-schema';
+import { dispatchExportToJson } from '#lib/marketplace/export-dispatcher.ts';
+import type { ActivityPackPayload } from '#lib/marketplace/schemas/activity-pack-schema.ts';
+import type { ChecklistPayload } from '#lib/marketplace/schemas/checklist-schema.ts';
+import type { RewardSetPayload } from '#lib/marketplace/schemas/reward-set-schema.ts';
 import {
 	FileSourceError,
 	loadActivityPackFromFile,
 	loadChecklistFromFile,
 	loadRewardSetFromFile,
-} from '$lib/marketplace/sources/file-source';
+} from '#lib/marketplace/sources/file-source.ts';
 
 const REWARD_PAYLOAD: RewardSetPayload = {
 	rewards: [

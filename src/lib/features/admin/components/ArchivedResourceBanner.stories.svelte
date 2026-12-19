@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, within } from 'storybook/test';
-import { ARCHIVED_RESOURCE_LABELS } from '$lib/domain/labels';
+import { ARCHIVED_RESOURCE_LABELS } from '#lib/domain/labels.ts';
 import ArchivedResourceBanner from './ArchivedResourceBanner.svelte';
 
 // #4708: 無料プランの上限で archive (一時非表示) 中のリソースを親に告知する banner。

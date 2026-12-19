@@ -1,18 +1,18 @@
 <script lang="ts">
 import { enhance } from '$app/forms';
 import { resolve } from '$app/paths';
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	APP_LABELS,
 	formatSetupImportNotice,
 	PAGE_TITLES,
 	SETUP_LABELS,
 	SETUP_REWARDS_LABELS,
-} from '$lib/domain/labels';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { ErrorAlert } from '$lib/ui/components';
-import SetupNoScriptNotice from '$lib/ui/components/SetupNoScriptNotice.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+} from '#lib/domain/labels.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { ErrorAlert } from '#lib/ui/components/index.ts';
+import SetupNoScriptNotice from '#lib/ui/components/SetupNoScriptNotice.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 let { data, form } = $props();
 
@@ -64,10 +64,13 @@ $effect(() => {
 	<title>{PAGE_TITLES.setupRewards}{APP_LABELS.setupPageTitleSuffix}</title>
 </svelte:head>
 
-<h2 class="text-lg font-bold text-[var(--color-text)] mb-2">{SETUP_REWARDS_LABELS.pageTitle}</h2>
-<p class="text-sm text-[var(--color-text-muted)] mb-4">
-	{SETUP_REWARDS_LABELS.pageDesc}
-</p>
+<h2
+	class="text-lg font-bold text-[var(--color-text)] mb-2"
+>{SETUP_REWARDS_LABELS.pageTitle}</h2>
+
+<p
+	class="text-sm text-[var(--color-text-muted)] mb-4"
+>{SETUP_REWARDS_LABELS.pageDesc}</p>
 
 <!-- #4912: 直前の step (活動パック取込) の結果を出す。飛ばした/何も入らなかった人には出さない。 -->
 {#if data.packsImported > 0 || data.packsSkipped > 0}
@@ -109,7 +112,7 @@ $effect(() => {
 				{#each data.children as child (child.id)}
 					<button
 						type="button"
-						onclick={() => (selectedChildId = child.id)}
+						onclick={() => selectedChildId = child.id}
 						class="px-3 py-2 rounded-lg border-2 text-sm transition-colors
 							{selectedChildId === child.id
 							? 'border-[var(--color-brand-500)] bg-[var(--color-feedback-info-bg)] text-[var(--color-text)] font-bold'
@@ -221,7 +224,7 @@ $effect(() => {
 	<!-- Navigation buttons -->
 	<div class="flex gap-3">
 		<a
-			href={resolve('/setup/packs')}
+			href={resolve('setup/packs')}
 			class="flex-1 py-2 text-center text-sm font-bold text-[var(--color-text-muted)] bg-[var(--color-surface-muted-strong)] rounded-lg hover:bg-[var(--color-neutral-200)] transition-colors"
 		>
 			&larr; {SETUP_REWARDS_LABELS.backButton}

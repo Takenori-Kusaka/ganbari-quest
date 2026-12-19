@@ -26,8 +26,8 @@
 //     RETURNING で実 flip 行数を判定 (SqlExecutor は rowCount 非公開)。
 
 import { sql } from 'drizzle-orm';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { asChildId } from '$lib/domain/ids';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { IChildChallengeRepo } from '../interfaces/child-challenge-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type {

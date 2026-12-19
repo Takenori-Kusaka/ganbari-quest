@@ -1,6 +1,6 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
-import { STORYBOOK_LABELS } from '$lib/domain/labels';
+import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import LoadingButton from './LoadingButton.svelte';
 
 const { Story } = defineMeta({

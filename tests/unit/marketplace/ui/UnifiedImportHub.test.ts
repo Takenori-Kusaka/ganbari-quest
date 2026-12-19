@@ -6,17 +6,17 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { UNIFIED_EMPTY_STATE_LABELS, UNIFIED_IMPORT_HUB_LABELS } from '$lib/domain/labels';
+import { UNIFIED_EMPTY_STATE_LABELS, UNIFIED_IMPORT_HUB_LABELS } from '#lib/domain/labels.ts';
 import {
 	MARKETPLACE_TYPE_CODES,
 	type MarketplaceTypeCode,
 	marketplaceRegistry,
-} from '$lib/marketplace';
+} from '#lib/marketplace/index.ts';
 import {
 	MARKETPLACE_TYPE_CODES_CLIENT,
 	MARKETPLACE_TYPE_METAS_CLIENT,
 	type MarketplaceTypeCodeClient,
-} from '$lib/marketplace/client-types';
+} from '#lib/marketplace/client-types.ts';
 
 describe('UnifiedImportHub labels (Issue #2370)', () => {
 	it('UNIFIED_IMPORT_HUB_LABELS が必須キーを全て持つ', () => {

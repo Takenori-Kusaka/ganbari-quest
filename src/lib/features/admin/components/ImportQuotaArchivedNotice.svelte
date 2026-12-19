@@ -10,8 +10,8 @@
  * 導線を出すよう component に切り出す (2 箇所に同じ markup を書くと片方だけ直る)。
  */
 import { resolve } from '$app/paths';
-import { PLAN_UPGRADE_URL } from '$lib/domain/errors';
-import { PLAN_GATE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
+import { PLAN_UPGRADE_URL } from '#lib/domain/errors.ts';
+import { PLAN_GATE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	/** 復元対象だったオリジナル活動の行数 (= activated + archived) */

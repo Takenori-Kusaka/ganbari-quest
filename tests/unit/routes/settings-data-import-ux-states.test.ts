@@ -49,11 +49,11 @@ vi.mock('$app/stores', () => ({ page: pageStore }));
 // #4767 QM should: 削除完了の 2 層フィードバックのうち Toast 側を観測するための seam。
 // Toast primitive は module-level $state を持つ .svelte で、page 側の import (alias) と
 // test 側の import (相対) が別 instance になり DOM に出ない。showToast が **必ず** 通る
-// `$lib/ui/toast-stack` (純 ts) を mock すると、呼び出し元が .svelte でも確実に観測できる。
+// `#lib/ui/toast-stack.ts` (純 ts) を mock すると、呼び出し元が .svelte でも確実に観測できる。
 const { reconcileToastStackSpy } = vi.hoisted(() => ({
 	reconcileToastStackSpy: vi.fn((_stack: unknown, item: unknown) => [item]),
 }));
-vi.mock('$lib/ui/toast-stack', () => ({ reconcileToastStack: reconcileToastStackSpy }));
+vi.mock('#lib/ui/toast-stack.ts', () => ({ reconcileToastStack: reconcileToastStackSpy }));
 
 import type { Component } from 'svelte';
 import { IMPORT_LABELS, SETTINGS_LABELS } from '../../../src/lib/domain/labels';

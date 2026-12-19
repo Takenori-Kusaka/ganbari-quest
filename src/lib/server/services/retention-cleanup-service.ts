@@ -24,17 +24,17 @@
 import {
 	AUTH_LICENSE_STATUS,
 	type AuthLicenseStatus,
-} from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { MS_PER_DAY } from '$lib/domain/constants/time';
-import { isRetainedSuspendedContract } from '$lib/domain/contract-state';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+} from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { MS_PER_DAY } from '#lib/domain/constants/time.ts';
+import { isRetainedSuspendedContract } from '#lib/domain/contract-state.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	getHistoryCutoffDate,
 	type PlanTier,
 	resolveFullPlanTier,
-} from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/plan-limit-service.ts';
 
 export interface RetentionCleanupResult {
 	tenantsProcessed: number;

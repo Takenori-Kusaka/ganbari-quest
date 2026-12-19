@@ -2,11 +2,11 @@
 // キャラクター画像関連のリポジトリ層
 
 import { and, eq, isNull } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import {
 	assertTenantScopedAvatarUrl,
 	assertTenantScopedStorageKey,
-} from '$lib/server/storage-keys';
+} from '#lib/server/storage-keys.ts';
 import { db } from '../client';
 import { characterImages, children } from '../schema';
 import type { CharacterImage, Child, InsertCharacterImageInput } from '../types';

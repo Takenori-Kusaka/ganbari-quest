@@ -1,12 +1,16 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/report-service.ts
 // 月次レポート・成長分析のサービス層
 
-import { isFutureMonth, resolveChildLevel, resolveChildTotalXp } from '$lib/domain/child-metrics';
-import { addDaysJST, monthEndOfKey, prevDateJST, todayDateJST } from '$lib/domain/date-utils';
-import { getRepos } from '$lib/server/db/factory';
-import type { ReportDailySummary } from '$lib/server/db/types';
-import { logger } from '$lib/server/logger';
+import {
+	isFutureMonth,
+	resolveChildLevel,
+	resolveChildTotalXp,
+} from '#lib/domain/child-metrics.ts';
+import { addDaysJST, monthEndOfKey, prevDateJST, todayDateJST } from '#lib/domain/date-utils.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { ReportDailySummary } from '#lib/server/db/types/index.ts';
+import { logger } from '#lib/server/logger.ts';
 
 // ============================================================
 // 日次バッチ集計

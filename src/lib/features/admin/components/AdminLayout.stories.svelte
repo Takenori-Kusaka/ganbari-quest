@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, within } from 'storybook/test';
-import { TRIAL_LABELS } from '$lib/domain/labels';
+import { TRIAL_LABELS } from '#lib/domain/labels.ts';
 import AdminLayout from './AdminLayout.svelte';
 
 // #3033: header のプラン情報表示 (trial 残日数 pill / upgrade-btn / plan-badge) を視覚確認 +

@@ -1,5 +1,5 @@
-import { prevDateJST } from '$lib/domain/date-utils';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import { prevDateJST } from '#lib/domain/date-utils.ts';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 // Demo IDailyMissionRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 
@@ -8,7 +8,7 @@ import {
 	DEMO_ACTIVITY_LOGS,
 	DEMO_CHILDREN,
 	DEMO_DAILY_MISSIONS,
-} from '$lib/server/demo/demo-data';
+} from '#lib/server/demo/demo-data.ts';
 import type { Activity, Child, DailyMissionWithActivity } from '../types';
 
 export async function findTodayMissions(

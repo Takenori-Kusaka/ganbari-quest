@@ -5,22 +5,22 @@
 // GitHub Danger Zone パターン (赤枠 + ページ最下部 + 3-step 確認) を `accountDelete` に適用。
 
 import { enhance } from '$app/forms';
-import { page } from '$app/stores';
-import { DELETION_GRACE_PERIOD_DAYS } from '$lib/domain/constants/deletion-grace';
-import { PIN_LENGTH } from '$lib/domain/constants/oyakagi';
-import type { PlanTier } from '$lib/domain/constants/plan-tier';
-import { getErrorMessage } from '$lib/domain/errors';
-import { APP_LABELS, OYAKAGI_LABELS, PAGE_TITLES, SETTINGS_LABELS } from '$lib/domain/labels';
-import { CANCEL_TERMS } from '$lib/domain/terms';
-import { LOGIN_REASON_CODES } from '$lib/domain/validation/login-redirect';
-import AccountDeletionExportPanel from '$lib/features/admin/components/AccountDeletionExportPanel.svelte';
-import DeletionGraceBanner from '$lib/features/admin/components/DeletionGraceBanner.svelte';
-import { ErrorAlert, SuccessAlert } from '$lib/ui/components';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
+import { page } from '$app/state';
+import { DELETION_GRACE_PERIOD_DAYS } from '#lib/domain/constants/deletion-grace.ts';
+import { PIN_LENGTH } from '#lib/domain/constants/oyakagi.ts';
+import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
+import { getErrorMessage } from '#lib/domain/errors.ts';
+import { APP_LABELS, OYAKAGI_LABELS, PAGE_TITLES, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { CANCEL_TERMS } from '#lib/domain/terms.ts';
+import { LOGIN_REASON_CODES } from '#lib/domain/validation/login-redirect.ts';
+import AccountDeletionExportPanel from '#lib/features/admin/components/AccountDeletionExportPanel.svelte';
+import DeletionGraceBanner from '#lib/features/admin/components/DeletionGraceBanner.svelte';
+import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 
 let { form } = $props();
 const errorMessage = $derived(getErrorMessage(form?.error));
@@ -51,7 +51,7 @@ let deletionInfo = $state<{
 let deletionInfoLoading = $state(false);
 
 const gracePeriodStatus = $derived(
-	$page.data.gracePeriodStatus as
+	page.data.gracePeriodStatus as
 		| {
 				isSoftDeleted: boolean;
 				softDeletedAt: string | null;
@@ -98,7 +98,7 @@ async function handleDeleteAccount() {
 	deleteSubmitting = true;
 	deleteError = '';
 
-	const role = $page.data.userRole;
+	const role = page.data.userRole;
 	let pattern: string;
 
 	if (role === 'owner') {
@@ -178,7 +178,7 @@ async function handleFullDelete() {
 }
 
 // #4472: 退会前エクスポートのスコープ表示に使う (未解決時は最小スコープ扱い)
-const exportPlanTier = $derived(($page.data.planTier as PlanTier | null) ?? 'free');
+const exportPlanTier = $derived((page.data.planTier as PlanTier | null) ?? 'free');
 
 // #4496: 退会 (アカウント削除) の猶予はプラン別で、無料プランは 0 日 = 申請と同時に物理削除。
 // 手続き前にこれを述べないと、無料プランの顧客は取り消せないことを知らないまま申し込む。
@@ -186,7 +186,8 @@ const exportPlanTier = $derived(($page.data.planTier as PlanTier | null) ?? 'fre
 // exportPlanTier の `?? 'free'` フォールバックをここに流用しない: プランが未解決のときに
 // 「猶予なし・取り消し不可」という最も強い警告を有料プランの親に見せると、事実と異なる
 // 誤誘導になる。未解決時は猶予の断定を出さない (持ち出し導線は従来どおり出す)。
-const deletionGracePlanTier = $derived($page.data.planTier as PlanTier | null);
+const deletionGracePlanTier = $derived(page.data.planTier as PlanTier | null);
+
 const deletionGraceDays = $derived(
 	deletionGracePlanTier === null ? null : DELETION_GRACE_PERIOD_DAYS[deletionGracePlanTier],
 );
@@ -194,7 +195,7 @@ const deletionGraceDays = $derived(
 // #4524: 同意チェックの文言に載せる猶予日数。owner 以外 (child / member) の削除は
 //   猶予なしで即時にログイン情報が消える (accountDeleteChildWarning / MemberWarning 整合)
 //   ため 0 を渡す。owner は plan 由来の猶予をそのまま使う (未解決なら null = 断定しない)。
-const consentGraceDays = $derived($page.data.userRole === 'owner' ? deletionGraceDays : 0);
+const consentGraceDays = $derived(page.data.userRole === 'owner' ? deletionGraceDays : 0);
 
 const canConfirmDelete = $derived(
 	deleteConfirmText === CANCEL_TERMS.confirmPhrase && deleteAgreeChecked,
@@ -212,12 +213,14 @@ const canConfirmDelete = $derived(
 
 	<!-- おやカギコード変更 -->
 	<Card padding="lg" data-tutorial="pin-settings">
-		<h3 class="text-lg font-bold text-[var(--color-text)] mb-4">
-			{OYAKAGI_LABELS.sectionTitle}
-		</h3>
-		<p class="text-sm text-[var(--color-text-muted)] mb-4" data-testid="oyakagi-forgot-hint">
-			{OYAKAGI_LABELS.forgotHint}
-		</p>
+		<h3
+			class="text-lg font-bold text-[var(--color-text)] mb-4"
+		>{OYAKAGI_LABELS.sectionTitle}</h3>
+
+		<p
+			class="text-sm text-[var(--color-text-muted)] mb-4"
+			data-testid="oyakagi-forgot-hint"
+		>{OYAKAGI_LABELS.forgotHint}</p>
 
 		{#if changeSucceeded}
 			<div data-testid="oyakagi-change-success"><SuccessAlert message={OYAKAGI_LABELS.changeSuccess} /></div>
@@ -287,7 +290,7 @@ const canConfirmDelete = $derived(
 	</Card>
 
 	<!-- ログアウト (cognito モードのみ) -->
-	{#if $page.data.authMode === 'cognito'}
+	{#if page.data.authMode === 'cognito'}
 		<!-- #4662: ページガイド ③ の anchor。カード自体が cognito 限定描画なので、
 		     ガイド側は requiredRuntime='saas' + optional で「出ているときだけ」案内する -->
 		<Card padding="lg" data-tutorial="account-logout">
@@ -311,7 +314,7 @@ const canConfirmDelete = $derived(
 	<!-- #4699: 旧条件は `tenantStatus !== GRACE_PERIOD` だったが、#3993 で grace_period は
 	     **支払い失敗 (dunning) の猶予**と確定している。支払い失敗中の顧客から退会導線を奪っていたため、
 	     判定を「退会申請中か」(soft-delete sentinel) に付け替える (申請中は上の復元バナーが出る) -->
-	{#if $page.data.authMode === 'cognito' && !gracePeriodStatus?.isSoftDeleted}
+	{#if page.data.authMode === 'cognito' && !gracePeriodStatus?.isSoftDeleted}
 		<!-- #4662: ページガイド ④ の anchor (同上、cognito 限定描画) -->
 		<section
 			class="danger-zone"
@@ -330,8 +333,10 @@ const canConfirmDelete = $derived(
 					{SETTINGS_LABELS.accountDeleteSectionTitle}
 				</h4>
 
-				{#if $page.data.userRole === 'owner'}
-					<div class="text-sm text-[var(--color-text-secondary)] space-y-2 mb-4">
+				{#if page.data.userRole === 'owner'}
+					<div
+						class="text-sm text-[var(--color-text-secondary)] space-y-2 mb-4"
+					>
 						<p>{SETTINGS_LABELS.accountDeleteOwnerDesc}</p>
 						<ul class="list-disc ml-5 text-[var(--color-text-muted)] space-y-1">
 							<li>{SETTINGS_LABELS.accountDeleteOwnerItem1}</li>
@@ -347,8 +352,10 @@ const canConfirmDelete = $derived(
 							data-testid="account-delete-owner-warning"
 						/>
 					</div>
-				{:else if $page.data.userRole === 'child'}
-					<div class="text-sm text-[var(--color-text-secondary)] space-y-2 mb-4">
+				{:else if page.data.userRole === 'child'}
+					<div
+						class="text-sm text-[var(--color-text-secondary)] space-y-2 mb-4"
+					>
 						<p>{SETTINGS_LABELS.accountDeleteChildDesc}</p>
 						<p>{SETTINGS_LABELS.accountDeleteChildDesc2}</p>
 						<!-- #4545: 同上 (子供アカウント自身の削除も復旧不能) -->
@@ -371,7 +378,7 @@ const canConfirmDelete = $derived(
 					</div>
 				{/if}
 
-				{#if $page.data.userRole === 'owner'}
+				{#if page.data.userRole === 'owner'}
 					<!-- #4496: プラン別の猶予期間を手続き **前** に述べる (無料プランは猶予なし) -->
 					{#if deletionGraceDays !== null}
 						<!-- #4545: 猶予 0 日 (無料プラン) は申込と同時に物理削除され取り消せないため
@@ -421,16 +428,16 @@ const canConfirmDelete = $derived(
 
 							{#if deletionInfo.hasTransferableAdult}
 							<div class="p-3 rounded-lg bg-[var(--color-surface-card)]">
-								<p
-									class="text-sm font-medium text-[var(--color-text-primary)] mb-2"
+									<p
+										class="text-sm font-medium text-[var(--color-text-primary)] mb-2"
 								>
 									{SETTINGS_LABELS.accountDeleteTransferOption}
 								</p>
-								<div class="flex items-center gap-2 mb-2">
+									<div class="flex items-center gap-2 mb-2">
 									<div class="flex-1" data-testid="account-delete-transfer-select">
-										<NativeSelect
-											bind:value={transferTargetId}
-											options={[
+											<NativeSelect
+												bind:value={transferTargetId}
+												options={[
 												{ value: '', label: SETTINGS_LABELS.accountDeleteTransferPlaceholder },
 												...deletionInfo.otherMembers
 													.filter((m) => m.role !== 'child')
@@ -438,20 +445,20 @@ const canConfirmDelete = $derived(
 														value: member.userId,
 														label: `${member.displayName ?? member.email ?? member.userId}（${member.role}）`,
 													})),
-											]}
-										/>
-									</div>
-									<Button
-										type="button"
-										variant="danger"
-										size="sm"
-										disabled={deleteSubmitting || !transferTargetId}
-										onclick={handleTransferAndDelete}
-									>
+												]}
+											/>
+										</div>
+										<Button
+											type="button"
+											variant="danger"
+											size="sm"
+											disabled={deleteSubmitting || !transferTargetId}
+											onclick={handleTransferAndDelete}
+										>
 										{deleteSubmitting ? SETTINGS_LABELS.accountDeleteProcessing : SETTINGS_LABELS.accountDeleteTransferSubmit}
-									</Button>
+										</Button>
+									</div>
 								</div>
-							</div>
 							{/if}
 
 							<div class="p-3 rounded-lg bg-[var(--color-surface-card)]">
@@ -532,7 +539,7 @@ const canConfirmDelete = $derived(
 							class="w-full"
 							disabled={deleteSubmitting || deletionInfoLoading || !canConfirmDelete}
 							onclick={async () => {
-								if ($page.data.userRole === 'owner' && !deletionInfo) {
+								if (page.data.userRole === 'owner' && !deletionInfo) {
 									await fetchDeletionInfo();
 								}
 								handleDeleteAccount();

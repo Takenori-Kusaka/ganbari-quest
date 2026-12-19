@@ -11,12 +11,12 @@
 // 契約状態の呼称は docs/design/billing-redesign/contract-state-matrix.md §4 (S1〜S6) に揃える。
 
 import { describe, expect, it } from 'vitest';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 import {
 	type FreePlanReversionInput,
 	hasRevertedToFreePlan,
-} from '$lib/domain/free-plan-reversion';
-import { TERMINAL_CONTRACT_STATE } from '$lib/server/services/stripe-service';
+} from '#lib/domain/free-plan-reversion.ts';
+import { TERMINAL_CONTRACT_STATE } from '#lib/server/services/stripe-service.ts';
 
 /** 体験を一度も使っていない顧客 (直接課金した顧客はここに属する) */
 const NEVER_TRIALED = { trialUsed: false, isTrialActive: false } as const;

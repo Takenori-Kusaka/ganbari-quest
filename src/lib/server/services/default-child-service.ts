@@ -1,4 +1,4 @@
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 /**
  * #576: 「既定の子供」の永続化サービス
  *
@@ -12,7 +12,7 @@ import { asChildId, type ChildId } from '$lib/domain/ids';
  *   4. /switch へ
  */
 
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
 
 const KEY = 'default_child_id';
 

@@ -8,7 +8,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -16,23 +16,23 @@ vi.mock('$lib/server/logger', () => ({
 // 削除対象ゼロになってしまう。
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
 // request-context は無効化（キャッシュなし）
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	getRequestContext: () => undefined,
 	buildPlanTierCacheKey: (tenantId: string, licenseStatus: string, planId?: string) =>
 		`${tenantId}:${licenseStatus}:${planId ?? ''}`,
 }));
 
 // trial-service は「トライアル無し」を固定で返す
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: vi.fn().mockResolvedValue({
 		isTrialActive: false,
 		trialEndDate: null,
@@ -48,7 +48,7 @@ const mockDeletePointLedgerBeforeDate = vi.fn();
 const mockDeleteStatusHistoryBeforeDate = vi.fn(); // #3518-2
 const mockDeleteWebhookEventsOlderThan = vi.fn(); // #3985
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			listAllTenants: mockListAllTenants,

@@ -10,7 +10,7 @@ vi.mock('$env/dynamic/private', () => ({
 }));
 
 // Mock logger
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -23,7 +23,7 @@ import {
 	notifyIncident,
 	notifyInquiry,
 	sanitizeDiscordText,
-} from '$lib/server/services/discord-notify-service';
+} from '#lib/server/services/discord-notify-service.ts';
 
 describe('discord-notify-service', () => {
 	const fetchSpy = vi.fn().mockResolvedValue({ ok: true });

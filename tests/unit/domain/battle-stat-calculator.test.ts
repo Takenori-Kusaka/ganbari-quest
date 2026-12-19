@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { convertToBattleStats, getAgeScaling } from '$lib/domain/battle-stat-calculator';
+import { convertToBattleStats, getAgeScaling } from '#lib/domain/battle-stat-calculator.ts';
 
 describe('convertToBattleStats', () => {
 	it('XP が 0 の場合は基礎値を返す', () => {

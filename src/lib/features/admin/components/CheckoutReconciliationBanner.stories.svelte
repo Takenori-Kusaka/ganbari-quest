@@ -1,7 +1,7 @@
 <script module>
 import { defineMeta } from '@storybook/addon-svelte-csf';
 import { expect, within } from 'storybook/test';
-import { CHECKOUT_RECONCILIATION_LABELS } from '$lib/domain/labels';
+import { CHECKOUT_RECONCILIATION_LABELS } from '#lib/domain/labels.ts';
 import CheckoutReconciliationBanner from './CheckoutReconciliationBanner.svelte';
 
 // #3958: Stripe checkout の success_url (`?session_id=cs_…`) から /admin/subscription へ

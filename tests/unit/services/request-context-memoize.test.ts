@@ -42,7 +42,7 @@ const insert = vi.fn(
 	},
 );
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		trialHistory: { findLatestByTenant, insert },
 	}),
@@ -50,22 +50,22 @@ vi.mock('$lib/server/db/factory', () => ({
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 	getAuthProvider: () => ({}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-import { runWithRequestContext } from '$lib/server/request-context';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
-import { getTrialStatus, startTrial } from '$lib/server/services/trial-service';
+import { runWithRequestContext } from '#lib/server/request-context.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
+import { getTrialStatus, startTrial } from '#lib/server/services/trial-service.ts';
 
 function seedActiveFamilyTrial(tenantId: string) {
 	const today = new Date();

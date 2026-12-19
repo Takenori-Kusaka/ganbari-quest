@@ -5,12 +5,12 @@
 // 切り替えて動作確認するために使う。`dev === true` かつ env が設定されている
 // 場合にのみ有効。本番 (`dev === false`) では常に無効。
 
-import { dev } from '$app/environment';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { toJSTDateString } from '$lib/domain/date-utils';
-import type { AuthContext } from '$lib/server/auth/types';
-import type { TrialTier } from '$lib/server/services/trial-service';
+import { dev } from '$app/env';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { toJSTDateString } from '#lib/domain/date-utils.ts';
+import type { AuthContext } from '#lib/server/auth/types.ts';
+import type { TrialTier } from '#lib/server/services/trial-service.ts';
 
 /** 許容される DEBUG_PLAN 値 */
 export type DebugPlan = 'free' | 'standard' | 'family';
