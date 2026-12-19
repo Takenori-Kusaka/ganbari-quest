@@ -1,8 +1,8 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo IPointRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 
-import { DEMO_CHILDREN, DEMO_POINT_BALANCES } from '$lib/server/demo/demo-data';
+import { DEMO_CHILDREN, DEMO_POINT_BALANCES } from '#lib/server/demo/demo-data.ts';
 import type { Child, InsertPointLedgerInput, PointLedgerEntry } from '../types';
 
 export async function getBalance(childId: ChildId, _tenantId: string): Promise<number> {

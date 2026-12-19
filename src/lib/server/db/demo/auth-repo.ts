@@ -2,8 +2,8 @@
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 // Demo Lambda は AnonymousAuthProvider 経由で認証なし、ユーザ / テナント情報は dummy のみ返す。
 
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 import type {
 	AuthUser,
 	ConsentRecord,
@@ -15,7 +15,7 @@ import type {
 	Membership,
 	RecordConsentInput,
 	Tenant,
-} from '$lib/server/auth/entities';
+} from '#lib/server/auth/entities.ts';
 import type { IAuthRepo } from '../interfaces/auth-repo.interface';
 
 const DEMO_TENANT_ID = 'demo';

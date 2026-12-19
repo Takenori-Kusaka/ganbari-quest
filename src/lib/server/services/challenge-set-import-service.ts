@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/challenge-set-import-service.ts
 // challenge-set 一括インポートサービス (#2369 / EPIC #2362 P3 / EPIC #2294 ③)
 //
@@ -19,16 +19,16 @@ import type { ChildId } from '$lib/domain/ids';
 //   - $lib/marketplace/strategies/challenge-set-strategy (本 service を内部 callee として参照)
 //   - EPIC #2294 案 B-γ (日本ローカライズ wedge): 日本年間行事パック配信経路
 
-import { toCategoryCode } from '$lib/domain/categories';
-import { addDaysJST, toJSTDateString } from '$lib/domain/date-utils';
-import type { ChallengeSetPayload } from '$lib/domain/marketplace-item';
-import { findAllChildren } from '$lib/server/db/child-repo';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { toCategoryCode } from '#lib/domain/categories.ts';
+import { addDaysJST, toJSTDateString } from '#lib/domain/date-utils.ts';
+import type { ChallengeSetPayload } from '#lib/domain/marketplace-item.ts';
+import { findAllChildren } from '#lib/server/db/child-repo.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	buildPerChildTargets,
 	createChildChallengesBulk,
-} from '$lib/server/services/child-challenge-service';
+} from '#lib/server/services/child-challenge-service.ts';
 
 /**
  * monthDay (MM-DD) と durationDays を当該年の実日付に展開する。
@@ -36,7 +36,7 @@ import {
  * monthDay が「今日より過去」なら来年の同月日とする
  * (例: 2026/05/19 時点で「03-03 ひな祭り」を import すると 2027/03/03 になる)。
  *
- * 日付計算は `$lib/domain/date-utils.ts` の JST SSOT 経由で行う
+ * 日付計算は `#lib/domain/date-utils.ts` の JST SSOT 経由で行う
  * (同 module 冒頭の「SSOT 宣言」を参照、#966 / #4015)。ここでは toJSTDateString() で
  * JST の YYYY-MM-DD を取得し、そこから年を抽出する。
  *

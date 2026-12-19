@@ -13,22 +13,22 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-vi.mock('$lib/server/debug-plan', () => ({
+vi.mock('#lib/server/debug-plan.ts', () => ({
 	getDebugPlanTier: () => null,
 	getDebugTrialOverride: () => null,
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
 const setSettingCalls: Array<[string, string]> = [];
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		settings: {
 			getSetting: vi.fn().mockResolvedValue(null),
@@ -39,13 +39,13 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	getRequestContext: () => null,
 	invalidateRequestCaches: vi.fn(),
 }));
 
-import { getPlanLimits, resolvePlanTier } from '$lib/server/services/plan-limit-service';
-import { TRIAL_TIER } from '$lib/server/services/trial-service';
+import { getPlanLimits, resolvePlanTier } from '#lib/server/services/plan-limit-service.ts';
+import { TRIAL_TIER } from '#lib/server/services/trial-service.ts';
 
 beforeEach(() => {
 	setSettingCalls.length = 0;

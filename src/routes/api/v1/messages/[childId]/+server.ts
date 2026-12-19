@@ -1,18 +1,18 @@
 import { json } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { isFreeTextMessageUnlocked } from '$lib/domain/free-text-message-gate';
-import { asChildId } from '$lib/domain/ids';
-import { CHEER_LABELS } from '$lib/domain/labels';
-import { messageQuerySchema, sendMessageSchema } from '$lib/domain/validation/message';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { planLimitError, validationError } from '$lib/server/errors';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { isFreeTextMessageUnlocked } from '#lib/domain/free-text-message-gate.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { CHEER_LABELS } from '#lib/domain/labels.ts';
+import { messageQuerySchema, sendMessageSchema } from '#lib/domain/validation/message.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { planLimitError, validationError } from '#lib/server/errors.ts';
 import {
 	getMessageHistory,
 	getUnshownMessage,
 	getUnshownMessageCount,
 	sendMessage,
-} from '$lib/server/services/message-service';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/message-service.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, url, locals }) => {

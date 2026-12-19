@@ -18,7 +18,7 @@ ARG APP_MAJOR_VERSION=1
 # ensuring the build actually runs and stamps a fresh APP_VERSION date.
 ARG BUILD_TIMESTAMP=unknown
 # NUC LAN デプロイ時は docker-compose.yml から "true" が渡され、
-# svelte.config.js の csrf.checkOrigin を無効化する (#962)。
+# vite.config.ts の sveltekit({ csrf: { trustedOrigins } }) で origin 検査を無効化する (#962)。
 ARG DISABLE_CSRF_ORIGIN_CHECK=false
 ENV APP_MAJOR_VERSION=${APP_MAJOR_VERSION}
 ENV DISABLE_CSRF_ORIGIN_CHECK=${DISABLE_CSRF_ORIGIN_CHECK}
@@ -61,7 +61,7 @@ COPY --from=build /app/drizzle.config.ts ./
 
 # EPIC #3620 AC-C5: PGlite cutover を image 同梱ツールで実行可能にする (staging/本番 同一手順)。
 # `docker compose run --rm app npx tsx scripts/nuc-pglite-cutover.ts <export|import> ...`
-# tsx は node_modules に既存 (devDeps 込み COPY)、$lib alias は tsconfig paths を tsx が解決、
+# tsx は node_modules に既存 (devDeps 込み COPY)、#lib は package.json の imports を Node / tsx が解決、
 # drizzle/pglite は PGlite boot 時 migration の SSOT (connection.ts)。手順 SSOT は
 # docs/runbooks/nuc-pglite-cutover.md。
 COPY --from=build /app/src ./src
@@ -75,10 +75,9 @@ COPY --from=build /app/scripts/seed-staging.ts ./scripts/seed-staging.ts
 # COPY ↔ import の整合は tests/unit/architecture/dockerfile-copy-import-fitness.test.ts が機械検証する。
 COPY --from=build /app/scripts/lib/runtime ./scripts/lib/runtime
 COPY --from=build /app/drizzle ./drizzle
+# root tsconfig は SvelteKit 3 が node_modules/$app/ に生成する $app/tsconfig を extends する
+# (build stage の node_modules ごと上で COPY 済み。.svelte-kit/tsconfig.json は生成されなくなった、#5096)。
 COPY --from=build /app/tsconfig.json ./
-# root tsconfig は .svelte-kit/tsconfig.json を extends し $lib paths はそちら側 (svelte-kit sync
-# 生成物、build stage に存在)。tsx の alias 解決に必要な該当ファイルのみ COPY する。
-COPY --from=build /app/.svelte-kit/tsconfig.json ./.svelte-kit/tsconfig.json
 
 # Copy entrypoint script (strip Windows CRLF line endings)
 COPY scripts/docker-entrypoint.sh /docker-entrypoint.sh

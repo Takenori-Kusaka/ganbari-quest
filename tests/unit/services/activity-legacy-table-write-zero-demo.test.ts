@@ -1,4 +1,4 @@
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/activity-legacy-table-write-zero-demo.test.ts
 //
 // #2458-A2 regression test (demo backend): demo activity-repo の全 write method を
@@ -22,13 +22,13 @@ import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
 //   - ADR-0048 demo Lambda stateless 原則
 
 import { describe, expect, it } from 'vitest';
-import * as demoActivityRepo from '$lib/server/db/demo/activity-repo';
+import * as demoActivityRepo from '#lib/server/db/demo/activity-repo.ts';
 import {
 	DEMO_ACTIVITIES,
 	DEMO_ACTIVITY_LOGS,
 	DEMO_CHILD_ACTIVITIES,
 	DEMO_MARKETPLACE_ACTIVITIES,
-} from '$lib/server/demo/demo-data';
+} from '#lib/server/demo/demo-data.ts';
 
 const TENANT = 't-demo-2458-write-zero';
 

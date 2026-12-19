@@ -2,11 +2,11 @@
 // setup-funnel-service ユニットテスト — セットアップファネル計測
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const mockLoggerInfo = vi.fn();
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: (...args: unknown[]) => mockLoggerInfo(...args),
 		warn: vi.fn(),
@@ -15,8 +15,8 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-import type { SetupFunnelEvent } from '$lib/server/services/setup-funnel-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
+import type { SetupFunnelEvent } from '#lib/server/services/setup-funnel-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
 
 describe('setup-funnel-service', () => {
 	beforeEach(() => {

@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 /**
  * ProductionDashboardService — ADR-0046 (Issue #2069 + #2085)
  *
@@ -183,7 +183,7 @@ export class ProductionDashboardService implements ChildDashboardService {
 			);
 			if (!res.ok) {
 				// ADR-0062 統一形: `{ error: { code, message, userMessage, severity, action } }`
-				// (`$lib/server/errors` の apiError)。旧実装は `body.message` / `body.error === 'NOT_FOUND'`
+				// (`#lib/server/errors.ts` の apiError)。旧実装は `body.message` / `body.error === 'NOT_FOUND'`
 				// (文字列) を読んでいて、統一形では両方とも常に外れていた (PO 回答 2026-09-03 §4 #2)。
 				const body = (await res.json().catch(() => ({}))) as {
 					error?: { code?: string; message?: string };

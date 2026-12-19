@@ -1,8 +1,8 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 // Demo IStatusRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 
-import { DEMO_CHILDREN, DEMO_STATUSES } from '$lib/server/demo/demo-data';
+import { DEMO_CHILDREN, DEMO_STATUSES } from '#lib/server/demo/demo-data.ts';
 import type {
 	Child,
 	InsertStatusHistoryInput,

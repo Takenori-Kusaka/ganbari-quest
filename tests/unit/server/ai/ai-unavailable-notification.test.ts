@@ -10,7 +10,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
@@ -20,8 +20,8 @@ import {
 	reportAiUnavailableAtGuard,
 	resetAiAvailabilityLatch,
 	withAvailabilityTracking,
-} from '$lib/server/ai/availability';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/ai/availability.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** `[ai-alert] ai-provider-unavailable` を含む warn 行だけを取り出す。 */
 function alertLines(): string[] {

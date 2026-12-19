@@ -1,52 +1,51 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import { goto, invalidateAll } from '$app/navigation';
-import { page } from '$app/state';
-import { navigating } from '$app/stores';
 import {
 	AUTO_SLEEP_ACTIVE_MS,
 	AUTO_SLEEP_BATTLE_GRACE_MS,
 	AUTO_SLEEP_INACTIVE_RESET_MS,
-} from '$lib/domain/constants/auto-sleep';
-import { ICON_CHECKLIST, ICON_HOME, ICON_STATUS, ICON_SWITCH } from '$lib/domain/icons';
+} from '#lib/domain/constants/auto-sleep.ts';
+import { ICON_CHECKLIST, ICON_HOME, ICON_STATUS, ICON_SWITCH } from '#lib/domain/icons.ts';
 import {
 	CHILD_SHOP_LABELS,
 	getChildNavModeLabels,
 	PIN_GATE_ONBOARDING_LABELS,
 	UI_COMPONENTS_LABELS,
-} from '$lib/domain/labels';
-import { UI_MODES, type UiMode } from '$lib/domain/validation/age-tier';
-import { startAutoSleep } from '$lib/features/auto-sleep';
-import { getScreenshotMode } from '$lib/features/demo/screenshot-mode';
+} from '#lib/domain/labels.ts';
+import { UI_MODES, type UiMode } from '#lib/domain/validation/age-tier.ts';
+import { startAutoSleep } from '#lib/features/auto-sleep.ts';
+import { getScreenshotMode } from '#lib/features/demo/screenshot-mode.ts';
 // #4448: 動いたポイントをヘッダー残高までつなぐ演出。ghost layer は child 配下で 1 つだけ置く。
-import PointFlightGhost from '$lib/features/point-flight/PointFlightGhost.svelte';
+import PointFlightGhost from '#lib/features/point-flight/PointFlightGhost.svelte';
 // #2168: 旧 MilestoneBanner 横長 alert は撤去。Header の bell slot に MilestoneBellButton を注入する。
-import MilestoneBellButton from '$lib/features/value-preview/MilestoneBellButton.svelte';
+import MilestoneBellButton from '#lib/features/value-preview/MilestoneBellButton.svelte';
 // Issue #2069 POC: ProductionDashboardService を Context に配備する。
 // 本 PR では既存 +page.svelte の挙動を変更せず Context インフラのみ noisy なく追加。
 // follow-up Issue で各子供ページが getDashboardService() 経由でデータ参照する。
-import { setDashboardService } from '$lib/services/context';
-import { createProductionDashboardService } from '$lib/services/production/DashboardService';
-import BottomNav from '$lib/ui/components/BottomNav.svelte';
-import Header from '$lib/ui/components/Header.svelte';
-import StampCard from '$lib/ui/components/StampCard.svelte';
-import TutorialOverlay from '$lib/ui/components/TutorialOverlay.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { loadSoundSettings, SOUND_TIER_CONFIG, soundService } from '$lib/ui/sound';
+import { setDashboardService } from '#lib/services/context.ts';
+import { createProductionDashboardService } from '#lib/services/production/DashboardService.ts';
+import BottomNav from '#lib/ui/components/BottomNav.svelte';
+import Header from '#lib/ui/components/Header.svelte';
+import StampCard from '#lib/ui/components/StampCard.svelte';
+import TutorialOverlay from '#lib/ui/components/TutorialOverlay.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { loadSoundSettings, SOUND_TIER_CONFIG, soundService } from '#lib/ui/sound/index.ts';
 import {
 	getChildTutorialProgressScope,
 	getLegacyChildTutorialProgressScope,
 	makeChildChapterBuilder,
 	resolveChildGuidePage,
-} from '$lib/ui/tutorial/tutorial-chapters-child';
+} from '#lib/ui/tutorial/tutorial-chapters-child.ts';
 import {
 	migrateLegacyProgress,
 	setChapters,
 	setChildChapterBuilder,
 	setChildGuidePage,
 	startTutorial,
-} from '$lib/ui/tutorial/tutorial-store.svelte';
+} from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { goto, invalidateAll } from '$app/navigation';
+import { navigating, page } from '$app/state';
 
 let { data, children } = $props();
 
@@ -270,7 +269,7 @@ function handleStartChildTutorial() {
 					<MilestoneBellButton
 						milestones={data.milestones}
 						childId={data.child.id}
-						{uiMode}
+						uiMode={uiMode}
 					/>
 				{/if}
 			{/snippet}
@@ -278,11 +277,21 @@ function handleStartChildTutorial() {
 	{/if}
 
 	<main class="relative z-0 pb-20 pt-[var(--sp-sm)]">
-		{#if $navigating}
-			<div class="px-[var(--sp-md)] py-[var(--sp-sm)] flex flex-col gap-[var(--sp-md)]">
-				<div class="skeleton-block h-32 rounded-[var(--radius-md)]"></div>
-				<div class="skeleton-block h-20 rounded-[var(--radius-md)]"></div>
-				<div class="skeleton-block h-20 rounded-[var(--radius-md)]"></div>
+		{#if navigating.to}
+			<div
+				class="px-[var(--sp-md)] py-[var(--sp-sm)] flex flex-col gap-[var(--sp-md)]"
+			>
+				<div
+					class="skeleton-block h-32 rounded-[var(--radius-md)]"
+				></div>
+
+				<div
+					class="skeleton-block h-20 rounded-[var(--radius-md)]"
+				></div>
+
+				<div
+					class="skeleton-block h-20 rounded-[var(--radius-md)]"
+				></div>
 			</div>
 		{:else}
 			{@render children()}
@@ -312,7 +321,7 @@ function handleStartChildTutorial() {
 			filledSlots={data.stampCard.filledSlots}
 			status={data.stampCard.status}
 			redeemedPoints={data.stampCard.redeemedPoints}
-			{uiMode}
+			uiMode={uiMode}
 		/>
 	</Dialog>
 {/if}

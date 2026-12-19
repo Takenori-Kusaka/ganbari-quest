@@ -1,7 +1,7 @@
 // src/lib/domain/export-format.ts
 // エクスポートファイルのフォーマット型定義
-import type { CategoryId, ChildId } from '$lib/domain/ids';
-import { isLegacyCompatibleDateTime } from '$lib/domain/validation/datetime';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
+import { isLegacyCompatibleDateTime } from '#lib/domain/validation/datetime.ts';
 
 export const EXPORT_FORMAT = 'ganbari-quest-backup' as const;
 // #1254 G1: 1.2.0 で `sourcePresetId` フィールドを追加 (activities / specialRewards / checklistTemplates)
@@ -274,7 +274,7 @@ export interface ExportChildActivity {
 	nameKanji?: string | null;
 	/**
 	 * #4693 (QM): 作成経路 (`custom` / `seed` / `curriculum`)。値域 SSOT は
-	 * `$lib/domain/activity-source.ts` の `ACTIVITY_SOURCES`。
+	 * `#lib/domain/activity-source.ts` の `ACTIVITY_SOURCES`。
 	 *
 	 * これを round-trip しないと、保護者が自分で作った活動 (`custom`) を backup → restore した
 	 * だけで repo 既定の `seed` に化け、**quota の集計から消える**。
@@ -436,7 +436,7 @@ export interface ExportRewardRedemption {
 	 * #4407: 1 申請が表す個数 (v1.9.0+)。単位量のごほうび (「ゲーム時間 +30分」) を N 個ぶん
 	 * 交換した履歴を保つ。旧 backup (v1.8.0 以前) には無いため optional で、import 側は
 	 * `normalizeRedemptionQuantity` が 1 個に縮退させる。値域 SSOT は
-	 * `$lib/domain/validation/special-reward` の `REDEMPTION_QUANTITY_MIN/MAX` (ADR-0066)。
+	 * `#lib/domain/validation/special-reward.ts` の `REDEMPTION_QUANTITY_MIN/MAX` (ADR-0066)。
 	 */
 	quantity?: number;
 	status: string;

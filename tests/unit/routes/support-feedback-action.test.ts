@@ -11,29 +11,29 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockGenerateInquiryId = vi.fn();
 const mockSaveInquiry = vi.fn();
-vi.mock('$lib/server/db/inquiry-repo', () => ({
+vi.mock('#lib/server/db/inquiry-repo.ts', () => ({
 	generateInquiryId: (...args: unknown[]) => mockGenerateInquiryId(...args),
 	saveInquiry: (...args: unknown[]) => mockSaveInquiry(...args),
 }));
 
 const mockNotifyInquiry = vi.fn();
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyInquiry: (...args: unknown[]) => mockNotifyInquiry(...args),
 }));
 
 const mockSendConfirmation = vi.fn();
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendInquiryConfirmationEmail: (...args: unknown[]) => mockSendConfirmation(...args),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

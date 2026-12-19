@@ -1,6 +1,6 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
-import { formatPointValue } from '$lib/domain/point-display';
+import { defineMeta } from '@storybook/sveltekit';
+import { formatPointValue } from '#lib/domain/point-display.ts';
 import HabitCertificateNoticeBanner from './HabitCertificateNoticeBanner.svelte';
 
 /**

@@ -11,7 +11,7 @@
  * マーケティング配信を opt-out したテナントの settings KV キー。
  * 値の有無だけで判定する (`runLifecycleEmails` の 1 番目のゲート)。
  */
-import { toJSTDateString } from '$lib/domain/date-utils';
+import { toJSTDateString } from '#lib/domain/date-utils.ts';
 
 export const MARKETING_UNSUBSCRIBED_KEY = 'marketing_unsubscribed_at';
 

@@ -8,15 +8,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mockGetStripeMetrics = vi.fn();
 const mockGetAWSCostData = vi.fn();
 
-vi.mock('$lib/server/services/stripe-metrics-service', () => ({
+vi.mock('#lib/server/services/stripe-metrics-service.ts', () => ({
 	getStripeMetrics: () => mockGetStripeMetrics(),
 }));
 
-vi.mock('$lib/server/services/ops-service', () => ({
+vi.mock('#lib/server/services/ops-service.ts', () => ({
 	getAWSCostData: (...args: unknown[]) => mockGetAWSCostData(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

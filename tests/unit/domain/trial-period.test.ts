@@ -2,7 +2,7 @@
 // #4707: トライアル期間の暦日述語 SSOT (tier 判定と表示判定が共有する)
 
 import { describe, expect, it } from 'vitest';
-import { isTrialEndDateActiveJST, trialDaysRemainingJST } from '$lib/domain/trial-period';
+import { isTrialEndDateActiveJST, trialDaysRemainingJST } from '#lib/domain/trial-period.ts';
 
 describe('trial-period (#4707)', () => {
 	const END = '2026-08-26';

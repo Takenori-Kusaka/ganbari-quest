@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { notFound, validationError } from '$lib/server/errors';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { getChildEvaluations } from '$lib/server/services/evaluation-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { notFound, validationError } from '#lib/server/errors.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { getChildEvaluations } from '#lib/server/services/evaluation-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, url, locals }) => {

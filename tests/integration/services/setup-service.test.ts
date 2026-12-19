@@ -39,12 +39,12 @@ const SQL_TABLES = `
 	);
 `;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -52,11 +52,11 @@ vi.mock('$lib/server/db/client', () => ({
 		return sqlite;
 	},
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-import { isSetupRequired } from '$lib/server/services/setup-service';
+import { isSetupRequired } from '#lib/server/services/setup-service.ts';
 
 beforeAll(() => {
 	sqlite = new Database(':memory:');

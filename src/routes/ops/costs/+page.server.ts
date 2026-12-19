@@ -1,8 +1,8 @@
 // src/routes/ops/costs/+page.server.ts
 // AWS費用詳細ページ (#0176 Phase 3)
 
-import { jstYearMonth } from '$lib/domain/date-utils';
-import { getAWSCostData } from '$lib/server/services/ops-service';
+import { jstYearMonth } from '#lib/domain/date-utils.ts';
+import { getAWSCostData } from '#lib/server/services/ops-service.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

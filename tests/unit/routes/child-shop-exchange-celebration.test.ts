@@ -32,10 +32,10 @@ vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn(async () => {}) }));
 const { playRewardCelebration } = vi.hoisted(() => ({
 	playRewardCelebration: vi.fn(async () => {}),
 }));
-vi.mock('$lib/features/reward-celebration', () => ({ playRewardCelebration }));
+vi.mock('#lib/features/reward-celebration/index.ts', () => ({ playRewardCelebration }));
 
 const { showToast } = vi.hoisted(() => ({ showToast: vi.fn() }));
-vi.mock('$lib/ui/primitives/Toast.svelte', () => ({
+vi.mock('#lib/ui/primitives/Toast.svelte', () => ({
 	showToast,
 	default: () => {},
 }));
@@ -48,7 +48,7 @@ const { animateBalanceChange, captureFlightOrigin } = vi.hoisted(() => ({
 	}),
 	captureFlightOrigin: vi.fn(() => null),
 }));
-vi.mock('$lib/features/point-flight/point-flight.svelte', () => ({
+vi.mock('#lib/features/point-flight/point-flight.svelte.ts', () => ({
 	animateBalanceChange,
 	captureFlightOrigin,
 }));

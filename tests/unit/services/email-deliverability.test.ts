@@ -35,19 +35,24 @@ vi.mock('@aws-sdk/client-ses', () => ({
 	},
 }));
 
-// $env/dynamic/private は import 時固定なので mock を分けて env 値別 sub-suite を作る
-vi.mock('$env/dynamic/private', () => ({
-	env: {
-		SES_SENDER_EMAIL: 'noreply@ganbari-quest.com',
-		SES_CONFIG_SET_NAME: 'ganbari-quest-default',
-	},
+// $app/env/private は import 時固定なので mock を分けて env 値別 sub-suite を作る
+vi.mock('$app/env/private', () => ({
+	DISCORD_ALERT_WEBHOOK_URL: undefined,
+	DISCORD_WEBHOOK_INCIDENT: undefined,
+	DISCORD_WEBHOOK_INQUIRY: undefined,
+	FEEDBACK_DISCORD_WEBHOOK_URL: undefined,
+	SES_SENDER_EMAIL: 'noreply@ganbari-quest.com',
+	SES_CONFIG_SET_NAME: 'ganbari-quest-default',
+	APP_BASE_URL: undefined,
+	PRICING_TRIGGER_MIN_PAID_USERS: undefined,
+	SKIP_LOCAL_EMAIL_PREVIEW: undefined,
 }));
 
 const { mockLoggerError, mockLoggerInfo } = vi.hoisted(() => ({
 	mockLoggerError: vi.fn(),
 	mockLoggerInfo: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: mockLoggerInfo,
 		warn: vi.fn(),
@@ -55,7 +60,7 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-import { sendEmail, sendWelcomeEmail } from '$lib/server/services/email-service';
+import { sendEmail, sendWelcomeEmail } from '#lib/server/services/email-service.ts';
 
 describe('#2192 AC2 SES sender / config set — env 配布証跡', () => {
 	beforeEach(() => {

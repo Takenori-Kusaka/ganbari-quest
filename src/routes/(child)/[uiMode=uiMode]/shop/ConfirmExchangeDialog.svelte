@@ -10,27 +10,27 @@
 //   - 成功・失敗の結果は Toast で出す。画面最上部の Alert だけに頼ると、ごほうびカードまで
 //     スクロールしてから押した子供には見えない (#4407 追加報告「押しても反応がない」の実体)
 
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
-import { getChildShopLabels } from '$lib/domain/labels';
+import { getChildShopLabels } from '#lib/domain/labels.ts';
 import {
 	formatPointDisplayText,
 	type PointSettings,
 	splitPointDisplay,
-} from '$lib/domain/point-display';
+} from '#lib/domain/point-display.ts';
 import {
 	REDEMPTION_QUANTITY_MAX,
 	REDEMPTION_QUANTITY_MIN,
-} from '$lib/domain/validation/special-reward';
+} from '#lib/domain/validation/special-reward.ts';
 // #4448: 消費ぶんを `-N` (赤) としてヘッダー残高へ飛ばす
 import {
 	animateBalanceChange,
 	captureFlightOrigin,
-} from '$lib/features/point-flight/point-flight.svelte';
-import { playRewardCelebration } from '$lib/features/reward-celebration';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+} from '#lib/features/point-flight/point-flight.svelte.ts';
+import { playRewardCelebration } from '#lib/features/reward-celebration/index.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { invalidateAll } from '$app/navigation';
 import QuantityStepper from './QuantityStepper.svelte';
 
 interface Props {

@@ -54,15 +54,15 @@ const mockCloudExportRepo = {
 	insert: vi.fn(async (input: Record<string, unknown>) => ({ id: '1', ...input })),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ cloudExport: mockCloudExportRepo }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: vi.fn(async () => mockPlanTier),
 	getPlanLimits: (tier: string) =>
 		({
@@ -73,15 +73,15 @@ vi.mock('$lib/server/services/plan-limit-service', () => ({
 }));
 
 // build 経路 (cron) は本 test の対象外。module 読み込みだけ通す。
-vi.mock('$lib/server/services/export-service', () => ({
+vi.mock('#lib/server/services/export-service.ts', () => ({
 	exportFamilyData: vi.fn(),
 	exportFamilyDataForZip: vi.fn(),
 }));
 
-import { FEATURE_LABELS, PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { PLAN_FULL_TERMS } from '$lib/domain/terms';
-import { planLimitError } from '$lib/server/errors';
-import { resolveApiErrorMessage } from '$lib/ui/error-notify';
+import { FEATURE_LABELS, PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { PLAN_FULL_TERMS } from '#lib/domain/terms.ts';
+import { planLimitError } from '#lib/server/errors.ts';
+import { resolveApiErrorMessage } from '#lib/ui/error-notify.ts';
 import { POST } from '../../../src/routes/api/v1/export/cloud/+server';
 
 interface ApiErrorBody {

@@ -1,6 +1,6 @@
 <script lang="ts">
-import { ARCHIVED_RESOURCE_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { ARCHIVED_RESOURCE_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 // #4708: 無料プランの上限で archive (一時非表示) 中のリソースを親に告知する banner。
 // admin 全画面の本文上部 (TrialBanner と同階層、flow)。FAQ / pricing の約束

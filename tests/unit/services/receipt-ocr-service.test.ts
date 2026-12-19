@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockConverseWithImageAndTool = vi.fn();
 const mockIsAiAvailable = vi.fn();
 
-vi.mock('$lib/server/ai/factory', () => ({
+vi.mock('#lib/server/ai/factory.ts', () => ({
 	isAiAvailable: () => mockIsAiAvailable(),
 	getAiProvider: () => ({
 		name: 'bedrock-claude',
@@ -14,17 +14,17 @@ vi.mock('$lib/server/ai/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn() },
 }));
 
-import { POINTS_LABELS } from '$lib/domain/labels';
+import { POINTS_LABELS } from '#lib/domain/labels.ts';
 import {
 	AI_PROVIDER_UNAVAILABLE_LOG_TERM,
 	resetAiAvailabilityLatch,
-} from '$lib/server/ai/availability';
-import { logger } from '$lib/server/logger';
-import { ocrReceipt } from '$lib/server/services/receipt-ocr-service';
+} from '#lib/server/ai/availability.ts';
+import { logger } from '#lib/server/logger.ts';
+import { ocrReceipt } from '#lib/server/services/receipt-ocr-service.ts';
 
 describe('receipt-ocr-service', () => {
 	beforeEach(() => {

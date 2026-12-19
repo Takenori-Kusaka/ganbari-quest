@@ -10,7 +10,7 @@
 //   - 重複は child 別に judge (sourcePresetId + title 単位)
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { RewardSetItem } from '../../../src/lib/server/services/reward-set-import-service';
 
 // ---------- Top-level mocks ----------
@@ -18,12 +18,12 @@ import type { RewardSetItem } from '../../../src/lib/server/services/reward-set-
 const mockFindSpecialRewards = vi.fn();
 const mockInsertSpecialReward = vi.fn();
 
-vi.mock('$lib/server/db/special-reward-repo', () => ({
+vi.mock('#lib/server/db/special-reward-repo.ts', () => ({
 	findSpecialRewards: (...args: unknown[]) => mockFindSpecialRewards(...args),
 	insertSpecialReward: (...args: unknown[]) => mockInsertSpecialReward(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

@@ -1,4 +1,4 @@
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/activity-log-service.test.ts
 // 活動記録サービスのユニットテスト — recordActivity() / cancelActivityLog() を直接呼ぶ
 
@@ -19,26 +19,26 @@ let testDb: TestDb;
 
 // todayDate をモックして日付を制御
 let mockToday = '2026-02-20';
-vi.mock('$lib/domain/date-utils', async (importOriginal) => ({
+vi.mock('#lib/domain/date-utils.ts', async (importOriginal) => ({
 	// 部分 mock。今日だけを固定し、他の JST ヘルパは実装をそのまま使う (#4127)
-	...(await importOriginal<typeof import('$lib/domain/date-utils')>()),
+	...(await importOriginal<typeof import('#lib/domain/date-utils.ts')>()),
 	todayDateJST: () => mockToday,
 }));
 
 // DB モック: SQLite リポジトリがテスト用インメモリ DB を使うようにする
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
 
 // ロガーをモック
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -51,7 +51,7 @@ vi.mock('$lib/server/logger', () => ({
 // れんぞく/カテゴリ/週末等が「複数同時発火」する本番相当シナリオを再現可能にする。
 // 既定は presets: [] (未取込) — 既存テストは real loadBonusOverrides と同じ挙動 (regression なし)。
 const mockLoadBonusOverrides = vi.fn();
-vi.mock('$lib/marketplace/strategies/rule-preset/bonus-state', () => ({
+vi.mock('#lib/marketplace/strategies/rule-preset/bonus-state.ts', () => ({
 	loadBonusOverrides: (...args: unknown[]) => mockLoadBonusOverrides(...args),
 }));
 
@@ -631,7 +631,7 @@ describe('recordActivity: grandTotal / pointBreakdown (#4916、複数ボーナ�
 		assertSuccess(await recordActivity(asChildId(1), asActivityId(2), TENANT));
 		vi.useRealTimers();
 
-		const { getActivityLogs } = await import('$lib/server/services/activity-log-service');
+		const { getActivityLogs } = await import('#lib/server/services/activity-log-service.ts');
 		const { logs, summary } = await getActivityLogs(asChildId(1), TENANT, {});
 
 		const rowSum = logs.reduce((sum, l) => sum + (l.grandTotal ?? l.points + l.streakBonus), 0);

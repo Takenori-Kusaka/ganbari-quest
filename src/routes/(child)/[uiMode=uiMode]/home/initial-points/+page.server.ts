@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { getChildActionErrorLabels } from '$lib/domain/labels';
-import { requireValidChildCookieFormat } from '$lib/server/auth/child-cookie-guard';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { grantInitialPoints } from '$lib/server/services/point-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { getChildActionErrorLabels } from '#lib/domain/labels.ts';
+import { requireValidChildCookieFormat } from '#lib/server/auth/child-cookie-guard.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { grantInitialPoints } from '#lib/server/services/point-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent }) => {

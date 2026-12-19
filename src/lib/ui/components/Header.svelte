@@ -1,11 +1,11 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import type { PointSettings } from '$lib/domain/point-display';
-import { DEFAULT_POINT_SETTINGS, splitPointDisplay } from '$lib/domain/point-display';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { pointFlight } from '$lib/features/point-flight/point-flight.svelte';
-import AvatarDisplay from '$lib/ui/components/AvatarDisplay.svelte';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import type { PointSettings } from '#lib/domain/point-display.ts';
+import { DEFAULT_POINT_SETTINGS, splitPointDisplay } from '#lib/domain/point-display.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { pointFlight } from '#lib/features/point-flight/point-flight.svelte.ts';
+import AvatarDisplay from '#lib/ui/components/AvatarDisplay.svelte';
 
 interface Props {
 	nickname: string;

@@ -12,17 +12,17 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
 	},
 }));
 
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // import after mock
-import { checklistLogs, checklistTemplates, children } from '$lib/server/db/schema';
-import { findLogsByChild } from '$lib/server/db/sqlite/checklist-repo';
+import { checklistLogs, checklistTemplates, children } from '#lib/server/db/schema.ts';
+import { findLogsByChild } from '#lib/server/db/sqlite/checklist-repo.ts';
 
 const TENANT = 't-3078';
 

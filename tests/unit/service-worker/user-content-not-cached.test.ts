@@ -3,7 +3,7 @@
 // 入らないことを behavioral に固定する。
 //
 // なぜ必要か: Cache Storage は `Cache-Control` を一切解釈しない。`/tenants/*` と `/uploads/*` が
-// service-worker.ts の最終分岐 (Network-first / stale-while-revalidate) に落ちていると、
+// service-worker/index.ts の最終分岐 (Network-first / stale-while-revalidate) に落ちていると、
 //   ① origin が付けた `private, max-age=…` が無効化される (本 PR の修正が最も効いてほしい経路で無効)
 //   ② `cached ?? fetched` なので、仮アバターを再生成しても古い画像が返り続ける
 //   ③ ログアウト / 別テナントのログインで消える経路がなく、共用端末に前の家庭の顔写真が残る
@@ -13,11 +13,17 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$service-worker', () => ({
-	build: ['/_app/immutable/entry/app.js'],
-	files: ['/favicon.png'],
-	prerendered: ['/offline'],
-	version: 'test-version',
+// SvelteKit 3 (#5096): `$service-worker` は廃止され、`$app/manifest` / `$app/env` / `$app/paths` に分かれた。
+// manifest の path は base からの相対で先頭 `/` を持たない。base 無しの本アプリでは resolve / asset は `/` を付けるだけ。
+vi.mock('$app/manifest', () => ({
+	immutable: [{ path: '_app/immutable/entry/app.js' }],
+	assets: [{ path: 'favicon.png' }],
+	prerendered: [{ path: 'offline' }],
+}));
+vi.mock('$app/env', () => ({ version: 'test-version' }));
+vi.mock('$app/paths', () => ({
+	asset: (p: string) => `/${p}`,
+	resolve: (p: string) => `/${p}`,
 }));
 
 type FetchHandler = (event: {
@@ -62,14 +68,14 @@ beforeEach(async () => {
 		'fetch',
 		vi.fn(() => Promise.resolve(new Response('bytes', { status: 200 }))),
 	);
-	// service-worker.ts は `self` を ServiceWorkerGlobalScope として使う (jsdom では window)。
+	// service-worker/index.ts は `self` を ServiceWorkerGlobalScope として使う (jsdom では window)。
 	vi.stubGlobal('skipWaiting', vi.fn());
 	Object.assign(window, { skipWaiting: vi.fn(), clients: { claim: vi.fn() } });
 
-	await import('../../../src/service-worker');
+	await import('../../../src/service-worker/index.ts');
 
 	const handler = handlers.get('fetch');
-	if (!handler) throw new Error('service-worker.ts が fetch handler を登録していない');
+	if (!handler) throw new Error('service-worker/index.ts が fetch handler を登録していない');
 	fetchHandler = handler;
 });
 

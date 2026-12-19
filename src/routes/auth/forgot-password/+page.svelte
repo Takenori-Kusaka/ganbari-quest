@@ -1,18 +1,18 @@
 <script lang="ts">
 import { onDestroy } from 'svelte';
-import { enhance } from '$app/forms';
 import {
 	APP_LABELS,
 	AUTH_FORM_LABELS,
 	FORGOT_PASSWORD_LABELS,
 	PAGE_TITLES,
-} from '$lib/domain/labels';
-import { PASSWORD_RESET_CODE_EXPIRY_MINUTES } from '$lib/domain/validation/auth';
-import GoogleAccountNotice from '$lib/ui/components/GoogleAccountNotice.svelte';
-import Logo from '$lib/ui/components/Logo.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+} from '#lib/domain/labels.ts';
+import { PASSWORD_RESET_CODE_EXPIRY_MINUTES } from '#lib/domain/validation/auth.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import GoogleAccountNotice from '#lib/ui/components/GoogleAccountNotice.svelte';
+import Logo from '#lib/ui/components/Logo.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 
 let { form } = $props();
 

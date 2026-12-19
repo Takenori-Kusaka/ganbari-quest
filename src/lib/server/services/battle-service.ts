@@ -1,13 +1,13 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/battle-service.ts
 // バトルアドベンチャー サービス層
 
-import { getEnemyById, selectDailyEnemy } from '$lib/domain/battle-enemies';
-import { executeBattle, scaleEnemyStats } from '$lib/domain/battle-engine';
-import { convertToBattleStats, getAgeScaling } from '$lib/domain/battle-stat-calculator';
-import type { BattleResult, BattleStats, Enemy } from '$lib/domain/battle-types';
-import { BATTLE_LEDGER_TYPE } from '$lib/domain/battle-types';
-import { jstDayOfWeek, todayDateJST } from '$lib/domain/date-utils';
+import { getEnemyById, selectDailyEnemy } from '#lib/domain/battle-enemies.ts';
+import { executeBattle, scaleEnemyStats } from '#lib/domain/battle-engine.ts';
+import { convertToBattleStats, getAgeScaling } from '#lib/domain/battle-stat-calculator.ts';
+import type { BattleResult, BattleStats, Enemy } from '#lib/domain/battle-types.ts';
+import { BATTLE_LEDGER_TYPE } from '#lib/domain/battle-types.ts';
+import { jstDayOfWeek, todayDateJST } from '#lib/domain/date-utils.ts';
 import {
 	completeBattleAndGrantPoints,
 	countConsecutiveLosses,
@@ -16,18 +16,18 @@ import {
 	findTodayBattle,
 	insertDailyBattle,
 	upsertCollectionEntry,
-} from '$lib/server/db/battle-repo';
+} from '#lib/server/db/battle-repo.ts';
 import type {
 	DailyBattleRow,
 	EnemyCollectionRow,
-} from '$lib/server/db/interfaces/battle-repo.interface';
+} from '#lib/server/db/interfaces/battle-repo.interface.ts';
 
 // ============================================================
 // 型定義
 // ============================================================
 
 /**
- * #4681: バトル報酬の point_ledger type (SSOT は `$lib/domain/battle-types`)。
+ * #4681: バトル報酬の point_ledger type (SSOT は `#lib/domain/battle-types.ts`)。
  * repo の原子 primitive と共有するため domain に置き、ここから re-export する。
  */
 export { BATTLE_LEDGER_TYPE };

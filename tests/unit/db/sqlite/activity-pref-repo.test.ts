@@ -25,7 +25,7 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
@@ -34,14 +34,14 @@ vi.mock('$lib/server/db/client', () => ({
 
 const TENANT = 't-2458-c1';
 
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 // import after mock
 import {
 	childActivities as childActivitiesTable,
 	children as childrenTable,
 	childActivityPreferences as prefsTable,
-} from '$lib/server/db/schema';
-import { countPinnedInCategory } from '$lib/server/db/sqlite/activity-pref-repo';
+} from '#lib/server/db/schema.ts';
+import { countPinnedInCategory } from '#lib/server/db/sqlite/activity-pref-repo.ts';
 
 function countLegacyActivitiesTable(sqlite: TestSqlite): number {
 	const row = sqlite.prepare('SELECT COUNT(*) as cnt FROM activities').get() as { cnt: number };

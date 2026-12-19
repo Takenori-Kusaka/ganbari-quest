@@ -28,7 +28,7 @@
 //     (sqlite parity: onConflictDoNothing)。
 
 import { sql } from 'drizzle-orm';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { IStampCardRepo } from '../interfaces/stamp-card-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import { getDefaultStampMasters } from '../stamp-master-defaults';

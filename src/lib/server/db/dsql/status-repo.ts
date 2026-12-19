@@ -18,7 +18,7 @@
 //     'YYYY-MM-DD' / ISO いずれの beforeDate も ::timestamptz cast で辞書順比較と同義。
 
 import { sql } from 'drizzle-orm';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import type { IStatusRepo } from '../interfaces/status-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type { MarketBenchmark, Status, StatusHistoryEntry } from '../types';

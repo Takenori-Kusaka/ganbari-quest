@@ -17,8 +17,8 @@
  * position / step id) と labels 参照のみを保持する。
  */
 
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 const L = PAGE_GUIDE_LABELS.adminHome;
 

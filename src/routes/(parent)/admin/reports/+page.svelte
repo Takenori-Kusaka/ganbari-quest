@@ -1,15 +1,15 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
+import { CATEGORIES, toCategoryCode } from '#lib/domain/categories.ts';
+import { shiftMonthKey } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { APP_LABELS, formatYearMonth, PAGE_TITLES, REPORTS_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import ProgressFill from '#lib/ui/components/ProgressFill.svelte';
+import SiblingCategoryChart from '#lib/ui/components/SiblingCategoryChart.svelte';
+import SiblingTrendChart from '#lib/ui/components/SiblingTrendChart.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 import { goto } from '$app/navigation';
-import { CATEGORIES, toCategoryCode } from '$lib/domain/categories';
-import { shiftMonthKey } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
-import { APP_LABELS, formatYearMonth, PAGE_TITLES, REPORTS_LABELS } from '$lib/domain/labels';
-import ProgressFill from '$lib/ui/components/ProgressFill.svelte';
-import SiblingCategoryChart from '$lib/ui/components/SiblingCategoryChart.svelte';
-import SiblingTrendChart from '$lib/ui/components/SiblingTrendChart.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
 
 let { data, form } = $props();
 
@@ -38,7 +38,7 @@ function formatMonth(ym: string): string {
 
 function navigateMonth(offset: number) {
 	const newMonth = shiftMonthKey(data.selectedMonth, offset);
-	goto(`?month=${newMonth}`, { replaceState: true });
+	goto(`?month=${newMonth}`, { replace: true });
 }
 
 // 先月との比較データ取得

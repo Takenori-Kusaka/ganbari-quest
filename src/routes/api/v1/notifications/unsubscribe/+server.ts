@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { deleteByEndpoint } from '$lib/server/db/push-subscription-repo';
-import { logger } from '$lib/server/logger';
+import { deleteByEndpoint } from '#lib/server/db/push-subscription-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {

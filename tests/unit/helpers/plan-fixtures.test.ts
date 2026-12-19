@@ -2,7 +2,7 @@
 // #759 — plan-fixtures ヘルパ自体のユニットテスト
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	makeFamilyContext,
 	makeFreeContext,

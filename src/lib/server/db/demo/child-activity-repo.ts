@@ -1,4 +1,4 @@
-import { type ActivityId, asActivityId, type ChildId } from '$lib/domain/ids';
+import { type ActivityId, asActivityId, type ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/demo/child-activity-repo.ts
 // per-child activity instance repository — Demo Lambda 実装 (#2362 PR-3, ADR-0055)
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
@@ -8,13 +8,13 @@ import { type ActivityId, asActivityId, type ChildId } from '$lib/domain/ids';
 // 旧 master DEMO_ACTIVITIES を per-child 視点で投影する legacy fallback を維持。
 // Phase 7 で旧 master fallback を撤去予定。
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import {
 	DEMO_ACTIVITIES,
 	DEMO_CHILD_ACTIVITIES,
 	DEMO_CHILDREN,
 	DEMO_MARKETPLACE_ACTIVITIES,
-} from '$lib/server/demo/demo-data';
+} from '#lib/server/demo/demo-data.ts';
 import type {
 	Activity,
 	Child,

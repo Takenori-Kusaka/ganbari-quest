@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #4659 (EPIC #4650 PO 判断 4 / 5): 見出し 1 行だけを光らせる構成をやめ、実際に押す要素
 // (お子さまボタン群 / 定型文チップ / 入力セクション / 応援するボタン / 履歴) を上から下の順に

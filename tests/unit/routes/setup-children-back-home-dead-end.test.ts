@@ -23,18 +23,18 @@ const getAuthMode = vi.fn();
 const getAllChildren = vi.fn();
 const isSetupRequired = vi.fn();
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 'tenant-1',
 	getAuthMode: () => getAuthMode(),
 }));
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => getAllChildren(...args),
 	addChild: vi.fn(),
 }));
-vi.mock('$lib/server/services/setup-service', () => ({
+vi.mock('#lib/server/services/setup-service.ts', () => ({
 	isSetupRequired: (...args: unknown[]) => isSetupRequired(...args),
 }));
-vi.mock('$lib/server/services/setup-funnel-service', () => ({
+vi.mock('#lib/server/services/setup-funnel-service.ts', () => ({
 	trackSetupFunnel: vi.fn(),
 }));
 

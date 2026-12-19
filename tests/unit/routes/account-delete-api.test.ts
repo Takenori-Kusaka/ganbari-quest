@@ -18,7 +18,7 @@ const mockDeleteOwnerOnly = vi.fn();
 const mockDeleteOwnerFull = vi.fn();
 const mockCancelSubscription = vi.fn();
 
-vi.mock('$lib/server/services/grace-period-service', async (importOriginal) => {
+vi.mock('#lib/server/services/grace-period-service.ts', async (importOriginal) => {
 	const actual = (await importOriginal()) as Record<string, unknown>;
 	return {
 		...actual,
@@ -27,11 +27,11 @@ vi.mock('$lib/server/services/grace-period-service', async (importOriginal) => {
 	};
 });
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: mockResolveFullPlanTier,
 }));
 
-vi.mock('$lib/server/services/account-deletion-service', () => ({
+vi.mock('#lib/server/services/account-deletion-service.ts', () => ({
 	deleteOwnerOnlyAccount: mockDeleteOwnerOnly,
 	deleteOwnerFullDelete: mockDeleteOwnerFull,
 	deleteChildAccount: vi.fn(),
@@ -39,11 +39,11 @@ vi.mock('$lib/server/services/account-deletion-service', () => ({
 	transferOwnershipAndLeave: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	cancelSubscription: mockCancelSubscription,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

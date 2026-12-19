@@ -11,7 +11,7 @@ const mockAuthenticate = vi.fn();
 const mockRespondToMfaChallenge = vi.fn();
 const mockConfirmSignUp = vi.fn();
 const mockResendConfirmationCode = vi.fn();
-vi.mock('$lib/server/auth/providers/cognito-direct-auth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-direct-auth.ts', () => ({
 	authenticateWithCognito: (...args: unknown[]) => mockAuthenticate(...args),
 	respondToMfaChallenge: (...args: unknown[]) => mockRespondToMfaChallenge(...args),
 	confirmSignUp: (...args: unknown[]) => mockConfirmSignUp(...args),
@@ -21,7 +21,7 @@ vi.mock('$lib/server/auth/providers/cognito-direct-auth', () => ({
 // --- Cognito OAuth モック (identity / refresh cookie 設定) ---
 const mockSetIdentityCookie = vi.fn();
 const mockSetRefreshCookie = vi.fn();
-vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-oauth.ts', () => ({
 	setIdentityCookie: (...args: unknown[]) => mockSetIdentityCookie(...args),
 	setRefreshCookie: (...args: unknown[]) => mockSetRefreshCookie(...args),
 }));
@@ -29,7 +29,7 @@ vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
 // --- Auth Factory モック (本番 cognito モード固定) ---
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 	isCognitoDevMode: () => false,
 }));
@@ -40,7 +40,7 @@ vi.mock('$lib/server/auth/auth-mode', () => ({
 // 「fallback で偶然通った」だけになり assert が意味を失う。
 const mockResolveIdentity = vi.fn();
 const mockResolveContext = vi.fn();
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 	isCognitoDevMode: () => false,
 	getAuthProvider: () => ({
@@ -53,14 +53,14 @@ vi.mock('$lib/server/auth/factory', () => ({
 const mockCheckAccountLockout = vi.fn();
 const mockRecordLoginFailure = vi.fn();
 const mockResetLoginFailures = vi.fn();
-vi.mock('$lib/server/security/account-lockout', () => ({
+vi.mock('#lib/server/security/account-lockout.ts', () => ({
 	checkAccountLockout: (...args: unknown[]) => mockCheckAccountLockout(...args),
 	recordLoginFailure: (...args: unknown[]) => mockRecordLoginFailure(...args),
 	resetLoginFailures: (...args: unknown[]) => mockResetLoginFailures(...args),
 }));
 
 // --- Logger モック ---
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

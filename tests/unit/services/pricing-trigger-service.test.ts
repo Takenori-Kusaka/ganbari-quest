@@ -11,23 +11,31 @@ const mockListAllTenants = vi.fn<() => Promise<Tenant[]>>();
 const mockIsStripeEnabled = vi.fn<() => boolean>();
 const mockNotifyDiscord = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { listAllTenants: mockListAllTenants },
 	}),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => mockIsStripeEnabled(),
 	getStripeClient: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
-vi.mock('$env/dynamic/private', () => ({
-	env: {},
+vi.mock('$app/env/private', () => ({
+	DISCORD_ALERT_WEBHOOK_URL: undefined,
+	DISCORD_WEBHOOK_INCIDENT: undefined,
+	DISCORD_WEBHOOK_INQUIRY: undefined,
+	FEEDBACK_DISCORD_WEBHOOK_URL: undefined,
+	SES_SENDER_EMAIL: undefined,
+	SES_CONFIG_SET_NAME: undefined,
+	APP_BASE_URL: undefined,
+	PRICING_TRIGGER_MIN_PAID_USERS: undefined,
+	SKIP_LOCAL_EMAIL_PREVIEW: undefined,
 }));
 
 vi.mock('../../../src/lib/server/services/discord-notify-service', () => ({

@@ -11,8 +11,8 @@
 // - write API は Policy Gate で deny される想定 (本 PR scope 外、Multi-Lambda 全体方針)
 
 import type { RequestEvent } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 import type { AuthContext, AuthProvider, AuthResult, Identity } from '../types';
 
 const DEMO_TENANT_ID = 'demo';

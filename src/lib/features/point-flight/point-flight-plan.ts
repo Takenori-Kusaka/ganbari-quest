@@ -11,8 +11,8 @@
 // - 色だけに意味を載せない → 表示は必ず formatPointValueWithSign の符号付き文字列
 // - 単位は pt 決め打ちにしない → point / 円換算いずれの設定でも formatPointValue* 経由
 
-import type { PointSettings } from '$lib/domain/point-display';
-import { formatPointValueWithSign } from '$lib/domain/point-display';
+import type { PointSettings } from '#lib/domain/point-display.ts';
+import { formatPointValueWithSign } from '#lib/domain/point-display.ts';
 
 /** 飛行 (ダイアログの数字 → ヘッダー残高) にかける時間 */
 export const POINT_FLIGHT_FLY_MS = 380;

@@ -11,13 +11,13 @@ const { getActivationFunnelCounts, getCancellationReasonAggregation } = vi.hoist
 	getCancellationReasonAggregation: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		activationFunnel: { getActivationFunnelCounts },
 	}),
 }));
 
-vi.mock('$lib/server/services/cancellation-service', () => ({
+vi.mock('#lib/server/services/cancellation-service.ts', () => ({
 	getCancellationReasonAggregation,
 }));
 

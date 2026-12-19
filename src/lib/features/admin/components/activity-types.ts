@@ -1,5 +1,5 @@
-import type { CategoryName } from '$lib/domain/categories';
-import type { ActivityId, CategoryId } from '$lib/domain/ids';
+import type { CategoryName } from '#lib/domain/categories.ts';
+import type { ActivityId, CategoryId } from '#lib/domain/ids.ts';
 /**
  * Shared types for admin activity management components.
  * These mirror the server-side Activity type but are safe for client-side use.

@@ -1,7 +1,7 @@
 <script lang="ts">
-import { ARCHIVED_RESOURCE_LABELS, getAgeTierLabel } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { ARCHIVED_RESOURCE_LABELS, getAgeTierLabel } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 // #4708: 無料プランの上限で archive (一時非表示) 中のお子さまの読み取り専用一覧。
 // /admin/children の一覧の下に anchor `#archived` で置く。FAQ「管理画面で確認できる」の実体。

@@ -12,7 +12,8 @@
 //  - tests/**/*.ts は Vitest mock 実装 (mockImplementationOnce(async () => ...)) で
 //    no-misused-promises が false-positive を出す + CI コスト増のため除外
 //    (await 漏れはテスト失敗で顕在化する)。
-//  - src/service-worker.ts は WorkerGlobalScope 用に projectService 非解決のため除外。
+//  - src/service-worker/ は WorkerGlobalScope 用に projectService 非解決のため除外。
+//    (SvelteKit 3 で src/service-worker.ts から src/service-worker/index.ts に移動、#5096)
 //  - infra/lambda/** は infra/tsconfig.json の include 外 (別バンドル) のため対象外。
 //
 // Phase 1 は correctness 系 2 ルールに絞る (ルール全部盛りは CI 時間を膨張させるため)。
@@ -24,7 +25,7 @@ import tsParser from '@typescript-eslint/parser';
 export default [
 	{
 		files: ['src/**/*.ts', 'infra/lib/**/*.ts', 'infra/bin/**/*.ts'],
-		ignores: ['**/*.d.ts', 'src/service-worker.ts', 'src/**/*.test.ts', 'src/**/*.spec.ts'],
+		ignores: ['**/*.d.ts', 'src/service-worker/**', 'src/**/*.test.ts', 'src/**/*.spec.ts'],
 		plugins: {
 			'@typescript-eslint': tsPlugin,
 		},

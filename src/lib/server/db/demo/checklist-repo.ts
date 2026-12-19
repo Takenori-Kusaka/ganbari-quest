@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo IChecklistRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 //
@@ -9,13 +9,13 @@ import type { ChildId } from '$lib/domain/ids';
 //   - `findTemplatesByChild` は既存 fixture の childId を直接使う (after migration の挙動と等価)。
 //   - assignments は fixture から仮想生成 (1 template = 1 child assignment)。
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import {
 	DEMO_CHECKLIST_ITEMS,
 	DEMO_CHECKLIST_TEMPLATES,
 	DEMO_MARKETPLACE_CHECKLIST_ITEMS,
 	DEMO_MARKETPLACE_CHECKLIST_TEMPLATES,
-} from '$lib/server/demo/demo-data';
+} from '#lib/server/demo/demo-data.ts';
 import type {
 	ChecklistLog,
 	ChecklistOverride,

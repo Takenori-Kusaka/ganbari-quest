@@ -11,14 +11,14 @@
 //   - 想定外の例外だけが 500
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { SETTINGS_LABELS } from '$lib/domain/labels';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
 
 const mockFetchCloudExportByPin = vi.fn();
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 't-1',
 	getAuthMode: () => 'cognito',
 	// route が import する認可ヘルパ (owner で通す)
@@ -26,7 +26,7 @@ vi.mock('$lib/server/auth/factory', () => ({
 	requireOwnerOrParent: () => undefined,
 }));
 
-vi.mock('$lib/server/services/cloud-export-service', async () => {
+vi.mock('#lib/server/services/cloud-export-service.ts', async () => {
 	// CloudExportFetchError は実体を使う (route は instanceof で分類するため)
 	const actual = await vi.importActual<
 		typeof import('../../../src/lib/server/services/cloud-export-service')

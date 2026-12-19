@@ -8,8 +8,8 @@
  * 従来契約 (FEATURES_LABELS.activityEmptyState / `empty-state-import-link` /
  * onAdd('browse')) を完全維持し視覚回帰ゼロ。
  */
-import { FEATURES_LABELS } from '$lib/domain/labels';
-import UnifiedEmptyState from '$lib/marketplace/ui/UnifiedEmptyState.svelte';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
 
 // #2558 段階2: secondary link は admin 内ブラウズ UI でなく /marketplace への遷移 (`browse`)
 type AddMode = 'manual' | 'browse';

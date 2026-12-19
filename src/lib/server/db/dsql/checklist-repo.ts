@@ -28,8 +28,8 @@
 //     ことを INSERT ... SELECT FROM checklist_templates で強制し orphan / cross-family を構造排除。
 
 import { sql } from 'drizzle-orm';
-import type { ArchivedReason } from '$lib/domain/archive-types';
-import { asChildId } from '$lib/domain/ids';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { IChecklistRepo } from '../interfaces/checklist-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type {

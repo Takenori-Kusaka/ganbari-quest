@@ -146,13 +146,13 @@ describe('#4266 セッション単位の MFA 判定 (silent refresh 対策)', ()
 
 describe('#4266 context token が MFA 済セッションを保持する', () => {
 	it('signContext → verifyContext で mfaAuthenticated が往復する', async () => {
-		const { signContext, verifyContext } = await import('$lib/server/auth/context-token');
+		const { signContext, verifyContext } = await import('#lib/server/auth/context-token.ts');
 		const token = signContext({ tenantId: 't-1', role: 'owner', mfaAuthenticated: true });
 		expect(verifyContext(token)?.mfaAuthenticated).toBe(true);
 	});
 
 	it('mfaAuthenticated を載せない旧トークンは undefined (= 拒否側)', async () => {
-		const { signContext, verifyContext } = await import('$lib/server/auth/context-token');
+		const { signContext, verifyContext } = await import('#lib/server/auth/context-token.ts');
 		const token = signContext({ tenantId: 't-1', role: 'owner' });
 		expect(verifyContext(token)?.mfaAuthenticated).toBeUndefined();
 	});
@@ -170,7 +170,7 @@ describe('#4266 context token が MFA 済セッションを保持する', () => 
 // tests/unit/routes/error-page-ops-mfa.test.ts / tests/unit/components/ops-mfa-setup-notice.test.ts。
 describe('#4282 MFA 拒否理由の語彙 (policy 層と 1 語彙)', () => {
 	it('OPS_MFA_REQUIRED_REASON は policy 層の DenyReason と同一値', async () => {
-		const { OPS_MFA_REQUIRED_REASON } = await import('$lib/policy/capabilities');
+		const { OPS_MFA_REQUIRED_REASON } = await import('#lib/policy/capabilities.ts');
 		expect(OPS_MFA_REQUIRED_REASON).toBe('ops-mfa-required');
 	});
 });

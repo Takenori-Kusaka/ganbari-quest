@@ -15,25 +15,30 @@ import {
 	CATEGORY_CODE_TO_ID,
 	CATEGORY_CODES,
 	CATEGORY_NUMERIC_IDS,
-} from '$lib/domain/categories';
-import { addDaysJST, jstDateToInstant, todayDateJST, weekStartJST } from '$lib/domain/date-utils';
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
-import { asCategoryId } from '$lib/domain/ids';
+} from '#lib/domain/categories.ts';
+import {
+	addDaysJST,
+	jstDateToInstant,
+	todayDateJST,
+	weekStartJST,
+} from '#lib/domain/date-utils.ts';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
+import { asCategoryId } from '#lib/domain/ids.ts';
 import {
 	formatChallengeTitle,
 	getCategoryDisplayName,
 	getChallengeReason,
-} from '$lib/domain/labels';
-import { findAllChildren } from '$lib/server/db/child-repo';
-import { getRepos } from '$lib/server/db/factory';
+} from '#lib/domain/labels.ts';
+import { findAllChildren } from '#lib/server/db/child-repo.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
 import type {
 	ChildChallenge,
 	ChildChallengeGroup,
 	ChildChallengeWithSiblings,
 	InsertChildChallengeInput,
-} from '$lib/server/db/types';
-import { aggregateActivityLogsByCategory } from '$lib/server/services/activity-log-aggregation';
-import type { RetentionRange } from '$lib/server/services/plan-limit-service';
+} from '#lib/server/db/types/index.ts';
+import { aggregateActivityLogsByCategory } from '#lib/server/services/activity-log-aggregation.ts';
+import type { RetentionRange } from '#lib/server/services/plan-limit-service.ts';
 
 // ============================================================
 // 週次チャレンジ生成アルゴリズム (#3194 / #3213、旧 auto-challenge-service より移設)

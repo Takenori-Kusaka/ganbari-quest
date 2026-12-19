@@ -2,13 +2,13 @@
 // Cookie削除 + Cognito Hosted UI ログアウトにリダイレクト
 
 import { redirect } from '@sveltejs/kit';
-import { LOGIN_REASON_CODES } from '$lib/domain/validation/login-redirect';
-import { getAuthMode, isCognitoDevMode } from '$lib/server/auth/factory';
+import { LOGIN_REASON_CODES } from '#lib/domain/validation/login-redirect.ts';
+import { getAuthMode, isCognitoDevMode } from '#lib/server/auth/factory.ts';
 import {
 	buildLogoutUrl,
 	revokeCognitoRefreshToken,
-} from '$lib/server/auth/providers/cognito-oauth';
-import { clearAuthSessionCookies } from '$lib/server/auth/session-cookies';
+} from '#lib/server/auth/providers/cognito-oauth.ts';
+import { clearAuthSessionCookies } from '#lib/server/auth/session-cookies.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ cookies, url }) => {
@@ -22,7 +22,8 @@ export const GET: RequestHandler = async ({ cookies, url }) => {
 
 	// Cognito 本番モードの場合は Cognito ログアウト URL にリダイレクト（dev モードは除外）
 	if (getAuthMode() === 'cognito' && !isCognitoDevMode()) {
-		redirect(302, buildLogoutUrl());
+		// Cognito Hosted UI (設定由来の外部 URL) へのログアウト。SvelteKit 3 は明示が要る (#5096)
+		redirect(302, buildLogoutUrl(), { external: true });
 	}
 
 	// ローカル or dev モードの場合はログインページへ。

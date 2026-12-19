@@ -9,12 +9,12 @@
 // - 正常系: grantCheer() が呼ばれ、granted: true が返る
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
-import { CHEER_LABELS } from '$lib/domain/labels';
+import { asChildId } from '#lib/domain/ids.ts';
+import { CHEER_LABELS } from '#lib/domain/labels.ts';
 
 // ---------- mocks ----------
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
@@ -26,14 +26,14 @@ vi.mock('$lib/server/auth/factory', () => ({
 // #4504: 自由テキスト (body) は premium 限定になった。本 test の主題は
 // 「form の値が grantCheer に渡るか」なので、tier 解決は premium 固定で mock する
 // (gate 自体の検査は tests/unit/services/free-text-message-gate-4504.test.ts)。
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: async () => 'family',
 }));
 
 const mockGrantCheer = vi.fn();
-vi.mock('$lib/server/services/cheer-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/cheer-service')>(
-		'$lib/server/services/cheer-service',
+vi.mock('#lib/server/services/cheer-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/cheer-service.ts')>(
+		'#lib/server/services/cheer-service.ts',
 	);
 	return {
 		...actual,
@@ -41,16 +41,16 @@ vi.mock('$lib/server/services/cheer-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock('$lib/server/services/message-service', () => ({
+vi.mock('#lib/server/services/message-service.ts', () => ({
 	getMessageHistory: vi.fn().mockResolvedValue([]),
 	STAMP_PRESETS: [],
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

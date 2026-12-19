@@ -2,13 +2,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // --- Mock: activity-repo ---
 const mockFindDistinctRecordedDates = vi.fn();
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findDistinctRecordedDates: (...args: unknown[]) => mockFindDistinctRecordedDates(...args),
 }));
 
 // --- Mock: child-repo ---
 const mockFindAllChildren = vi.fn();
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 }));
 
@@ -16,7 +16,7 @@ import {
 	getFamilyStreak,
 	getNextMilestone,
 	getStreakMilestone,
-} from '$lib/server/services/family-streak-service';
+} from '#lib/server/services/family-streak-service.ts';
 
 const TENANT = 'test-tenant';
 

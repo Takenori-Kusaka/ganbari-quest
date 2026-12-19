@@ -27,8 +27,8 @@
 import {
 	AUTH_LICENSE_STATUS,
 	type AuthLicenseStatus,
-} from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
+} from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 
 /** 正常状態 (matrix §4 の表)。 */
 export const VALID_CONTRACT_STATES = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'] as const;

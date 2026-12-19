@@ -19,8 +19,8 @@
  * 関連: ADR-0052 (ImportStrategy) / DESIGN.md §5 (Toast 2 層防御) / §10 (5 type consistency)
  */
 
-import { ACTIVITY_QUOTA_LABELS, MARKETPLACE_IMPORT_FEEDBACK_LABELS } from '$lib/domain/labels';
-import type { ImportBlocked } from '$lib/marketplace/types';
+import { ACTIVITY_QUOTA_LABELS, MARKETPLACE_IMPORT_FEEDBACK_LABELS } from '#lib/domain/labels.ts';
+import type { ImportBlocked } from '#lib/marketplace/types.ts';
 
 export type ImportFeedbackTone = 'success' | 'info' | 'error';
 

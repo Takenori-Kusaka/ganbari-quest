@@ -12,7 +12,7 @@
 //
 // ADR-0014 整合: 既存パターン継承、新規 OSS 不要
 
-import type { CurrencyCode, PointUnitMode } from '$lib/domain/point-display';
+import type { CurrencyCode, PointUnitMode } from '#lib/domain/point-display.ts';
 
 export interface ActivitiesSettingsDefaults {
 	/** ステータス減少の強さ ('none' | 'gentle' | 'normal' | 'strict') */

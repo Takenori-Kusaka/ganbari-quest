@@ -1,9 +1,9 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/status-service.ts
 // ステータス管理サービス層
 
-import { monthStartJST } from '$lib/domain/date-utils';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
+import { monthStartJST } from '#lib/domain/date-utils.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
 import {
 	calcCharacterType,
 	calcDeviationScore,
@@ -12,7 +12,7 @@ import {
 	calcTrend,
 	calcXpToNextLevel,
 	clampDecayFloor,
-} from '$lib/domain/validation/status';
+} from '#lib/domain/validation/status.ts';
 import {
 	findBenchmark,
 	findChildById,
@@ -21,7 +21,7 @@ import {
 	findStatusValueAtDate,
 	insertStatusHistory,
 	upsertStatus,
-} from '$lib/server/db/status-repo';
+} from '#lib/server/db/status-repo.ts';
 
 export interface StatusDetail {
 	value: number;
@@ -317,8 +317,8 @@ export async function updateStatus(
 // settings (tenant scope の key-value) に JSON 1 行で持たせる (Pre-PMF、ADR-0010)。
 // ============================================================
 
-import { LEVEL_TABLE } from '$lib/domain/validation/status';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
+import { LEVEL_TABLE } from '#lib/domain/validation/status.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
 
 /** settings key。値は `{ "<level>": "<title>" }` の JSON。 */
 const CUSTOM_LEVEL_TITLES_KEY = 'custom_level_titles';

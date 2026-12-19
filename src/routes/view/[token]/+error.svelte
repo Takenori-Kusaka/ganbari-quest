@@ -1,6 +1,6 @@
 <script lang="ts">
+import { APP_LABELS, VIEW_PAGE_LABELS } from '#lib/domain/labels.ts';
 import { page } from '$app/state';
-import { APP_LABELS, VIEW_PAGE_LABELS } from '$lib/domain/labels';
 
 /**
  * #4703: 閲覧リンク専用のエラー画面。

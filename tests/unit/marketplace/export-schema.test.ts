@@ -5,14 +5,14 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { computeChecksum } from '$lib/marketplace/checksum';
+import { computeChecksum } from '#lib/marketplace/checksum.ts';
 import {
 	buildExportEnvelopeV2,
 	EXPORT_SCHEMA_VERSION,
 	migrateV1ActivityPackToV2,
 	parseAnyExportEnvelope,
 	parseExportEnvelopeV2,
-} from '$lib/marketplace/export-schema';
+} from '#lib/marketplace/export-schema.ts';
 
 const SAMPLE_ACTIVITY_PAYLOAD = {
 	activities: [

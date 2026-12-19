@@ -2,8 +2,8 @@
 // #783: リソース archive / restore サービスのユニットテスト
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ARCHIVED_REASONS } from '$lib/domain/archive-types';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { ARCHIVED_REASONS } from '#lib/domain/archive-types.ts';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 
 // --- モック定義 ---
 const mockFindAllChildren = vi.fn();
@@ -18,14 +18,14 @@ const mockArchiveChecklistTemplates = vi.fn();
 const mockRestoreArchivedChecklistTemplates = vi.fn();
 const mockFindActivityLogs = vi.fn();
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 	archiveChildren: (...args: unknown[]) => mockArchiveChildren(...args),
 	restoreArchivedChildren: (...args: unknown[]) => mockRestoreArchivedChildren(...args),
 	findArchivedChildren: (...args: unknown[]) => mockFindArchivedChildren(...args),
 }));
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: (...args: unknown[]) => mockFindActivities(...args),
 	archiveActivities: (...args: unknown[]) => mockArchiveActivities(...args),
 	restoreArchivedActivities: (...args: unknown[]) => mockRestoreArchivedActivities(...args),
@@ -34,7 +34,7 @@ vi.mock('$lib/server/db/activity-repo', () => ({
 
 // #4708: archive 済み活動の件数は per-child repo (includeArchived) から数える
 const mockFindActivitiesByChild = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childActivity: {
 			findActivitiesByChild: (...args: unknown[]) => mockFindActivitiesByChild(...args),
@@ -44,12 +44,12 @@ vi.mock('$lib/server/db/factory', () => ({
 
 // #4693 (QM 再レビュー 2 巡目): 復元したら「上限のため保管しました」の常設表示も消す。
 const mockClearActivityQuotaArchiveMarker = vi.fn(async (_tenantId: string) => {});
-vi.mock('$lib/server/services/activity-quota', () => ({
+vi.mock('#lib/server/services/activity-quota.ts', () => ({
 	clearActivityQuotaArchiveMarker: (tenantId: string) =>
 		mockClearActivityQuotaArchiveMarker(tenantId),
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...args),
 	archiveChecklistTemplates: (...args: unknown[]) => mockArchiveChecklistTemplates(...args),
 	restoreArchivedChecklistTemplates: (...args: unknown[]) =>

@@ -1,6 +1,6 @@
 <script lang="ts">
-import { CERTIFICATES_PAGE_LABELS } from '$lib/domain/labels';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { CERTIFICATES_PAGE_LABELS } from '#lib/domain/labels.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 interface CertificateItem {
 	id: string;

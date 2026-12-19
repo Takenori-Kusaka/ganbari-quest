@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockFindTenantById = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findTenantById: (...args: unknown[]) => mockFindTenantById(...args),
@@ -13,8 +13,8 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-import type { LicenseInfo } from '$lib/server/services/license-service';
-import { getLicenseInfo } from '$lib/server/services/license-service';
+import type { LicenseInfo } from '#lib/server/services/license-service.ts';
+import { getLicenseInfo } from '#lib/server/services/license-service.ts';
 
 describe('license-service', () => {
 	beforeEach(() => {

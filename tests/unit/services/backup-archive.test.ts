@@ -23,16 +23,16 @@ import {
 // #3376: buildFullBackupZip は storage backend (listFiles / readFile) に依存するためモックする。
 const mockListFiles = vi.fn();
 const mockReadFile = vi.fn();
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	listFiles: (...a: unknown[]) => mockListFiles(...a),
 	readFile: (...a: unknown[]) => mockReadFile(...a),
 }));
-vi.mock('$lib/server/storage-keys', () => ({
+vi.mock('#lib/server/storage-keys.ts', () => ({
 	tenantPrefix: (tenantId: string) => `t/${tenantId}/`,
 	// #4720: 置換インポートの復旧用 ZIP (recovery/) は backup 収集から除外される
 	RECOVERY_PREFIX_SEGMENT: 'recovery/',
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn() },
 }));
 

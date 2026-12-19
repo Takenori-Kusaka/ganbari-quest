@@ -25,8 +25,8 @@ npm run dev
 
 - TypeScript strict モードで型付き
 - Svelte 5 (Runes) を使用: `$state`, `$derived`, `$effect`
-- UIコンポーネントは `$lib/ui/components` に配置
-- ビジネスロジックは `$lib/server/services` に集約
+- UIコンポーネントは `#lib/ui/components/index.ts` に配置
+- ビジネスロジックは `#lib/server/services` に集約
 - `+server.ts` から直接 ORM を呼び出さない（サービス層経由）
 - データ取得は `+page.ts` / `+layout.ts` の `load` を使用
 

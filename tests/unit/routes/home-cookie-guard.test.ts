@@ -10,18 +10,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockIsDsqlBackend = vi.fn();
-vi.mock('$lib/server/db/backend', () => ({
+vi.mock('#lib/server/db/backend.ts', () => ({
 	isPgBackend: () => mockIsDsqlBackend(),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 't-1',
 }));
 
 const mockStampToday = vi.fn();
 const mockRedeemStampCard = vi.fn();
 const mockAutoRedeemPreviousWeek = vi.fn();
-vi.mock('$lib/server/services/stamp-card-service', () => ({
+vi.mock('#lib/server/services/stamp-card-service.ts', () => ({
 	stampToday: (...args: unknown[]) => mockStampToday(...args),
 	redeemStampCard: (...args: unknown[]) => mockRedeemStampCard(...args),
 	autoRedeemPreviousWeek: (...args: unknown[]) => mockAutoRedeemPreviousWeek(...args),
@@ -29,7 +29,7 @@ vi.mock('$lib/server/services/stamp-card-service', () => ({
 }));
 
 const mockClaimLoginBonus = vi.fn();
-vi.mock('$lib/server/services/login-bonus-service', () => ({
+vi.mock('#lib/server/services/login-bonus-service.ts', () => ({
 	claimLoginBonus: (...args: unknown[]) => mockClaimLoginBonus(...args),
 	getLoginBonusStatus: vi.fn(),
 }));

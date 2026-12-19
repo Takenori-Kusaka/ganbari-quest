@@ -15,7 +15,7 @@ const mockDeleteMembership = vi.fn();
 const mockFindAllChildren = vi.fn();
 const mockFindArchivedChildren = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findUserTenants: mockFindUserTenants,
@@ -31,26 +31,26 @@ vi.mock('$lib/server/db/factory', () => ({
 }));
 
 const mockAcceptInvite = vi.fn();
-vi.mock('$lib/server/services/invite-service', () => ({
+vi.mock('#lib/server/services/invite-service.ts', () => ({
 	acceptInvite: (...args: unknown[]) => mockAcceptInvite(...args),
 }));
 
 const mockDeleteVacatedTenant = vi.fn();
 const mockGetOwnerDeletionInfo = vi.fn();
-vi.mock('$lib/server/services/account-deletion-service', () => ({
+vi.mock('#lib/server/services/account-deletion-service.ts', () => ({
 	deleteVacatedTenant: (...args: unknown[]) => mockDeleteVacatedTenant(...args),
 	getOwnerDeletionInfo: (...args: unknown[]) => mockGetOwnerDeletionInfo(...args),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: vi.fn(async () => 'free'),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 import {
 	checkRelocationEligibility,
 	relocateToInvitedTenant,

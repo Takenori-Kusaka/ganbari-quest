@@ -15,7 +15,7 @@
 //     throw のまま呼び出し側契約 (service が fail(500) を返す)。
 
 import { sql } from 'drizzle-orm';
-import { todayDateJST } from '$lib/domain/date-utils';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
 import type { IInquiryRepo, InquiryRecord } from '../interfaces/inquiry-repo.interface';
 import type { SqlExecutor } from './sql-executor';
 

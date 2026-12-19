@@ -14,10 +14,10 @@ import {
 	CANCELLATION_CATEGORIES,
 	CANCELLATION_LABELS,
 	type CancellationCategory,
-} from '$lib/domain/labels';
-import { getRepos } from '$lib/server/db/factory';
-import type { CancellationReasonRecord } from '$lib/server/db/interfaces/cancellation-reason-repo.interface';
-import { logger } from '$lib/server/logger';
+} from '#lib/domain/labels.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { CancellationReasonRecord } from '#lib/server/db/interfaces/cancellation-reason-repo.interface.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export interface SubmitCancellationReasonInput {
 	tenantId: string;

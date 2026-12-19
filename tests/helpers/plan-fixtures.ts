@@ -33,7 +33,7 @@
 // 詳細: `src/lib/server/debug-plan.ts` / `.env.example`
 
 import type Database from 'better-sqlite3';
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import type { AuthContext, Role } from '../../src/lib/server/auth/types';
 import type { TrialSource, TrialTier } from '../../src/lib/server/services/trial-service';
 

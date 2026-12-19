@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #3266 (EPIC #3260 C2): 設定 > ごほうび・ボーナスルールページガイド。
 // #3954: 本ページは #3339 の「ごほうび交換の承認要否」も持つが、ガイドは取り込んだボーナスルール

@@ -1,11 +1,9 @@
 <script lang="ts">
-import { navigating } from '$app/stores';
+import { navigating } from '$app/state';
 </script>
 
-{#if $navigating}
-	<div class="navigation-progress" aria-hidden="true">
-		<div class="navigation-progress-bar"></div>
-	</div>
+{#if navigating.to}
+	<div class="navigation-progress" aria-hidden="true"><div class="navigation-progress-bar"></div></div>
 {/if}
 
 <style>

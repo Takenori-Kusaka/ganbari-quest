@@ -8,9 +8,9 @@
  *   - 'nuc-prod' → NucLicensePanel (Edition badge + 簡略 3 セクション、Mattermost 整合)
  *   - その他     → SaasLicensePanel (subscription 管理、license key UI は PR-L3 で撤去済)
  */
-import CheckoutReconciliationBanner from '$lib/features/admin/components/CheckoutReconciliationBanner.svelte';
-import NucLicensePanel from '$lib/features/admin/components/NucLicensePanel.svelte';
-import SaasLicensePanel from '$lib/features/admin/components/SaasLicensePanel.svelte';
+import CheckoutReconciliationBanner from '#lib/features/admin/components/CheckoutReconciliationBanner.svelte';
+import NucLicensePanel from '#lib/features/admin/components/NucLicensePanel.svelte';
+import SaasLicensePanel from '#lib/features/admin/components/SaasLicensePanel.svelte';
 
 let { data } = $props();
 </script>

@@ -5,9 +5,9 @@
 // preview 取得と archive 実行を 1 箇所に集約する。入口ごとに fetch を書き写すと、
 // 顧客のデータが消える経路の挙動が入口ごとにずれる (#4585 ② がまさにそれ)。
 
-import type { DowngradePreview } from '$lib/domain/downgrade-types';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
-import { SUBSCRIPTION_PAGE_LABELS } from '$lib/domain/labels';
+import type { DowngradePreview } from '#lib/domain/downgrade-types.ts';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
+import { SUBSCRIPTION_PAGE_LABELS } from '#lib/domain/labels.ts';
 
 export interface DowngradeSelection {
 	childIds: ChildId[];

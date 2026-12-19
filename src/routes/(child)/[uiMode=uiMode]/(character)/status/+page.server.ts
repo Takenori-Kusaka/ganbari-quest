@@ -1,14 +1,14 @@
-import { todayDateJST } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { findWeekEvaluation, hasDecayRunToday } from '$lib/server/db/evaluation-repo';
-import { logger } from '$lib/server/logger';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { findWeekEvaluation, hasDecayRunToday } from '#lib/server/db/evaluation-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	evaluateChild,
 	getWeekRange,
 	runDailyDecay,
-} from '$lib/server/services/evaluation-service';
-import { getChildStatus, getMonthlyComparison } from '$lib/server/services/status-service';
+} from '#lib/server/services/evaluation-service.ts';
+import { getChildStatus, getMonthlyComparison } from '#lib/server/services/status-service.ts';
 import type { PageServerLoad } from './$types';
 
 function todayStr(): string {

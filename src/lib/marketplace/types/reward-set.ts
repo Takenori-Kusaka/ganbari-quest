@@ -17,11 +17,11 @@
  *   - $lib/marketplace/schemas/reward-set-schema
  */
 
-import { marketplaceRegistry } from '$lib/marketplace/registry.js';
-import type { RewardSetPayload } from '$lib/marketplace/schemas/reward-set-schema.js';
-import { RewardSetPayloadSchema } from '$lib/marketplace/schemas/reward-set-schema.js';
-import { rewardSetStrategy } from '$lib/marketplace/strategies/reward-set-strategy.js';
-import type { MarketplaceTypeDescriptor } from '$lib/marketplace/types.js';
+import { marketplaceRegistry } from '#lib/marketplace/registry.js';
+import type { RewardSetPayload } from '#lib/marketplace/schemas/reward-set-schema.js';
+import { RewardSetPayloadSchema } from '#lib/marketplace/schemas/reward-set-schema.js';
+import { rewardSetStrategy } from '#lib/marketplace/strategies/reward-set-strategy.js';
+import type { MarketplaceTypeDescriptor } from '#lib/marketplace/types.js';
 
 /** reward-set Descriptor (Registry に登録される本体) */
 export const rewardSetDescriptor: MarketplaceTypeDescriptor<'reward-set', RewardSetPayload> = {

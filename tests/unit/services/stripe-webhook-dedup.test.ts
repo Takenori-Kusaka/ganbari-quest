@@ -25,7 +25,7 @@ const mockFindTenantById = vi.fn();
 const mockUpdateTenantStripe = vi.fn();
 const mockFindTenantByStripeCustomerId = vi.fn();
 
-vi.mock('$lib/server/db/factory', async () => {
+vi.mock('#lib/server/db/factory.ts', async () => {
 	const { demoWebhookEventRepo: repo } = await import(
 		'../../../src/lib/server/db/demo/webhook-event-repo'
 	);
@@ -43,12 +43,12 @@ vi.mock('$lib/server/db/factory', async () => {
 
 const mockGetStripeClient = vi.fn();
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 	getStripeClient: (...args: unknown[]) => mockGetStripeClient(...args),
 }));
 
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({
 		monthly: { priceId: 'price_monthly_123', amount: 500, interval: 'month', label: '月額' },
 	}),
@@ -60,11 +60,11 @@ vi.mock('$lib/server/stripe/config', () => ({
 }));
 
 const mockNotifyStripeAlert = vi.fn();
-vi.mock('$lib/server/stripe/alert', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({
 	notifyStripeAlert: (...args: unknown[]) => mockNotifyStripeAlert(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

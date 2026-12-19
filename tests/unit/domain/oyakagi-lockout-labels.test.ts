@@ -8,8 +8,8 @@
 //  不安増大のため絶対時刻型を採用 — tmp/research/pin-gate-ux-ideal-state.md Q2)。
 
 import { describe, expect, it } from 'vitest';
-import { OYAKAGI_LABELS } from '$lib/domain/labels';
-import { OYAKAGI_TERMS } from '$lib/domain/terms';
+import { OYAKAGI_LABELS } from '#lib/domain/labels.ts';
+import { OYAKAGI_TERMS } from '#lib/domain/terms.ts';
 
 describe('#2991 OYAKAGI_LABELS.gateLockedUntilNotice (ロック解除時刻の明示)', () => {
 	it('解除の時刻文字列を文言に埋め込む', () => {

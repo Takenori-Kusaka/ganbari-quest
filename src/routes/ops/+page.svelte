@@ -1,9 +1,9 @@
 <script lang="ts">
-import { formatYen } from '$lib/domain/constants/plan-price';
-import { OPS_LABELS } from '$lib/domain/labels';
-import ContractStateAuditCard from '$lib/features/admin/components/ContractStateAuditCard.svelte';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { formatYen } from '#lib/domain/constants/plan-price.ts';
+import { OPS_LABELS } from '#lib/domain/labels.ts';
+import ContractStateAuditCard from '#lib/features/admin/components/ContractStateAuditCard.svelte';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { data } = $props();
 const kpi = $derived(data.kpi);

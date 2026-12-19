@@ -1,7 +1,10 @@
 <script lang="ts">
-import { FEATURES_LABELS, ONBOARDING_LABELS } from '$lib/domain/labels';
-import type { OnboardingItem, OnboardingProgress } from '$lib/server/services/onboarding-service';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { FEATURES_LABELS, ONBOARDING_LABELS } from '#lib/domain/labels.ts';
+import type {
+	OnboardingItem,
+	OnboardingProgress,
+} from '#lib/server/services/onboarding-service.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 interface Props {
 	onboarding: OnboardingProgress;

@@ -1,10 +1,10 @@
 import { error } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { loadBattlePage } from '$lib/features/battle/battle-page-load';
-import { requireValidChildCookieFormat } from '$lib/server/auth/child-cookie-guard';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { executeDailyBattle } from '$lib/server/services/battle-service';
-import { getChildStatus } from '$lib/server/services/status-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { loadBattlePage } from '#lib/features/battle/battle-page-load.ts';
+import { requireValidChildCookieFormat } from '#lib/server/auth/child-cookie-guard.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { executeDailyBattle } from '#lib/server/services/battle-service.ts';
+import { getChildStatus } from '#lib/server/services/status-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent, locals, params }) => {

@@ -2,21 +2,21 @@
 // 家族データインポートAPI（JSON / ZIP対応）
 
 import { json } from '@sveltejs/kit';
-import { IMPORT_LABELS } from '$lib/domain/labels';
-import { requireRole } from '$lib/server/auth/factory';
-import { apiError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
-import { type ParsedBackupZip, parseBackupZip } from '$lib/server/services/backup-archive';
-import { resolveMaxImportBytes, toDisplayMb } from '$lib/server/services/import-limit';
+import { IMPORT_LABELS } from '#lib/domain/labels.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { apiError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
+import { type ParsedBackupZip, parseBackupZip } from '#lib/server/services/backup-archive.ts';
+import { resolveMaxImportBytes, toDisplayMb } from '#lib/server/services/import-limit.ts';
 import {
 	countImportRows,
 	importFamilyData,
 	previewImport,
 	validateExportData,
 	verifyChecksum,
-} from '$lib/server/services/import-service';
-import { replaceImportErrorResponse } from '$lib/server/services/replace-import-response';
-import { replaceImportAtomic } from '$lib/server/services/replace-import-service';
+} from '#lib/server/services/import-service.ts';
+import { replaceImportErrorResponse } from '#lib/server/services/replace-import-response.ts';
+import { replaceImportAtomic } from '#lib/server/services/replace-import-service.ts';
 import type { RequestHandler } from './$types';
 
 /**

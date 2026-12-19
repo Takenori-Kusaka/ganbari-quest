@@ -1,18 +1,18 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { page } from '$app/stores';
-import { FEATURES_LABELS } from '$lib/domain/labels';
-import PageGuideOverlay from '$lib/ui/components/PageGuideOverlay.svelte';
-import IconButton from '$lib/ui/primitives/IconButton.svelte';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import PageGuideOverlay from '#lib/ui/components/PageGuideOverlay.svelte';
+import IconButton from '#lib/ui/primitives/IconButton.svelte';
 import {
 	filterGuideStepsByPresence,
 	filterGuideStepsByTier,
 	filterGuideStepsToOverview,
 	getPageGuide,
 	resolvePageGuide,
-} from '$lib/ui/tutorial/page-guide-registry';
-import { startPageGuide } from '$lib/ui/tutorial/page-guide-store.svelte';
-import { endTutorial } from '$lib/ui/tutorial/tutorial-store.svelte';
+} from '#lib/ui/tutorial/page-guide-registry.ts';
+import { startPageGuide } from '#lib/ui/tutorial/page-guide-store.svelte.ts';
+import { endTutorial } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { page } from '$app/state';
 
 // #3263 (EPIC #3260 F2): marketplace は AdminLayout 非使用のため、ページガイド機構
 // (? trigger + PageGuideOverlay) をここで独自配線する。機構は AdminLayout と同一
@@ -27,7 +27,7 @@ const GUIDE_TIER = 'free' as const;
 let hasPageGuide = $state(false);
 
 $effect(() => {
-	const path = $page.url.pathname;
+	const path = page.url.pathname;
 	hasPageGuide = false;
 	getPageGuide(path).then((guide) => {
 		hasPageGuide = guide !== null && filterGuideStepsByTier(guide, GUIDE_TIER) !== null;
@@ -37,7 +37,7 @@ $effect(() => {
 async function handleStartPageGuide() {
 	// v1 tutorial を強制終了し v1/v2 同時 active を防止 (AdminLayout と同方針)
 	endTutorial();
-	const resolved = await resolvePageGuide($page.url.pathname);
+	const resolved = await resolvePageGuide(page.url.pathname);
 	if (!resolved) return;
 	// #3304: 親フォールバック継承時は概要 step のみに絞る (AdminLayout と同方針)。dedicated 詳細
 	// ガイド (#3269/#3314) は viaFallback=false のため全 step 維持。

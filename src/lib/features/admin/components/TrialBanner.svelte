@@ -1,5 +1,5 @@
 <script lang="ts">
-import { TRIAL_LABELS } from '$lib/domain/labels';
+import { TRIAL_LABELS } from '#lib/domain/labels.ts';
 
 // #3033 (PO 指摘 2026-06-12): TrialBanner は urgent (trial 残 1 日以下) 専用。
 // - not-started (開始導線 + 制限機能列挙) は全ページ常設がモバイルで画面の半分を占め、

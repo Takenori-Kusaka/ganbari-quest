@@ -15,23 +15,23 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // push-subscription module 全体を mock (jsdom には PushManager / serviceWorker がない)
-vi.mock('$lib/features/admin/push-subscription', () => ({
+vi.mock('#lib/features/admin/push-subscription.ts', () => ({
 	isPushSupported: vi.fn(() => true),
 	getNotificationPermission: vi.fn(() => 'default'),
 	subscribeToPush: vi.fn(),
 }));
 
 // Toast は副作用のみ確認できれば十分なので spy 化
-vi.mock('$lib/ui/primitives/Toast.svelte', async () => {
-	const actual = await vi.importActual<Record<string, unknown>>('$lib/ui/primitives/Toast.svelte');
+vi.mock('#lib/ui/primitives/Toast.svelte', async () => {
+	const actual = await vi.importActual<Record<string, unknown>>('#lib/ui/primitives/Toast.svelte');
 	return {
 		...actual,
 		showToast: vi.fn(),
 	};
 });
 
-import * as pushModule from '$lib/features/admin/push-subscription';
-import * as toastModule from '$lib/ui/primitives/Toast.svelte';
+import * as pushModule from '#lib/features/admin/push-subscription.ts';
+import * as toastModule from '#lib/ui/primitives/Toast.svelte';
 import NotificationPermissionBanner from '../../../src/lib/features/admin/components/NotificationPermissionBanner.svelte';
 
 const mockedSubscribeToPush = pushModule.subscribeToPush as ReturnType<typeof vi.fn>;

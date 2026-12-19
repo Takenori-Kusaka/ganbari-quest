@@ -1,5 +1,5 @@
-import { CHEER_POINTS } from '$lib/domain/constants/cheer-points';
-import type { ChildId } from '$lib/domain/ids';
+import { CHEER_POINTS } from '#lib/domain/constants/cheer-points.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/cheer-service.ts
 // 応援機能 (cheer) サービス層
 //
@@ -15,8 +15,8 @@ import type { ChildId } from '$lib/domain/ids';
 //
 // プランゲート: なし (#2267 設計方針: 応援は任意理由 + P 付与で、free でも使える基本機能)
 
-import { insertMessage } from '$lib/server/db/message-repo';
-import { findChildById, insertPointEntry } from '$lib/server/db/point-repo';
+import { insertMessage } from '#lib/server/db/message-repo.ts';
+import { findChildById, insertPointEntry } from '#lib/server/db/point-repo.ts';
 
 /** 応援理由の最大文字数 (UI 制約と一致) */
 export const CHEER_REASON_MAX_LENGTH = 100;

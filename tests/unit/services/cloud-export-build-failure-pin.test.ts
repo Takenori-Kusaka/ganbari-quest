@@ -29,7 +29,7 @@ const logged: string[] = [];
 const record = (...args: unknown[]) => {
 	logged.push(JSON.stringify(args, (_k, v) => (v instanceof Error ? v.message : v)));
 };
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: record, warn: record, error: record, debug: record },
 }));
 
@@ -47,7 +47,7 @@ const state = {
 	) as unknown,
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		cloudExport: {
 			findStaleBuildingExports: vi.fn(async () => []),

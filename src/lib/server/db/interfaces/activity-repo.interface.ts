@@ -1,5 +1,5 @@
-import type { ArchivedReason } from '$lib/domain/archive-types';
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 import type {
 	Activity,
 	ActivityFilter,

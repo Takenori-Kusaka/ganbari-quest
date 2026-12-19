@@ -7,17 +7,17 @@
 // 同型に childId 必須 + per-child 取得であることを固定する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const mockGetChildActivities = vi.fn();
 const mockGetActivities = vi.fn();
 
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getChildActivities: (...args: unknown[]) => mockGetChildActivities(...args),
 	getActivities: (...args: unknown[]) => mockGetActivities(...args),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireRole: vi.fn(),
 	getAuthMode: vi.fn(() => 'cognito'),
 }));

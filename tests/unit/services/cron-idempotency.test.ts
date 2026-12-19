@@ -22,7 +22,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		debug: vi.fn(),
 		info: vi.fn(),
@@ -53,27 +53,27 @@ describe('#1377 idempotency — cleanupExpiredData', { timeout: 30_000 }, () => 
 		vi.resetModules();
 		vi.clearAllMocks();
 
-		vi.doMock('$lib/server/auth/factory', () => ({
+		vi.doMock('#lib/server/auth/factory.ts', () => ({
 			getAuthMode: () => 'cognito',
 		}));
 		// #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 		// 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-		vi.doMock('$lib/server/auth/auth-mode', () => ({
+		vi.doMock('#lib/server/auth/auth-mode.ts', () => ({
 			getAuthMode: () => 'cognito',
 		}));
-		vi.doMock('$lib/server/request-context', () => ({
+		vi.doMock('#lib/server/request-context.ts', () => ({
 			getRequestContext: () => undefined,
 			buildPlanTierCacheKey: (tenantId: string, licenseStatus: string, planId?: string) =>
 				`${tenantId}:${licenseStatus}:${planId ?? ''}`,
 		}));
-		vi.doMock('$lib/server/services/trial-service', () => ({
+		vi.doMock('#lib/server/services/trial-service.ts', () => ({
 			getTrialStatus: vi.fn().mockResolvedValue({
 				isTrialActive: false,
 				trialEndDate: null,
 				trialTier: null,
 			}),
 		}));
-		vi.doMock('$lib/server/db/factory', () => ({
+		vi.doMock('#lib/server/db/factory.ts', () => ({
 			getRepos: () => ({
 				auth: { listAllTenants: listAllTenantsMock },
 				child: { findAllChildren: findAllChildrenMock },
@@ -87,10 +87,10 @@ describe('#1377 idempotency — cleanupExpiredData', { timeout: 30_000 }, () => 
 	});
 
 	afterEach(() => {
-		vi.doUnmock('$lib/server/auth/factory');
-		vi.doUnmock('$lib/server/request-context');
-		vi.doUnmock('$lib/server/services/trial-service');
-		vi.doUnmock('$lib/server/db/factory');
+		vi.doUnmock('#lib/server/auth/factory.ts');
+		vi.doUnmock('#lib/server/request-context.ts');
+		vi.doUnmock('#lib/server/services/trial-service.ts');
+		vi.doUnmock('#lib/server/db/factory.ts');
 	});
 
 	it('2 回連続実行で副作用 (delete 呼び出し) 件数が単調減少する', async () => {

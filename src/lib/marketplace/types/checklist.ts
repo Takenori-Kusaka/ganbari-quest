@@ -16,11 +16,11 @@
  *   - $lib/marketplace/schemas/checklist-schema
  */
 
-import { marketplaceRegistry } from '$lib/marketplace/registry.js';
-import type { ChecklistPayload } from '$lib/marketplace/schemas/checklist-schema.js';
-import { ChecklistPayloadSchema } from '$lib/marketplace/schemas/checklist-schema.js';
-import { checklistStrategy } from '$lib/marketplace/strategies/checklist-strategy.js';
-import type { MarketplaceTypeDescriptor } from '$lib/marketplace/types.js';
+import { marketplaceRegistry } from '#lib/marketplace/registry.js';
+import type { ChecklistPayload } from '#lib/marketplace/schemas/checklist-schema.js';
+import { ChecklistPayloadSchema } from '#lib/marketplace/schemas/checklist-schema.js';
+import { checklistStrategy } from '#lib/marketplace/strategies/checklist-strategy.js';
+import type { MarketplaceTypeDescriptor } from '#lib/marketplace/types.js';
 
 /** checklist Descriptor (Registry に登録される本体) */
 export const checklistDescriptor: MarketplaceTypeDescriptor<'checklist', ChecklistPayload> = {

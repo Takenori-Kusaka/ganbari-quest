@@ -32,7 +32,7 @@ const mockGenerateSalesLedgerCsv = vi.fn();
 const mockGenerateExpenseLedgerCsv = vi.fn();
 const mockGeneratePLSummary = vi.fn();
 
-vi.mock('$lib/server/services/ops-service', () => ({
+vi.mock('#lib/server/services/ops-service.ts', () => ({
 	getRevenueData: (...args: unknown[]) => mockGetRevenueData(...args),
 	getAWSCostData: (...args: unknown[]) => mockGetAWSCostData(...args),
 	generateSalesLedgerCsv: (...args: unknown[]) => mockGenerateSalesLedgerCsv(...args),

@@ -9,7 +9,7 @@
 // ── 検出するもの ─────────────────────────────────────────────────────────────
 //   (1) `src/` 配下の PIN 形式 regex 直書き (`^\d{4}$` / `^\d{4,6}$` / `^\d{4,8}$` 等、先頭 4 桁固定の
 //       anchored digit pattern)。validator は `isValidPinFormat` / `PIN_PATTERN`
-//       (`$lib/domain/constants/oyakagi`) / `pinSchema` (`$lib/domain/validation/auth`) を import する
+//       (`#lib/domain/constants/oyakagi.ts`) / `pinSchema` (`#lib/domain/validation/auth.ts`) を import する
 //   (2) `.svelte` の `<PinInput length={4}>` 数値リテラル (おやカギ入力セル数)。`length={PIN_LENGTH}` にする。
 //       OTP (6 桁確認コード) の `length={6}` は対象外 (PIN ではない)
 //   (3) `labels.ts` / `terms.ts` でおやカギ文言 (`OYAKAGI_TERMS` 参照行) に桁数リテラル (`N桁` / `N〜M桁`) を書くこと。

@@ -1,8 +1,8 @@
 // src/lib/server/services/checklist-suggest-service.ts
 // 自然言語からチェックリストアイテムを推定するサービス (#720: Bedrock Claude Haiku)
 
-import { getAiProvider, isAiAvailable } from '$lib/server/ai/factory';
-import { logger } from '$lib/server/logger';
+import { getAiProvider, isAiAvailable } from '#lib/server/ai/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export interface SuggestedChecklistItem {
 	name: string;

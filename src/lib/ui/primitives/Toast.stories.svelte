@@ -9,15 +9,15 @@
  * 自動消滅タイマー (3s) の非発火は showToast の `if (type !== 'error')` で構造保証され、
  * tests/unit/ui/error-notify.test.ts と併せて担保する (3s 待機の slow test は避ける)。
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, screen, waitFor, within } from 'storybook/test';
 import {
 	getChildActionErrorLabels,
 	getErrorNotifyLabels,
 	STORYBOOK_LABELS,
 	UI_PRIMITIVES_LABELS,
-} from '$lib/domain/labels';
-import { notifyActionFailure } from '$lib/ui/error-notify';
+} from '#lib/domain/labels.ts';
+import { notifyActionFailure } from '#lib/ui/error-notify.ts';
 import Button from './Button.svelte';
 import Toast, { showToast } from './Toast.svelte';
 

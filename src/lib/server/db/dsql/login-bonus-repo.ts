@@ -12,7 +12,7 @@
 //   - findChildById は child-repo の CHILD_COLUMNS / toChild を共有 (mapping 二重実装禁止)。
 
 import { sql } from 'drizzle-orm';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { ILoginBonusRepo } from '../interfaces/login-bonus-repo.interface';
 import type { LoginStreak, UpsertLoginStreakInput } from '../types';
 import { CHILD_COLUMNS, type ChildRow, toChild } from './child-repo';

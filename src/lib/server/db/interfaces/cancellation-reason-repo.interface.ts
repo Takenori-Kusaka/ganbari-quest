@@ -1,7 +1,7 @@
 // src/lib/server/db/interfaces/cancellation-reason-repo.interface.ts
 // 解約理由ヒアリング repo 抽象 (#1596 / ADR-0023 §3.8 / I3)
 
-import type { CancellationCategory } from '$lib/domain/labels';
+import type { CancellationCategory } from '#lib/domain/labels.ts';
 
 export interface CancellationReasonRecord {
 	id: string;

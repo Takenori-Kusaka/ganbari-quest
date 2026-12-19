@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { OPS_LAYOUT_LABELS } from '$lib/domain/labels';
+import { OPS_LAYOUT_LABELS } from '#lib/domain/labels.ts';
 
 let { children }: { children: Snippet } = $props();
 </script>

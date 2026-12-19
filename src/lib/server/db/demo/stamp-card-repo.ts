@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo IStampCardRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 // #2097 Phase B-2: 当週 active card + 前週 redeemed card の fixture を返す。
@@ -7,7 +7,7 @@ import {
 	DEMO_STAMP_CARDS,
 	DEMO_STAMP_ENTRIES,
 	DEMO_STAMP_MASTERS,
-} from '$lib/server/demo/demo-data';
+} from '#lib/server/demo/demo-data.ts';
 import type {
 	InsertStampCardInput,
 	InsertStampEntryInput,

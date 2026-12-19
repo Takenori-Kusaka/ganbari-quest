@@ -3,11 +3,11 @@
 // PATCH: 親が申請を承認または却下
 
 import { json } from '@sveltejs/kit';
-import { requireTenantId } from '$lib/server/auth/factory';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
 import {
 	approveRedemption,
 	rejectRedemption,
-} from '$lib/server/services/reward-redemption-service';
+} from '#lib/server/services/reward-redemption-service.ts';
 import type { RequestHandler } from './$types';
 
 const NOT_FOUND_BODY = { error: 'REQUEST_NOT_FOUND', message: '申請が見つかりません' };

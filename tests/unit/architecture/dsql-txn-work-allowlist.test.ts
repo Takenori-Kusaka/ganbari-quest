@@ -224,7 +224,7 @@ describe('fitness#7: runInTransaction work 内 await の tx-bound allowlist (§8
 		const cases: Array<[string, string]> = [
 			['await fetch("https://x")', 'fetch'],
 			['await db.execute(q)', '別 db (tx でなく module db)'],
-			['await import("$lib/server/discord-alert")', 'dynamic import'],
+			['await import("#lib/server/discord-alert.ts")', 'dynamic import'],
 			['await applyBonus(tx)', 'helper 経由 (transitive await 追跡不能)'],
 			['await new Promise((r) => setTimeout(r, 10))', 'sleep'],
 		];

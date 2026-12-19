@@ -9,7 +9,7 @@ const mockFindLatestConsent = vi.fn();
 const mockRecordConsent = vi.fn();
 const mockFindAllConsents = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findLatestConsent: (...args: unknown[]) => mockFindLatestConsent(...args),
@@ -19,7 +19,7 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

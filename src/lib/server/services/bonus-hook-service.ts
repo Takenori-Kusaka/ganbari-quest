@@ -1,9 +1,9 @@
-import type { CategoryId } from '$lib/domain/ids';
-import { asCategoryId } from '$lib/domain/ids';
+import type { CategoryId } from '#lib/domain/ids.ts';
+import { asCategoryId } from '#lib/domain/ids.ts';
 // src/lib/server/services/bonus-hook-service.ts
 // #2138 MP-3 / #2895: bonus rule hook の集約 (activity-log-service から呼び出される)
 //
-// 既存の `calcStreakBonus()` (`$lib/domain/validation/activity`) は streak-bonus の
+// 既存の `calcStreakBonus()` (`#lib/domain/validation/activity.ts`) は streak-bonus の
 // デフォルト挙動 (consecutiveDays - 1 を最大 10 まで) のみ。本 service はそれに加えて
 // マーケットプレイス取込済 bonus preset を順次評価し、合算 bonus を返す。
 //
@@ -30,13 +30,13 @@ import { asCategoryId } from '$lib/domain/ids';
 // 計算のみ、category-challenge は呼び出し側 (activity-log-service) から渡される
 // today categories count を使う形式とする。
 
-import { CATEGORY_CODE_TO_ID } from '$lib/domain/categories';
-import { jstDayOfWeek, jstHour } from '$lib/domain/date-utils';
-import { calcStreakBonus } from '$lib/domain/validation/activity';
+import { CATEGORY_CODE_TO_ID } from '#lib/domain/categories.ts';
+import { jstDayOfWeek, jstHour } from '#lib/domain/date-utils.ts';
+import { calcStreakBonus } from '#lib/domain/validation/activity.ts';
 // #2368 (ADR-0052): bonus state SSOT は marketplace strategy 配下に移動済。
 // 本 import は新 SSOT を直接参照 (旧 rule-preset-import-service の re-export 経由を撤去)。
-import { loadBonusOverrides } from '$lib/marketplace/strategies/rule-preset/bonus-state';
-import { logger } from '$lib/server/logger';
+import { loadBonusOverrides } from '#lib/marketplace/strategies/rule-preset/bonus-state.ts';
+import { logger } from '#lib/server/logger.ts';
 
 // ============================================================
 // 入力: 活動記録時のコンテキスト
@@ -260,7 +260,7 @@ export async function evaluateBonusHooks(
 
 /**
  * streak-bonus preset 内から該当する milestone rule を返す。
- * 既存 `calcStreakBonus` (`$lib/domain/validation/activity`) は線形 bonus を返すが、
+ * 既存 `calcStreakBonus` (`#lib/domain/validation/activity.ts`) は線形 bonus を返すが、
  * マーケットプレイス preset は明示的なマイルストーン (3/7/30) で大きい bonus を出す。
  *
  * preset の rules には title に「3にちれんぞくボーナス」「7にちれんぞくボーナス」

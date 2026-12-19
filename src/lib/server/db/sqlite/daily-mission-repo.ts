@@ -8,7 +8,7 @@ import {
 	asCategoryId,
 	asChildId,
 	type ChildId,
-} from '$lib/domain/ids';
+} from '#lib/domain/ids.ts';
 import { db } from '../client';
 import { activityLogs, childActivities, children, dailyMissions, pointLedger } from '../schema';
 import type { Child, ChildActivity, DailyMissionWithActivity } from '../types';

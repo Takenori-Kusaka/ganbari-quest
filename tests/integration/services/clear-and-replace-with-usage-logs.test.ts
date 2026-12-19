@@ -24,10 +24,10 @@ import {
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -35,12 +35,12 @@ vi.mock('$lib/server/db/client', () => ({
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/services/child-service', async (importOriginal) => ({
+vi.mock('#lib/server/services/child-service.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('../../../src/lib/server/services/child-service')>()),
 	// storage は本 test の対象外 (ファイル削除の失敗は DB 削除を止めない契約)
 	deleteChildFiles: vi.fn(async () => {}),
 }));
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	invalidateRequestCaches: vi.fn(),
 }));
 

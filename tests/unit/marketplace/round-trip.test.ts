@@ -23,9 +23,12 @@
 
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
-import { dispatchExport, dispatchExportToJson } from '$lib/marketplace/export-dispatcher';
-import { parseAnyExportEnvelope, parseExportEnvelopeV2 } from '$lib/marketplace/export-schema';
-import { MarketplacePayloadSchemaMap, type MarketplaceTypeId } from '$lib/marketplace/schemas';
+import { dispatchExport, dispatchExportToJson } from '#lib/marketplace/export-dispatcher.ts';
+import { parseAnyExportEnvelope, parseExportEnvelopeV2 } from '#lib/marketplace/export-schema.ts';
+import {
+	MarketplacePayloadSchemaMap,
+	type MarketplaceTypeId,
+} from '#lib/marketplace/schemas/index.ts';
 
 // #3847 (EPIC #3151): 下記の「round-trip 不変条件」(import(export(x)) == x) 本体は
 // example-based から property-based (fast-check) に **格上げ** 済 (`export-import-roundtrip-property.test.ts`)。

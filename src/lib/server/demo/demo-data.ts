@@ -26,10 +26,10 @@
  *   強制表示できる
  */
 
-import { getMarketplaceItem } from '$lib/data/marketplace';
-import type { ActivityPackItem } from '$lib/domain/activity-pack';
-import { CATEGORY_CODE_TO_ID, toLegacyCategoryId } from '$lib/domain/categories';
-import { addDaysJST } from '$lib/domain/date-utils';
+import { getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import type { ActivityPackItem } from '#lib/domain/activity-pack.ts';
+import { CATEGORY_CODE_TO_ID, toLegacyCategoryId } from '#lib/domain/categories.ts';
+import { addDaysJST } from '#lib/domain/date-utils.ts';
 import {
 	type ActivityId,
 	asActivityId,
@@ -37,16 +37,16 @@ import {
 	asChildId,
 	type CategoryId,
 	type ChildId,
-} from '$lib/domain/ids';
+} from '#lib/domain/ids.ts';
 import type {
 	ActivityPackPayload,
 	ChecklistPayload,
 	RewardSetPayload,
-} from '$lib/domain/marketplace-item';
-import { getDefaultUiMode } from '$lib/domain/validation/age-tier';
-import type { RewardCategory } from '$lib/domain/validation/special-reward';
-import type { DailyBattleRow } from '$lib/server/db/interfaces/battle-repo.interface';
-import { getDefaultStampMasters } from '$lib/server/db/stamp-master-defaults';
+} from '#lib/domain/marketplace-item.ts';
+import { getDefaultUiMode } from '#lib/domain/validation/age-tier.ts';
+import type { RewardCategory } from '#lib/domain/validation/special-reward.ts';
+import type { DailyBattleRow } from '#lib/server/db/interfaces/battle-repo.interface.ts';
+import { getDefaultStampMasters } from '#lib/server/db/stamp-master-defaults.ts';
 import type {
 	Activity,
 	ActivityLog,
@@ -67,7 +67,7 @@ import type {
 	StampEntry,
 	StampMaster,
 	Status,
-} from '$lib/server/db/types/index.js';
+} from '#lib/server/db/types/index.js';
 
 // ============================================================
 // Constants

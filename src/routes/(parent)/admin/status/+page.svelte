@@ -1,23 +1,23 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
-import { resolve } from '$app/paths';
-import { clampBenchmarkAge, getBenchmarkGuideRange } from '$lib/domain/benchmark-defaults';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { APP_LABELS, formatAge, PAGE_TITLES, STATUS_LABELS } from '$lib/domain/labels';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
+import { clampBenchmarkAge, getBenchmarkGuideRange } from '#lib/domain/benchmark-defaults.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { APP_LABELS, formatAge, PAGE_TITLES, STATUS_LABELS } from '#lib/domain/labels.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
 import {
 	ANALYSIS_DEVIATION_HIGH,
 	ANALYSIS_DEVIATION_MID,
 	calcDeviationScore,
 	getComparisonLabel,
-} from '$lib/domain/validation/status';
-import { SuccessAlert } from '$lib/ui/components';
-import RadarChart from '$lib/ui/components/RadarChart.svelte';
-import { notifyActionError } from '$lib/ui/error-notify';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+} from '#lib/domain/validation/status.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import { SuccessAlert } from '#lib/ui/components/index.ts';
+import RadarChart from '#lib/ui/components/RadarChart.svelte';
+import { notifyActionError } from '#lib/ui/error-notify.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import { invalidateAll } from '$app/navigation';
+import { resolve } from '$app/paths';
 
 let { data } = $props();
 
@@ -46,6 +46,7 @@ const previewChildId = $derived(
 		? previewChildIdOverride
 		: (data.children[0]?.id ?? asChildId('')),
 );
+
 const previewChild = $derived(data.children.find((c) => c.id === previewChildId));
 
 // #4914: ベンチマーク年齢の初期選択が常に「4歳」固定で、選択中の子供 (例: 8歳) と食い違っていた。
@@ -72,6 +73,7 @@ const guideRange = $derived(getBenchmarkGuideRange(benchmarkAge));
 const hasUnsetBenchmarks = $derived(
 	data.categoryDefs.some((catDef) => {
 		const bm = benchmarksForAge.find((b) => b.categoryId === catDef.id);
+
 		return !bm || (bm.mean === 0 && bm.stdDev === 10);
 	}),
 );
@@ -112,7 +114,7 @@ let levelTitleInputs: Record<number, string> = $state({});
 	<div class="flex items-center justify-between gap-3">
 		<h2 class="text-lg font-bold text-[var(--color-text-primary)]">{STATUS_LABELS.pageHeading}</h2>
 		<a
-			href={resolve('/admin/children')}
+			href={resolve('admin/children')}
 			class="text-sm text-[var(--color-brand-500)] hover:text-[var(--color-brand-600)] font-bold"
 			data-tutorial="status-edit-link"
 		>
@@ -150,9 +152,11 @@ let levelTitleInputs: Record<number, string> = $state({});
 		<Card>
 			<div class="text-center space-y-2" data-tutorial="status-empty" data-testid="status-empty-state">
 				<p class="text-sm text-[var(--color-text-muted)]">{STATUS_LABELS.emptyNoChildren}</p>
-				<a href={resolve('/admin/children')} class="text-sm font-bold text-[var(--color-text-link)] underline">
-					{STATUS_LABELS.emptyNoChildrenLink}
-				</a>
+
+				<a
+					href={resolve('admin/children')}
+					class="text-sm font-bold text-[var(--color-text-link)] underline"
+				>{STATUS_LABELS.emptyNoChildrenLink}</a>
 			</div>
 		</Card>
 	{/if}
@@ -364,131 +368,131 @@ let levelTitleInputs: Record<number, string> = $state({});
 		(RadarChart + comparisonValues) が担う。書込は updateBenchmark action が server で再強制する
 		(UI hide + server enforce の防御多層)。 -->
 	{#if data.canEditBenchmark}
-	<div data-tutorial="status-benchmark-edit">
-		<!-- 機能説明 -->
+		<div data-tutorial="status-benchmark-edit">
+			<!-- 機能説明 -->
 		<div class="bg-[var(--color-feedback-info-bg)] border border-[var(--color-feedback-info-border)] rounded-lg p-3 mb-4 text-sm text-[var(--color-feedback-info-text)]">
-			<p class="font-bold mb-1">{STATUS_LABELS.benchmarkInfoTitle}</p>
-			<p>
-				{STATUS_LABELS.benchmarkInfoDesc1}
+				<p class="font-bold mb-1">{STATUS_LABELS.benchmarkInfoTitle}</p>
+				<p>
+					{STATUS_LABELS.benchmarkInfoDesc1}
 				{STATUS_LABELS.benchmarkInfoDesc2}
-			</p>
-		</div>
+				</p>
+			</div>
 
-		<!-- #4669 F2: プレビュー用の子供選択はページ上部の child-tab-row (全保護者共通) に統合済 -->
+			<!-- #4669 F2: プレビュー用の子供選択はページ上部の child-tab-row (全保護者共通) に統合済 -->
 
-		<!-- 年齢選択 -->
-		<div class="flex gap-1 mb-2 overflow-x-auto pb-2">
-			{#each Array.from({ length: 10 }, (_, i) => i + 3) as age (age)}
-				<Button
-					type="button"
-					variant={benchmarkAge === age ? 'success' : 'outline'}
-					size="sm"
+			<!-- 年齢選択 -->
+			<div class="flex gap-1 mb-2 overflow-x-auto pb-2">
+				{#each Array.from({ length: 10 }, (_, i) => i + 3) as age (age)}
+					<Button
+						type="button"
+						variant={benchmarkAge === age ? 'success' : 'outline'}
+						size="sm"
 					class="text-xs whitespace-nowrap {benchmarkAge === age ? '' : 'bg-[var(--color-surface-card)] text-[var(--color-text)] border-[var(--color-border-default)] hover:bg-[var(--color-surface-muted)]'}"
 					onclick={() => { benchmarkAgeOverride = age; benchmarkSuccess = false; bmInputMean = {}; bmInputSd = {}; }}
 				>
 					{formatAge(age)}
 				</Button>
-			{/each}
-		</div>
-
-		<!-- 年齢別参考値ガイド -->
-		{#if guideRange}
-			<p class="text-xs text-[var(--color-text-muted)] mb-4" data-testid="benchmark-guide">
-				{STATUS_LABELS.benchmarkGuide(benchmarkAge, guideRange.meanLow, guideRange.meanHigh, guideRange.sdLow, guideRange.sdHigh)}
-			</p>
-		{/if}
-
-		<!-- 未設定警告 -->
-		{#if hasUnsetBenchmarks}
-			<div class="bg-[var(--color-feedback-warning-bg)] border border-[var(--color-feedback-warning-border)] rounded-lg p-3 text-sm text-[var(--color-feedback-warning-text)] mb-4">
-				{STATUS_LABELS.benchmarkUnsetWarning(benchmarkAge)}
+				{/each}
 			</div>
-		{/if}
 
-		{#if benchmarkSuccess}
-			<SuccessAlert message={STATUS_LABELS.benchmarkSaveSuccess} />
-		{/if}
+			<!-- 年齢別参考値ガイド -->
+			{#if guideRange}
+			<p class="text-xs text-[var(--color-text-muted)] mb-4" data-testid="benchmark-guide">
+					{STATUS_LABELS.benchmarkGuide(benchmarkAge, guideRange.meanLow, guideRange.meanHigh, guideRange.sdLow, guideRange.sdHigh)}
+				</p>
+			{/if}
 
-		<div class="flex flex-col gap-3">
-			{#each data.categoryDefs as catDef (catDef.id)}
-				{@const bm = benchmarksForAge.find((b) => b.categoryId === catDef.id)}
-				{@const bmKey = `${benchmarkAge}-${catDef.id}`}
-				{@const inputMean = Number(bmInputMean[bmKey] ?? String(bm?.mean ?? 0))}
-				{@const inputSd = Number(bmInputSd[bmKey] ?? String(bm?.stdDev ?? 10))}
+			<!-- 未設定警告 -->
+			{#if hasUnsetBenchmarks}
+			<div class="bg-[var(--color-feedback-warning-bg)] border border-[var(--color-feedback-warning-border)] rounded-lg p-3 text-sm text-[var(--color-feedback-warning-text)] mb-4">
+					{STATUS_LABELS.benchmarkUnsetWarning(benchmarkAge)}
+				</div>
+			{/if}
+
+			{#if benchmarkSuccess}
+				<SuccessAlert message={STATUS_LABELS.benchmarkSaveSuccess} />
+			{/if}
+
+			<div class="flex flex-col gap-3">
+				{#each data.categoryDefs as catDef (catDef.id)}
+					{@const bm = benchmarksForAge.find((b) => b.categoryId === catDef.id)}
+					{@const bmKey = `${benchmarkAge}-${catDef.id}`}
+					{@const inputMean = Number(bmInputMean[bmKey] ?? String(bm?.mean ?? 0))}
+					{@const inputSd = Number(bmInputSd[bmKey] ?? String(bm?.stdDev ?? 10))}
 				<Card><form
-					method="POST"
-					action="?/updateBenchmark"
-					use:enhance={() => {
-						benchmarkSuccess = false;
-						return async ({ result }) => {
-							if (result.type === 'success') {
-								benchmarkSuccess = true;
-								delete bmInputMean[bmKey];
-								delete bmInputSd[bmKey];
-								await invalidateAll();
-							} else {
-								// #3225: ベンチマーク更新失敗を silent にしない
-								notifyActionError(result);
-							}
-						};
-					}}
-				>
-					<input type="hidden" name="age" value={benchmarkAge} />
-					<input type="hidden" name="categoryId" value={catDef.id} />
-					<div class="flex items-end gap-3 flex-wrap">
-						<span class="text-lg self-center">{catDef.icon}</span>
+							method="POST"
+							action="?/updateBenchmark"
+							use:enhance={() => {
+								benchmarkSuccess = false;
+								return async ({ result }) => {
+									if (result.type === 'success') {
+										benchmarkSuccess = true;
+										delete bmInputMean[bmKey];
+										delete bmInputSd[bmKey];
+										await invalidateAll();
+									} else {
+										// #3225: ベンチマーク更新失敗を silent にしない
+										notifyActionError(result);
+									}
+								};
+							}}
+						>
+							<input type="hidden" name="age" value={benchmarkAge} />
+							<input type="hidden" name="categoryId" value={catDef.id} />
+							<div class="flex items-end gap-3 flex-wrap">
+								<span class="text-lg self-center">{catDef.icon}</span>
 						<span class="font-bold text-[var(--color-text)] w-24 self-center">{catDef.name}</span>
-						<FormField label={STATUS_LABELS.meanLabel} class="w-24">
-							{#snippet children()}
-								<input
-									type="number"
-									name="mean"
-									step="0.1"
-									min="0"
-									value={bm?.mean ?? 0}
+								<FormField label={STATUS_LABELS.meanLabel} class="w-24">
+									{#snippet children()}
+										<input
+											type="number"
+											name="mean"
+											step="0.1"
+											min="0"
+											value={bm?.mean ?? 0}
 									oninput={(e) => { bmInputMean[bmKey] = e.currentTarget.value; }}
-									class="w-full px-2 py-1 border rounded-[var(--input-radius)] bg-[var(--input-bg)] text-sm text-right"
-								/>
-							{/snippet}
-						</FormField>
-						<FormField label={STATUS_LABELS.sdLabel} class="w-24">
-							{#snippet children()}
-								<input
-									type="number"
-									name="stdDev"
-									step="0.1"
-									min="0.1"
-									value={bm?.stdDev ?? 10}
+											class="w-full px-2 py-1 border rounded-[var(--input-radius)] bg-[var(--input-bg)] text-sm text-right"
+										/>
+									{/snippet}
+								</FormField>
+								<FormField label={STATUS_LABELS.sdLabel} class="w-24">
+									{#snippet children()}
+										<input
+											type="number"
+											name="stdDev"
+											step="0.1"
+											min="0.1"
+											value={bm?.stdDev ?? 10}
 									oninput={(e) => { bmInputSd[bmKey] = e.currentTarget.value; }}
-									class="w-full px-2 py-1 border rounded-[var(--input-radius)] bg-[var(--input-bg)] text-sm text-right"
-								/>
-							{/snippet}
-						</FormField>
-						<Button
-							type="submit"
-							variant="success"
-							size="sm"
-							class="text-xs"
+											class="w-full px-2 py-1 border rounded-[var(--input-radius)] bg-[var(--input-bg)] text-sm text-right"
+										/>
+									{/snippet}
+								</FormField>
+								<Button
+									type="submit"
+									variant="success"
+									size="sm"
+									class="text-xs"
 						>
 							{STATUS_LABELS.benchmarkSaveButton}
 						</Button>
-					</div>
+							</div>
 
-					<!-- 偏差値プレビュー -->
-					{#if previewChild?.status}
-						{@const stat = previewChild.status.statuses[catDef.id]}
-						{#if stat}
-							{@const childVal = stat.value}
-							{@const deviation = calcDeviationScore(childVal, inputMean, inputSd)}
-							{@const label = getComparisonLabel(deviation)}
+							<!-- 偏差値プレビュー -->
+							{#if previewChild?.status}
+								{@const stat = previewChild.status.statuses[catDef.id]}
+								{#if stat}
+									{@const childVal = stat.value}
+									{@const deviation = calcDeviationScore(childVal, inputMean, inputSd)}
+									{@const label = getComparisonLabel(deviation)}
 							<p class="text-xs text-[var(--color-text-muted)] mt-2 ml-8">
-								{STATUS_LABELS.deviationPreview(previewChild.nickname, deviation, label.emoji, label.text)}
-							</p>
-						{/if}
-					{/if}
+										{STATUS_LABELS.deviationPreview(previewChild.nickname, deviation, label.emoji, label.text)}
+									</p>
+								{/if}
+							{/if}
 				</form></Card>
-			{/each}
+				{/each}
+			</div>
 		</div>
-	</div>
 	{/if}
 </div>

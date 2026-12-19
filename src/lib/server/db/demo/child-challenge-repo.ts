@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo IChildChallengeRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 //
@@ -7,7 +7,7 @@ import type { ChildId } from '$lib/domain/ids';
 // admin/challenges 画面の empty state (テンプレ取込 CTA) を表示する。
 // Phase 2 で per-child fixture を追加予定。
 
-import { DEMO_CHILD_CHALLENGES } from '$lib/server/demo/demo-data';
+import { DEMO_CHILD_CHALLENGES } from '#lib/server/demo/demo-data.ts';
 import type {
 	ChildChallenge,
 	InsertChildChallengeInput,

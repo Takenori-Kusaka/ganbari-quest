@@ -2,7 +2,7 @@
 // ADR-0048 §決定 §2: demo Point Repo の Fake (read) + Stub (write) hybrid 検証。
 
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import * as pointRepo from '../../../../../src/lib/server/db/demo/point-repo';
 import { DEMO_POINT_BALANCES } from '../../../../../src/lib/server/demo/demo-data';
 

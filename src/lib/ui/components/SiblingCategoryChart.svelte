@@ -1,6 +1,6 @@
 <script lang="ts">
-import type { ChildId } from '$lib/domain/ids';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
 
 interface RankingData {
 	childId: ChildId;

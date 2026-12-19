@@ -1,6 +1,11 @@
 <script lang="ts">
-import { formatChildName } from '$lib/domain/child-display';
-import { APP_LABELS, OYAKAGI_LABELS, PAGE_TITLES, SETUP_COMPLETE_LABELS } from '$lib/domain/labels';
+import { formatChildName } from '#lib/domain/child-display.ts';
+import {
+	APP_LABELS,
+	OYAKAGI_LABELS,
+	PAGE_TITLES,
+	SETUP_COMPLETE_LABELS,
+} from '#lib/domain/labels.ts';
 
 let { data } = $props();
 

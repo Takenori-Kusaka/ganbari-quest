@@ -1,16 +1,16 @@
 import { error } from '@sveltejs/kit';
-import { getMarketplaceItem } from '$lib/data/marketplace';
+import { getMarketplaceItem } from '#lib/data/marketplace/index.ts';
 // #2775 (Issue #2774 Phase 2): rule-preset exchange を `<a href>` 統一形式に移行した結果、
 // `marketplaceRegistry` / `rulePresetStrategy` / `RulePresetPayload` / `fail` / `redirect` は
 // 本 file で未使用となったため import 撤去。5 type 全て admin 側 `?import=` 経路に集約。
 // (#2366 / #2367 / #2368 / #2369 / ADR-0052 の Strategy / dispatcher は admin/rewards 等の
 //  受領先 page で参照される。本 marketplace 詳細 page では type 判別と load のみ。)
-import type { ChildId } from '$lib/domain/ids';
-import { MARKETPLACE_LABELS } from '$lib/domain/labels';
-import type { MarketplaceItemType } from '$lib/domain/marketplace-item';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { findActivities } from '$lib/server/db/activity-repo';
-import { getAllChildren } from '$lib/server/services/child-service';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { MARKETPLACE_LABELS } from '#lib/domain/labels.ts';
+import type { MarketplaceItemType } from '#lib/domain/marketplace-item.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { findActivities } from '#lib/server/db/activity-repo.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const VALID_TYPES: MarketplaceItemType[] = [

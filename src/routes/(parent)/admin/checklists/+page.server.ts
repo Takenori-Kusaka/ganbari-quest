@@ -1,31 +1,31 @@
 import { fail } from '@sveltejs/kit';
 import * as v from 'valibot';
-import { getMarketplaceItem } from '$lib/data/marketplace';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { createPlanLimitError, PLAN_UPGRADE_URL } from '$lib/domain/errors';
-import { formIdString } from '$lib/domain/form-value';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { createPlanLimitError, PLAN_UPGRADE_URL } from '#lib/domain/errors.ts';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 // #4512: form action のエラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
 import {
 	ADMIN_CHECKLISTS_PAGE_LABELS,
 	ADMIN_FORM_ERROR_LABELS,
 	PLAN_GATE_LABELS,
 	UNRESOLVED_ENTITY_LABELS,
-} from '$lib/domain/labels';
-import type { ChecklistPayload } from '$lib/domain/marketplace-item';
+} from '#lib/domain/labels.ts';
+import type { ChecklistPayload } from '#lib/domain/marketplace-item.ts';
 // #3151 slice3 (ADR-0066): item label / icon の値域 SSOT。admin authoring 経路と wire schema が
 // 同一境界を共有し、authoring 可能な item ⊆ export/import 往復可能な item を成立させる。
 // #3852 Phase B-2: domain schema を Zod → Valibot 化。検証は `v.safeParse(v.pick(...), ...)`。
-import { checklistItemSchema } from '$lib/domain/validation/checklist';
+import { checklistItemSchema } from '#lib/domain/validation/checklist.ts';
 // #2367 (EPIC #2362 P3): checklist 経路は dispatchImport 経由 (Strangler Fig)
 // #2402 QM must-2: `marketplaceRegistry` 直接参照は dispatchImport API で代替済、import 撤去
-import { dispatchImport } from '$lib/marketplace';
+import { dispatchImport } from '#lib/marketplace/index.ts';
 // #3079: チェックリスト個別 backup/restore — v2 envelope file source adapter
-import { FileSourceError, loadChecklistFromFile } from '$lib/marketplace/sources/file-source';
-import { resolveAuditActor } from '$lib/server/auth/audit-actor';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
+import { FileSourceError, loadChecklistFromFile } from '#lib/marketplace/sources/file-source.ts';
+import { resolveAuditActor } from '#lib/server/auth/audit-actor.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
 import {
 	findAssignmentsByChild,
 	findAssignmentsByTemplate,
@@ -33,13 +33,13 @@ import {
 	findTemplateItems,
 	findTemplatesByTenant,
 	findTodayLog,
-} from '$lib/server/db/checklist-repo';
-import { logger } from '$lib/server/logger';
-import { warnOrphanChildReferences } from '$lib/server/orphan-child-reference';
+} from '#lib/server/db/checklist-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { warnOrphanChildReferences } from '#lib/server/orphan-child-reference.ts';
 import {
 	distributeToChildren,
 	syncDistribution,
-} from '$lib/server/services/checklist-distribution-service';
+} from '#lib/server/services/checklist-distribution-service.ts';
 import {
 	addOverride,
 	addTemplateItem,
@@ -49,18 +49,18 @@ import {
 	removeTemplate,
 	removeTemplateItem,
 	VALID_TIME_SLOTS,
-} from '$lib/server/services/checklist-service';
+} from '#lib/server/services/checklist-service.ts';
 import {
 	importChecklistTemplateFromPayload,
 	previewChecklistImportFromPayload,
-} from '$lib/server/services/checklist-template-import-service';
-import { getAllChildren } from '$lib/server/services/child-service';
+} from '#lib/server/services/checklist-template-import-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
 import {
 	checkChecklistTemplateLimit,
 	getPlanLimits,
 	isPaidTier,
 	resolveFullPlanTier,
-} from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/plan-limit-service.ts';
 import type { Action, Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

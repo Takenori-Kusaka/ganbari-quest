@@ -110,7 +110,7 @@ describe('解約 / 退会 の用語分離 (#4496)', () => {
 		it('server 側 grace-period-service は値を再定義せず domain leaf を re-export する', () => {
 			const src = repoFile('src/lib/server/services/grace-period-service.ts');
 			expect(src).not.toMatch(/DELETION_GRACE_PERIOD_DAYS[^=]*=\s*\{/);
-			expect(src).toContain("from '$lib/domain/constants/deletion-grace'");
+			expect(src).toContain("from '#lib/domain/constants/deletion-grace.ts'");
 		});
 	});
 

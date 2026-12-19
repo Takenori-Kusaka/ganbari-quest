@@ -28,14 +28,14 @@ process.env.CONTEXT_TOKEN_SECRET = TEST_SECRET;
 // ---------- mocks ----------
 
 const findTenantById = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { findTenantById, findUserByEmail: vi.fn(), findUserTenants: vi.fn() },
 		child: { findChildByUserId: vi.fn() },
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 

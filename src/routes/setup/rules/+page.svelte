@@ -1,18 +1,18 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { resolve } from '$app/paths';
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	APP_LABELS,
 	formatSetupImportNotice,
 	PAGE_TITLES,
 	SETUP_LABELS,
 	SETUP_RULES_LABELS,
-} from '$lib/domain/labels';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { ErrorAlert } from '$lib/ui/components';
-import SetupNoScriptNotice from '$lib/ui/components/SetupNoScriptNotice.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+} from '#lib/domain/labels.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import { ErrorAlert } from '#lib/ui/components/index.ts';
+import SetupNoScriptNotice from '#lib/ui/components/SetupNoScriptNotice.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import { resolve } from '$app/paths';
 
 let { data, form } = $props();
 
@@ -71,10 +71,13 @@ $effect(() => {
 	<title>{PAGE_TITLES.setupRules}{APP_LABELS.setupPageTitleSuffix}</title>
 </svelte:head>
 
-<h2 class="text-lg font-bold text-[var(--color-text)] mb-2">{SETUP_RULES_LABELS.pageTitle}</h2>
-<p class="text-sm text-[var(--color-text-muted)] mb-4">
-	{SETUP_RULES_LABELS.pageDesc}
-</p>
+<h2
+	class="text-lg font-bold text-[var(--color-text)] mb-2"
+>{SETUP_RULES_LABELS.pageTitle}</h2>
+
+<p
+	class="text-sm text-[var(--color-text-muted)] mb-4"
+>{SETUP_RULES_LABELS.pageDesc}</p>
 
 <!-- #4912: 直前の step (ごほうびセット取込) の結果を出す。飛ばした/何も入らなかった人には出さない。 -->
 {#if data.rewardsImported > 0 || data.rewardsSkipped > 0}
@@ -119,7 +122,7 @@ $effect(() => {
 			<div class="flex flex-wrap gap-2">
 				<button
 					type="button"
-					onclick={() => (selectedChildId = '')}
+					onclick={() => selectedChildId = ''}
 					class="px-3 py-2 rounded-lg border-2 text-sm transition-colors
 						{selectedChildId === ''
 						? 'border-[var(--color-brand-500)] bg-[var(--color-feedback-info-bg)] text-[var(--color-text)] font-bold'
@@ -130,7 +133,7 @@ $effect(() => {
 				{#each data.children as child (child.id)}
 					<button
 						type="button"
-						onclick={() => (selectedChildId = child.id)}
+						onclick={() => selectedChildId = child.id}
 						class="px-3 py-2 rounded-lg border-2 text-sm transition-colors
 							{selectedChildId === child.id
 							? 'border-[var(--color-brand-500)] bg-[var(--color-feedback-info-bg)] text-[var(--color-text)] font-bold'
@@ -168,10 +171,14 @@ $effect(() => {
 					<div class="flex-1 min-w-0">
 						<div class="flex items-center gap-2 flex-wrap">
 							<span class="text-sm font-bold text-[var(--color-text)]">{item.name}</span>
-							<span class="text-[10px] font-bold text-[var(--color-brand-700)] bg-[var(--color-feedback-info-bg-strong)] rounded px-1.5 py-0.5">
-								{ruleTypeLabel(item.ruleType)}
+
+							<span
+								class="text-[10px] font-bold text-[var(--color-brand-700)] bg-[var(--color-feedback-info-bg-strong)] rounded px-1.5 py-0.5"
+							>{ruleTypeLabel(item.ruleType)}</span>
+
+							<span class="text-xs text-[var(--color-text-muted)]">
+								{item.ruleCount + SETUP_RULES_LABELS.rulesCountSuffix}
 							</span>
-							<span class="text-xs text-[var(--color-text-muted)]">{item.ruleCount + SETUP_RULES_LABELS.rulesCountSuffix}</span>
 						</div>
 						<p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2">{item.description}</p>
 						<div class="flex items-center gap-1 mt-2 flex-wrap">
@@ -249,7 +256,7 @@ $effect(() => {
 	<!-- Navigation buttons -->
 	<div class="flex gap-3">
 		<a
-			href={resolve('/setup/rewards')}
+			href={resolve('setup/rewards')}
 			class="flex-1 py-2 text-center text-sm font-bold text-[var(--color-text-muted)] bg-[var(--color-surface-muted-strong)] rounded-lg hover:bg-[var(--color-neutral-200)] transition-colors"
 		>
 			&larr; {SETUP_RULES_LABELS.backButton}

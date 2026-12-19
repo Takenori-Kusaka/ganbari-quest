@@ -1,4 +1,4 @@
-import type { InquiryStatus } from '$lib/domain/constants/inquiry';
+import type { InquiryStatus } from '#lib/domain/constants/inquiry.ts';
 
 export interface InquiryRecord {
 	inquiryId: string;

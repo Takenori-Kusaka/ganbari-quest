@@ -29,7 +29,7 @@ const holder = vi.hoisted(() => {
 
 // 接続層のみ差し替え: 実 DSQL pool の代わりに PGlite (実 schema 適用済) を返す。
 // factory.ts の dsql 分岐 / recordActivityDsql はこの mock 経由で PGlite に接続する。
-vi.mock('$lib/server/db/dsql/connection', () => ({
+vi.mock('#lib/server/db/dsql/connection.ts', () => ({
 	getDsqlDb: () => holder.db,
 	getDsqlTransactionRunner: () => holder.runner,
 }));

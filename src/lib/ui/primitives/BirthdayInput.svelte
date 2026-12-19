@@ -1,7 +1,7 @@
 <script lang="ts">
 import { untrack } from 'svelte';
-import { daysInMonthOfKey, jstYearMonth } from '$lib/domain/date-utils';
-import { UI_PRIMITIVES_LABELS } from '$lib/domain/labels';
+import { daysInMonthOfKey, jstYearMonth } from '#lib/domain/date-utils.ts';
+import { UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 import FormField from './FormField.svelte';
 import NativeSelect from './NativeSelect.svelte';
 

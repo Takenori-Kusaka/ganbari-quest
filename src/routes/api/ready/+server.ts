@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { APP_VERSION } from '$lib/version';
+import { APP_VERSION } from '#lib/version.ts';
 import type { RequestHandler } from './$types';
 
 // LWA (Lambda Web Adapter) readiness 専用の shallow probe (#3657)。

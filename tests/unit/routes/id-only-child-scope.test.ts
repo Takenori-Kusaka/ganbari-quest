@@ -11,19 +11,19 @@
 // 併せて「紐づいていない child セッションは 403」も固定する (fail-closed)。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const cancelActivityLog = vi.fn();
 const endUsageSession = vi.fn();
 const startUsageSession = vi.fn();
 
-vi.mock('$lib/server/services/activity-log-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({
 	cancelActivityLog: (...args: unknown[]) => cancelActivityLog(...args),
 	recordActivity: vi.fn(),
 	getActivityLogs: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/usage-log-service', () => ({
+vi.mock('#lib/server/services/usage-log-service.ts', () => ({
 	endUsageSession: (...args: unknown[]) => endUsageSession(...args),
 	startUsageSession: (...args: unknown[]) => startUsageSession(...args),
 }));

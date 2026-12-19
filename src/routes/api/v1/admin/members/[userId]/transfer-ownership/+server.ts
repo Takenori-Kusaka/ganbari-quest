@@ -3,12 +3,12 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
-import { getMemberRoleLabel, OWNER_GATE_LABELS } from '$lib/domain/labels';
-import { requireAppUserId } from '$lib/server/auth/guards';
-import { ownerGateResponse } from '$lib/server/auth/owner-gate';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { sendOwnershipTransferredEmail } from '$lib/server/services/email-service';
+import { getMemberRoleLabel, OWNER_GATE_LABELS } from '#lib/domain/labels.ts';
+import { requireAppUserId } from '#lib/server/auth/guards.ts';
+import { ownerGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { sendOwnershipTransferredEmail } from '#lib/server/services/email-service.ts';
 
 export const POST: RequestHandler = async ({ params, locals }) => {
 	const context = locals.context;

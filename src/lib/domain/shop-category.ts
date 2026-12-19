@@ -14,7 +14,7 @@
 //   fallback として用いる。呼び出し側は `reward.shopCategory ?? deriveShopCategory(...)` で
 //   「保存値優先・無ければ title / icon / description から決定的ルールで派生」を実現する。
 
-import type { ShopCategory } from '$lib/data/preset-rewards';
+import type { ShopCategory } from '#lib/data/preset-rewards.ts';
 
 export type { ShopCategory };
 

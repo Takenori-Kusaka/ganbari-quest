@@ -5,7 +5,7 @@ import {
 	CARD_SIZES,
 	getDefaultDisplayConfig,
 	parseDisplayConfig,
-} from '$lib/domain/display-config';
+} from '#lib/domain/display-config.ts';
 
 describe('DisplayConfig', () => {
 	describe('getDefaultDisplayConfig', () => {

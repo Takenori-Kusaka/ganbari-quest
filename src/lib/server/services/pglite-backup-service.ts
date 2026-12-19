@@ -13,8 +13,8 @@ import {
 	OFFSITE_MARKER_FILENAME,
 	type OffsiteVerdict,
 	shouldNotifyOffsite,
-} from '$lib/domain/backup-offsite';
-import { getEnv } from '$lib/runtime/env';
+} from '#lib/domain/backup-offsite.ts';
+import { getEnv } from '#lib/runtime/env.ts';
 import {
 	backupFilename,
 	DEFAULT_BACKUP_RETENTION,
@@ -22,9 +22,9 @@ import {
 	type PgliteBackupResult,
 	sortBackupsNewestFirst,
 	verifyPgliteDump,
-} from '$lib/server/db/pglite/backup';
-import { getPgliteClient } from '$lib/server/db/pglite/connection';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/pglite/backup.ts';
+import { getPgliteClient } from '#lib/server/db/pglite/connection.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /**
  * 最終成功/最終失敗を残すファイル名。fail が沈黙しないための可視化点 (#3950 AC)。
@@ -109,7 +109,7 @@ function resolveBackupDir(explicit?: string): string {
 /**
  * #3970 AC2 — 退避先が実際に見えているかを実 FS から確認する。
  *
- * 判定そのものは `$lib/domain/backup-offsite.ts` (純粋関数) が持つ。ここは
+ * 判定そのものは `#lib/domain/backup-offsite.ts` (純粋関数) が持つ。ここは
  * **事実の採取だけ**を行う。読めないケースを `'unreadable'` として渡し、判定側で
  * 「問題なし」に丸めずに unknown として扱わせる。
  */

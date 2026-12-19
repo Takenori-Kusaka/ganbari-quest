@@ -12,8 +12,8 @@
 
 import { getTableConfig, PgDialect } from 'drizzle-orm/pg-core';
 import { describe, expect, it, vi } from 'vitest';
-import { ARCHIVED_REASONS } from '$lib/domain/archive-types';
-import { UI_MODES } from '$lib/domain/validation/age-tier-types';
+import { ARCHIVED_REASONS } from '#lib/domain/archive-types.ts';
+import { UI_MODES } from '#lib/domain/validation/age-tier-types.ts';
 
 describe('fitness#13: children DDL CHECK は SSOT 生成 (手書き二重化禁止)', () => {
 	const dialect = new PgDialect();
@@ -185,7 +185,7 @@ describe('fitness#13: children DDL CHECK は SSOT 生成 (手書き二重化禁�
 
 	it('consents.type の許可値強制が app 層に存在する (DB CHECK の代替、#4497)', async () => {
 		vi.resetModules();
-		vi.doMock('$lib/server/db/factory', () => ({
+		vi.doMock('#lib/server/db/factory.ts', () => ({
 			getRepos: () => ({
 				auth: {
 					recordConsent: async (input: unknown) => input,
@@ -194,7 +194,7 @@ describe('fitness#13: children DDL CHECK は SSOT 生成 (手書き二重化禁�
 				},
 			}),
 		}));
-		vi.doMock('$lib/server/logger', () => ({
+		vi.doMock('#lib/server/logger.ts', () => ({
 			logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 		}));
 
@@ -217,8 +217,8 @@ describe('fitness#13: children DDL CHECK は SSOT 生成 (手書き二重化禁�
 			),
 		).rejects.toThrow(/Unknown consent type/);
 
-		vi.doUnmock('$lib/server/db/factory');
-		vi.doUnmock('$lib/server/logger');
+		vi.doUnmock('#lib/server/db/factory.ts');
+		vi.doUnmock('#lib/server/logger.ts');
 		vi.resetModules();
 	});
 

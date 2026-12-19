@@ -6,14 +6,14 @@
 import { error, json } from '@sveltejs/kit';
 // #4661 / #4698: おやカギコードの形式は constants/oyakagi.ts が唯一の SSOT
 // (以前は本 file / setup / reset-verified / stripe portal がそれぞれ /^\d{4,6}$/ を書いていた)。
-import { isValidPinFormat } from '$lib/domain/constants/oyakagi';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { verifyPin } from '$lib/server/services/auth-service';
+import { isValidPinFormat } from '#lib/domain/constants/oyakagi.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { verifyPin } from '#lib/server/services/auth-service.ts';
 import {
 	createParentSession,
 	PARENT_SESSION_COOKIE_NAME,
-} from '$lib/server/services/parent-gate-session';
+} from '#lib/server/services/parent-gate-session.ts';
 import type { RequestHandler } from './$types';
 
 const COOKIE_MAX_AGE_SEC = 60 * 60 * 24; // 24 時間 hard max (sliding は 15 分)

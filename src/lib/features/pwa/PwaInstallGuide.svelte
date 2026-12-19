@@ -3,7 +3,7 @@
 //
 // バナー (PwaInstallBanner) の吹き出しと 設定 > サポート の恒久導線が同じ手順を出すため、
 // 描画を 1 箇所に集約する。片方だけ直して実画面に届かない事故 (#4176 と同型) を避ける。
-import { PWA_INSTALL_LABELS } from '$lib/domain/labels';
+import { PWA_INSTALL_LABELS } from '#lib/domain/labels.ts';
 import type { PwaInstallPlatform } from './pwa-install';
 
 interface Props {

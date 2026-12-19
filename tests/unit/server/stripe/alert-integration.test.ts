@@ -42,11 +42,11 @@ vi.mock('../../../../src/lib/server/stripe/price-cache', () => ({
 	getPriceByLookupKey: vi.fn(),
 }));
 
-import { sendDiscordAlert } from '$lib/server/discord-alert';
-import { logger } from '$lib/server/logger';
-import { notifyStripeAlert, notifyStripeAlertAsync } from '$lib/server/stripe/alert';
-import { getPriceId } from '$lib/server/stripe/config';
-import { getPriceByLookupKey } from '$lib/server/stripe/price-cache';
+import { sendDiscordAlert } from '#lib/server/discord-alert.ts';
+import { logger } from '#lib/server/logger.ts';
+import { notifyStripeAlert, notifyStripeAlertAsync } from '#lib/server/stripe/alert.ts';
+import { getPriceId } from '#lib/server/stripe/config.ts';
+import { getPriceByLookupKey } from '#lib/server/stripe/price-cache.ts';
 
 const sendDiscordAlertMock = vi.mocked(sendDiscordAlert);
 const loggerWarnMock = vi.mocked(logger.warn);

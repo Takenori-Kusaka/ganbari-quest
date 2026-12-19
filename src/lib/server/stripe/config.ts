@@ -11,9 +11,9 @@
 // `FAMILY_YEARLY` constants と `ops-analytics-service` / `cohort-analysis-service` で
 // 別途維持される (本ファイル `getPlans()` の対象外)。
 
-import { PLAN_PRICE_YEN } from '$lib/domain/constants/plan-price';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { PLAN_TERMS, PRICE_TERMS } from '$lib/domain/terms';
+import { PLAN_PRICE_YEN } from '#lib/domain/constants/plan-price.ts';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { PLAN_TERMS, PRICE_TERMS } from '#lib/domain/terms.ts';
 import { notifyStripeAlert } from './alert';
 import { getPriceByLookupKey, type LookupKey } from './price-cache';
 

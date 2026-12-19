@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/server/db/demo/activity-repo-marketplace.test.ts
 // #2097 Phase B-7: demo Lambda activity-repo の marketplace integration を検証する。
 // per-child default pack 仕様 (docs/research/2097-marketplace-default-import-spec.md §3) の充足を assert。

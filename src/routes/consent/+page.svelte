@@ -1,12 +1,12 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
+import { APP_LABELS, CONSENT_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Logo from '#lib/ui/components/Logo.svelte';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 import { resolve } from '$app/paths';
-import { APP_LABELS, CONSENT_LABELS } from '$lib/domain/labels';
-import Logo from '$lib/ui/components/Logo.svelte';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
 
 let { data, form } = $props();
 let agreedTerms = $state(false);
@@ -51,8 +51,7 @@ const previousConsentLines = $derived(
 			previous: data.previousCrossBorderVersion,
 			latest: data.currentCrossBorderVersion,
 		},
-	]
-		// 前回と最新が同じ文書（今回同意し直す必要がない文書）は行に出さない
+	] // 前回と最新が同じ文書（今回同意し直す必要がない文書）は行に出さない
 		.filter((line) => line.previous !== line.latest)
 		.map((line) =>
 			CONSENT_LABELS.previousConsentLine(
@@ -78,108 +77,108 @@ const previousConsentLines = $derived(
 	<div class="flex-1 flex items-start justify-center px-4 py-6 overflow-y-auto">
 		<Card padding="none" class="w-full max-w-[480px] px-6 py-8 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
 			{#snippet children()}
-			<div class="text-center mb-6">
-				<Logo variant="symbol" size={48} />
-				{#if data.hasExistingConsent}
+				<div class="text-center mb-6">
+					<Logo variant="symbol" size={48} />
+					{#if data.hasExistingConsent}
 					<h1 class="text-lg font-bold text-[var(--color-text)] mt-2 mb-1" data-testid="consent-heading">{CONSENT_LABELS.headingUpdated}</h1>
 					<p class="text-sm text-[var(--color-text-muted)]">
 						{CONSENT_LABELS.descUpdated}
 					</p>
-					{#if previousConsentLines.length > 0}
+						{#if previousConsentLines.length > 0}
 						<div class="text-xs text-[var(--color-text-tertiary)] mt-2" data-testid="consent-previous-versions">
-							<p>{CONSENT_LABELS.previousConsentHeading}</p>
-							{#each previousConsentLines as line (line)}
-								<p>{line}</p>
-							{/each}
-						</div>
-					{/if}
-				{:else}
+								<p>{CONSENT_LABELS.previousConsentHeading}</p>
+								{#each previousConsentLines as line (line)}
+									<p>{line}</p>
+								{/each}
+							</div>
+						{/if}
+					{:else}
 					<h1 class="text-lg font-bold text-[var(--color-text)] mt-2 mb-1" data-testid="consent-heading">{CONSENT_LABELS.headingNew}</h1>
 					<p class="text-sm text-[var(--color-text-muted)]">
 						{CONSENT_LABELS.descNew}
 					</p>
+					{/if}
+				</div>
+
+				{#if form?.error}
+					<Alert variant="danger" message={form.error} class="mb-4" />
 				{/if}
-			</div>
 
-			{#if form?.error}
-				<Alert variant="danger" message={form.error} class="mb-4" />
-			{/if}
-
-			<form
-				id="consent-form"
-				method="POST"
-				use:enhance={() => {
-					loading = true;
-					return async ({ update }) => {
-						loading = false;
-						await update();
-					};
-				}}
-				class="flex flex-col gap-5"
-			>
-				{#if !data.termsAccepted}
+				<form
+					id="consent-form"
+					method="POST"
+					use:enhance={() => {
+						loading = true;
+						return async ({ update }) => {
+							loading = false;
+							await update();
+						};
+					}}
+					class="flex flex-col gap-5"
+				>
+					{#if !data.termsAccepted}
 					<div class="p-4 border border-[var(--color-border-default)] rounded-[var(--radius-sm)]">
 						<h2 class="text-base font-semibold text-[var(--color-text)] mb-1">{CONSENT_LABELS.termsSectionTitle}</h2>
 						<p class="text-xs text-[var(--color-text-tertiary)] mb-2">{CONSENT_LABELS.termsVersionPrefix}{data.currentTermsVersion}</p>
-						<a
-							href="https://www.ganbari-quest.com/terms.html"
-							target="_blank"
-							rel="noopener"
-							class="text-sm text-[var(--color-text-link)] inline-block mb-3"
-						>{CONSENT_LABELS.termsReadLink}</a>
-						<FormField label="">
-							{#snippet children()}
+							<a
+								href="https://www.ganbari-quest.com/terms.html"
+								target="_blank"
+								rel="noopener"
+								class="text-sm text-[var(--color-text-link)] inline-block mb-3"
+							>{CONSENT_LABELS.termsReadLink}</a>
+							<FormField label="">
+								{#snippet children()}
 								<label class="flex items-start gap-2 cursor-pointer text-sm text-[var(--color-text-primary)]">
-									<input
-										type="checkbox"
-										name="agreedTerms"
-										bind:checked={agreedTerms}
-										data-testid="consent-terms-checkbox"
-										class="mt-0.5 w-[18px] h-[18px] shrink-0 accent-[var(--color-action-primary)]"
-									/>
+										<input
+											type="checkbox"
+											name="agreedTerms"
+											bind:checked={agreedTerms}
+											data-testid="consent-terms-checkbox"
+											class="mt-0.5 w-[18px] h-[18px] shrink-0 accent-[var(--color-action-primary)]"
+										/>
 									<span>
 										{CONSENT_LABELS.termsCheckLabel}
 									</span>
-								</label>
-							{/snippet}
-						</FormField>
-					</div>
-				{:else}
-					<input type="hidden" name="agreedTerms" value="on" />
-				{/if}
+									</label>
+								{/snippet}
+							</FormField>
+						</div>
+					{:else}
+						<input type="hidden" name="agreedTerms" value="on" />
+					{/if}
 
-				{#if !data.privacyAccepted}
+					{#if !data.privacyAccepted}
 					<div class="p-4 border border-[var(--color-border-default)] rounded-[var(--radius-sm)]">
 						<h2 class="text-base font-semibold text-[var(--color-text)] mb-1">{CONSENT_LABELS.privacySectionTitle}</h2>
 						<p class="text-xs text-[var(--color-text-tertiary)] mb-2">{CONSENT_LABELS.privacyVersionPrefix}{data.currentPrivacyVersion}</p>
-						<a
-							href="https://www.ganbari-quest.com/privacy.html"
-							target="_blank"
-							rel="noopener"
-							class="text-sm text-[var(--color-text-link)] inline-block mb-3"
-						>{CONSENT_LABELS.privacyReadLink}</a>
-						<FormField label="">
-							{#snippet children()}
+							<a
+								href="https://www.ganbari-quest.com/privacy.html"
+								target="_blank"
+								rel="noopener"
+								class="text-sm text-[var(--color-text-link)] inline-block mb-3"
+							>{CONSENT_LABELS.privacyReadLink}</a>
+							<FormField label="">
+								{#snippet children()}
 								<label class="flex items-start gap-2 cursor-pointer text-sm text-[var(--color-text-primary)]">
-									<input
-										type="checkbox"
-										name="agreedPrivacy"
-										bind:checked={agreedPrivacy}
-										data-testid="consent-privacy-checkbox"
-										class="mt-0.5 w-[18px] h-[18px] shrink-0 accent-[var(--color-action-primary)]"
-									/>
+										<input
+											type="checkbox"
+											name="agreedPrivacy"
+											bind:checked={agreedPrivacy}
+											data-testid="consent-privacy-checkbox"
+											class="mt-0.5 w-[18px] h-[18px] shrink-0 accent-[var(--color-action-primary)]"
+										/>
 									<span>
 										{CONSENT_LABELS.privacyCheckLabel}
 									</span>
-								</label>
-							{/snippet}
-						</FormField>
-					</div>
-				{:else}
-					<input type="hidden" name="agreedPrivacy" value="on" />
-				{/if}
+									</label>
+								{/snippet}
+							</FormField>
+						</div>
+					{:else}
+						<input type="hidden" name="agreedPrivacy" value="on" />
+					{/if}
 
-				<!--
+					<!--
 					#4497: 越境移転同意 (個人情報保護法 §28)。
 					Google OAuth 経由の登録は signup フォームを通らないため、この画面が唯一の取得点。
 					提供情報 (移転先国 / 当該国の個人情報保護制度 / 移転先が講ずる措置) の実体は
@@ -202,39 +201,39 @@ const previousConsentLines = $derived(
 						-->
 						<p class="text-sm text-[var(--color-text)] leading-relaxed mb-2">{CONSENT_LABELS.crossBorderSummaryPositive}</p>
 						<p class="text-sm text-[var(--color-text)] leading-relaxed mb-2">{CONSENT_LABELS.crossBorderNoNoUse}</p>
-						<details class="mb-2">
+							<details class="mb-2">
 							<summary class="text-sm text-[var(--color-text-link)] cursor-pointer">{CONSENT_LABELS.crossBorderDetailsSummary}</summary>
 							<p class="text-sm text-[var(--color-text-muted)] leading-relaxed mt-2">{CONSENT_LABELS.crossBorderWhatHappens}</p>
 							<p class="text-sm text-[var(--color-text-muted)] leading-relaxed mt-2">{CONSENT_LABELS.crossBorderPaymentScope}</p>
 							<p class="text-sm text-[var(--color-text-muted)] leading-relaxed mt-2">{CONSENT_LABELS.crossBorderDeletion}</p>
-						</details>
-						<a
-							href="https://www.ganbari-quest.com/privacy.html#cross-border-transfer"
-							target="_blank"
-							rel="noopener"
-							class="text-sm text-[var(--color-text-link)] inline-block mb-3"
-						>{CONSENT_LABELS.crossBorderReadLink}</a>
-						<FormField label="">
+							</details>
+							<a
+								href="https://www.ganbari-quest.com/privacy.html#cross-border-transfer"
+								target="_blank"
+								rel="noopener"
+								class="text-sm text-[var(--color-text-link)] inline-block mb-3"
+							>{CONSENT_LABELS.crossBorderReadLink}</a>
+							<FormField label="">
 							<label class="flex items-start gap-2 cursor-pointer text-sm text-[var(--color-text-primary)]">
-								<input
-									type="checkbox"
-									name="agreedCrossBorder"
-									bind:checked={agreedCrossBorder}
-									data-testid="consent-cross-border-checkbox"
-									class="mt-0.5 w-[18px] h-[18px] shrink-0 accent-[var(--color-action-primary)]"
-								/>
+									<input
+										type="checkbox"
+										name="agreedCrossBorder"
+										bind:checked={agreedCrossBorder}
+										data-testid="consent-cross-border-checkbox"
+										class="mt-0.5 w-[18px] h-[18px] shrink-0 accent-[var(--color-action-primary)]"
+									/>
 								<span>
 									{CONSENT_LABELS.crossBorderCheckLabel}
 								</span>
-							</label>
-						</FormField>
-					</div>
-				{:else}
-					<input type="hidden" name="agreedCrossBorder" value="on" />
-				{/if}
-			</form>
+								</label>
+							</FormField>
+						</div>
+					{:else}
+						<input type="hidden" name="agreedCrossBorder" value="on" />
+					{/if}
+				</form>
 
-			<!--
+				<!--
 				#4497: 同意しない場合の出口。/auth/logout は実在するが画面から到達できず、
 				「同意する以外の選択肢が無い」状態だった。
 				form の外に置き、同意 submit と取り違えられないようにする。
@@ -242,12 +241,12 @@ const previousConsentLines = $derived(
 			<div class="mt-6 pt-4 border-t border-[var(--color-border-light)]">
 				<h2 class="text-sm font-semibold text-[var(--color-text)] mb-1">{CONSENT_LABELS.declineHeading}</h2>
 				<p class="text-xs text-[var(--color-text-muted)] leading-relaxed mb-2">{CONSENT_LABELS.declineDescription}</p>
-				<a
-					href={resolve('/auth/logout')}
-					class="text-sm text-[var(--color-text-link)] underline"
-					data-testid="consent-decline-logout"
-				>{CONSENT_LABELS.declineLogoutLink}</a>
-			</div>
+					<a
+						href={resolve('auth/logout')}
+						class="text-sm text-[var(--color-text-link)] underline"
+						data-testid="consent-decline-logout"
+					>{CONSENT_LABELS.declineLogoutLink}</a>
+				</div>
 			{/snippet}
 		</Card>
 	</div>

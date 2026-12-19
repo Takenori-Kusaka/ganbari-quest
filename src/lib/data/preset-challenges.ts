@@ -1,4 +1,9 @@
-import { addDaysJST, jstYearMonth, monthEndOfKey, toJSTDateString } from '$lib/domain/date-utils';
+import {
+	addDaysJST,
+	jstYearMonth,
+	monthEndOfKey,
+	toJSTDateString,
+} from '#lib/domain/date-utils.ts';
 
 // Preset cooperative challenge catalog — 新規ユーザー向けの家族チャレンジテンプレート (#2298)
 //
@@ -15,9 +20,9 @@ import { addDaysJST, jstYearMonth, monthEndOfKey, toJSTDateString } from '$lib/d
 //
 // カテゴリ id↔code の対応は $lib/domain/categories.ts (SSOT、#3607) に整合。
 
-import { CATEGORY_CODE_TO_ID } from '$lib/domain/categories';
-import { asCategoryId, type CategoryId } from '$lib/domain/ids';
-import { CHILD_TERMS } from '$lib/domain/terms';
+import { CATEGORY_CODE_TO_ID } from '#lib/domain/categories.ts';
+import { asCategoryId, type CategoryId } from '#lib/domain/ids.ts';
+import { CHILD_TERMS } from '#lib/domain/terms.ts';
 
 export interface PresetChallenge {
 	/** 内部 id (PR description / e2e で使用)、unique */

@@ -38,22 +38,22 @@ const ALL_FAILURES: RecordActivityFailure[] = [
 	),
 ];
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 'tenant-1',
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: (...args: unknown[]) => loggerWarn(...args), info: vi.fn(), error: vi.fn() },
 }));
-vi.mock('$lib/server/services/activity-log-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({
 	recordActivity: (...args: unknown[]) => recordActivity(...args),
 }));
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getChildActivities: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('$lib/server/services/setup-funnel-service', () => ({
+vi.mock('#lib/server/services/setup-funnel-service.ts', () => ({
 	trackSetupFunnel: (...args: unknown[]) => trackSetupFunnel(...args),
 }));
 

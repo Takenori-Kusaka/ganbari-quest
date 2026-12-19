@@ -36,8 +36,8 @@ const TOOL = {
  */
 async function load() {
 	vi.resetModules();
-	const { BedrockClaudeProvider } = await import('$lib/server/ai/bedrock-claude-provider');
-	const availability = await import('$lib/server/ai/availability');
+	const { BedrockClaudeProvider } = await import('#lib/server/ai/bedrock-claude-provider.ts');
+	const availability = await import('#lib/server/ai/availability.ts');
 	availability.resetAiAvailabilityLatch();
 	return { provider: new BedrockClaudeProvider(), availability };
 }

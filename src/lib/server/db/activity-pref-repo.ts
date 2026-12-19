@@ -1,4 +1,4 @@
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/activity-pref-repo.ts
 // 子供×活動ピン留め設定リポジトリ（Facade）
 

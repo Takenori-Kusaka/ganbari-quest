@@ -2,15 +2,15 @@
 import { type Config, type Driver, type DriveStep, driver, type Side } from 'driver.js';
 import { mount, unmount } from 'svelte';
 import 'driver.js/dist/driver.css';
-import PageGuideBubble from '$lib/ui/tutorial/PageGuideBubble.svelte';
-import { clearStaleActiveElementClasses } from '$lib/ui/tutorial/page-guide-active-element';
+import PageGuideBubble from '#lib/ui/tutorial/PageGuideBubble.svelte';
+import { clearStaleActiveElementClasses } from '#lib/ui/tutorial/page-guide-active-element.ts';
 import {
 	completePageGuide,
 	endPageGuide,
 	getCurrentGuideInfo,
 	isPageGuideActive,
-} from '$lib/ui/tutorial/page-guide-store.svelte';
-import type { GuideStep, PageGuide } from '$lib/ui/tutorial/page-guide-types';
+} from '#lib/ui/tutorial/page-guide-store.svelte.ts';
+import type { GuideStep, PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 const active = $derived(isPageGuideActive());
 const guide = $derived(getCurrentGuideInfo());

@@ -32,21 +32,21 @@
  */
 
 import * as v from 'valibot';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import {
 	type ChecklistPayload,
 	ChecklistPayloadSchema,
-} from '$lib/marketplace/schemas/checklist-schema.js';
+} from '#lib/marketplace/schemas/checklist-schema.js';
 import type {
 	ImportContext,
 	ImportPreview,
 	ImportResult,
 	ImportStrategy,
-} from '$lib/marketplace/types.js';
+} from '#lib/marketplace/types.js';
 import {
 	importChecklistTemplateForFamily,
 	previewChecklistImport,
-} from '$lib/server/services/checklist-template-import-service.js';
+} from '#lib/server/services/checklist-template-import-service.js';
 
 /**
  * checklist Strategy 実装 (SSOT)。

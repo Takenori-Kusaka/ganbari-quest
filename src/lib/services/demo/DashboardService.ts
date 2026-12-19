@@ -5,7 +5,7 @@
  *
  * Issue #2069 POC scope:
  *   - SSR 時はサーバ load (`/demo/(child)/[mode]/home/+page.server.ts`) が
- *     `getDemoHomeData()` (`$lib/server/demo/demo-service.ts`) でシード
+ *     `getDemoHomeData()` (`#lib/server/demo/demo-service.ts`) でシード
  *     データを構築する。そのスナップショットを seed として保持。
  *   - クライアント (browser) ではタブ単位の `sessionStorage` から
  *     `record` 等の累積結果を復元できる構造を持つ。
@@ -16,7 +16,7 @@
  *   - 各 write API は sessionStorage に書き戻し、ページ再 load 後も累積
  *     結果が維持される。
  *   - **server-side 経路は呼ばない** (Things Not To Do)。代わりに
- *     `$lib/server/demo/demo-service.ts` の `demoRecordActivity()` 等が
+ *     `#lib/server/demo/demo-service.ts` の `demoRecordActivity()` 等が
  *     返す固定値ロジックを **import せず参照値だけ揃える** (server-only
  *     module を client から import すると SvelteKit が build エラーを出す)。
  *
@@ -35,7 +35,7 @@
  *     sessionStorage への persist は skip する (best-effort)。
  */
 
-import type { ActivityId } from '$lib/domain/ids';
+import type { ActivityId } from '#lib/domain/ids.ts';
 import type {
 	CancelRecordInput,
 	CancelRecordResult,
@@ -54,7 +54,7 @@ const DEMO_STORAGE_KEY = 'gq:demo:child-dashboard-home-v1';
 /**
  * Demo 専用の固定戻り値定数。
  *
- * 本来は `$lib/server/demo/demo-service.ts` の `demoRecordActivity()` 等が
+ * 本来は `#lib/server/demo/demo-service.ts` の `demoRecordActivity()` 等が
  * 同じ値を返すが、client から server-only module を import すると build
  * 失敗するため、ここで in-line に再定義する (DRY 違反だが境界が明確)。
  * 数値変更時は `demo-service.ts` 側と同期更新が必要。
