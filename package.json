@@ -98,7 +98,7 @@
 		"@chromatic-com/storybook": "^5.6.1",
 		"@cspell/dict-fonts": "^4.0.7",
 		"@cspell/dict-software-terms": "^5.4.16",
-		"@google/genai": "^2.29.0",
+		"@google/genai": "^3.10.0",
 		"@playwright/test": "^1.66.0",
 		"@storybook/addon-a11y": "^10.6.2",
 		"@storybook/addon-docs": "^10.6.2",
