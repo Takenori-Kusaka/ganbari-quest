@@ -33,10 +33,8 @@ vi.mock('$lib/server/db/settings-repo', () => ({
 
 // Mock web-push
 vi.mock('web-push', () => ({
-	default: {
-		setVapidDetails: vi.fn(),
-		sendNotification: vi.fn(),
-	},
+	setVapidDetails: vi.fn(),
+	sendNotification: vi.fn(),
 }));
 
 // Mock logger (vi.hoisted で vi.mock より先に評価される必要あり)
@@ -48,7 +46,7 @@ vi.mock('$lib/server/logger', () => ({
 	logger: { info: mockLoggerInfo, warn: mockLoggerWarn, error: vi.fn(), debug: vi.fn() },
 }));
 
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { countLogsBetween, findByTenant, insertLog } from '$lib/server/db/push-subscription-repo';
 import { getSettings } from '$lib/server/db/settings-repo';
 import {

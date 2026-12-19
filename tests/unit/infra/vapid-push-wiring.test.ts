@@ -84,7 +84,7 @@ function buildCompute(
 
 describe('#4706 isVapidKeyPair (synth の判定)', () => {
 	it('web-push が生成する鍵ペアを受け付ける', async () => {
-		const webpush = (await import('web-push')).default;
+		const webpush = await import('web-push');
 		for (let i = 0; i < 20; i++) {
 			const { publicKey, privateKey } = webpush.generateVAPIDKeys();
 			expect(isVapidKeyPair(publicKey, privateKey)).toBe(true);
