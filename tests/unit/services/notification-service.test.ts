@@ -20,10 +20,8 @@ vi.mock('$lib/server/db/settings-repo', () => ({
 
 // Mock web-push
 vi.mock('web-push', () => ({
-	default: {
-		setVapidDetails: vi.fn(),
-		sendNotification: vi.fn(),
-	},
+	setVapidDetails: vi.fn(),
+	sendNotification: vi.fn(),
 }));
 
 // Mock logger
@@ -31,7 +29,7 @@ vi.mock('$lib/server/logger', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import {
 	countLogsBetween,
 	deleteByEndpoint,

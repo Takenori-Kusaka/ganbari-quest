@@ -49,13 +49,11 @@ vi.mock('$lib/server/db/settings-repo', () => ({
 	getSettings: vi.fn(),
 }));
 vi.mock('web-push', () => ({
-	default: {
-		setVapidDetails: vi.fn(),
-		sendNotification: vi.fn(),
-	},
+	setVapidDetails: vi.fn(),
+	sendNotification: vi.fn(),
 }));
 
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { countLogsBetween, findByTenant } from '$lib/server/db/push-subscription-repo';
 import { getSettings } from '$lib/server/db/settings-repo';
 

@@ -131,6 +131,8 @@ export default defineConfig({
 					include: ['tests/unit/**/*.test.ts', 'tests/integration/**/*.test.ts'],
 					environment: 'jsdom',
 					globals: true,
+					// AWS SDK だけを Node 向け build に解決させる (理由は setup file 冒頭、#5134)
+					setupFiles: ['tests/setup/aws-sdk-node-resolution.ts'],
 				},
 			},
 			// Storybook browser test — 明示的 opt-in（STORYBOOK_TESTS=true）時のみ有効。
