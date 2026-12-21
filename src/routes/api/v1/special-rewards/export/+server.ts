@@ -8,12 +8,12 @@
 // 復元は admin/rewards の ?/restoreFile action (loadRewardSetFromFile → dispatchImport) で受ける。
 
 import { json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { REWARD_CATEGORIES } from '$lib/domain/validation/special-reward';
-import { dispatchExportToJson } from '$lib/marketplace/export-dispatcher';
-import type { RewardSetPayload } from '$lib/marketplace/schemas/reward-set-schema';
-import { requireRole } from '$lib/server/auth/factory';
-import { getChildSpecialRewards } from '$lib/server/services/special-reward-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { REWARD_CATEGORIES } from '#lib/domain/validation/special-reward.ts';
+import { dispatchExportToJson } from '#lib/marketplace/export-dispatcher.ts';
+import type { RewardSetPayload } from '#lib/marketplace/schemas/reward-set-schema.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { getChildSpecialRewards } from '#lib/server/services/special-reward-service.ts';
 import type { RequestHandler } from './$types';
 
 const VALID_CATEGORIES = new Set<string>(REWARD_CATEGORIES);

@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #2927 (EPIC #2925 Sub-2): step 1 は selector 省略で画面中央 modal 表示。
 // 巨大要素 (status-report / status-radar = 280px チャート) は driver.js が非重複でバブルを置けないため

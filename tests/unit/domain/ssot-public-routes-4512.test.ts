@@ -75,7 +75,7 @@ describe('#4512 カテゴリ列挙の並行実装', () => {
 
 	it('view/[token] は categories.ts を SSOT として参照する', () => {
 		const src = read('src/routes/view/[token]/+page.svelte');
-		expect(src).toContain("from '$lib/domain/categories'");
+		expect(src).toContain("from '#lib/domain/categories.ts'");
 	});
 });
 

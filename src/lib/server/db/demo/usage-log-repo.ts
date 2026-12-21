@@ -3,7 +3,7 @@
 // demo Lambda は利用時間を記録しない (module-level mutable state 禁止)。service 層はここが
 // 返す空配列 / dummy 行から「0 分」を導出するだけで、backend 分岐を持たない。
 
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import type { UsageLog } from '../interfaces/usage-log-repo.interface';
 
 export async function insertUsageLog(input: {

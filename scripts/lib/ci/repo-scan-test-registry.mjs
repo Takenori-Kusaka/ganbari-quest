@@ -241,6 +241,10 @@ export const REPO_SCAN_TEST_REGISTRY = {
 		scope: 'repo',
 		note: '#4085 実測 例3 (6240ms で timeout)。REGISTERED ガイドの anchor を src から走査する',
 	},
+	'tests/unit/architecture/enhance-wrapper-fitness.test.ts': {
+		scope: 'repo',
+		note: 'src 配下の $app/forms enhance 直接 import を走査する (#5096)',
+	},
 	'tests/unit/architecture/route-db-boundary.test.ts': {
 		scope: 'repo',
 		note: 'src/routes 配下の server route から禁止 import を走査する (#3152 / ADR-0061)',

@@ -13,7 +13,7 @@ import {
 	markProviderUnavailable,
 	resetAiAvailabilityLatch,
 	withAvailabilityTracking,
-} from '$lib/server/ai/availability';
+} from '#lib/server/ai/availability.ts';
 
 /** AWS SDK 風のエラーを作る (name + $metadata.httpStatusCode を持つ)。 */
 function sdkError(name: string, httpStatusCode?: number): Error {

@@ -26,7 +26,7 @@ import {
 	buildPortalFallbackLocation,
 	PORTAL_FALLBACK_CONTEXT,
 	PORTAL_FALLBACK_REASON,
-} from '$lib/domain/constants/stripe-portal';
+} from '#lib/domain/constants/stripe-portal.ts';
 
 const mockFindTenantById = vi.fn();
 const mockPortalCreate = vi.fn();
@@ -35,7 +35,7 @@ const mockSubmitCancellationReason = vi.fn();
 const mockRecordGraduationConsent = vi.fn();
 
 // **stripe-service はモックしない** (本 test の主眼が service ↔ route の継ぎ目のため)。
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { findTenantById: mockFindTenantById },
 		child: { findAllChildren: async () => [] },
@@ -50,12 +50,12 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 	getStripeClient: () => ({ billingPortal: { sessions: { create: mockPortalCreate } } }),
 }));
 
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({}),
 	planIdFromPriceId: () => null,
 	planIdFromLookupKey: () => null,
@@ -63,23 +63,23 @@ vi.mock('$lib/server/stripe/config', () => ({
 	GRACE_PERIOD_DAYS: 7,
 	CURRENCY: 'jpy',
 }));
-vi.mock('$lib/server/stripe/alert', () => ({ notifyStripeAlert: vi.fn() }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({ notifyStripeAlert: vi.fn() }));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyDiscord: vi.fn(),
 	notifyIncident: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/license-service', () => ({
+vi.mock('#lib/server/services/license-service.ts', () => ({
 	getLicenseInfo: (...args: unknown[]) => mockGetLicenseInfo(...args),
 }));
-vi.mock('$lib/server/services/cancellation-service', () => ({
+vi.mock('#lib/server/services/cancellation-service.ts', () => ({
 	submitCancellationReason: (...args: unknown[]) => mockSubmitCancellationReason(...args),
 }));
-vi.mock('$lib/server/services/graduation-service', async () => {
-	const actual = (await vi.importActual('$lib/server/services/graduation-service')) as Record<
+vi.mock('#lib/server/services/graduation-service.ts', async () => {
+	const actual = (await vi.importActual('#lib/server/services/graduation-service.ts')) as Record<
 		string,
 		unknown
 	>;
@@ -88,9 +88,9 @@ vi.mock('$lib/server/services/graduation-service', async () => {
 		recordGraduationConsent: (...args: unknown[]) => mockRecordGraduationConsent(...args),
 	};
 });
-vi.mock('$lib/server/db/point-repo', () => ({ getBalance: async () => 0 }));
+vi.mock('#lib/server/db/point-repo.ts', () => ({ getBalance: async () => 0 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;

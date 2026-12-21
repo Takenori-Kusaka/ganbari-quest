@@ -1,9 +1,9 @@
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/recommendation-service.ts
 // #0264 G2: おすすめ活動の選定ロジック（カテゴリ分散・難易度・日替わり）
 
-import { todayDateJST } from '$lib/domain/date-utils';
-import { getSetting } from '$lib/server/db/settings-repo';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { getSetting } from '#lib/server/db/settings-repo.ts';
 
 /**
  * #2362 PR-3 Phase 7b-2c: selectRecommendations の引数型を Activity / ChildActivity 双方が
@@ -35,7 +35,7 @@ export async function isFocusModeActive(_childId: ChildId, _tenantId: string): P
  * フォーカスモード開始日を記録（初回のみ）
  */
 export async function markFocusModeStart(childId: ChildId, tenantId: string): Promise<void> {
-	const { setSetting } = await import('$lib/server/db/settings-repo');
+	const { setSetting } = await import('#lib/server/db/settings-repo.ts');
 	const key = `focus_mode_start_${childId}`;
 	const existing = await getSetting(key, tenantId);
 	if (!existing) {
@@ -149,12 +149,14 @@ export async function checkAndGrantFocusBonus(
 	const active = await isFocusModeActive(childId, tenantId);
 	if (!active) return null;
 
-	const { todayDateJST } = await import('$lib/domain/date-utils');
+	const { todayDateJST } = await import('#lib/domain/date-utils.ts');
 	const today = todayDateJST();
 
 	// 今日すでにフォーカスボーナスを付与済みかチェック
 	// #4686: 件数ではなく当日付与合計 (とりけしの負行込み) で判定し、巻き戻し後の再達成で再付与できるようにする
-	const { sumPointLedgerByTypeAndDescriptionPrefix } = await import('$lib/server/db/activity-repo');
+	const { sumPointLedgerByTypeAndDescriptionPrefix } = await import(
+		'#lib/server/db/activity-repo.ts'
+	);
 	const alreadyGranted = await sumPointLedgerByTypeAndDescriptionPrefix(
 		childId,
 		FOCUS_BONUS_LEDGER_TYPE,
@@ -164,7 +166,7 @@ export async function checkAndGrantFocusBonus(
 	if (alreadyGranted >= FOCUS_BONUS_POINTS) return null;
 
 	// おすすめ活動の今日の完了状態をチェック
-	const { countTodayActiveRecords } = await import('$lib/server/db/activity-repo');
+	const { countTodayActiveRecords } = await import('#lib/server/db/activity-repo.ts');
 	for (const activityId of recommendedActivityIds) {
 		const count = await countTodayActiveRecords(childId, activityId, today, tenantId);
 		if (count === 0) return null; // 1つでも未完了なら付与しない
@@ -172,7 +174,7 @@ export async function checkAndGrantFocusBonus(
 
 	// 全完了 → ボーナスポイント付与 (#0288: +5 → +10)。差分付与 (巻き戻し後の再達成は不足分のみ)
 	const bonusPoints = FOCUS_BONUS_POINTS - alreadyGranted;
-	const { insertPointLedger } = await import('$lib/server/db/activity-repo');
+	const { insertPointLedger } = await import('#lib/server/db/activity-repo.ts');
 	await insertPointLedger(
 		{
 			childId,
@@ -207,10 +209,10 @@ export async function revertFocusBonusIfBroken(
 	tenantId: string,
 ): Promise<number> {
 	if (recommendedActivityIds.length === 0) return 0;
-	const { todayDateJST } = await import('$lib/domain/date-utils');
+	const { todayDateJST } = await import('#lib/domain/date-utils.ts');
 	const today = todayDateJST();
 	const { sumPointLedgerByTypeAndDescriptionPrefix, countTodayActiveRecords, insertPointLedger } =
-		await import('$lib/server/db/activity-repo');
+		await import('#lib/server/db/activity-repo.ts');
 	const granted = await sumPointLedgerByTypeAndDescriptionPrefix(
 		childId,
 		FOCUS_BONUS_LEDGER_TYPE,

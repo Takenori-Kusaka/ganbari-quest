@@ -1,7 +1,7 @@
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/activity-repo.ts — Facade (delegates to factory)
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import { getRepos } from './factory';
 import type {
 	ActivityFilter,

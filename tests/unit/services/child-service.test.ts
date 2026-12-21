@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // --- Top-level mocks ---
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: vi.fn(),
 	findChildById: vi.fn(),
 	findChildByUserId: vi.fn(),
@@ -16,11 +16,11 @@ vi.mock('$lib/server/db/child-repo', () => ({
 
 // #4313: 保護者の手動変更では告知しないことを固定するためのスパイ
 const mockRecordUiModeChangeNotice = vi.fn();
-vi.mock('$lib/server/services/ui-mode-change-notice-service', () => ({
+vi.mock('#lib/server/services/ui-mode-change-notice-service.ts', () => ({
 	recordUiModeChangeNotice: (...args: unknown[]) => mockRecordUiModeChangeNotice(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -29,7 +29,7 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	deleteByPrefix: vi.fn(),
 	deleteFile: vi.fn(),
 	listFiles: vi.fn(),
@@ -38,14 +38,14 @@ vi.mock('$lib/server/storage', () => ({
 
 // #4413: 仮アバターの avatar_url 反映先。
 // #4466: 仮アバターの書き込みは条件付き (compare-and-set)。無条件版は写真アップロード経路が使う。
-vi.mock('$lib/server/db/image-repo', () => ({
+vi.mock('#lib/server/db/image-repo.ts', () => ({
 	updateChildAvatarUrl: vi.fn(),
 	updateChildAvatarUrlIfMatches: vi.fn(),
 }));
 
 // 純粋関数なので実装を土台にし、必要な分だけ上書きする
 // (個別列挙だと export 追加のたびに undefined になり、実装ではなく mock が落ちる)
-vi.mock('$lib/server/storage-keys', async (importOriginal) => ({
+vi.mock('#lib/server/storage-keys.ts', async (importOriginal) => ({
 	...((await importOriginal()) as Record<string, unknown>),
 	childPrefix: vi.fn(
 		(tenantId: string, childId: number, type: string) => `tenants/${tenantId}/${type}/${childId}/`,
@@ -60,11 +60,11 @@ vi.mock('$lib/server/storage-keys', async (importOriginal) => ({
 
 // --- Imports (after mocks) ---
 
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	buildPlaceholderAvatarSvg,
 	placeholderAvatarVersion,
-} from '$lib/domain/placeholder-avatar';
+} from '#lib/domain/placeholder-avatar.ts';
 import {
 	deleteChild,
 	findAllChildren,
@@ -72,9 +72,9 @@ import {
 	findChildByUserId,
 	insertChild,
 	updateChild,
-} from '$lib/server/db/child-repo';
-import { updateChildAvatarUrl, updateChildAvatarUrlIfMatches } from '$lib/server/db/image-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/child-repo.ts';
+import { updateChildAvatarUrl, updateChildAvatarUrlIfMatches } from '#lib/server/db/image-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	addChild,
 	deleteChildFiles,
@@ -83,8 +83,8 @@ import {
 	getChildById,
 	getChildByUserId,
 	removeChild,
-} from '$lib/server/services/child-service';
-import { deleteByPrefix, deleteFile, listFiles, saveFile } from '$lib/server/storage';
+} from '#lib/server/services/child-service.ts';
+import { deleteByPrefix, deleteFile, listFiles, saveFile } from '#lib/server/storage.ts';
 
 const TENANT = 'tenant-abc';
 

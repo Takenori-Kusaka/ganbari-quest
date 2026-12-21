@@ -8,12 +8,12 @@ import { closeDb, createTestDb, resetDb, type TestDb, type TestSqlite } from '..
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -23,7 +23,7 @@ import {
 	getMigrationStats,
 	runAllBatchMigrations,
 	runBatchMigration,
-} from '$lib/server/db/migration/batch';
+} from '#lib/server/db/migration/batch.ts';
 
 beforeAll(() => {
 	const result = createTestDb();

@@ -20,21 +20,21 @@ let sqlite: TestSqlite;
 let testDb: TestDb;
 
 const TODAY = '2026-02-20';
-vi.mock('$lib/domain/date-utils', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/domain/date-utils')>()),
+vi.mock('#lib/domain/date-utils.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/domain/date-utils.ts')>()),
 	todayDateJST: () => TODAY,
 }));
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 

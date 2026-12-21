@@ -14,21 +14,21 @@ import { closeDb, createTestDb, resetDb, type TestDb, type TestSqlite } from '..
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import { findAllChildren } from '../../../src/lib/server/db/child-repo';
 import { getRepos } from '../../../src/lib/server/db/factory';
 import { clearAllFamilyData } from '../../../src/lib/server/services/data-service';

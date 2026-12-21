@@ -108,8 +108,8 @@ Phase 3 #2575 で UI 層 + repository 層 + E2E の 3 層担保が既確定。�
   "rules": {
     "no-restricted-imports": ["error", {
       "paths": [
-        { "name": "$lib/features/admin/components/ArchivedResourceBanner.svelte", "message": "archived banner は親画面専用 (ADR-0012)" },
-        { "name": "$lib/features/admin/components/SaasSubscriptionPanel.svelte", "message": "subscription panel は親画面専用" }
+        { "name": "#lib/features/admin/components/ArchivedResourceBanner.svelte", "message": "archived banner は親画面専用 (ADR-0012)" },
+        { "name": "#lib/features/admin/components/SaasSubscriptionPanel.svelte", "message": "subscription panel は親画面専用" }
       ]
     }]
   }

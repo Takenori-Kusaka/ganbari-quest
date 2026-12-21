@@ -14,22 +14,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockGetPgliteBackupStatus = vi.fn();
-vi.mock('$lib/server/services/pglite-backup-service', () => ({
+vi.mock('#lib/server/services/pglite-backup-service.ts', () => ({
 	getPgliteBackupStatus: (...args: unknown[]) => mockGetPgliteBackupStatus(...args),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 'tenant-1',
 }));
-vi.mock('$lib/server/db/inquiry-repo', () => ({
+vi.mock('#lib/server/db/inquiry-repo.ts', () => ({
 	generateInquiryId: vi.fn(),
 	saveInquiry: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
-vi.mock('$lib/server/services/discord-notify-service', () => ({ notifyInquiry: vi.fn() }));
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({ notifyInquiry: vi.fn() }));
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendInquiryConfirmationEmail: vi.fn(),
 }));
 

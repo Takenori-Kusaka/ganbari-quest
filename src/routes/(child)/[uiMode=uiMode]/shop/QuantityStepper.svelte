@@ -4,9 +4,9 @@
 // キーボード入力を要求しないため preschool (tapSize 80px / ひらがな) でも操作できる。
 // ConfirmExchangeDialog の style ブロックを 50 行以内に保つため分離 (docs/DESIGN.md §9)。
 
-import { getChildShopLabels } from '$lib/domain/labels';
-import { REDEMPTION_QUANTITY_MIN } from '$lib/domain/validation/special-reward';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { getChildShopLabels } from '#lib/domain/labels.ts';
+import { REDEMPTION_QUANTITY_MIN } from '#lib/domain/validation/special-reward.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 interface Props {
 	/** 現在の個数 (双方向)。 */

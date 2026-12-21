@@ -5,11 +5,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockNotifyInquiry = vi.fn();
 
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyInquiry: mockNotifyInquiry,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

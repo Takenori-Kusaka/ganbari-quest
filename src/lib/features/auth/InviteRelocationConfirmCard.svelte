@@ -4,11 +4,11 @@
 // **不可逆操作**: 元の家族グループのデータ (子供 / 活動 / 記録 / 画像) は復元できない。
 // 何が消えるかを列挙し、「取り消せません」を明示し、同意チェック無しでは実行させない。
 
-import { INVITE_RELOCATION_LABELS } from '$lib/domain/labels';
-import { CANCEL_TERMS } from '$lib/domain/terms';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+import { INVITE_RELOCATION_LABELS } from '#lib/domain/labels.ts';
+import { CANCEL_TERMS } from '#lib/domain/terms.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 
 interface Props {
 	/** 実行に失敗したときの表示文言 (同意漏れ / 受諾拒否 / 引っ越し不可)。 */

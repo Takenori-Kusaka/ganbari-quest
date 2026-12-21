@@ -4,7 +4,7 @@
 
 import * as v from 'valibot';
 import { describe, expect, test } from 'vitest';
-import { RulePresetPayloadSchema } from '$lib/marketplace/schemas/rule-preset-schema.js';
+import { RulePresetPayloadSchema } from '#lib/marketplace/schemas/rule-preset-schema.js';
 
 describe('RulePresetPayloadSchema', () => {
 	test('exchange ruleType + pointCost で success', () => {

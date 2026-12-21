@@ -1,8 +1,8 @@
 <script lang="ts">
-import { jstYearMonth } from '$lib/domain/date-utils';
-import { BABY_HOME_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { jstYearMonth } from '#lib/domain/date-utils.ts';
+import { BABY_HOME_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let {
 	child,

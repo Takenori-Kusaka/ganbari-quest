@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { BattleResult, BattleStats, Enemy, StatName } from '$lib/domain/battle-types';
-import { getStatLabels } from '$lib/domain/battle-types';
-import { getBattleLabels } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
+import type { BattleResult, BattleStats, Enemy, StatName } from '#lib/domain/battle-types.ts';
+import { getStatLabels } from '#lib/domain/battle-types.ts';
+import { getBattleLabels } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 import BattleHPBar from './BattleHPBar.svelte';
 import BattleLog from './BattleLog.svelte';
 

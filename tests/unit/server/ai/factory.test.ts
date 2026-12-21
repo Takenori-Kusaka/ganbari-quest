@@ -23,7 +23,7 @@ vi.mock('@google/generative-ai', () => ({
 	},
 }));
 
-import { getAiProvider, isAiAvailable } from '$lib/server/ai/factory';
+import { getAiProvider, isAiAvailable } from '#lib/server/ai/factory.ts';
 
 beforeEach(() => {
 	delete process.env.AI_PROVIDER;

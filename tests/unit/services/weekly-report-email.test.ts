@@ -14,19 +14,24 @@ vi.mock('@aws-sdk/client-ses', () => ({
 	},
 }));
 
-vi.mock('$env/dynamic/private', () => ({
-	env: {
-		SES_SENDER_EMAIL: 'noreply@ganbari-quest.com',
-		SES_CONFIG_SET_NAME: 'ganbari-quest-config',
-	},
+vi.mock('$app/env/private', () => ({
+	DISCORD_ALERT_WEBHOOK_URL: undefined,
+	DISCORD_WEBHOOK_INCIDENT: undefined,
+	DISCORD_WEBHOOK_INQUIRY: undefined,
+	FEEDBACK_DISCORD_WEBHOOK_URL: undefined,
+	SES_SENDER_EMAIL: 'noreply@ganbari-quest.com',
+	SES_CONFIG_SET_NAME: 'ganbari-quest-config',
+	APP_BASE_URL: undefined,
+	PRICING_TRIGGER_MIN_PAID_USERS: undefined,
+	SKIP_LOCAL_EMAIL_PREVIEW: undefined,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-import type { WeeklyReportData } from '$lib/server/services/email-service';
-import { sendWeeklyReportEmail } from '$lib/server/services/email-service';
+import type { WeeklyReportData } from '#lib/server/services/email-service.ts';
+import { sendWeeklyReportEmail } from '#lib/server/services/email-service.ts';
 
 describe('sendWeeklyReportEmail', () => {
 	beforeEach(() => {

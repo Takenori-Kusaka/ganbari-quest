@@ -1,10 +1,10 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/family-streak-service.ts
 // 家族ストリーク — 家族の誰かが毎日記録していれば維持されるストリーク
 
-import { todayDateJST } from '$lib/domain/date-utils';
-import { findDistinctRecordedDates } from '$lib/server/db/activity-repo';
-import { findAllChildren } from '$lib/server/db/child-repo';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { findDistinctRecordedDates } from '#lib/server/db/activity-repo.ts';
+import { findAllChildren } from '#lib/server/db/child-repo.ts';
 
 export interface FamilyStreakInfo {
 	currentStreak: number;

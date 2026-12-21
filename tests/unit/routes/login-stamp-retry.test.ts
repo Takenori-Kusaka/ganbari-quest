@@ -156,81 +156,81 @@ const mockStampToday = vi.fn();
 const mockGetStampCardStatus = vi.fn().mockResolvedValue(null);
 const mockAutoRedeemPreviousWeek = vi.fn();
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => mockRequireTenantId(locals),
 }));
 
 // `+page.server.ts` 内の重い依存をすべて空関数で stub (Fix 2 は childId 早期 return なので
 // 下流 service は呼ばれない)。fail(400) パスが消えたことを確認できれば十分。
-vi.mock('$lib/server/services/activity-log-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({
 	cancelActivityLog: vi.fn(),
 	getTodayRecordedActivityCounts: vi.fn().mockResolvedValue([]),
 	hasAnyActivityRecords: vi.fn().mockResolvedValue(false),
 	recordActivity: vi.fn(),
 }));
-vi.mock('$lib/server/services/activity-pin-service', () => ({
+vi.mock('#lib/server/services/activity-pin-service.ts', () => ({
 	sortActivitiesWithPreferences: vi.fn((a) => a),
 	toggleActivityPin: vi.fn(),
 }));
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getActivities: vi.fn().mockResolvedValue([]),
 	tryGrantMustCompletionBonus: vi.fn(),
 }));
-vi.mock('$lib/server/services/birthday-bonus-service', () => ({
+vi.mock('#lib/server/services/birthday-bonus-service.ts', () => ({
 	claimBirthdayBonus: vi.fn(),
 	getBirthdayBonusStatus: vi.fn().mockResolvedValue(null),
 }));
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	getChecklistsForChild: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('$lib/server/services/daily-mission-service', () => ({
+vi.mock('#lib/server/services/daily-mission-service.ts', () => ({
 	getTodayMissions: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('$lib/server/services/family-streak-service', () => ({
+vi.mock('#lib/server/services/family-streak-service.ts', () => ({
 	getFamilyStreak: vi.fn().mockResolvedValue(0),
 	getNextMilestone: vi.fn().mockResolvedValue(null),
 }));
-vi.mock('$lib/server/services/login-bonus-service', () => ({
+vi.mock('#lib/server/services/login-bonus-service.ts', () => ({
 	claimLoginBonus: (...args: unknown[]) => mockClaimLoginBonus(...args),
 	getLoginBonusStatus: vi.fn().mockResolvedValue({ claimedToday: false }),
 }));
-vi.mock('$lib/server/services/message-service', () => ({
+vi.mock('#lib/server/services/message-service.ts', () => ({
 	getUnshownMessage: vi.fn().mockResolvedValue(null),
 }));
-vi.mock('$lib/server/services/recommendation-service', () => ({
+vi.mock('#lib/server/services/recommendation-service.ts', () => ({
 	selectRecommendations: vi.fn().mockResolvedValue([]),
 }));
 // #2295 (EPIC #2294 ①): season-event-service / seasonal-content-service モック削除済 (2026-05-19)
 // #2458-B: sibling-challenge-service 撤去済。child-challenge-service の mock に flip。
-vi.mock('$lib/server/services/child-challenge-service', () => ({
+vi.mock('#lib/server/services/child-challenge-service.ts', () => ({
 	claimChildChallengeReward: vi.fn(),
 	getActiveChildChallengesWithSiblings: vi.fn().mockResolvedValue([]),
 	// #4410: load が祝福対象の解決に使う
 	resolveCelebrationChallenge: vi.fn(() => null),
 	markChallengeCelebrationShown: vi.fn().mockResolvedValue(true),
 }));
-vi.mock('$lib/server/services/sibling-cheer-service', () => ({
+vi.mock('#lib/server/services/sibling-cheer-service', () => ({
 	getUnshownCheers: vi.fn().mockResolvedValue([]),
 	markCheersShown: vi.fn(),
 	sendCheer: vi.fn(),
 }));
-vi.mock('$lib/server/services/sibling-ranking-service', () => ({
+vi.mock('#lib/server/services/sibling-ranking-service.ts', () => ({
 	getWeeklyRanking: vi.fn().mockResolvedValue(null),
 	isRankingEnabled: vi.fn().mockResolvedValue(false),
 }));
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	getUnshownReward: vi.fn().mockResolvedValue(null),
 }));
-vi.mock('$lib/server/services/stamp-card-service', () => ({
+vi.mock('#lib/server/services/stamp-card-service.ts', () => ({
 	autoRedeemPreviousWeek: (...args: unknown[]) => mockAutoRedeemPreviousWeek(...args),
 	getStampCardStatus: (...args: unknown[]) => mockGetStampCardStatus(...args),
 	redeemStampCard: vi.fn(),
 	stampToday: (...args: unknown[]) => mockStampToday(...args),
 }));
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getCategoryXpSummary: vi.fn().mockResolvedValue({}),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		error: vi.fn(),
 		warn: vi.fn(),

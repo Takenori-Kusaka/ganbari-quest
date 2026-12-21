@@ -10,7 +10,7 @@
 //
 // 3 画面で同じ文言を出すので component 1 本にする (同じ文を 3 箇所に写さない)。
 
-import { SETUP_NOSCRIPT_LABELS } from '$lib/domain/labels';
+import { SETUP_NOSCRIPT_LABELS } from '#lib/domain/labels.ts';
 </script>
 
 <noscript>

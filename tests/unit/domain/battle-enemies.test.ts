@@ -4,7 +4,7 @@ import {
 	getAvailableEnemies,
 	getEnemyById,
 	selectDailyEnemy,
-} from '$lib/domain/battle-enemies';
+} from '#lib/domain/battle-enemies.ts';
 
 describe('ENEMIES マスタデータ', () => {
 	it('12 体以上の敵が定義されている', () => {

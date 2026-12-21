@@ -3,7 +3,7 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
-import { getRepos } from '$lib/server/db/factory';
+import { getRepos } from '#lib/server/db/factory.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	const context = locals.context;

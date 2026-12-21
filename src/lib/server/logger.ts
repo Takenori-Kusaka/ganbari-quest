@@ -2,7 +2,7 @@
 // Structured server-side logger with file output for production
 import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { todayDateJST } from '$lib/domain/date-utils';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
 import { describeError } from './describe-error';
 
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error' | 'critical';

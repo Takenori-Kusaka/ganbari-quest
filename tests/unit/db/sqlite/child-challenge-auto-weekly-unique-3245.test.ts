@@ -12,16 +12,16 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
 	},
 }));
 
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { childChallenges, children } from '$lib/server/db/schema';
-import { getOrCreateWeeklyAuto, insert } from '$lib/server/db/sqlite/child-challenge-repo';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { childChallenges, children } from '#lib/server/db/schema.ts';
+import { getOrCreateWeeklyAuto, insert } from '#lib/server/db/sqlite/child-challenge-repo.ts';
 
 const TENANT = 't-3245';
 const WEEK = '2026-06-22';

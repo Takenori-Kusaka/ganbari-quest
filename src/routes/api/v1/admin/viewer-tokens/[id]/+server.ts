@@ -2,7 +2,7 @@
 // (#371)
 
 import { error, json } from '@sveltejs/kit';
-import { deleteViewerToken, revokeViewerToken } from '$lib/server/services/viewer-token-service';
+import { deleteViewerToken, revokeViewerToken } from '#lib/server/services/viewer-token-service.ts';
 import type { RequestHandler } from './$types';
 
 export const DELETE: RequestHandler = async ({ params, locals, url }) => {

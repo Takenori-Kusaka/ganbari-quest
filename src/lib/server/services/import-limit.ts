@@ -12,9 +12,9 @@
 //
 // UI (settings/data) は load 経由で本値を受け取り、送信前 client-side pre-check にも使う。
 
-import { getEnv, type TypedEnv } from '$lib/runtime/env';
-import { resolveRuntimeMode } from '$lib/runtime/runtime-mode';
-import { MAX_ZIP_SIZE } from '$lib/server/services/backup-archive';
+import { getEnv, type TypedEnv } from '#lib/runtime/env.ts';
+import { resolveRuntimeMode } from '#lib/runtime/runtime-mode.ts';
+import { MAX_ZIP_SIZE } from '#lib/server/services/backup-archive.ts';
 
 // #3694: platform cap (6MB) の SSOT は function-url-limit.ts。本 module は request-side (ZIP 受信)
 // の実効上限を担い、response-side (export ZIP) / base64 (OCR) は function-url-limit.ts が担う。

@@ -1,6 +1,6 @@
-import type { RecordActivityFailure } from '$lib/domain/activity-record-failure';
-import { monthKeyJST } from '$lib/domain/date-utils';
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { RecordActivityFailure } from '#lib/domain/activity-record-failure.ts';
+import { monthKeyJST } from '#lib/domain/date-utils.ts';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 import {
 	CANCEL_WINDOW_MS,
 	calcMasteryBonusRefundOnCancel,
@@ -9,12 +9,12 @@ import {
 	getCategoryById,
 	MASTERY_MILESTONE_LEVELS,
 	todayDate,
-} from '$lib/domain/validation/activity';
-import { calcLevelFromXp } from '$lib/domain/validation/status';
+} from '#lib/domain/validation/activity.ts';
+import { calcLevelFromXp } from '#lib/domain/validation/status.ts';
 import {
 	findByChildAndActivity as findMastery,
 	upsert as upsertMastery,
-} from '$lib/server/db/activity-mastery-repo';
+} from '#lib/server/db/activity-mastery-repo.ts';
 import {
 	countActiveActivityLogs,
 	findActivityById,
@@ -23,29 +23,29 @@ import {
 	insertActivityLog,
 	insertPointLedger,
 	markActivityLogCancelled,
-} from '$lib/server/db/activity-repo';
+} from '#lib/server/db/activity-repo.ts';
 // EPIC #3424 Phase Z (#3541): DATA_SOURCE=dsql は core 単一 txn + optional 隔離経路へ dispatch (§8)
-import { isPgBackend } from '$lib/server/db/backend';
-import { cancelActivityDsql } from '$lib/server/services/activity-cancel-dsql';
+import { isPgBackend } from '#lib/server/db/backend.ts';
+import { cancelActivityDsql } from '#lib/server/services/activity-cancel-dsql.ts';
 // #4686: とりけし時の optional 付与 (combo / mission / challenge / must / focus) 対称巻き戻し (両経路共有)
-import { revertOptionalAwardsOnCancel } from '$lib/server/services/activity-cancel-optional';
+import { revertOptionalAwardsOnCancel } from '#lib/server/services/activity-cancel-optional.ts';
 import {
 	type ActivityLogEntry,
 	type ActivityLogSummary,
 	aggregateActivityLogsByCategory,
-} from '$lib/server/services/activity-log-aggregation';
-import { recordActivityDsql } from '$lib/server/services/activity-record-dsql';
+} from '#lib/server/services/activity-log-aggregation.ts';
+import { recordActivityDsql } from '#lib/server/services/activity-record-dsql.ts';
 // 書込前計算 (検証 / streak / mastery / bonus-hook) は sqlite / dsql 両経路の共有 SSOT (#3541)
 import {
 	buildPointBreakdown,
 	type PointBreakdownItem,
 	prepareActivityRecord,
-} from '$lib/server/services/activity-record-preparation';
-import { type ComboResult, checkAndGrantCombo } from '$lib/server/services/combo-service';
-import { checkMissionCompletion } from '$lib/server/services/daily-mission-service';
-import { createOptionalWriteFailureHandler } from '$lib/server/services/optional-write-alert';
-import type { RetentionRange } from '$lib/server/services/plan-limit-service';
-import { type LevelUpInfo, updateStatus } from '$lib/server/services/status-service';
+} from '#lib/server/services/activity-record-preparation.ts';
+import { type ComboResult, checkAndGrantCombo } from '#lib/server/services/combo-service.ts';
+import { checkMissionCompletion } from '#lib/server/services/daily-mission-service.ts';
+import { createOptionalWriteFailureHandler } from '#lib/server/services/optional-write-alert.ts';
+import type { RetentionRange } from '#lib/server/services/plan-limit-service.ts';
+import { type LevelUpInfo, updateStatus } from '#lib/server/services/status-service.ts';
 
 // Re-export for backward compatibility with existing callers.
 export type { ActivityLogEntry, ActivityLogSummary };
@@ -126,7 +126,7 @@ export async function recordActivity(
 	childId: ChildId,
 	activityId: ActivityId,
 	tenantId: string,
-	// 失敗契約は domain SSOT (`$lib/domain/activity-record-failure`)。inline union に戻さない —
+	// 失敗契約は domain SSOT (`#lib/domain/activity-record-failure.ts`)。inline union に戻さない —
 	// 画面側の文言解決 (`getSetupFirstAdventureRecordError`) が型で結ばれなくなり、
 	// コードを増減しても無警告で汎用文言に落ちる。
 ): Promise<RecordActivityResult | RecordActivityFailure> {
@@ -267,7 +267,7 @@ export async function recordActivity(
 	}[] = [];
 	try {
 		const { updateChildChallengeProgress } = await import(
-			'$lib/server/services/child-challenge-service'
+			'#lib/server/services/child-challenge-service.ts'
 		);
 		const perChildResults = await updateChildChallengeProgress(
 			childId,
@@ -292,9 +292,13 @@ export async function recordActivity(
 	// 不要 (instance 化時点で適齢のため)。signature 互換性は `getChildActivities` 側で吸収。
 	let focusBonus: { bonusPoints: number } | null = null;
 	try {
-		const { checkAndGrantFocusBonus } = await import('$lib/server/services/recommendation-service');
-		const { getChildActivities } = await import('$lib/server/services/activity-service');
-		const { selectRecommendations } = await import('$lib/server/services/recommendation-service');
+		const { checkAndGrantFocusBonus } = await import(
+			'#lib/server/services/recommendation-service.ts'
+		);
+		const { getChildActivities } = await import('#lib/server/services/activity-service.ts');
+		const { selectRecommendations } = await import(
+			'#lib/server/services/recommendation-service.ts'
+		);
 		const childActs = await getChildActivities(childId, tenantId, { childAge: child.age });
 		const recs = selectRecommendations(childActs, today, 3);
 		const recIds = recs.map((r) => r.activityId);
@@ -306,7 +310,7 @@ export async function recordActivity(
 	// プッシュ通知: 達成通知・レベルアップ通知
 	try {
 		const { sendAchievementNotification } = await import(
-			'$lib/server/services/notification-service'
+			'#lib/server/services/notification-service.ts'
 		);
 		await sendAchievementNotification(tenantId, {
 			childName: child.nickname,
@@ -326,7 +330,7 @@ export async function recordActivity(
 			checkAndIssueLevelCertificates,
 			issueCategoryMasterCertificate,
 			issueMonthlyHabitCertificateIfEligible,
-		} = await import('$lib/server/services/certificate-service');
+		} = await import('#lib/server/services/certificate-service.ts');
 		// ストリーク証明書
 		if (isFirstToday && streakDays >= 7) {
 			await checkAndIssueStreakCertificates(childId, streakDays, tenantId);

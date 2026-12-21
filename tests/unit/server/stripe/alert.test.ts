@@ -29,9 +29,9 @@ vi.mock('../../../../src/lib/server/logger', () => ({
 	},
 }));
 
-import { sendDiscordAlert } from '$lib/server/discord-alert';
-import { logger } from '$lib/server/logger';
-import { notifyStripeAlert } from '$lib/server/stripe/alert';
+import { sendDiscordAlert } from '#lib/server/discord-alert.ts';
+import { logger } from '#lib/server/logger.ts';
+import { notifyStripeAlert } from '#lib/server/stripe/alert.ts';
 
 const sendDiscordAlertMock = vi.mocked(sendDiscordAlert);
 const loggerWarnMock = vi.mocked(logger.warn);

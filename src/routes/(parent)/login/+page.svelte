@@ -1,9 +1,9 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { PIN_LENGTH } from '$lib/domain/constants/oyakagi';
-import { PARENT_LOGIN_LABELS } from '$lib/domain/labels';
-import Logo from '$lib/ui/components/Logo.svelte';
-import NumPad from '$lib/ui/components/NumPad.svelte';
+import { PIN_LENGTH } from '#lib/domain/constants/oyakagi.ts';
+import { PARENT_LOGIN_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Logo from '#lib/ui/components/Logo.svelte';
+import NumPad from '#lib/ui/components/NumPad.svelte';
 
 let { form } = $props();
 

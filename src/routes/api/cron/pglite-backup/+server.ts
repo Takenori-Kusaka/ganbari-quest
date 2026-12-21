@@ -23,10 +23,10 @@
 //   500 取得 or 復元検証に失敗
 
 import { json } from '@sveltejs/kit';
-import { getEnv } from '$lib/runtime/env';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import { runPgliteBackup } from '$lib/server/services/pglite-backup-service';
+import { getEnv } from '#lib/runtime/env.ts';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import { runPgliteBackup } from '#lib/server/services/pglite-backup-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

@@ -179,7 +179,7 @@ See the `handleUnseenRoutes` option in https://svelte.dev/docs/kit/configuration
 ### 根本原因
 
 `src/routes/sitemap.xml/+server.ts` は `export const prerender = true` が設定されており、
-`svelte.config.js` の `prerender.entries` にも `'/sitemap.xml'` が明示登録されている（#832 で対応済み）。
+`vite.config.ts` の `sveltekit({ prerender: { entries } })` にも `'/sitemap.xml'` が明示登録されている（#832 で対応済み）。
 
 しかし `AUTH_MODE=cognito COGNITO_DEV_MODE=true` のビルド時に、プリレンダクローラが `/sitemap.xml`
 を取得しようとすると `src/lib/server/auth/authorization.ts` の `isPublicRoute()` が

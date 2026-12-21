@@ -18,14 +18,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { PIN_LENGTH, PIN_PATTERN } from '$lib/domain/constants/oyakagi';
+import { PIN_LENGTH, PIN_PATTERN } from '#lib/domain/constants/oyakagi.ts';
 import {
 	OYAKAGI_LABELS,
 	PAGE_GUIDE_LABELS,
 	PIN_GATE_ONBOARDING_LABELS,
 	PIN_RESET_LABELS,
-} from '$lib/domain/labels';
-import { OYAKAGI_TERMS } from '$lib/domain/terms';
+} from '#lib/domain/labels.ts';
+import { OYAKAGI_TERMS } from '#lib/domain/terms.ts';
 import { buildOyakagiTerms } from '../../../scripts/generate-lp-labels.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -146,7 +146,7 @@ describe('#4661 おやカギコードの桁数は 1 つの SSOT から出る', (
 		for (const rel of PIN_CALLSITES) {
 			const source = fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8');
 			expect(source, `${rel} が おやカギ桁数の SSOT を参照していない`).toMatch(
-				/from '\$lib\/domain\/constants\/oyakagi'/,
+				/from '[$#]lib\/domain\/constants\/oyakagi(?:\.ts)?'/,
 			);
 		}
 	});

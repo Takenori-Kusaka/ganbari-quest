@@ -10,12 +10,12 @@ import { closeDb, createTestDb, resetDb, type TestDb, type TestSqlite } from '..
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
 const mockDeleteChildFiles = vi.fn();
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	deleteChildFiles: (...args: unknown[]) => mockDeleteChildFiles(...args),
 }));
 
@@ -23,7 +23,7 @@ vi.mock('$lib/server/services/child-service', () => ({
 // 手書きで再現していたため、実装 (sqlite/child-repo.ts) が 11 表しか消していない欠陥を test が
 // 再現できず素通ししていた (テストが実装から乖離した典型)。db client だけを test DB に差し替え、
 // **実 repo (sqlite) を通す**ことで、削除漏れがそのまま test 失敗になる。
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -33,7 +33,7 @@ vi.mock('$lib/server/db/client', () => ({
 }));
 
 // request-context の invalidateRequestCaches は副作用なしにスキップ
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	invalidateRequestCaches: vi.fn(),
 }));
 

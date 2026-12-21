@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
 
 export function load() {
-	redirect(301, 'https://www.ganbari-quest.com/privacy.html');
+	redirect(301, 'https://www.ganbari-quest.com/privacy.html', { external: true });
 }

@@ -1,6 +1,6 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import { CONCEPT_ICONS } from '$lib/domain/terms';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import { CONCEPT_ICONS } from '#lib/domain/terms.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #4655 (EPIC #4650 PO 判断 4 / 5): 3 step 固定をやめ、画面の上から下 (+ 追加 → ︙ → お子さまタブ →
 // フィルタと検索 → 一覧 → 非表示の活動) の順に主要操作を網羅する。「押す」と書く step は必ず実要素に

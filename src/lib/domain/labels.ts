@@ -1,5 +1,5 @@
 // src/lib/domain/labels.ts — labels 層 (compound、ADR-0045) の import 入口 (#4965)。
-// 利用側は `$lib/domain/labels` から import する。宣言はここに書かない。
+// 利用側は `#lib/domain/labels.ts` から import する。宣言はここに書かない。
 // namespace は src/lib/domain/labels/<file>.ts に置く。どのファイルに置くかは docs/DESIGN.md §6 の配置規則で決まる。
 // ファイルを足したら、下の export * に 1 行足す (名前順)。
 // biome-ignore-all lint/performance/noBarrelFile: labels 層の唯一の import 入口 (ADR-0045 / #4965)

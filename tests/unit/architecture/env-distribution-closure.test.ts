@@ -37,7 +37,7 @@
 //
 // 「読む側 (reader)」と「配る側 (channel)」をそれぞれ**機械抽出**し、突き合わせる。
 //
-//   reader  = 4 系統 (app env schema / `$env/dynamic/private` / CDK context / NUC 上で動く script)
+//   reader  = 4 系統 (app env schema / `$app/env/private` (src/env.ts) / CDK context / NUC 上で動く script)
 //   channel = 5 経路 (NUC `.env` / docker-compose / Lambda env 注入 / AWS deploy context / staging context)
 //
 // reader は「どの channel で配られていれば良いか」を宣言し、**どれでも配られていなければ fail**。
@@ -248,20 +248,19 @@ function appEnvSchemaKeys(): Set<string> {
 }
 
 /**
- * `$env/dynamic/private` 経由で読まれる env。
+ * `$app/env/private` 経由で読まれる env (SvelteKit 3、#5096)。
+ *
+ * `$app/env/private` は `src/env.ts` の `defineEnvVars({...})` で宣言した名前だけを export する
+ * (宣言の無い名前は import できない) ため、宣言のキーが読む側の全集合になる。
  *
  * env.ts の schema は「読む側の全集合」ではない — 実害 #4119 の `DISCORD_ALERT_WEBHOOK_URL` は
  * schema に無く、この経路と NUC script からしか読まれていない。3 系統では足りないので 4 系統目に置く。
  */
 function appDynamicEnvKeys(): Set<string> {
-	const keys = new Set<string>();
-	for (const path of walk(join(ROOT, 'src'), (n) => n.endsWith('.ts') || n.endsWith('.svelte'))) {
-		const source = readFileSync(path, 'utf-8');
-		if (!source.includes('$env/dynamic/private')) continue;
-		for (const key of matchAll(stripComments(source), /\benv\.([A-Z][A-Z0-9_]{2,})\b/g))
-			keys.add(key);
-	}
-	return keys;
+	const source = stripComments(readFileSync(join(ROOT, 'src', 'env.ts'), 'utf-8'));
+	const start = source.indexOf('defineEnvVars({');
+	if (start < 0) throw new Error('src/env.ts の defineEnvVars({ が見つかりません');
+	return new Set(matchAll(source.slice(start), /^\t([A-Z][A-Z0-9_]*):/gm));
 }
 
 /** CDK が `tryGetContext` で読む context key。 */
@@ -305,8 +304,8 @@ const READERS: Record<ReaderId, Reader> = {
 		consequence: 'その機能が無効のまま起動し、エラーも出さずに「動いているが何もしない」状態になる',
 	},
 	'app-dynamic-env': {
-		label: 'アプリ本体の $env/dynamic/private 参照',
-		where: 'src/**（$env/dynamic/private を import する file）',
+		label: 'アプリ本体の $app/env/private 参照',
+		where: 'src/env.ts（defineEnvVars の宣言）',
 		keys: appDynamicEnvKeys,
 		channels: ['nuc-dotenv', 'nuc-compose', 'aws-lambda-env'],
 		minKeys: 8,

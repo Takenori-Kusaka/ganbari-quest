@@ -2,15 +2,15 @@
 // クラウドエクスポート個別操作API（削除）
 
 import { json } from '@sveltejs/kit';
-import { redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { requireRole } from '$lib/server/auth/factory';
-import { apiError, validationError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
+import { redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { apiError, validationError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	CloudExportDeleteFailedError,
 	CloudExportNotFoundError,
 	deleteCloudExport,
-} from '$lib/server/services/cloud-export-service';
+} from '#lib/server/services/cloud-export-service.ts';
 import type { RequestHandler } from './$types';
 
 /** DELETE /api/v1/export/cloud/:id — クラウドエクスポート削除 */

@@ -2,9 +2,9 @@
 import { Popover } from '@ark-ui/svelte/popover';
 import { Portal } from '@ark-ui/svelte/portal';
 import type { Snippet } from 'svelte';
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import { PLAN_FULL_TERMS, PLAN_TERMS } from '$lib/domain/terms';
-import { meetsRequiredTier, type PlanTier } from '$lib/ui/tutorial/tutorial-types';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import { PLAN_FULL_TERMS, PLAN_TERMS } from '#lib/domain/terms.ts';
+import { meetsRequiredTier, type PlanTier } from '#lib/ui/tutorial/tutorial-types.ts';
 
 /**
  * FeatureGate (EPIC #3533 §10.2 で popover 化)

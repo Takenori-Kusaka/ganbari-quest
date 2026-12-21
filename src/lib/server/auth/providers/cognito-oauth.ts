@@ -3,9 +3,9 @@
 
 import { randomBytes } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
-import { IDENTITY_COOKIE_NAME, REFRESH_COOKIE_NAME } from '$lib/domain/validation/auth';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { logger } from '$lib/server/logger';
+import { IDENTITY_COOKIE_NAME, REFRESH_COOKIE_NAME } from '#lib/domain/validation/auth.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** Cognito OAuth 設定（環境変数から取得） */
 export interface CognitoOAuthConfig {

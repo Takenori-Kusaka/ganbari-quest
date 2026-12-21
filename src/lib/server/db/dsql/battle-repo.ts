@@ -21,9 +21,9 @@
 //     置換、§3.5.5 の N+1 を repo が作らない)。
 
 import { sql } from 'drizzle-orm';
-import { BATTLE_LEDGER_TYPE, type BattleOutcome } from '$lib/domain/battle-types';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { asChildId } from '$lib/domain/ids';
+import { BATTLE_LEDGER_TYPE, type BattleOutcome } from '#lib/domain/battle-types.ts';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 import type {
 	DailyBattleRow,
 	EnemyCollectionRow,

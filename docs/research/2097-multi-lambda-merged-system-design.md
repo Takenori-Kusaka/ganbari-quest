@@ -839,7 +839,7 @@ Cockburn の主張「同じ application を user / test / batch から equally d
 
 **Dependency Rule 検証**: `src/lib/services/types.ts` (Use Cases 層) は SvelteKit / Drizzle (Frameworks 層) を import しない → ✓ Dependency Rule 準拠 (現状の `ChildDashboardService` interface は domain type と Promise だけに依存)。
 
-ただし違反箇所もあり: `src/lib/services/types.ts` は `import type { Child } from '$lib/server/db/types/index.js'` という import を持つ ([Read 確認](#) `types.ts:31`)。これは Entities 層 (`Child` type) への依存なので Clean Architecture 的には OK だが、`$lib/server/db/types` という path が "infrastructure (db) っぽい名前空間" に置かれている設計上の臭い (実体は Drizzle schema 推論型) はあり、follow-up で `$lib/domain/types/Child.ts` への移動余地。
+ただし違反箇所もあり: `src/lib/services/types.ts` は `import type { Child } from '#lib/server/db/types/index.js'` という import を持つ ([Read 確認](#) `types.ts:31`)。これは Entities 層 (`Child` type) への依存なので Clean Architecture 的には OK だが、`#lib/server/db/types/index.ts` という path が "infrastructure (db) っぽい名前空間" に置かれている設計上の臭い (実体は Drizzle schema 推論型) はあり、follow-up で `#lib/domain/types/Child.ts` への移動余地。
 
 ---
 
@@ -1544,8 +1544,8 @@ Pre-PMF 段階では default 暗号化で十分 (KMS 顧客管理鍵は不要)�
 ```typescript
 // tests/unit/services/ProductionDashboardService.test.ts (想定実装)
 import { describe, it, expect } from 'vitest';
-import { ProductionDashboardService } from '$lib/services/production/DashboardService';
-import { InMemoryChildRepo } from '$lib/server/db/repos/demo/InMemoryChildRepo';
+import { ProductionDashboardService } from '#lib/services/production/DashboardService.ts';
+import { InMemoryChildRepo } from '#lib/server/db/repos/demo/InMemoryChildRepo';
 
 describe('ProductionDashboardService', () => {
   it('returns ViewModel from Fake repository', async () => {

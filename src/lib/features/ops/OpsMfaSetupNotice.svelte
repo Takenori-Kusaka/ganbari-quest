@@ -14,9 +14,9 @@
  * ときだけ**この画面を出す。DESIGN.md §5 Dialog「閉じさせない modal には出口を用意する」
  * と同じ規律 — 締め出したなら、そこから戻る道を必ず示す。
  */
-import { OPS_MFA_SETUP_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { OPS_MFA_SETUP_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 </script>
 
 <div class="ops-mfa-notice" data-testid="ops-mfa-setup-notice">

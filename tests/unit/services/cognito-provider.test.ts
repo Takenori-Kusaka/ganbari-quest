@@ -10,7 +10,7 @@ const mockFindUserTenants = vi.fn();
 const mockFindTenantById = vi.fn();
 const mockFindUserByEmail = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findUserTenants: mockFindUserTenants,
@@ -21,14 +21,14 @@ vi.mock('$lib/server/db/factory', () => ({
 }));
 
 const mockVerifyIdentityToken = vi.fn();
-vi.mock('$lib/server/auth/providers/cognito-jwt', () => ({
+vi.mock('#lib/server/auth/providers/cognito-jwt.ts', () => ({
 	verifyIdentityToken: (...args: unknown[]) => mockVerifyIdentityToken(...args),
 	// #4266: MFA 判定は純関数のため mock せず実体と同じ挙動を返す
 	hasMfaAmr: (amr: readonly string[] | undefined) =>
 		Array.isArray(amr) && amr.some((m) => m.toLowerCase().includes('mfa')),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		warn: vi.fn(),
 		error: vi.fn(),
@@ -37,18 +37,18 @@ vi.mock('$lib/server/logger', () => ({
 }));
 
 // Context token モック
-vi.mock('$lib/server/auth/context-token', () => ({
+vi.mock('#lib/server/auth/context-token.ts', () => ({
 	signContext: vi.fn(() => 'mock-signed-context-token'),
 	verifyContext: vi.fn(() => null),
 	getContextMaxAge: vi.fn(() => 86400),
 }));
 
-vi.mock('$lib/domain/validation/auth', () => ({
+vi.mock('#lib/domain/validation/auth.ts', () => ({
 	IDENTITY_COOKIE_NAME: 'identity_token',
 	CONTEXT_COOKIE_NAME: 'context_token',
 }));
 
-import { verifyContext } from '$lib/server/auth/context-token';
+import { verifyContext } from '#lib/server/auth/context-token.ts';
 
 const mockVerifyContext = vi.mocked(verifyContext);
 

@@ -3,7 +3,7 @@
 // read API が空 / write API が no-op であり、いずれも例外を投げないことを一括検証。
 
 import { describe, expect, it } from 'vitest';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import * as accountLockoutRepo from '../../../../../src/lib/server/db/demo/account-lockout-repo';
 import * as activityMasteryRepo from '../../../../../src/lib/server/db/demo/activity-mastery-repo';
 import * as activityPrefRepo from '../../../../../src/lib/server/db/demo/activity-pref-repo';

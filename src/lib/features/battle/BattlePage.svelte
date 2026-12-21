@@ -1,7 +1,7 @@
 <script lang="ts">
-import type { BattleResult, BattleStats, Enemy } from '$lib/domain/battle-types';
-import type { ChildId } from '$lib/domain/ids';
-import { getBattleLabels } from '$lib/domain/labels';
+import type { BattleResult, BattleStats, Enemy } from '#lib/domain/battle-types.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { getBattleLabels } from '#lib/domain/labels.ts';
 import BattleScene from './BattleScene.svelte';
 
 let {

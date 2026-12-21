@@ -1,9 +1,9 @@
 <script lang="ts">
-import { PMF_SURVEY_LABELS } from '$lib/domain/labels';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+import { PMF_SURVEY_LABELS } from '#lib/domain/labels.ts';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 import type { PageData } from './$types';
 
 let { data }: { data: PageData } = $props();

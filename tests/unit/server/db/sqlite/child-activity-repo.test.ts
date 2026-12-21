@@ -1,4 +1,4 @@
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 // tests/unit/server/db/sqlite/child-activity-repo.test.ts
 // per-child activity instance repository (sqlite 実装) のユニットテスト (#2362 PR-3, ADR-0055)
 
@@ -16,12 +16,12 @@ import {
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},

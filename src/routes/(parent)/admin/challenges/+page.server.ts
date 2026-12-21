@@ -7,20 +7,20 @@
 // 全プランに開放 (旧 family 限定 gate を撤去)。
 
 import { fail } from '@sveltejs/kit';
-import { formIdString } from '$lib/domain/form-value';
-import { asChildId } from '$lib/domain/ids';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 // #4512: form action のエラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { ADMIN_FORM_ERROR_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { warnOrphanChildReferences } from '$lib/server/orphan-child-reference';
+import { ADMIN_FORM_ERROR_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { warnOrphanChildReferences } from '#lib/server/orphan-child-reference.ts';
 import {
 	AUTO_WEEKLY_SOURCE,
 	deleteChildChallenge,
 	getChallengeGroupsForAdmin,
-} from '$lib/server/services/child-challenge-service';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { getFamilyStreak, getNextMilestone } from '$lib/server/services/family-streak-service';
+} from '#lib/server/services/child-challenge-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { getFamilyStreak, getNextMilestone } from '#lib/server/services/family-streak-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
@@ -57,7 +57,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		familyStreak,
 		selectedChildId,
 		// #4911: ヘッダ文の出し分け (自動生成 vs setup 由来の手動選択) に使う SSOT。
-		// client 側 (.svelte) は `$lib/server/*` を import できないため値渡し。
+		// client 側 (.svelte) は `#lib/server/*` を import できないため値渡し。
 		autoWeeklySourceTemplateId: AUTO_WEEKLY_SOURCE,
 	};
 };

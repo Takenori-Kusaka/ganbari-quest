@@ -27,7 +27,7 @@ import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
-import { getEnv } from '$lib/runtime/env';
+import { getEnv } from '#lib/runtime/env.ts';
 import { createDsqlTransactionRunner } from '../dsql/run-in-transaction';
 import * as schema from '../dsql/schema';
 import type { TransactionRunner } from '../interfaces/transaction.interface';

@@ -5,7 +5,7 @@
 // V2: displayConfig, birthdayBonusMultiplier, lastBirthdayBonusYear のデフォルト保証
 // V3: UiMode コード名変更 + 年齢ベース再割り当て (#537)
 
-import { calculateAgeFromBirthDate, jstDateToInstant } from '$lib/domain/date-utils';
+import { calculateAgeFromBirthDate, jstDateToInstant } from '#lib/domain/date-utils.ts';
 import { SCHEMA_VERSION_FIELD, type SchemaTransformer } from '../types';
 
 /**

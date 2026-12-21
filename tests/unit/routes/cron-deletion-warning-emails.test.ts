@@ -11,7 +11,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		debug: vi.fn(),
 		info: vi.fn(),
@@ -22,7 +22,7 @@ vi.mock('$lib/server/logger', () => ({
 }));
 
 const runDeletionWarningEmailsMock = vi.fn();
-vi.mock('$lib/server/services/deletion-warning-service', () => ({
+vi.mock('#lib/server/services/deletion-warning-service.ts', () => ({
 	runDeletionWarningEmails: (...args: unknown[]) => runDeletionWarningEmailsMock(...args),
 }));
 

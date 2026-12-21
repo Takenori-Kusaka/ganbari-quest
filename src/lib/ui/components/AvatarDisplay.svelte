@@ -1,5 +1,5 @@
 <script lang="ts">
-import { imageError } from '$lib/ui/actions/image-error';
+import { imageError } from '#lib/ui/actions/image-error.ts';
 
 interface Props {
 	nickname?: string;

@@ -8,36 +8,36 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // 実効上限を小さく mock して route の受理判定パスを決定的に検証する (1KB)。
 const TEST_MAX_BYTES = 1024;
 
-vi.mock('$lib/server/services/import-limit', () => ({
+vi.mock('#lib/server/services/import-limit.ts', () => ({
 	resolveMaxImportBytes: () => TEST_MAX_BYTES,
 	toDisplayMb: (bytes: number) => Math.round((bytes / (1024 * 1024)) * 10) / 10,
 }));
 
 const mockParseBackupZip = vi.fn();
-vi.mock('$lib/server/services/backup-archive', () => ({
+vi.mock('#lib/server/services/backup-archive.ts', () => ({
 	parseBackupZip: (...args: unknown[]) => mockParseBackupZip(...args),
 }));
 
 const mockValidateExportData = vi.fn();
-vi.mock('$lib/server/services/import-service', () => ({
+vi.mock('#lib/server/services/import-service.ts', () => ({
 	importFamilyData: vi.fn(),
 	previewImport: vi.fn(),
 	validateExportData: (...args: unknown[]) => mockValidateExportData(...args),
 	verifyChecksum: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/replace-import-service', () => ({
+vi.mock('#lib/server/services/replace-import-service.ts', () => ({
 	AtomicReplaceError: class extends Error {},
 	ReplaceSnapshotError: class extends Error {},
 	ReplaceRestoreFailedError: class extends Error {},
 	replaceImportAtomic: vi.fn(),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireRole: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

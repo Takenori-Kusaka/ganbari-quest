@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #4660 (EPIC #4650 PO 判断 4 / 5): step ② の anchor を「追加する」ボタン行 (toolbar) から
 // カード一覧 (.children-page__list) へ移し、③ と同じ領域を連続で光らせる問題を解消する。

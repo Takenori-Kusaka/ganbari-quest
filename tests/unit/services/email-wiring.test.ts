@@ -20,21 +20,21 @@ const mockSendRenewalReminder = vi.fn().mockResolvedValue(true);
 const mockSendDormant = vi.fn().mockResolvedValue(true);
 const mockSendDeletionReserved = vi.fn().mockResolvedValue(true);
 
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendPaymentFailedNoticeEmail: (p: unknown) => mockSendPaymentFailed(p),
 	sendLicenseRenewalReminderEmail: (p: unknown) => mockSendRenewalReminder(p),
 	sendDormantReactivationEmail: (p: unknown) => mockSendDormant(p),
 	sendDeletionReservedEmail: (p: unknown) => mockSendDeletionReserved(p),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
 const mockCanSendMarketing = vi.fn().mockResolvedValue(true);
 const mockIncrementMarketing = vi.fn().mockResolvedValue(undefined);
 
-vi.mock('$lib/server/services/marketing-email-counter', () => ({
+vi.mock('#lib/server/services/marketing-email-counter.ts', () => ({
 	canSendMarketingEmail: () => mockCanSendMarketing(),
 	incrementMarketingEmailCount: (id: string) => mockIncrementMarketing(id),
 }));
@@ -43,7 +43,7 @@ vi.mock('$lib/server/services/marketing-email-counter', () => ({
 let settingsStore: Record<string, string> = {};
 const tenants: Array<Record<string, unknown>> = [];
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			listAllTenants: async () => tenants,
@@ -62,9 +62,9 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { runLifecycleEmails } from '$lib/server/services/lifecycle-email-service';
-import { MARKETING_UNSUBSCRIBED_KEY } from '$lib/server/services/marketing-suppression-keys';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { runLifecycleEmails } from '#lib/server/services/lifecycle-email-service.ts';
+import { MARKETING_UNSUBSCRIBED_KEY } from '#lib/server/services/marketing-suppression-keys.ts';
 
 // ============================================================
 // #2: dunning 通知はトランザクション便
@@ -209,7 +209,7 @@ describe('退会予約の通知経路 (#4507 監査 #3)', () => {
 	});
 
 	it('猶予期間つきの退会予約でオーナーに受付通知を送る', async () => {
-		const { softDeleteTenant } = await import('$lib/server/services/grace-period-service');
+		const { softDeleteTenant } = await import('#lib/server/services/grace-period-service.ts');
 
 		const result = await softDeleteTenant('tenant-1', 'active', 'monthly');
 
@@ -222,7 +222,7 @@ describe('退会予約の通知経路 (#4507 監査 #3)', () => {
 
 	it('通知の送信に失敗しても退会予約は成立する (削除を止めない)', async () => {
 		mockSendDeletionReserved.mockRejectedValueOnce(new Error('SES down'));
-		const { softDeleteTenant } = await import('$lib/server/services/grace-period-service');
+		const { softDeleteTenant } = await import('#lib/server/services/grace-period-service.ts');
 
 		const result = await softDeleteTenant('tenant-1', 'active', 'monthly');
 

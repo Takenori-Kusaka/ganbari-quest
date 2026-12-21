@@ -242,7 +242,7 @@ E2E test (`tests/e2e/admin-header-plan-badge.spec.ts`、Phase 7 で追加) で `
 新規 compound (labels.ts) は `FEATURES_LABELS.adminLayout` 拡張 (既存名 space 流用):
 
 ```ts
-import { PLAN_TERMS, PLAN_FULL_TERMS } from '$lib/domain/terms';
+import { PLAN_TERMS, PLAN_FULL_TERMS } from '#lib/domain/terms.ts';
 
 FEATURES_LABELS.adminLayout = {
   // 既存

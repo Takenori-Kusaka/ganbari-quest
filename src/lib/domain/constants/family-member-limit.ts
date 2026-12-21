@@ -11,7 +11,7 @@
 //   「合計 / 招待可能数」の取り違えを断つ。
 //
 // 置き場所の判断:
-//   labels.ts / terms.ts は domain 層であり `$lib/server/**` を import できない。
+//   labels.ts / terms.ts は domain 層であり `#lib/server/**` を import できない。
 //   一方 plan-limit-service.ts は server 専用 module。したがって値を domain leaf に降ろし、
 //   server 側がここから import する (退会猶予を `deletion-grace.ts` に降ろした #4496 と同型)。
 //

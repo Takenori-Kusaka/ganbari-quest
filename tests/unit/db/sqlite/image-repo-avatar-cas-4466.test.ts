@@ -8,7 +8,7 @@
 // DSQL / PGlite 側の同等検証は `tests/unit/db/dsql-family-satellite-repos.test.ts` [IM5]。
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import { closeDb, createTestDb, type TestSqlite } from '../../helpers/test-db';
 
 const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>['db'] | null } = {
@@ -16,7 +16,7 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
@@ -30,7 +30,7 @@ import {
 	findChildForImage,
 	updateChildAvatarUrl,
 	updateChildAvatarUrlIfMatches,
-} from '$lib/server/db/sqlite/image-repo';
+} from '#lib/server/db/sqlite/image-repo.ts';
 
 // #4546 ②: 書き込む値は自 tenant prefix 配下でなければ repo が拒否する。URL は
 // TENANT から組み立てる (prefix を固定文字列で書くと guard の意味が消える)。

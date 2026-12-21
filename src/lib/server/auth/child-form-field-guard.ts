@@ -17,8 +17,8 @@
 // fitness [SSOT-1])。guard trip は cookie guard と同じく `warnInvalidUuidId` で observability を保つ
 // (silent guard 禁止、fitness [OBS-2])。
 
-import { isPgBackend } from '$lib/server/db/backend';
-import { isUuidFormat, warnInvalidUuidId } from '$lib/server/db/dsql/pg-uuid';
+import { isPgBackend } from '#lib/server/db/backend.ts';
+import { isUuidFormat, warnInvalidUuidId } from '#lib/server/db/dsql/pg-uuid.ts';
 
 /**
  * form-field 由来の単一 id が DSQL uuid 列に安全に渡せる形式か検証する。

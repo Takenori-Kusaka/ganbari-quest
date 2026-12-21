@@ -15,7 +15,7 @@
  *
  * 関連: #2544 / #2459 / ADR-0052 / DESIGN.md §10
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, fn, within } from 'storybook/test';
 import UnifiedImportHub from './UnifiedImportHub.svelte';
 

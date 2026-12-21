@@ -16,7 +16,7 @@
 //        → **この file が振る舞いで固定する**
 //   repo 層 (`purgeByPrefix` の tolerant ログ / throw する Error の message)
 //        → `tests/unit/db/s3-storage-repo.test.ts` が **@aws-sdk/client-s3 を mock して
-//          repo の実コードを走らせる** (この file は `$lib/server/db/factory` を mock するので
+//          repo の実コードを走らせる** (この file は `#lib/server/db/factory.ts` を mock するので
 //          repo 層に 1 行も到達しない)
 //   削除失敗経路 (`deleteCloudExport`)
 //        → `tests/unit/services/cloud-export-pin-not-logged.test.ts` が振る舞いで固定
@@ -34,7 +34,7 @@ const logged: string[] = [];
 const record = (...args: unknown[]) => {
 	logged.push(JSON.stringify(args, (_k, v) => (v instanceof Error ? v.message : v)));
 };
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: record, warn: record, error: record, debug: record },
 }));
 
@@ -64,7 +64,7 @@ const state = {
 	exports: [{ id: 'e-1', s3Key: S3_KEY, pinCode: PIN }],
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		cloudExport: {
 			findByTenant: vi.fn(async () => {

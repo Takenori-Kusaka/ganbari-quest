@@ -1,4 +1,4 @@
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 /**
  * IChildActivityRepo — per-child activity instance repo interface (#2362 PR-3、ADR-0055)
  *
@@ -19,7 +19,7 @@ import type { ActivityId, ChildId } from '$lib/domain/ids';
  *   - docs/design/marketplace-import-flow.md §3 (取込時 child binding sequence)
  */
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import type {
 	Child,
 	ChildActivity,
@@ -81,7 +81,7 @@ export interface IChildActivityRepo {
 
 	// ── 兄弟共通化 UX (ADR-0055 §3.1 兄弟共通化、User §1) ────────
 	// #4694: 「他の子供から copy」の複製ロジックは
-	//   `$lib/server/services/child-activity-copy-service.ts` に一本化した
+	//   `#lib/server/services/child-activity-copy-service.ts` に一本化した
 	//   (重複 skip を backend 3 実装に散らさないため。ごほうびの copy service と同型)。
 	//   service は本 interface の findActivitiesByChild + insertActivitiesBulk だけで組む。
 

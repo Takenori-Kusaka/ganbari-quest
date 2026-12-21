@@ -7,13 +7,13 @@ const mockIsAiAvailable = vi.fn(() => false);
 const mockConverseWithTool = vi.fn();
 
 // AI provider factory をモック
-vi.mock('$lib/server/ai/factory', () => ({
+vi.mock('#lib/server/ai/factory.ts', () => ({
 	isAiAvailable: () => mockIsAiAvailable(),
 	getAiProvider: () => ({
 		converseWithTool: (...args: unknown[]) => mockConverseWithTool(...args),
 	}),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

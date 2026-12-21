@@ -10,7 +10,7 @@
 //   (`DELETION_GRACE_TERMS`) 経由でここから引くことで、数値の複製と文脈の取り違えを断つ。
 //
 // 置き場所の判断:
-//   labels.ts / terms.ts は domain 層であり `$lib/server/**` を import できない。
+//   labels.ts / terms.ts は domain 層であり `#lib/server/**` を import できない。
 //   一方 grace-period-service.ts は server 専用 module。したがって値を domain leaf に降ろし、
 //   server 側がここから import して従来どおり re-export する
 //   (履歴保持日数を `plan-retention.ts` に降ろした #4477 と同型)。

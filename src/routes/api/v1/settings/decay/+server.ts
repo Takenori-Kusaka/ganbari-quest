@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
 import type { RequestHandler } from './$types';
 
 const VALID_INTENSITIES = ['none', 'gentle', 'normal', 'strict'] as const;

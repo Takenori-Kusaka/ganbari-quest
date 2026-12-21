@@ -26,8 +26,8 @@
 //   (helper 閉包を txn work に持ち込まない)。
 
 import { sql } from 'drizzle-orm';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { asChildId } from '$lib/domain/ids';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type { InsertPointLedgerInput, PointLedgerEntry } from '../types';
 import type { SqlExecutor } from './sql-executor';

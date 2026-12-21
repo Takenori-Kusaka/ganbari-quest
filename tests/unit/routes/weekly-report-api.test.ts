@@ -14,21 +14,21 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // --- モック ---
 
 const mockSendWeeklyReportEmail = vi.fn();
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendWeeklyReportEmail: (...args: unknown[]) => mockSendWeeklyReportEmail(...args),
 }));
 
 const mockGetLicenseInfo = vi.fn();
-vi.mock('$lib/server/services/license-service', () => ({
+vi.mock('#lib/server/services/license-service.ts', () => ({
 	getLicenseInfo: (...args: unknown[]) => mockGetLicenseInfo(...args),
 }));
 
 const mockResolveFullPlanTier = vi.fn();
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

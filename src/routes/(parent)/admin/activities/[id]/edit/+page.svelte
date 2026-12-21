@@ -1,6 +1,6 @@
 <script lang="ts">
-import { APP_LABELS, ACTIVITY_PRIORITY_FORM_LABELS as P } from '$lib/domain/labels';
-import ActivityEditForm from '$lib/features/admin/components/ActivityEditForm.svelte';
+import { APP_LABELS, ACTIVITY_PRIORITY_FORM_LABELS as P } from '#lib/domain/labels.ts';
+import ActivityEditForm from '#lib/features/admin/components/ActivityEditForm.svelte';
 
 let { data, form } = $props();
 </script>

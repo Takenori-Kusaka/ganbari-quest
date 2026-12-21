@@ -4,9 +4,9 @@
 // Service Worker が navigate リクエストの fetch 失敗時にここへ落とす。読み手は年齢帯を
 // 問わず子供になり得る (どの画面からの遷移でもここへ来る) ため、文言はひらがな主体の
 // 1 種類に固定し年齢帯 variant を持たない (labels.ts の OFFLINE_LABELS が SSOT)。
-import { APP_LABELS, OFFLINE_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { APP_LABELS, OFFLINE_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 function retry(): void {
 	// 電波が戻っていれば通常ページが返る。まだなら SW が再びここへ落とすだけで、

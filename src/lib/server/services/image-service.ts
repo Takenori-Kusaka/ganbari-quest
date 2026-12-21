@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/image-service.ts
 // 画像の**参照系**サービス。
 //
@@ -10,8 +10,8 @@ import type { ChildId } from '$lib/domain/ids';
 // 既存顧客のアバター (アップロード画像 / 過去に保存されたフォールバック SVG) は
 // children.avatar_url 経由でそのまま表示され続ける。
 
-import { findChildForImage } from '$lib/server/db/image-repo';
-import { fileExists } from '$lib/server/storage';
+import { findChildForImage } from '#lib/server/db/image-repo.ts';
+import { fileExists } from '#lib/server/storage.ts';
 
 /** 子供の現在のアバターURLを取得（未設定ならnull） */
 export async function getAvatarUrl(childId: ChildId, tenantId: string): Promise<string | null> {

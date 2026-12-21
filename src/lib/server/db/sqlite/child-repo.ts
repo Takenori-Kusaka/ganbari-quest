@@ -1,17 +1,17 @@
 import { eq, isNull, or, type SQL, sql } from 'drizzle-orm';
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import {
 	deriveChildAge,
 	publicBirthDate,
 	resolveBirthDateForInsert,
 	resolveBirthDateForUpdate,
-} from '$lib/domain/child-age';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+} from '#lib/domain/child-age.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import {
 	getDefaultUiMode,
 	isExplicitUiModeOverride,
 	normalizeUiMode,
-} from '$lib/domain/validation/age-tier';
+} from '#lib/domain/validation/age-tier.ts';
 import { SQLITE_CHILD_SCOPED_TABLES_IN_DELETE_ORDER } from '../child-scoped-tables';
 import { db } from '../client';
 import type { ChildProgressResetCounts } from '../interfaces/child-repo.interface';

@@ -11,5 +11,5 @@ import { redirect } from '@sveltejs/kit';
 // ② 兄弟 3 route と同じ「/legal/* は LP へ 301」という 1 つの規則で読める
 // の 2 点。
 export function load() {
-	redirect(301, 'https://www.ganbari-quest.com/selfhost.html');
+	redirect(301, 'https://www.ganbari-quest.com/selfhost.html', { external: true });
 }

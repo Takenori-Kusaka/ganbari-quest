@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	assertTenantScopedStorageKey,
 	avatarKey,
@@ -9,7 +9,7 @@ import {
 	storageKeyToPublicUrl,
 	tenantPrefix,
 	voiceKey,
-} from '$lib/server/storage-keys';
+} from '#lib/server/storage-keys.ts';
 
 describe('storage-keys', () => {
 	const tenantId = 'tenant-abc123';

@@ -7,12 +7,12 @@ import { createMockEvent } from '../../helpers/mock-event';
 
 // storage / child-service を mock（IDOR guard は storage / DB 到達前に効くべき）
 vi.mock('../../../src/lib/server/storage', () => ({ readFile: vi.fn() }));
-vi.mock('$lib/server/storage', () => ({ readFile: vi.fn() }));
+vi.mock('#lib/server/storage.ts', () => ({ readFile: vi.fn() }));
 vi.mock('../../../src/lib/server/services/child-service', () => ({ getChildById: vi.fn() }));
-vi.mock('$lib/server/services/child-service', () => ({ getChildById: vi.fn() }));
+vi.mock('#lib/server/services/child-service.ts', () => ({ getChildById: vi.fn() }));
 
-import { getChildById } from '$lib/server/services/child-service';
-import { readFile } from '$lib/server/storage';
+import { getChildById } from '#lib/server/services/child-service.ts';
+import { readFile } from '#lib/server/storage.ts';
 import { GET as tenantsGET } from '../../../src/routes/tenants/[...path]/+server';
 import { GET as avatarsGET } from '../../../src/routes/uploads/avatars/[filename]/+server';
 

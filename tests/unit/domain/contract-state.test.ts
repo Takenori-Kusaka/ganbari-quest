@@ -19,7 +19,7 @@ import {
 	classifyContractState,
 	isInvalidContractState,
 	isRetainedSuspendedContract,
-} from '$lib/domain/contract-state';
+} from '#lib/domain/contract-state.ts';
 
 /** matrix §4 の 4 列。`sub` / `exp` は「あり/なし」だけが分類に効く。 */
 function row(

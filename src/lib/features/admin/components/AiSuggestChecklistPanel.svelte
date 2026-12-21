@@ -1,7 +1,7 @@
 <script lang="ts">
-import { FEATURES_LABELS } from '$lib/domain/labels';
-import ProgressMessage from '$lib/ui/components/ProgressMessage.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import ProgressMessage from '#lib/ui/components/ProgressMessage.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
 import AiInputNotice from './AiInputNotice.svelte';
 
 export interface ChecklistItemPreview {

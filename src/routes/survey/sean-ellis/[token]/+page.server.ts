@@ -10,13 +10,13 @@
 //   - 上書きはせず「回答済みです」表示
 
 import { fail } from '@sveltejs/kit';
-import type { PmfSurveyQ1, PmfSurveyQ3 } from '$lib/domain/labels';
+import type { PmfSurveyQ1, PmfSurveyQ3 } from '#lib/domain/labels.ts';
 import {
 	hasAnsweredSurvey,
 	type PmfSurveyResponse,
 	saveSurveyResponse,
-} from '$lib/server/services/pmf-survey-service';
-import { verifySurveyToken } from '$lib/server/services/survey-token';
+} from '#lib/server/services/pmf-survey-service.ts';
+import { verifySurveyToken } from '#lib/server/services/survey-token.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const VALID_Q1: PmfSurveyQ1[] = ['very', 'somewhat', 'not', 'na'];

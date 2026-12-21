@@ -1,4 +1,4 @@
-import { asCategoryId } from '$lib/domain/ids';
+import { asCategoryId } from '#lib/domain/ids.ts';
 // tests/unit/services/backup-version-migration-roundtrip.test.ts
 // 旧 version 印の backup が lazy migration seam 経由で実 DB に取り込めることの golden round-trip。
 //
@@ -14,17 +14,17 @@ import { closeDb, createTestDb, resetDb, seedChildActivities } from '../helpers/
 let sqlite: ReturnType<typeof createTestDb>['sqlite'];
 let testDb: ReturnType<typeof createTestDb>['db'];
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

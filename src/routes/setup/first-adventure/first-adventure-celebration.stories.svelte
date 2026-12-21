@@ -1,8 +1,8 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, waitFor, within } from 'storybook/test';
-import { asActivityId, asChildId } from '$lib/domain/ids';
-import { SETUP_FIRST_ADVENTURE_LABELS } from '$lib/domain/labels';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
+import { SETUP_FIRST_ADVENTURE_LABELS } from '#lib/domain/labels.ts';
 import FirstAdventurePage from './+page.svelte';
 
 // #4908: セットアップ 8/9「はじめてのぼうけん」の記録演出。以下 3 状態を視覚確認する。

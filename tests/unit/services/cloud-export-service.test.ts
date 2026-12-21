@@ -2,33 +2,33 @@
 // クラウドエクスポートサービスのユニットテスト
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MAX_SERVER_MESSAGE_LENGTH } from '$lib/domain/errors';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
-import { PLAN_GATE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
-import { sanitizeServerMessage } from '$lib/ui/error-notify';
+import { MAX_SERVER_MESSAGE_LENGTH } from '#lib/domain/errors.ts';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
+import { PLAN_GATE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { sanitizeServerMessage } from '#lib/ui/error-notify.ts';
 
 // テスト用グローバル制御変数
 let mockAuthMode = 'cognito';
 let mockPlanTier = 'standard';
 
 // モック: logger
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
 // モック: auth factory
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => mockAuthMode,
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => mockAuthMode,
 }));
 
 // モック: plan-limit-service
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: vi.fn(async () => mockPlanTier),
 	getPlanLimits: vi.fn((tier: string) => {
 		const limits: Record<string, { maxCloudExports: number }> = {
@@ -41,7 +41,7 @@ vi.mock('$lib/server/services/plan-limit-service', () => ({
 }));
 
 // モック: export-service
-vi.mock('$lib/server/services/export-service', () => {
+vi.mock('#lib/server/services/export-service.ts', () => {
 	const sampleExportData = {
 		format: 'ganbari-quest-backup',
 		version: '1.1.0',
@@ -123,7 +123,7 @@ const mockChecklistRepo = {
 	findTemplateItems: vi.fn().mockResolvedValue([]),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		cloudExport: mockCloudExportRepo,
 		storage: mockStorageRepo,
@@ -148,7 +148,7 @@ import {
 	fetchCloudExportByPin,
 	listCloudExports,
 	previewPendingExports,
-} from '$lib/server/services/cloud-export-service';
+} from '#lib/server/services/cloud-export-service.ts';
 
 /**
  * reject された error を **その型のまま** 取り出す。

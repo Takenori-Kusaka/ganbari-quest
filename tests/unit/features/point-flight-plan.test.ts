@@ -9,11 +9,11 @@
 //   「出なくなりすぎる」方向の回帰も検出する。
 
 import { describe, expect, it } from 'vitest';
-import type { PointSettings } from '$lib/domain/point-display';
+import type { PointSettings } from '#lib/domain/point-display.ts';
 import {
 	POINT_FLIGHT_FALLBACK_OFFSET_Y,
 	planBalanceChange,
-} from '$lib/features/point-flight/point-flight-plan';
+} from '#lib/features/point-flight/point-flight-plan.ts';
 
 const POINT_SETTINGS: PointSettings = { mode: 'point', currency: 'JPY', rate: 1 };
 

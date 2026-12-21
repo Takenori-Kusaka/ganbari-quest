@@ -40,7 +40,7 @@
 | `src/lib/services/` | client-side service (BFF 呼び出しラッパ) |
 | `src/lib/data/` | static data ロード (プリセット等) |
 | `src/hooks.server.ts` | 全リクエスト前処理: 認証 / 認可 / セキュリティヘッダ / レートリミット |
-| `src/service-worker.ts` | Service Worker (Push 通知 + offline) |
+| `src/service-worker/index.ts` | Service Worker (Push 通知 + offline) |
 | `src/params/` | SvelteKit URL パラメータ matcher (`uiMode` 等) |
 | `src/stories/` | Storybook stories (`*.stories.svelte`、STORYBOOK_LABELS 経由) |
 

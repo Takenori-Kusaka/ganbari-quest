@@ -13,9 +13,9 @@
 // fitness#14 (total_point 突合) は「行が書かれない欠落」を drift=0 で検出できないため、
 // 本カウンタが欠落率の唯一の可観測点になる (§13.1 fitness#11)。silent swallow 禁止。
 
-import type { OptionalWriteFailureHandler } from '$lib/server/db/dsql/optional-write-guard';
-import { sendDiscordAlert } from '$lib/server/discord-alert';
-import { logger } from '$lib/server/logger';
+import type { OptionalWriteFailureHandler } from '#lib/server/db/dsql/optional-write-guard.ts';
+import { sendDiscordAlert } from '#lib/server/discord-alert.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export interface OptionalWriteAlertContext {
 	childId: string;

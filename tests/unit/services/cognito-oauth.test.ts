@@ -3,12 +3,12 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
 // #3034: mock 化された logger を import して debug 呼出を assert する
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 // static import — vi.mock はホイストされるため安全
 // 各関数は呼び出し時に process.env を参照するため beforeEach での設定が有効
 import {

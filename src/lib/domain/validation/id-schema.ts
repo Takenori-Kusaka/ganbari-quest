@@ -5,7 +5,7 @@
 // 値の形式 (数値文字列 / uuid) は仮定しない (opaque 原則、ids.ts 参照)。
 
 import { z } from 'zod';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 
 // number branch は旧クライアント互換入力のみ: 旧 schema (int().positive()) の検証を維持する
 // (0 / 負数 / 小数の拒否は数値入力にのみ意味を持ち、opaque string には適用しない)。

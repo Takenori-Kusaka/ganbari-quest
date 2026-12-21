@@ -1,10 +1,10 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/checklist-repo.ts — Facade (delegates to factory)
 //
 // #2362 PR-5 (ADR-0055): family master + assignments method を facade に追加。
 //   既存 callsite (`findTemplatesByChild` / `findTemplateById` 等) は後方互換維持。
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import { getRepos } from './factory';
 import type {
 	ChecklistOverride,

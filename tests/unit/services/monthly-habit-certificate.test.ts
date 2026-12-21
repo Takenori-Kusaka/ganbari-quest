@@ -33,33 +33,33 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
-vi.mock('$lib/server/db/certificate-repo', () => ({
+vi.mock('#lib/server/db/certificate-repo.ts', () => ({
 	findCertificateById: vi.fn(),
 	findCertificates: vi.fn(),
 	hasCertificate: vi.fn(),
 	issueCertificate: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/point-repo', () => ({
+vi.mock('#lib/server/db/point-repo.ts', () => ({
 	insertPointEntry: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/report-service', () => ({
+vi.mock('#lib/server/services/report-service.ts', () => ({
 	getMonthlyReport: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/notification-service', () => ({
+vi.mock('#lib/server/services/notification-service.ts', () => ({
 	getNotificationSettings: vi.fn(),
 	sendPushNotification: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/habit-certificate-notice-service', () => ({
+vi.mock('#lib/server/services/habit-certificate-notice-service.ts', () => ({
 	recordHabitCertificateNotice: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -69,16 +69,16 @@ import {
 	MONTHLY_HABIT_THRESHOLD_REVIEW_DEADLINE,
 	MONTHLY_HABIT_THRESHOLD_REVIEW_MIN_PAID_FAMILIES,
 	MONTHLY_HABIT_THRESHOLD_REVIEW_TRIGGER,
-} from '$lib/domain/constants/habit-milestones';
-import { hasCertificate, issueCertificate } from '$lib/server/db/certificate-repo';
-import { insertPointEntry } from '$lib/server/db/point-repo';
-import { issueMonthlyHabitCertificateIfEligible } from '$lib/server/services/certificate-service';
-import { recordHabitCertificateNotice } from '$lib/server/services/habit-certificate-notice-service';
+} from '#lib/domain/constants/habit-milestones.ts';
+import { hasCertificate, issueCertificate } from '#lib/server/db/certificate-repo.ts';
+import { insertPointEntry } from '#lib/server/db/point-repo.ts';
+import { issueMonthlyHabitCertificateIfEligible } from '#lib/server/services/certificate-service.ts';
+import { recordHabitCertificateNotice } from '#lib/server/services/habit-certificate-notice-service.ts';
 import {
 	getNotificationSettings,
 	sendPushNotification,
-} from '$lib/server/services/notification-service';
-import { getMonthlyReport } from '$lib/server/services/report-service';
+} from '#lib/server/services/notification-service.ts';
+import { getMonthlyReport } from '#lib/server/services/report-service.ts';
 
 const CHILD_ID = asChildId(1);
 const TENANT = 't-habit';

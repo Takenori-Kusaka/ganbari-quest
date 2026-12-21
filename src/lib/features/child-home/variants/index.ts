@@ -4,7 +4,7 @@
  * 各年齢モードで異なるテキスト表現とフィーチャーフラグを管理する。
  * baby/preschool = ひらがなメイン、elementary/junior/senior = 漢字メイン
  */
-import type { UiMode } from '$lib/domain/validation/age-tier';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
 
 /** テキストバリアント: 年齢別のラベル・テキスト */
 export interface TextVariant {

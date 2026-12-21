@@ -16,8 +16,8 @@
  * ```svelte
  * // +layout.svelte (production)
  * <script lang="ts">
- *   import { setDashboardService } from '$lib/services/context';
- *   import { createProductionDashboardService } from '$lib/services/production/DashboardService';
+ *   import { setDashboardService } from '#lib/services/context.ts';
+ *   import { createProductionDashboardService } from '#lib/services/production/DashboardService.ts';
  *   const { data, children } = $props();
  *   setDashboardService(createProductionDashboardService(data.homeData));
  * </script>
@@ -27,7 +27,7 @@
  * ```svelte
  * // 配下コンポーネント
  * <script lang="ts">
- *   import { getDashboardService } from '$lib/services/context';
+ *   import { getDashboardService } from '#lib/services/context.ts';
  *   const service = getDashboardService();
  *   const home = service.getHomeData();
  * </script>

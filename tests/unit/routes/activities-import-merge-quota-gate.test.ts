@@ -14,22 +14,22 @@
 // 上書きしない。本 endpoint は client 供給 source 欄を持たないため #3753 POST の source 強制は N/A)。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { FREE_PLAN_QUOTA } from '$lib/domain/constants/plan-quota';
-import { PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { ACTIVITY_QUOTA_TERMS } from '$lib/domain/terms';
+import { FREE_PLAN_QUOTA } from '#lib/domain/constants/plan-quota.ts';
+import { PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { ACTIVITY_QUOTA_TERMS } from '#lib/domain/terms.ts';
 
 const mockCheckActivityLimit = vi.fn();
 const mockDispatchImport = vi.fn();
 const mockRegistryGet = vi.fn();
 
-vi.mock('$lib/server/services/plan-limit-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return { ...actual, checkActivityLimit: mockCheckActivityLimit };
 });
 
-vi.mock('$lib/marketplace', () => ({
+vi.mock('#lib/marketplace/index.ts', () => ({
 	dispatchImport: (...args: unknown[]) => mockDispatchImport(...args),
 	marketplaceRegistry: { get: (...args: unknown[]) => mockRegistryGet(...args) },
 }));
@@ -37,7 +37,7 @@ vi.mock('$lib/marketplace', () => ({
 // #4692: 取込先 child を明示注入するため handler が getAllChildren を呼ぶ
 // (旧: service 内で「tenant 最初の child」に silent bind していた)。
 const mockGetAllChildren = vi.fn();
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
 

@@ -22,9 +22,9 @@
 // (settings tutorial_*_at) の両 validator が同一述語を import することを本テストが表明する。
 
 import { describe, expect, it } from 'vitest';
-import { sanitizeChecklistOverrideRestore } from '$lib/domain/checklist-override';
-import { isValidSettingValue } from '$lib/domain/export-format';
-import { sanitizeActivityNameField, sanitizeDailyLimit } from '$lib/domain/validation/activity';
+import { sanitizeChecklistOverrideRestore } from '#lib/domain/checklist-override.ts';
+import { isValidSettingValue } from '#lib/domain/export-format.ts';
+import { sanitizeActivityNameField, sanitizeDailyLimit } from '#lib/domain/validation/activity.ts';
 
 /** SQLite CURRENT_TIMESTAMP 既定値そのものの形 (#3851 の実害表現)。 */
 const DT_SPACE = '2026-01-02 03:04:05';

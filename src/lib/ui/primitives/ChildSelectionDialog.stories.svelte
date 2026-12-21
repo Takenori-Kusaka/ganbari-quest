@@ -18,14 +18,14 @@
  *
  * 関連: #2544 / #2459 / ADR-0007 (EPIC-merge tier) / ADR-0006 (assertion 弱体化禁止)
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 // ChildSelectionDialog は Ark UI Dialog primitive を内包し `<Portal>` 経由で document.body
 // 直下に content を render する。canvasElement (Story 描画コンテナ) には届かないため、
 // `screen` (document.body 起点の Testing Library query) を使う。
 // 参考: Storybook docs "Interaction tests" + Ark UI Portal の仕様。
 import { expect, fn, screen, waitFor } from 'storybook/test';
-import { asChildId } from '$lib/domain/ids';
-import { CHILD_SELECTION_LABELS, STORYBOOK_LABELS } from '$lib/domain/labels';
+import { asChildId } from '#lib/domain/ids.ts';
+import { CHILD_SELECTION_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import ChildSelectionDialog from './ChildSelectionDialog.svelte';
 
 const L = STORYBOOK_LABELS.childSelectionDialog;
@@ -40,7 +40,7 @@ const oneChild = [
 	{ id: asChildId(1), nickname: L.childTaro.split(' ')[0], age: 8, icon: L.childTaroIcon },
 ];
 
-/** @type {Array<{id: import('$lib/domain/ids').ChildId; nickname: string; age?: number; icon?: string}>} */
+/** @type {Array<{id: import('#lib/domain/ids.ts').ChildId; nickname: string; age?: number; icon?: string}>} */
 const noChildren = [];
 
 const { Story } = defineMeta({

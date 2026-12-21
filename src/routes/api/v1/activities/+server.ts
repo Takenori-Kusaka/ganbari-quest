@@ -1,16 +1,16 @@
 import { json } from '@sveltejs/kit';
 import * as v from 'valibot';
 // #3740: client-facing 経路の wire source は信頼せず正準 'custom' を強制する (trust 境界分離)
-import { PARENT_CREATED_SOURCE } from '$lib/domain/activity-source';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { activitiesQuerySchema, createActivitySchema } from '$lib/domain/validation/activity';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { findChildById } from '$lib/server/db/activity-repo';
-import { quotaLimitError, validationError } from '$lib/server/errors';
-import { createActivity, getActivities } from '$lib/server/services/activity-service';
-import { checkActivityLimit } from '$lib/server/services/plan-limit-service';
+import { PARENT_CREATED_SOURCE } from '#lib/domain/activity-source.ts';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { activitiesQuerySchema, createActivitySchema } from '#lib/domain/validation/activity.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { findChildById } from '#lib/server/db/activity-repo.ts';
+import { quotaLimitError, validationError } from '#lib/server/errors.ts';
+import { createActivity, getActivities } from '#lib/server/services/activity-service.ts';
+import { checkActivityLimit } from '#lib/server/services/plan-limit-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, locals }) => {

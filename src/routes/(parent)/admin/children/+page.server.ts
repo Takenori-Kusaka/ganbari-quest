@@ -1,41 +1,41 @@
 import { fail } from '@sveltejs/kit';
-import { childAgeFromBirthDate } from '$lib/domain/child-age';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { createPlanLimitError } from '$lib/domain/errors';
-import { formIdString } from '$lib/domain/form-value';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { childAgeFromBirthDate } from '#lib/domain/child-age.ts';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { createPlanLimitError } from '#lib/domain/errors.ts';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import {
 	ADMIN_CHILDREN_PAGE_LABELS,
 	ADMIN_FORM_ERROR_LABELS,
 	PLAN_GATE_LABELS,
-} from '$lib/domain/labels';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { logger } from '$lib/server/logger';
-import { getActivityLogs } from '$lib/server/services/activity-log-service';
+} from '#lib/domain/labels.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getActivityLogs } from '#lib/server/services/activity-log-service.ts';
 import {
 	addChild,
 	editChild,
 	getAllChildren,
 	getArchivedChildren,
 	removeChild,
-} from '$lib/server/services/child-service';
+} from '#lib/server/services/child-service.ts';
 import {
 	applyRetentionFilter,
 	checkChildLimit,
 	getPlanLimits,
 	hasArchivedData,
 	resolveFullPlanTier,
-} from '$lib/server/services/plan-limit-service';
-import { getPointBalance } from '$lib/server/services/point-service';
-import { getChildStatus, updateStatus } from '$lib/server/services/status-service';
+} from '#lib/server/services/plan-limit-service.ts';
+import { getPointBalance } from '#lib/server/services/point-service.ts';
+import { getChildStatus, updateStatus } from '#lib/server/services/status-service.ts';
 import {
 	activateVoice,
 	deleteVoice,
 	listVoices,
 	uploadVoice,
-} from '$lib/server/services/voice-service';
+} from '#lib/server/services/voice-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // 年齢計算は domain SSOT (childAgeFromBirthDate) に委譲する (#4015 / #4718)。

@@ -15,22 +15,22 @@ const mockGetChildSpecialRewards = vi.fn();
 const mockGetRedemptionRequestsForChild = vi.fn();
 const mockIsRewardAutoApproveEnabled = vi.fn();
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: mockRequireTenantId,
 }));
-vi.mock('$lib/server/db/point-repo', () => ({
+vi.mock('#lib/server/db/point-repo.ts', () => ({
 	getBalance: mockGetBalance,
 }));
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getChildById: vi.fn(),
 }));
-vi.mock('$lib/server/services/reward-redemption-service', () => ({
+vi.mock('#lib/server/services/reward-redemption-service.ts', () => ({
 	getRedemptionRequestsForChild: mockGetRedemptionRequestsForChild,
 	// #4684: load はダイアログ文言の出し分けのため家庭設定 (即時交換 ON/OFF) も読む。
 	isRewardAutoApproveEnabled: mockIsRewardAutoApproveEnabled,
 	requestRedemption: vi.fn(),
 }));
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	getChildSpecialRewards: mockGetChildSpecialRewards,
 }));
 

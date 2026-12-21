@@ -50,7 +50,7 @@ export interface ResolveRuntimeModeInput {
 	env: Pick<TypedEnv, 'APP_MODE' | 'IS_NUC_DEPLOY' | 'AWS_LAMBDA_FUNCTION_NAME' | 'NODE_ENV'>;
 	/** リクエスト URL の pathname。build 時や CLI 呼び出しでは undefined を渡す */
 	pathname?: string;
-	/** `$app/environment` の `building` フラグ。Node scripts からは false でよい */
+	/** `$app/env` の `building` フラグ。Node scripts からは false でよい */
 	isBuilding?: boolean;
 	/**
 	 * ADR-0048 / #2189 PR-B4: hooks.server.ts で env-only `resolveDemoActive(env)` から

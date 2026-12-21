@@ -1,6 +1,6 @@
 <script lang="ts">
-import type { ChildId } from '$lib/domain/ids';
-import { VISIBILITY_CHIP_LABELS } from '$lib/domain/labels';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { VISIBILITY_CHIP_LABELS } from '#lib/domain/labels.ts';
 
 /**
  * VisibilityChipGroup primitive (EPIC #2362 PR-2)

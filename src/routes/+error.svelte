@@ -1,10 +1,10 @@
 <script lang="ts">
 import { onDestroy, onMount } from 'svelte';
+import { APP_LABELS, ERROR_PAGE_LABELS, getChildErrorPageLabels } from '#lib/domain/labels.ts';
+import { UI_MODES } from '#lib/domain/validation/age-tier.ts';
+import OpsMfaSetupNotice from '#lib/features/ops/OpsMfaSetupNotice.svelte';
 import { goto } from '$app/navigation';
 import { page } from '$app/state';
-import { APP_LABELS, ERROR_PAGE_LABELS, getChildErrorPageLabels } from '$lib/domain/labels';
-import { UI_MODES } from '$lib/domain/validation/age-tier';
-import OpsMfaSetupNotice from '$lib/features/ops/OpsMfaSetupNotice.svelte';
 
 /**
  * #577: ロール別の自動復帰 + エラー種別ごとの導線

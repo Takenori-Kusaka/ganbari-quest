@@ -5,7 +5,7 @@
 // conditional write が原子的に担保する (旧 per-date PK 衝突方式を置換、Duolingo 型)。
 
 import { eq, sql } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import { children, loginStreaks } from '../schema';
 import type { Child, LoginStreak, UpsertLoginStreakInput } from '../types';

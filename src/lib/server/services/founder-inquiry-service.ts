@@ -8,7 +8,7 @@
 // founder が一人ひとりに直接返信する想定。本 service は通知のみ担当し、
 // SES 等の二重保管は YAGNI の観点で導入しない（必要になった時点で追加）。
 
-import { notifyDiscord } from '$lib/server/services/discord-notify-service';
+import { notifyDiscord } from '#lib/server/services/discord-notify-service.ts';
 
 export const FOUNDER_INQUIRY_LIMITS = {
 	NAME_MAX: 100,

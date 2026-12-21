@@ -8,10 +8,10 @@
  * 本 component を AdminLayout に置いて **全 admin ページ**で常時見えるようにする。
  * 設定 > アカウント画面も同じ component を使う (二重実装を作らない)。
  */
-import { DELETION_GRACE_RESTORE_ENDPOINT } from '$lib/domain/constants/deletion-grace';
-import { SETTINGS_LABELS } from '$lib/domain/labels';
-import { ErrorAlert } from '$lib/ui/components';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { DELETION_GRACE_RESTORE_ENDPOINT } from '#lib/domain/constants/deletion-grace.ts';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { ErrorAlert } from '#lib/ui/components/index.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 interface GracePeriodStatus {
 	isSoftDeleted: boolean;

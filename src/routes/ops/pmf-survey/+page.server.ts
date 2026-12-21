@@ -13,7 +13,7 @@ import {
 	aggregateSurveyResponses,
 	filterFreeTextByQuery,
 	getCurrentRound,
-} from '$lib/server/services/pmf-survey-service';
+} from '#lib/server/services/pmf-survey-service.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

@@ -2,15 +2,15 @@
 // 活動ピン留めトグルAPI
 
 import { json } from '@sveltejs/kit';
-import { asActivityId, asChildId } from '$lib/domain/ids';
-import { OWNER_GATE_LABELS } from '$lib/domain/labels';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { apiError, type ErrorCode } from '$lib/server/errors';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
+import { OWNER_GATE_LABELS } from '#lib/domain/labels.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { apiError, type ErrorCode } from '#lib/server/errors.ts';
 import {
 	ActivityPinError,
 	type ActivityPinErrorCode,
 	toggleActivityPin,
-} from '$lib/server/services/activity-pin-service';
+} from '#lib/server/services/activity-pin-service.ts';
 import type { RequestHandler } from './$types';
 
 /**

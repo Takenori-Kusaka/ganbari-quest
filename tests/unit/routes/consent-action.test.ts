@@ -13,7 +13,7 @@ const mockCheckConsent = vi.fn();
 const mockRecordConsent = vi.fn();
 const mockGetAuthMode = vi.fn().mockReturnValue('cognito');
 
-vi.mock('$lib/server/services/consent-service', () => ({
+vi.mock('#lib/server/services/consent-service.ts', () => ({
 	checkConsent: mockCheckConsent,
 	recordConsent: mockRecordConsent,
 	CURRENT_TERMS_VERSION: '2026-04-28',
@@ -23,15 +23,15 @@ vi.mock('$lib/server/services/consent-service', () => ({
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: mockGetAuthMode,
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: mockGetAuthMode,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

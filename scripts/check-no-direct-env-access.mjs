@@ -74,7 +74,7 @@ const GRANDFATHER = new Set(
 		'src/routes/api/health/+server.ts',
 		'src/routes/api/v1/admin/tenant-cleanup/+server.ts',
 		'src/routes/api/v1/settings/vapid-key/+server.ts',
-		// --- $env/dynamic/private 経由 (#1210 で追加、P4 で移行) ---
+		// --- $env/dynamic/private 経由 (#1210 で追加、P4 で移行)。SvelteKit 3 で $app/env/private に移行済 (#5096) ---
 		'src/lib/server/discord-alert.ts',
 		'src/lib/server/services/discord-notify-service.ts',
 		'src/lib/server/services/pricing-trigger-service.ts',
@@ -97,10 +97,13 @@ const EXCLUDE_PATTERNS = [/\.test\.ts$/, /\.spec\.ts$/];
 const PROCESS_ENV_REGEX = /\bprocess\.env(?:\.[A-Z][A-Z0-9_]*|\[\s*['"][A-Z][A-Z0-9_]*['"]\s*\])/;
 
 /**
- * SvelteKit $env import 検出 (dynamic/static × private/public)。
- * 例: `import { env } from '$env/dynamic/private';`
+ * SvelteKit の env import 検出。
+ * - `$env/(dynamic|static)/(private|public)` (SvelteKit 2。3 では deprecated alias として残る)
+ * - `$app/env/(private|public)` (SvelteKit 3 の後継。宣言は src/env.ts、#5096)
+ * 例: `import { env } from '$env/dynamic/private';` / `import { SES_SENDER_EMAIL } from '$app/env/private';`
  */
-const SVELTE_ENV_IMPORT_REGEX = /from\s+['"]\$env\/(?:dynamic|static)\/(?:private|public)['"]/;
+const SVELTE_ENV_IMPORT_REGEX =
+	/from\s+['"]\$(?:env\/(?:dynamic|static)|app\/env)\/(?:private|public)['"]/;
 
 /**
  * 1 行文字列を検査して、マッチした検出種別を返す。

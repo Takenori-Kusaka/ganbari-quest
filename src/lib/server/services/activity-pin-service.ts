@@ -1,5 +1,5 @@
-import { addDaysJST, todayDateJST } from '$lib/domain/date-utils';
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import { addDaysJST, todayDateJST } from '#lib/domain/date-utils.ts';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/activity-pin-service.ts
 // 活動ピン留め・使用頻度ソートサービス
 
@@ -8,9 +8,9 @@ import {
 	findPinnedByChild,
 	getUsageCounts,
 	togglePin as togglePinRepo,
-} from '$lib/server/db/activity-pref-repo';
-import { findActivityById } from '$lib/server/db/activity-repo';
-import type { Activity, ChildActivity } from '$lib/server/db/types';
+} from '#lib/server/db/activity-pref-repo.ts';
+import { findActivityById } from '#lib/server/db/activity-repo.ts';
+import type { Activity, ChildActivity } from '#lib/server/db/types/index.ts';
 
 export const MAX_PINS_PER_CATEGORY = 5;
 

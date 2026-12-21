@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/child-data-reset-service.ts
 // 子供 1 人分の進捗データ (活動ログ / ポイント台帳 / ログインボーナス / 実績解除履歴) を
 // クリアする dev-only デバッグサービス (#3152)。
@@ -17,8 +17,8 @@ import type { ChildId } from '$lib/domain/ids';
 // tenant に属することを検証** し、cross-tenant の childId に対する削除を防ぐ
 // (route 側の requireTenantId による auth gate + 本検証の二段で tenant 境界を担保)。
 
-import { resetChildProgressData } from '$lib/server/db/child-repo';
-import type { ChildProgressResetCounts } from '$lib/server/db/interfaces/child-repo.interface';
+import { resetChildProgressData } from '#lib/server/db/child-repo.ts';
+import type { ChildProgressResetCounts } from '#lib/server/db/interfaces/child-repo.interface.ts';
 import { getChildById } from './child-service';
 
 export interface ResetChildDataResult {

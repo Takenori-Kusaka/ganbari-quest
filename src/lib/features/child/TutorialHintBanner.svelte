@@ -1,6 +1,6 @@
 <script lang="ts">
-import { FEATURES_LABELS } from '$lib/domain/labels';
-import { normalizeUiMode } from '$lib/domain/validation/age-tier-types';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import { normalizeUiMode } from '#lib/domain/validation/age-tier-types.ts';
 
 /** 初回記録完了後のワンタイム通知バナー: ❓ガイドの存在を知らせる */
 

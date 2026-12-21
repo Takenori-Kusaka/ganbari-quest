@@ -16,12 +16,12 @@ const mockGetChildById = vi.fn();
 const mockGetAllChildren = vi.fn();
 const mockGetDefaultChildId = vi.fn();
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getChildById: mockGetChildById,
 	getAllChildren: mockGetAllChildren,
 }));
 
-vi.mock('$lib/server/services/default-child-service', () => ({
+vi.mock('#lib/server/services/default-child-service.ts', () => ({
 	getDefaultChildId: mockGetDefaultChildId,
 }));
 

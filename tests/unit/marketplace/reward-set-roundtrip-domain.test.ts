@@ -9,13 +9,13 @@
 
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	grantSpecialRewardSchema,
 	REWARD_CATEGORIES,
 	REWARD_POINTS_MAX,
-} from '$lib/domain/validation/special-reward';
-import { RewardSetPayloadSchema } from '$lib/marketplace/schemas/reward-set-schema';
+} from '#lib/domain/validation/special-reward.ts';
+import { RewardSetPayloadSchema } from '#lib/marketplace/schemas/reward-set-schema.ts';
 
 const CAT = REWARD_CATEGORIES[0];
 // #3151 slice2 (ADR-0066): 上限を hardcode せず domain 層 SSOT 定数から導出する。

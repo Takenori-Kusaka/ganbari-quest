@@ -20,38 +20,38 @@ const mockResolveFullPlanTier = vi.fn();
 // (Stripe subscription が SSOT、本 file の関心は reconciliation のみのため常に null で吸収する)。
 const mockGetCancellationState = vi.fn().mockResolvedValue(null);
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
 	},
 }));
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	reconcileCheckoutSession: (...args: unknown[]) => mockReconcile(...args),
 	getCancellationState: (...args: unknown[]) => mockGetCancellationState(...args),
 }));
 
-vi.mock('$lib/server/auth/tenant-entitlement', () => ({
+vi.mock('#lib/server/auth/tenant-entitlement.ts', () => ({
 	resolveTenantEntitlement: (...args: unknown[]) => mockResolveTenantEntitlement(...args),
 }));
 
-vi.mock('$lib/server/services/license-service', () => ({
+vi.mock('#lib/server/services/license-service.ts', () => ({
 	getLicenseInfo: (...args: unknown[]) => mockGetLicenseInfo(...args),
 }));
 
-vi.mock('$lib/server/services/loyalty-service', () => ({
+vi.mock('#lib/server/services/loyalty-service.ts', () => ({
 	getLoyaltyInfo: vi.fn().mockResolvedValue(null),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock('$lib/server/services/trial-service', async (importOriginal) => ({
+vi.mock('#lib/server/services/trial-service.ts', async (importOriginal) => ({
 	// #4628: client への射影 (toTrialStatusView) は本物を使う。mock で置き換えると
 	// 「route が正しい射影を通しているか」を検証できなくなる。
-	...(await importOriginal<typeof import('$lib/server/services/trial-service')>()),
+	...(await importOriginal<typeof import('#lib/server/services/trial-service.ts')>()),
 	getTrialStatus: vi.fn().mockResolvedValue({
 		isTrialActive: false,
 		trialUsed: false,
@@ -64,20 +64,20 @@ vi.mock('$lib/server/services/trial-service', async (importOriginal) => ({
 	startTrial: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/auth-service', () => ({
+vi.mock('#lib/server/services/auth-service.ts', () => ({
 	isPinConfigured: vi.fn().mockResolvedValue(true),
 }));
 
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getActivities: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 	getPlanLimits: () => ({ maxActivities: 10, maxChildren: 1, historyRetentionDays: 90 }),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 }));
 

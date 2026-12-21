@@ -13,11 +13,11 @@
 //     updated_at = now() と共更新する (sqlite と同 shape)。
 
 import { sql } from 'drizzle-orm';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	assertTenantScopedAvatarUrl,
 	assertTenantScopedStorageKey,
-} from '$lib/server/storage-keys';
+} from '#lib/server/storage-keys.ts';
 import type { IImageRepo } from '../interfaces/image-repo.interface';
 import type { CharacterImage } from '../types';
 import { CHILD_COLUMNS, type ChildRow, toChild } from './child-repo';

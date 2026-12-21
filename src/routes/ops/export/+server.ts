@@ -2,15 +2,15 @@
 // CSVダウンロードAPI (#0176 Phase 4)
 
 import { error } from '@sveltejs/kit';
-import { jstYearMonth } from '$lib/domain/date-utils';
-import { requireOpsAccess } from '$lib/server/auth/ops-authz';
+import { jstYearMonth } from '#lib/domain/date-utils.ts';
+import { requireOpsAccess } from '#lib/server/auth/ops-authz.ts';
 import {
 	generateExpenseLedgerCsv,
 	generatePLSummary,
 	generateSalesLedgerCsv,
 	getAWSCostData,
 	getRevenueData,
-} from '$lib/server/services/ops-service';
+} from '#lib/server/services/ops-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, locals }) => {

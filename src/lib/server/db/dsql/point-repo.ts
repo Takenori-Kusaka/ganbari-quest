@@ -27,7 +27,7 @@
 //   - **fitness#7 準拠**: txn work 内の await は全て tx.execute 直呼び (helper 閉包禁止)。
 
 import { sql } from 'drizzle-orm';
-import { todayDateJST } from '$lib/domain/date-utils';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
 import type { IPointRepo } from '../interfaces/point-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import { CHILD_COLUMNS, type ChildRow, toChild } from './child-repo';

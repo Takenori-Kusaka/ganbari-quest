@@ -18,14 +18,14 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
 	},
 }));
 
-import { asActivityId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
 // import after mock
 import {
 	checklistOverrides,
@@ -34,10 +34,10 @@ import {
 	children,
 	cloudExports,
 	dailyMissions,
-} from '$lib/server/db/schema';
-import { deleteOverride, deleteTemplateItem } from '$lib/server/db/sqlite/checklist-repo';
-import { incrementDownloadCount } from '$lib/server/db/sqlite/cloud-export-repo';
-import { markMissionCompleted } from '$lib/server/db/sqlite/daily-mission-repo';
+} from '#lib/server/db/schema.ts';
+import { deleteOverride, deleteTemplateItem } from '#lib/server/db/sqlite/checklist-repo.ts';
+import { incrementDownloadCount } from '#lib/server/db/sqlite/cloud-export-repo.ts';
+import { markMissionCompleted } from '#lib/server/db/sqlite/daily-mission-repo.ts';
 
 const TENANT = 't-2845';
 

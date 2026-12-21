@@ -11,10 +11,10 @@
 // 冪等性 (#4636 AC5): 生成前に必ず membership を再確認し、既にあればそれを返す。
 // 連打 / リロード / 戻る操作で世帯が二重に作られない。
 
-import type { Membership } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { describeError } from '$lib/server/describe-error';
-import { logger } from '$lib/server/logger';
+import type { Membership } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { describeError } from '#lib/server/describe-error.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /**
  * email から内部 AuthUser を確保する (Cognito sub と内部 u-xxx ID は別物のため email が鍵)。

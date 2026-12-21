@@ -19,7 +19,7 @@ export {
 	requireTenantId,
 } from './guards';
 // #4723: モード判定は auth-mode.ts に分離（provider を import しないため循環が生まれない）。
-// 既存の `from '$lib/server/auth/factory'` 経由の参照を壊さないよう、ここから re-export する。
+// 既存の `from '#lib/server/auth/factory.ts'` 経由の参照を壊さないよう、ここから re-export する。
 export { getAuthMode, isCognitoDevMode };
 
 let _provider: AuthProvider | null = null;

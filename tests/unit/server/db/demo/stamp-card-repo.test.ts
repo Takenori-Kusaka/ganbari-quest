@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/server/db/demo/stamp-card-repo.test.ts
 // #2097 Phase B-2: demo Stamp Card Repo の Fake (read) + Stub (write) hybrid 検証。
 // production seed と同じ 16 種マスタを返し、4 子供 (902/903/904/906) に当週 + 前週カードを供給する。

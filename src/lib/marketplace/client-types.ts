@@ -1,8 +1,8 @@
 /**
  * Browser-safe marketplace type metadata — Issue #2370 / EPIC #2362 P4
  *
- * `$lib/marketplace` (registry + strategies + services) は server コード
- * (`$lib/server/services/*`) を transitively 取り込むため、Svelte component から
+ * `#lib/marketplace/index.ts` (registry + strategies + services) は server コード
+ * (`#lib/server/services/*`) を transitively 取り込むため、Svelte component から
  * 直接 import すると `vite-plugin-sveltekit-guard` がブラウザに server コード
  * リークを検出して build を fail させる。
  *
@@ -10,7 +10,7 @@
  * Registry の概念的なメタデータ (typeCode / displayLabel / description /
  * requiresChildId) のみを browser-safe な定数として SSOT 配布する。
  *
- * Server 側 (`$lib/marketplace/types/*.ts`) と本 module の整合性は unit test
+ * Server 側 (`#lib/marketplace/types/*.ts`) と本 module の整合性は unit test
  * (`tests/unit/marketplace/ui/UnifiedImportHub.test.ts` の Registry 整合確認)
  * で検証する。
  *

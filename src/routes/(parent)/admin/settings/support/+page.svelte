@@ -5,19 +5,24 @@
 // 競合フォーム research: 単一フォーム + intent セレクタ + 段階表示 (progressive disclosure) が支配的。
 // founder 直接相談の独立ページ (/inquiry/founder) は LP / ライセンス導線から到達するため存続。
 
-import { browser } from '$app/environment';
-import { enhance } from '$app/forms';
-import { APP_LABELS, PAGE_TITLES, PWA_INSTALL_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
-import BackupHealthCard from '$lib/features/admin/components/BackupHealthCard.svelte';
-import PwaInstallGuide from '$lib/features/pwa/PwaInstallGuide.svelte';
-import { detectPwaPlatform, type PwaInstallPlatform } from '$lib/features/pwa/pwa-install';
-import { ErrorAlert, SuccessAlert } from '$lib/ui/components';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
-import { APP_VERSION } from '$lib/version';
+import {
+	APP_LABELS,
+	PAGE_TITLES,
+	PWA_INSTALL_LABELS,
+	SETTINGS_LABELS,
+} from '#lib/domain/labels.ts';
+import BackupHealthCard from '#lib/features/admin/components/BackupHealthCard.svelte';
+import PwaInstallGuide from '#lib/features/pwa/PwaInstallGuide.svelte';
+import { detectPwaPlatform, type PwaInstallPlatform } from '#lib/features/pwa/pwa-install.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
+import { APP_VERSION } from '#lib/version.ts';
+import { browser } from '$app/env';
 
 let { form, data } = $props();
 
@@ -86,12 +91,13 @@ const pwaPlatform = $derived<PwaInstallPlatform>(
 <div class="space-y-6">
 	<!-- #support-unify: 単一サポートフォーム (ご用件 intent + 内容分類 + 段階表示) -->
 	<Card padding="lg" data-tutorial="feedback-section">
-		<h3 class="text-lg font-bold text-[var(--color-text)] mb-2">
-			{SETTINGS_LABELS.feedbackSectionTitle}
-		</h3>
-		<p class="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-4">
-			{SETTINGS_LABELS.feedbackSectionDesc}
-		</p>
+		<h3
+			class="text-lg font-bold text-[var(--color-text)] mb-2"
+		>{SETTINGS_LABELS.feedbackSectionTitle}</h3>
+
+		<p
+			class="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-4"
+		>{SETTINGS_LABELS.feedbackSectionDesc}</p>
 
 		{#if feedbackSuccess}
 			<SuccessAlert message={successMessage} />

@@ -71,7 +71,7 @@ const mockChildRepo = {
 	deleteChild: vi.fn(),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: mockAuthRepo,
 		child: mockChildRepo,
@@ -82,44 +82,44 @@ vi.mock('$lib/server/db/factory', () => ({
 }));
 
 // vi.mock factory は hoist されるため、factory 内で宣言して後から import する
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 
 // #4724: 退会は purgeByPrefix (全バージョン削除) を通る
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	deleteByPrefix: vi.fn().mockResolvedValue(0),
 	purgeByPrefix: vi.fn().mockResolvedValue(0),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	deleteChildFiles: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	cancelSubscription: vi.fn().mockResolvedValue({ status: 'not_subscribed' }),
 }));
 
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendMemberRemovedEmail: vi.fn().mockResolvedValue(true),
 }));
 
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	invalidateRequestCaches: vi.fn(),
 }));
 
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 import {
 	deleteOwnerOnlyAccount,
 	TENANT_DELETION_RECORD_LOG_TERM,
-} from '$lib/server/services/account-deletion-service';
+} from '#lib/server/services/account-deletion-service.ts';
 import {
 	GRACE_PERIOD_JUDGMENT_KEYS,
 	getGracePeriodStatus,
-} from '$lib/server/services/grace-period-service';
-import { getSettingsKeysToKeepDuringDeletion } from '$lib/server/services/soft-delete-keys';
-import { cancelSubscription } from '$lib/server/services/stripe-service';
-import { deleteTenantScopedData } from '$lib/server/services/tenant-cleanup-service';
+} from '#lib/server/services/grace-period-service.ts';
+import { getSettingsKeysToKeepDuringDeletion } from '#lib/server/services/soft-delete-keys.ts';
+import { cancelSubscription } from '#lib/server/services/stripe-service.ts';
+import { deleteTenantScopedData } from '#lib/server/services/tenant-cleanup-service.ts';
 
 const mockLogger = vi.mocked(logger);
 const mockCancelSubscription = vi.mocked(cancelSubscription);

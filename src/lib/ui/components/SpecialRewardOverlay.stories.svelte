@@ -4,8 +4,8 @@
 //
 // 実環境 (`DATA_SOURCE=demo`) では `demo-service.ts` が `latestReward: null` を返すため
 // SS 撮影で描画できない。本 story が表示の唯一の視覚証跡になる。
-import { defineMeta } from '@storybook/addon-svelte-csf';
-import { STORYBOOK_LABELS } from '$lib/domain/labels';
+import { defineMeta } from '@storybook/sveltekit';
+import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import SpecialRewardOverlay from './SpecialRewardOverlay.svelte';
 
 const { Story } = defineMeta({

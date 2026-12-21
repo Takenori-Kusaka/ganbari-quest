@@ -16,7 +16,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockFindTenantById = vi.fn();
 const mockFindWebhookEventById = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { findTenantById: mockFindTenantById },
 		webhookEvent: { findByEventId: mockFindWebhookEventById },
@@ -26,13 +26,13 @@ vi.mock('$lib/server/db/factory', () => ({
 const mockIsStripeEnabled = vi.fn();
 const mockEventsList = vi.fn();
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => mockIsStripeEnabled(),
 	getStripeClient: () => ({ events: { list: mockEventsList } }),
 }));
 
 const mockNotifyStripeAlert = vi.fn();
-vi.mock('$lib/server/stripe/alert', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({
 	// cron は alert 送信が最終処理になるため await 可能な版を使う (#4102 M2)
 	notifyStripeAlertAsync: (...args: unknown[]) => {
 		mockNotifyStripeAlert(...args);
@@ -40,7 +40,7 @@ vi.mock('$lib/server/stripe/alert', () => ({
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

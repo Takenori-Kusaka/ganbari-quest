@@ -9,13 +9,19 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$service-worker', () => ({
-	build: ['/_app/immutable/entry/app.js'],
-	files: ['/favicon.png'],
+// SvelteKit 3 (#5096): `$service-worker` は廃止され、`$app/manifest` / `$app/env` / `$app/paths` に分かれた。
+// manifest の path は base からの相対で先頭 `/` を持たない。base 無しの本アプリでは resolve / asset は `/` を付けるだけ。
+vi.mock('$app/manifest', () => ({
+	immutable: [{ path: '_app/immutable/entry/app.js' }],
+	assets: [{ path: 'favicon.png' }],
 	// SvelteKit は prerender 済みページを `prerendered` として渡す。`/offline` はここに載る
 	// (載らなければ precache されず、フォールバック先そのものが取得できない)。
-	prerendered: ['/offline'],
-	version: 'test-version',
+	prerendered: [{ path: 'offline' }],
+}));
+vi.mock('$app/env', () => ({ version: 'test-version' }));
+vi.mock('$app/paths', () => ({
+	asset: (p: string) => `/${p}`,
+	resolve: (p: string) => `/${p}`,
 }));
 
 type FetchHandler = (event: {
@@ -73,11 +79,11 @@ async function loadServiceWorker(options: {
 	);
 	Object.assign(window, { skipWaiting: vi.fn(), clients: { claim: vi.fn() } });
 
-	await import('../../../src/service-worker');
+	await import('../../../src/service-worker/index.ts');
 
 	fetchHandler = handlers.get('fetch') as FetchHandler;
 	installHandler = handlers.get('install') as InstallHandler;
-	if (!fetchHandler) throw new Error('service-worker.ts が fetch handler を登録していない');
+	if (!fetchHandler) throw new Error('service-worker/index.ts が fetch handler を登録していない');
 }
 
 /** navigate リクエストを流し、SW が返した Response を取り出す。 */
@@ -85,7 +91,7 @@ async function dispatchNavigate(path: string): Promise<Response | undefined> {
 	let responded: Promise<Response> | Response | undefined;
 	fetchHandler({
 		// jsdom の Request は `mode` が getter-only で 'navigate' を作れないため、
-		// service-worker.ts が実際に読む 3 つ (url / method / mode) だけを持つ最小オブジェクトを渡す。
+		// service-worker/index.ts が実際に読む 3 つ (url / method / mode) だけを持つ最小オブジェクトを渡す。
 		request: { url: `${ORIGIN}${path}`, method: 'GET', mode: 'navigate' } as unknown as Request,
 		respondWith: (r) => {
 			responded = r;

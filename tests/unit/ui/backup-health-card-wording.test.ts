@@ -20,8 +20,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { BackupHealthReason } from '$lib/domain/backup-health';
-import { SETTINGS_LABELS } from '$lib/domain/labels';
+import type { BackupHealthReason } from '#lib/domain/backup-health.ts';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
 
 const CARD = readFileSync(
 	join(process.cwd(), 'src', 'lib', 'features', 'admin', 'components', 'BackupHealthCard.svelte'),

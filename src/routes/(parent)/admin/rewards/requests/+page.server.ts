@@ -5,16 +5,16 @@
 // service 層は既存 reward-redemption-service.ts を再利用。
 
 import { fail } from '@sveltejs/kit';
-import { REWARD_REQUEST_HISTORY_LIMIT } from '$lib/domain/constants/redemption-status';
-import { formIdString } from '$lib/domain/form-value';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
+import { REWARD_REQUEST_HISTORY_LIMIT } from '#lib/domain/constants/redemption-status.ts';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
 import {
 	approveRedemption,
 	countPendingRedemptionsForParent,
 	getRedemptionRequestsForParent,
 	rejectRedemption,
-} from '$lib/server/services/reward-redemption-service';
+} from '#lib/server/services/reward-redemption-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** #4682 F4: 履歴として出す状態 (処理済み)。 */

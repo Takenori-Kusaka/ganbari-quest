@@ -11,15 +11,15 @@
 // 復元すると 116 件が黙って消えていた。本 test は「捨てずに archived で入る」ことを固定する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId, asChildId, type ChildId } from '$lib/domain/ids';
-import { SETTINGS_LABELS } from '$lib/domain/labels';
-import type { InsertChildActivityInput } from '$lib/server/db/types';
+import { asCategoryId, asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import type { InsertChildActivityInput } from '#lib/server/db/types/index.ts';
 
 const mockFindAllChildren = vi.fn();
 const mockFindActivitiesByChild = vi.fn();
 const mockResolveTenantEntitlement = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		child: { findAllChildren: mockFindAllChildren },
 		childActivity: { findActivitiesByChild: mockFindActivitiesByChild },
@@ -32,26 +32,26 @@ const mockSetSetting = vi.fn(async (_key: string, _value: string, _tenantId: str
 const mockGetSetting = vi.fn(
 	async (_key: string, _tenantId: string) => undefined as string | undefined,
 );
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	setSetting: (key: string, value: string, tenantId: string) =>
 		mockSetSetting(key, value, tenantId),
 	getSetting: (key: string, tenantId: string) => mockGetSetting(key, tenantId),
 }));
 
-vi.mock('$lib/server/auth/tenant-entitlement', () => ({
+vi.mock('#lib/server/auth/tenant-entitlement.ts', () => ({
 	resolveTenantEntitlement: (...args: unknown[]) => mockResolveTenantEntitlement(...args),
 }));
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service は実体を
 // 直接 import するため、両方を差し替えないと selfhost 扱い (上限なし) になる。
-vi.mock('$lib/server/auth/auth-mode', () => ({ getAuthMode: () => 'cognito' }));
-vi.mock('$lib/server/auth/factory', () => ({ getAuthMode: () => 'cognito' }));
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({ getAuthMode: () => 'cognito' }));
+vi.mock('#lib/server/auth/factory.ts', () => ({ getAuthMode: () => 'cognito' }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: async () => ({
 		isTrialActive: false,
 		trialUsed: false,
@@ -71,7 +71,7 @@ import {
 	getActivityQuotaArchiveNotice,
 	RESTORE_OVER_QUOTA_ARCHIVED_REASON,
 	recordActivityQuotaArchiveMarker,
-} from '$lib/server/services/activity-quota';
+} from '#lib/server/services/activity-quota.ts';
 
 const TENANT = 'tenant-1';
 const CHILD = asChildId(1);

@@ -340,14 +340,14 @@ gh pr create --draft \
 
 ### Step 4: env 直接参照禁止 (ADR-0040 P1 / #2342 教訓)
 
-service 層 / route handler で `process.env.X` 直接参照禁止。必ず `$lib/runtime/env` 経由:
+service 層 / route handler で `process.env.X` 直接参照禁止。必ず `#lib/runtime/env.ts` 経由:
 
 ```typescript
 // NG (lint-and-test fail)
 const source = process.env.DATA_SOURCE;
 
 // OK (ADR-0040 P1 整合)
-import { getEnv } from '$lib/runtime/env';
+import { getEnv } from '#lib/runtime/env.ts';
 const source = getEnv().DATA_SOURCE;
 ```
 
@@ -404,7 +404,7 @@ follow-up に逃がせるのは「本番に存在しなくても顧客に気付�
 
 - hex 直書き禁止 → `var(--color-*)` Semantic トークン
 - ボタンは `Button.svelte`、`<button class="...">` 禁止
-- 用語は `$lib/domain/labels` 経由（ADR-0045。atom は `$lib/domain/terms.ts`、compound は labels 層 = `src/lib/domain/labels/` の 2 階層 SSOT）
+- 用語は `#lib/domain/labels.ts` 経由（ADR-0045。atom は `#lib/domain/terms.ts`、compound は labels 層 = `src/lib/domain/labels/` の 2 階層 SSOT）
   - **labels 層の内部でも確立用語ハードコード禁止**（#1166 / #1174）。`ACTION_LABELS.upgrade` / `PLAN_LABELS.standard` 等を template literal で参照
   - 新規 label: 置くファイルは @docs/DESIGN.md §6 の配置規則で決める (表示先 → ファイル)。LP 用なら `node scripts/generate-lp-labels.mjs` で `site/shared-labels.js` 再生成
 - インラインスタイルは動的値のみ / `<style>` 50 行超禁止

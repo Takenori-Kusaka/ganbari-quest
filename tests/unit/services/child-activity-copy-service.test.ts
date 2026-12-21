@@ -13,14 +13,14 @@
 //   service に一本化した。service は findActivitiesByChild + insertActivitiesBulk だけを使う。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 
 // ---------- Top-level mocks ----------
 
 const mockFindActivitiesByChild = vi.fn();
 const mockInsertActivitiesBulk = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childActivity: {
 			findActivitiesByChild: (...args: unknown[]) => mockFindActivitiesByChild(...args),
@@ -29,7 +29,7 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

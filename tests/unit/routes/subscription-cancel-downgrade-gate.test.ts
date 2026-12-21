@@ -13,24 +13,25 @@ import { getPlanLimits } from '../../../src/lib/server/services/plan-limit-servi
 const mockGetLicenseInfo = vi.fn();
 const mockResolveFullPlanTier = vi.fn();
 
-vi.mock('$lib/server/services/license-service', () => ({
+vi.mock('#lib/server/services/license-service.ts', () => ({
 	getLicenseInfo: (...args: unknown[]) => mockGetLicenseInfo(...args),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', async (importOriginal) => {
+vi.mock('#lib/server/services/plan-limit-service.ts', async (importOriginal) => {
 	// 上限値は実物 (SSOT) を使い、DB を引く実効プラン解決だけ差し替える
-	const actual = await importOriginal<typeof import('$lib/server/services/plan-limit-service')>();
+	const actual =
+		await importOriginal<typeof import('#lib/server/services/plan-limit-service.ts')>();
 	return {
 		...actual,
 		resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 	};
 });
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;

@@ -13,16 +13,16 @@
  * 内部事情 (webhook 未達 / Stripe API / session_id) は顧客に露出させない。
  */
 import { onMount } from 'svelte';
-import { invalidateAll, replaceState } from '$app/navigation';
-import { resolve } from '$app/paths';
-import { page } from '$app/state';
 import type {
 	CheckoutReconciliationResult,
 	CheckoutReconciliationStatus,
-} from '$lib/domain/checkout-reconciliation';
-import { CHECKOUT_RECONCILIATION_LABELS } from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+} from '#lib/domain/checkout-reconciliation.ts';
+import { CHECKOUT_RECONCILIATION_LABELS } from '#lib/domain/labels.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import { invalidateAll, replaceState } from '$app/navigation';
+import { resolve } from '$app/paths';
+import { page } from '$app/state';
 
 let { result }: { result: CheckoutReconciliationResult | null } = $props();
 
@@ -69,10 +69,13 @@ onMount(() => {
 	// Stripe へ照会が飛ぶうえ、共有・ブックマークで決済 ID が持ち回られる。
 	// URL 更新後に再読込することで、ヘッダー等の他 load も反映後の状態に揃う。
 	// SvelteKit router の外 (Storybook 等) では page.url を持たないため、URL 操作は行わない
-	const currentUrl: URL | undefined = page.url;
+	const currentUrl: typeof page.url | undefined = page.url;
 	if (!terminal || !currentUrl?.searchParams.has('session_id')) return;
 	pinned = status;
-	replaceState(resolve('/admin/subscription'), page.state);
+	// SvelteKit 3 は replaceState を非推奨とし goto(url, { shallow: true, replace: true }) を勧めるが、
+	// invalidateAll と並走する shallow goto でページが固まる (#5096、demo E2E で再現)。挙動が確定するまで
+	// 移行前と同じ replaceState を使う。
+	replaceState(resolve('admin/subscription'), page.state);
 	void invalidateAll();
 });
 </script>

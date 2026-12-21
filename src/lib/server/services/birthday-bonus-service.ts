@@ -1,14 +1,14 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/birthday-bonus-service.ts
 // 誕生日ボーナスポイントの判定・付与サービス
 
-import { addDaysJST, todayDateJST } from '$lib/domain/date-utils';
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import { getDefaultUiMode } from '$lib/domain/validation/age-tier';
-import { findChildById, updateChild } from '$lib/server/db/child-repo';
-import { insertPointEntry } from '$lib/server/db/point-repo';
-import type { Child } from '$lib/server/db/types';
-import { recordUiModeChangeNotice } from '$lib/server/services/ui-mode-change-notice-service';
+import { addDaysJST, todayDateJST } from '#lib/domain/date-utils.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import { getDefaultUiMode } from '#lib/domain/validation/age-tier.ts';
+import { findChildById, updateChild } from '#lib/server/db/child-repo.ts';
+import { insertPointEntry } from '#lib/server/db/point-repo.ts';
+import type { Child } from '#lib/server/db/types/index.ts';
+import { recordUiModeChangeNotice } from '#lib/server/services/ui-mode-change-notice-service.ts';
 
 // ============================================================
 // Constants

@@ -153,7 +153,7 @@ export function getOrInitDb(): ReturnType<typeof drizzle> {
 /**
  * `db` export を **Proxy で wrap** し、初回 property access 時に lazy init を発火させる。
  *
- * これにより既存の 34+ caller (`import { db } from '$lib/server/db/client'`) を一切変更
+ * これにより既存の 34+ caller (`import { db } from '#lib/server/db/client.ts'`) を一切変更
  * せずに lazy 化が実現できる。Proxy の get trap が `db.select(...)` / `db.insert(...)`
  * 等の 1st 呼び出し時に `getOrInitDb()` を経由する。
  *

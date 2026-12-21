@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/message-service.ts
 // 親子おうえんメッセージサービス
 
@@ -8,8 +8,8 @@ import {
 	findUnshownMessage,
 	insertMessage,
 	markMessageShown,
-} from '$lib/server/db/message-repo';
-import type { InsertParentMessageInput } from '$lib/server/db/types';
+} from '#lib/server/db/message-repo.ts';
+import type { InsertParentMessageInput } from '#lib/server/db/types/index.ts';
 
 /** 定型スタンプ一覧 */
 export const STAMP_PRESETS = [

@@ -11,16 +11,16 @@
 
 import { error, json } from '@sveltejs/kit';
 // #4661 / #4698: おやカギコードの形式は constants/oyakagi.ts が唯一の SSOT。
-import { isValidPinFormat } from '$lib/domain/constants/oyakagi';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { logger } from '$lib/server/logger';
-import { checkRateLimit } from '$lib/server/security/rate-limiter';
-import { isPinConfigured, setupPin } from '$lib/server/services/auth-service';
+import { isValidPinFormat } from '#lib/domain/constants/oyakagi.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { logger } from '#lib/server/logger.ts';
+import { checkRateLimit } from '#lib/server/security/rate-limiter.ts';
+import { isPinConfigured, setupPin } from '#lib/server/services/auth-service.ts';
 import {
 	createParentSession,
 	PARENT_SESSION_COOKIE_NAME,
-} from '$lib/server/services/parent-gate-session';
+} from '#lib/server/services/parent-gate-session.ts';
 import type { RequestHandler } from './$types';
 
 const COOKIE_MAX_AGE_SEC = 60 * 60 * 24; // verify と同じ 24 時間 hard max (sliding は 15 分)

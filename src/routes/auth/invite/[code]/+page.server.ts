@@ -6,20 +6,20 @@ import {
 	AUTH_INVITE_LABELS,
 	getInviteJoinBlockedMessage,
 	INVITE_RELOCATION_LABELS,
-} from '$lib/domain/labels';
-import { CANCEL_TERMS } from '$lib/domain/terms';
+} from '#lib/domain/labels.ts';
+import { CANCEL_TERMS } from '#lib/domain/terms.ts';
 import {
 	CONTEXT_COOKIE_NAME,
 	INVITE_COOKIE_MAX_AGE_SECONDS,
 	INVITE_COOKIE_NAME,
-} from '$lib/domain/validation/auth';
-import { requireAppUserId } from '$lib/server/auth/guards';
-import { getInvite } from '$lib/server/services/invite-service';
-import type { RelocationBlockedReason } from '$lib/server/services/tenant-relocation-service';
+} from '#lib/domain/validation/auth.ts';
+import { requireAppUserId } from '#lib/server/auth/guards.ts';
+import { getInvite } from '#lib/server/services/invite-service.ts';
+import type { RelocationBlockedReason } from '#lib/server/services/tenant-relocation-service.ts';
 import {
 	checkRelocationEligibility,
 	relocateToInvitedTenant,
-} from '$lib/server/services/tenant-relocation-service';
+} from '#lib/server/services/tenant-relocation-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**
