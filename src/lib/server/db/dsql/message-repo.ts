@@ -11,7 +11,7 @@
 //   - **#2845 課題① composite-key addressing**: markMessageShown は (childId, msgId) 複合キー。
 
 import { sql } from 'drizzle-orm';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { IMessageRepo } from '../interfaces/message-repo.interface';
 import type { InsertParentMessageInput, ParentMessage } from '../types';
 import { isUuidFormat, warnInvalidUuidId } from './pg-uuid';

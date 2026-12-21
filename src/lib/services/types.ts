@@ -32,10 +32,10 @@
  *     同じ呼出記法で扱えるように)
  */
 
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 
-import type { PointSettings } from '$lib/domain/point-display';
-import type { Child } from '$lib/server/db/types/index.js';
+import type { PointSettings } from '#lib/domain/point-display.ts';
+import type { Child } from '#lib/server/db/types/index.js';
 
 /**
  * Child Home (child dashboard) で必要となる最小限のデータ束。

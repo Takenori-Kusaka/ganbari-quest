@@ -8,7 +8,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const warn = vi.fn();
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { debug: vi.fn(), info: vi.fn(), warn, error: vi.fn(), critical: vi.fn() },
 }));
 

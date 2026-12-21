@@ -14,7 +14,7 @@ const mockCreateUser = vi.fn();
 const mockCreateTenant = vi.fn();
 const mockCreateMembership = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findUserByEmail: mockFindUserByEmail,
@@ -27,11 +27,11 @@ vi.mock('$lib/server/db/factory', () => ({
 }));
 
 const mockPreview = vi.fn();
-vi.mock('$lib/server/services/invite-service', () => ({
+vi.mock('#lib/server/services/invite-service.ts', () => ({
 	previewInviteAcceptance: (...args: unknown[]) => mockPreview(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 

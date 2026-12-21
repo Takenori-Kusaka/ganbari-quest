@@ -1,7 +1,7 @@
 <script lang="ts">
-import { OPS_COHORT_LABELS } from '$lib/domain/labels';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { OPS_COHORT_LABELS } from '#lib/domain/labels.ts';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { data } = $props();
 const analysis = $derived(data.cohortAnalysis);

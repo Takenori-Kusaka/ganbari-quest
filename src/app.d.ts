@@ -20,14 +20,14 @@ declare global {
 		interface Locals {
 			requestId: string;
 			authenticated: boolean;
-			identity: import('$lib/server/auth/types').Identity | null;
-			context: import('$lib/server/auth/types').AuthContext | null;
+			identity: import('#lib/server/auth/types.ts').Identity | null;
+			context: import('#lib/server/auth/types.ts').AuthContext | null;
 			// ADR-0048 / #2189 PR-B4: デモ実行モード判定 (env-only)。hooks.server.ts で
 			// `AUTH_MODE=anonymous && DATA_SOURCE=demo` から確定 (Multi-Lambda demo Lambda)。
 			// `+layout.server.ts` が `data.isDemo` として client に配布する。
 			isDemo: boolean;
 			/** ADR-0040 P2: リクエストごとの実行モード（hooks.server.ts で解決） */
-			runtimeMode: import('$lib/runtime/runtime-mode').RuntimeMode;
+			runtimeMode: import('#lib/runtime/runtime-mode.ts').RuntimeMode;
 		}
 		// interface PageData {}
 		// interface PageState {}

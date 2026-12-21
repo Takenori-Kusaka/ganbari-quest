@@ -2,8 +2,8 @@
 // 要件は「同一入力 → 同一出力」の決定性のみ。旧 number 版との分布互換は不要
 // (§12.2 cutover の backup import は id 非保全 = 自然キー再解決のため)。
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
-import { hashSeed } from '$lib/server/services/child-challenge-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { hashSeed } from '#lib/server/services/child-challenge-service.ts';
 
 describe('hashSeed (#3575 string id 決定性)', () => {
 	it('同一入力は常に同一 seed を返す (決定性)', () => {

@@ -6,19 +6,19 @@ import {
 	MARKETPLACE_FILTER_LABELS,
 	MARKETPLACE_LABELS,
 	type MarketplaceSortKey,
-} from '$lib/domain/labels';
-import type { MarketplaceGender } from '$lib/domain/marketplace-item';
-import { MARKETPLACE_TYPE_ICONS, MARKETPLACE_TYPE_LABELS } from '$lib/domain/marketplace-item';
+} from '#lib/domain/labels.ts';
+import type { MarketplaceGender } from '#lib/domain/marketplace-item.ts';
+import { MARKETPLACE_TYPE_ICONS, MARKETPLACE_TYPE_LABELS } from '#lib/domain/marketplace-item.ts';
 import {
 	MARKETPLACE_BROWSE_TYPE_CODES,
 	type MarketplaceBrowseTypeCode,
-} from '$lib/marketplace/types';
-import Logo from '$lib/ui/components/Logo.svelte';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import Select from '$lib/ui/primitives/Select.svelte';
+} from '#lib/marketplace/types.ts';
+import Logo from '#lib/ui/components/Logo.svelte';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import Select from '#lib/ui/primitives/Select.svelte';
 
 let { data } = $props();
 

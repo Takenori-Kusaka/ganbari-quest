@@ -2,8 +2,8 @@
 // コホート別 LTV / チャーン率推移サービスのユニットテスト (#838)
 
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 import type { Tenant } from '../../../src/lib/server/auth/entities';
 
 // --- Top-level mock fns ---
@@ -11,18 +11,18 @@ import type { Tenant } from '../../../src/lib/server/auth/entities';
 const mockListAllTenants = vi.fn<() => Promise<Tenant[]>>();
 const mockIsStripeEnabled = vi.fn<() => boolean>();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { listAllTenants: mockListAllTenants },
 	}),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => mockIsStripeEnabled(),
 	getStripeClient: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

@@ -134,7 +134,7 @@ describe('#3438 DynamoDB backend 撤去 regression guard (@aws-sdk/*-dynamodb im
 			// 他の @aws-sdk module も対象外
 			"import { CognitoIdentityProviderClient } from '@aws-sdk/client-cognito-identity-provider';",
 			// facade 直下 module は禁止対象でない
-			"import { getPointRepo } from '$lib/server/db/point-repo';",
+			"import { getPointRepo } from '#lib/server/db/point-repo.ts';",
 		];
 		for (const sample of benignSamples) {
 			const specifiers = extractImportSpecifiers(sample);

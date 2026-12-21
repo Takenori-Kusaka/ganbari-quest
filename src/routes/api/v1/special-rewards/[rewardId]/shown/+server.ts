@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { markRewardShown } from '$lib/server/services/special-reward-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { markRewardShown } from '#lib/server/services/special-reward-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ params, locals, cookies }) => {

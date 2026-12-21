@@ -4,7 +4,7 @@
  * Issue #2364 (EPIC #2362 P1): MarketplacePayloadMap 5 type schema SSOT.
  * Issue #3151 slice2 (ADR-0066): 値域 literal の直書きを禁止し、domain 層の値域 SSOT 定数を参照する。
  * Issue #3852 Phase B-0 (EPIC #3151 選択肢 B): 値域「定数」だけでなく field「schema 構造」も domain 層
- * (`$lib/domain/validation/special-reward.ts`) の field pipe を import して組み立てる。これにより
+ * (`#lib/domain/validation/special-reward.ts`) の field pipe を import して組み立てる。これにより
  * 旧来 domain / wire で 2 回宣言していた title/points/icon/category/description の shape が単一定義になり、
  * domain⊆wire は tests/unit/architecture/schema-range-ssot.test.ts の boundary probe で機械表明される。
  *
@@ -19,7 +19,7 @@ import {
 	rewardPointsSchema,
 	rewardTitleSchema,
 	shopCategorySchema,
-} from '$lib/domain/validation/special-reward.js';
+} from '#lib/domain/validation/special-reward.js';
 
 /**
  * reward-set item: 単一のごほうび (`RewardSetPayload['rewards'][number]` の rebuild)。

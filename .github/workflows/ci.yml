@@ -84,7 +84,6 @@ jobs:
               - '.github/**'
               - 'drizzle/**'
               - 'actions/**'
-              - 'svelte.config.js'
               - 'vite.config.ts'
               - 'tsconfig.json'
               - 'biome.json'
@@ -127,10 +126,9 @@ jobs:
               - 'package.json'
               - 'package-lock.json'
               # #4859 adversarial: .storybook/main.ts は framework: '@storybook/sveltekit' なので
-              # builder の入力は svelte.config.js / vite.config.ts。filter が .storybook/** を
+              # builder の入力は vite.config.ts (SvelteKit 3 で svelte.config.js は廃止、#5096)。filter が .storybook/** を
               # 含みながら「その .storybook が読むもの」を含まないと、コンパイル結果を変える
               # 変更が build check を素通りする (package.json と同じ穴)
-              - 'svelte.config.js'
               - 'vite.config.ts'
               - 'tsconfig.json'
               - 'src/app.html'
@@ -177,7 +175,6 @@ jobs:
             docker:
               - 'src/**'
               - 'static/**'
-              - 'svelte.config.js'
               - 'vite.config.ts'
               - 'tsconfig.json'
               - 'Dockerfile*'
@@ -392,7 +389,7 @@ jobs:
         # #923 Phase 1: changes job の stories filter が true の PR でのみ実行 (14s)。
         # 対象は story ファイルと .storybook/ 本体だけでなく、story を持つ UI ディレクトリ
         # (src/lib/ui / src/lib/features / src/stories) と、コンパイル結果を変えうる
-        # 設定・依存 (package.json / package-lock.json / svelte.config.js / vite.config.ts /
+        # 設定・依存 (package.json / package-lock.json / vite.config.ts /
         # tsconfig.json / src/app.html) も含む。列挙の実体は上の filter (#4857 / #4859)
         if: needs.changes.outputs.stories == 'true'
         run: npm run build-storybook -- --quiet

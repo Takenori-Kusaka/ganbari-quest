@@ -12,7 +12,7 @@
 // `todayDateJST()` で導出されるため、fixture の瞬間へ時計を寄せて挿入する = 本番と同じ導出。
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { monthEndOfKey } from '$lib/domain/date-utils';
+import { monthEndOfKey } from '#lib/domain/date-utils.ts';
 import type { asChildId } from '../../../src/lib/domain/ids';
 import {
 	expectedEarnedInJstMonth,
@@ -20,7 +20,7 @@ import {
 	POINT_MONTH_BOUNDARY_ROWS,
 } from '../../helpers/point-month-boundary-fixture';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 

@@ -2,19 +2,19 @@
 // 家族データエクスポートAPI（JSON / ZIP対応）
 
 import { json } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { todayDateJST } from '$lib/domain/date-utils';
-import type { ExportData } from '$lib/domain/export-format';
-import { asChildId } from '$lib/domain/ids';
-import { FEATURE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
-import { requireRole } from '$lib/server/auth/factory';
-import { apiError, planLimitError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
-import { BackupSizeLimitError, buildFullBackupZip } from '$lib/server/services/backup-archive';
-import { exportFamilyData, exportFamilyDataForZip } from '$lib/server/services/export-service';
-import { resolveMaxSyncResponseBytes } from '$lib/server/services/function-url-limit';
-import { toDisplayMb } from '$lib/server/services/import-limit';
-import { getPlanLimits, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import type { ExportData } from '#lib/domain/export-format.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { FEATURE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { apiError, planLimitError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
+import { BackupSizeLimitError, buildFullBackupZip } from '#lib/server/services/backup-archive.ts';
+import { exportFamilyData, exportFamilyDataForZip } from '#lib/server/services/export-service.ts';
+import { resolveMaxSyncResponseBytes } from '#lib/server/services/function-url-limit.ts';
+import { toDisplayMb } from '#lib/server/services/import-limit.ts';
+import { getPlanLimits, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, locals }) => {

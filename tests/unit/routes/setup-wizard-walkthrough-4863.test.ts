@@ -53,7 +53,7 @@ type FakeChild = { id: string; nickname: string; age: number; uiMode: string };
 let children: FakeChild[] = [];
 let settings: Map<string, string> = new Map();
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: vi.fn(async (key: string, tenantId: string) => settings.get(`${tenantId}:${key}`)),
 	setSetting: vi.fn(async (key: string, value: string, tenantId: string) => {
 		settings.set(`${tenantId}:${key}`, value);
@@ -61,7 +61,7 @@ vi.mock('$lib/server/db/settings-repo', () => ({
 	getSettings: vi.fn(async () => ({})),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	addChild: vi.fn(async (input: { nickname: string; age: number }) => {
 		const child = {
 			id: `c-${children.length + 1}`,
@@ -76,12 +76,12 @@ vi.mock('$lib/server/services/child-service', () => ({
 	getArchivedChildren: vi.fn(async () => []),
 }));
 
-vi.mock('$lib/server/services/setup-funnel-service', () => ({ trackSetupFunnel: vi.fn() }));
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/services/setup-funnel-service.ts', () => ({ trackSetupFunnel: vi.fn() }));
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 't-wizard',
 	getAuthMode: () => 'local',
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

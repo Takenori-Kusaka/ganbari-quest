@@ -26,13 +26,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const getSettings = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		settings: { getSettings: (...a: unknown[]) => getSettings(...a) },
 	}),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: vi.fn(async () => 'standard'),
 }));
 

@@ -5,7 +5,7 @@
 
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	grantSpecialRewardSchema,
 	REWARD_CATEGORIES,

@@ -16,7 +16,7 @@ const mockFindTenantById = vi.fn();
 const mockPortalCreate = vi.fn();
 const mockNotifyStripeAlert = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { findTenantById: mockFindTenantById },
 		webhookEvent: {
@@ -30,12 +30,12 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 	getStripeClient: () => ({ billingPortal: { sessions: { create: mockPortalCreate } } }),
 }));
 
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({}),
 	planIdFromPriceId: () => null,
 	planIdFromLookupKey: () => null,
@@ -44,11 +44,13 @@ vi.mock('$lib/server/stripe/config', () => ({
 	CURRENCY: 'jpy',
 }));
 
-vi.mock('$lib/server/stripe/alert', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({
 	notifyStripeAlert: (...args: unknown[]) => mockNotifyStripeAlert(...args),
 }));
-vi.mock('$lib/server/logger', () => ({ logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
+	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
+}));
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyDiscord: vi.fn(),
 	notifyIncident: vi.fn(),
 }));

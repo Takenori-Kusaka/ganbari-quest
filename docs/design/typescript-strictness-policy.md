@@ -98,7 +98,7 @@ bug class を機械捕捉する（最高 ROI）。
   Phase 1 は correctness 系 2 ルールに絞る（ルール全部盛りは CI 時間を膨張させるため）。
 - **除外**: `tests/**/*.ts`（Vitest mock `mockImplementationOnce(async () => …)` で `no-misused-promises` が
   false-positive を出す + `projectService` の型ロードで lint が重い。await 漏れはテスト失敗で顕在化する）/
-  `src/service-worker.ts`（`WorkerGlobalScope` 用に `projectService` 非解決）/ `infra/lambda/**`
+  `src/service-worker/index.ts`（`WorkerGlobalScope` 用に `projectService` 非解決）/ `infra/lambda/**`
   （`infra/tsconfig.json` の include 外 = 別バンドル）。
 - **CI gate**: `ci.yml` `lint-and-test` の "ESLint type-aware" step（`npm run lint:typed`）が `error` 検出で
   hard-fail。既存 lint-and-test job に単一 TS program 分の型ロード（実測 ~1 分）を加算するのみ。

@@ -2,8 +2,8 @@
 // ごほうびショップ交換申請リポジトリ (#1337)
 
 import { and, asc, desc, eq, gte, inArray, lt, sql } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { normalizeRedemptionQuantity } from '$lib/domain/validation/special-reward';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { normalizeRedemptionQuantity } from '#lib/domain/validation/special-reward.ts';
 import { db } from '../client';
 import {
 	REDEMPTION_DEDUP_WINDOW_SEC,

@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/point-service.ts
 // ポイント管理サービス層
 
@@ -7,9 +7,9 @@ import {
 	monthKeyJST,
 	monthStartJST,
 	shiftMonthKey,
-} from '$lib/domain/date-utils';
-import { POINT_LEDGER_LABELS } from '$lib/domain/labels';
-import { type ConvertMode, POINTS_PER_CONVERT_UNIT } from '$lib/domain/validation/point';
+} from '#lib/domain/date-utils.ts';
+import { POINT_LEDGER_LABELS } from '#lib/domain/labels.ts';
+import { type ConvertMode, POINTS_PER_CONVERT_UNIT } from '#lib/domain/validation/point.ts';
 import {
 	findChildById,
 	findPointHistory,
@@ -18,7 +18,7 @@ import {
 	insertPointEntry,
 	spendPointsAtomic,
 	sumPointsByType,
-} from '$lib/server/db/point-repo';
+} from '#lib/server/db/point-repo.ts';
 
 export interface PointBalance {
 	childId: ChildId;

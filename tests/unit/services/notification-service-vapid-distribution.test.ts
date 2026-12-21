@@ -14,7 +14,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Mock push-subscription-repo
-vi.mock('$lib/server/db/push-subscription-repo', () => ({
+vi.mock('#lib/server/db/push-subscription-repo.ts', () => ({
 	findByTenant: vi.fn(),
 	findByEndpoint: vi.fn(),
 	insert: vi.fn(),
@@ -25,7 +25,7 @@ vi.mock('$lib/server/db/push-subscription-repo', () => ({
 }));
 
 // Mock settings-repo
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: vi.fn(),
 	setSetting: vi.fn(),
 	getSettings: vi.fn(),
@@ -42,17 +42,21 @@ const { mockLoggerWarn, mockLoggerInfo } = vi.hoisted(() => ({
 	mockLoggerWarn: vi.fn(),
 	mockLoggerInfo: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: mockLoggerInfo, warn: mockLoggerWarn, error: vi.fn(), debug: vi.fn() },
 }));
 
 import * as webpush from 'web-push';
-import { countLogsBetween, findByTenant, insertLog } from '$lib/server/db/push-subscription-repo';
-import { getSettings } from '$lib/server/db/settings-repo';
+import {
+	countLogsBetween,
+	findByTenant,
+	insertLog,
+} from '#lib/server/db/push-subscription-repo.ts';
+import { getSettings } from '#lib/server/db/settings-repo.ts';
 import {
 	sendAchievementNotification,
 	sendPushNotification,
-} from '$lib/server/services/notification-service';
+} from '#lib/server/services/notification-service.ts';
 
 const mockFindByTenant = vi.mocked(findByTenant);
 const mockInsertLog = vi.mocked(insertLog);

@@ -9,18 +9,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockFindByEndpoint = vi.fn();
 const mockInsert = vi.fn();
 
-vi.mock('$lib/server/db/push-subscription-repo', () => ({
+vi.mock('#lib/server/db/push-subscription-repo.ts', () => ({
 	findByEndpoint: mockFindByEndpoint,
 	insert: mockInsert,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
 // #3404 item3: validation 拒否の可視化 (structured log + Discord alert) は結線のみ検証
 const mockReportRejection = vi.fn();
-vi.mock('$lib/server/services/push-validation-alert', () => ({
+vi.mock('#lib/server/services/push-validation-alert.ts', () => ({
 	reportPushValidationRejection: mockReportRejection,
 }));
 

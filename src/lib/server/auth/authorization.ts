@@ -5,8 +5,8 @@
 // src/lib/server/auth/authorization.ts
 // ロール × ルート 認可マトリクス (#0123: viewer廃止, device廃止)
 
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { LOGIN_NEXT_PARAM, resolveSafeNextPath } from '$lib/domain/validation/login-redirect';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { LOGIN_NEXT_PARAM, resolveSafeNextPath } from '#lib/domain/validation/login-redirect.ts';
 import type { AuthContext, AuthResult, Identity, Role } from './types';
 
 interface RouteRule {

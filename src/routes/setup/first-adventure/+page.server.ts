@@ -2,18 +2,18 @@
 // セットアップの最終ステップ前に、子供と一緒に最初の活動記録を体験
 
 import { fail, redirect } from '@sveltejs/kit';
-import { formIdString } from '$lib/domain/form-value';
-import { asActivityId, asChildId } from '$lib/domain/ids';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
 import {
 	getSetupFirstAdventureRecordError,
 	SETUP_FIRST_ADVENTURE_LABELS,
-} from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { logger } from '$lib/server/logger';
-import { recordActivity } from '$lib/server/services/activity-log-service';
-import { getChildActivities } from '$lib/server/services/activity-service';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
+} from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { recordActivity } from '#lib/server/services/activity-log-service.ts';
+import { getChildActivities } from '#lib/server/services/activity-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

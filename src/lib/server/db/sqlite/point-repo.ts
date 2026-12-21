@@ -2,8 +2,8 @@
 // ポイント関連のリポジトリ層
 
 import { and, desc, eq, gt, sql, sum } from 'drizzle-orm';
-import { addDaysJST, jstDayStartUtcIso } from '$lib/domain/date-utils';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { addDaysJST, jstDayStartUtcIso } from '#lib/domain/date-utils.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import { children, pointLedger } from '../schema';
 import type { Child, InsertPointLedgerInput, PointLedgerEntry } from '../types';

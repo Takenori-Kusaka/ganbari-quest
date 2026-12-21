@@ -1,7 +1,7 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, within } from 'storybook/test';
-import { SETTINGS_LABELS } from '$lib/domain/labels';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
 import ImportQuotaArchivedNotice from './ImportQuotaArchivedNotice.svelte';
 
 // #4693 (PO 回答 2026-09-03 #2): 復元がプラン上限で一部を保管 (archived) したときの結果行。

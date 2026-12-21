@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 // tests/unit/domain/activity-validation.test.ts
 // 活動バリデーションスキーマのユニットテスト
 

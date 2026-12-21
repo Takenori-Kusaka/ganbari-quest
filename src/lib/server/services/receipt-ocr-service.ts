@@ -1,10 +1,10 @@
 // src/lib/server/services/receipt-ocr-service.ts
 // 領収書画像から Bedrock Claude Haiku で金額を読み取るサービス (#721)
 
-import { POINTS_LABELS } from '$lib/domain/labels';
-import { isAiUnavailableError, reportAiUnavailableAtGuard } from '$lib/server/ai/availability';
-import { getAiProvider, isAiAvailable } from '$lib/server/ai/factory';
-import { logger } from '$lib/server/logger';
+import { POINTS_LABELS } from '#lib/domain/labels.ts';
+import { isAiUnavailableError, reportAiUnavailableAtGuard } from '#lib/server/ai/availability.ts';
+import { getAiProvider, isAiAvailable } from '#lib/server/ai/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /**
  * 領収書 OCR 画像の受理上限 (bytes)。NUC / local はこの 5MB がそのまま実効上限。

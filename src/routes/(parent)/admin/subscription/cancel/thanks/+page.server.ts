@@ -8,13 +8,13 @@ import {
 	buildPortalFallbackLocation,
 	PORTAL_FALLBACK_CONTEXT,
 	PORTAL_UNAVAILABLE_PARAM,
-} from '$lib/domain/constants/stripe-portal';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { logger } from '$lib/server/logger';
-import { getLicenseInfo } from '$lib/server/services/license-service';
-import { createPortalSession } from '$lib/server/services/stripe-service';
-import { isStripeEnabled } from '$lib/server/stripe/client';
+} from '#lib/domain/constants/stripe-portal.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getLicenseInfo } from '#lib/server/services/license-service.ts';
+import { createPortalSession } from '#lib/server/services/stripe-service.ts';
+import { isStripeEnabled } from '#lib/server/stripe/client.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
@@ -63,7 +63,8 @@ export const actions: Actions = withParentGate({
 					buildPortalFallbackLocation(PORTAL_FALLBACK_CONTEXT.CANCEL, portalResult.flowFallback),
 				);
 			}
-			throw redirect(303, portalResult.url);
+			// SvelteKit 3 は外部 URL への redirect を既定で拒否する (#5096)。Stripe カスタマーポータルだけを許可する
+			throw redirect(303, portalResult.url, { external: ['https://billing.stripe.com'] });
 		}
 
 		logger.error(

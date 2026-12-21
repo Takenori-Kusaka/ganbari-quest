@@ -63,9 +63,10 @@ function backHrefOf(stepPath: string): string | null {
 	for (const a of anchors) {
 		if (!a.includes('&larr;')) continue;
 		// eslint (`svelte/no-navigation-without-resolve`) が `resolve()` を要求するので、
-		// `href={resolve('/setup/xxx')}` の形を読む
-		const href = a.match(/href=\{resolve\('(\/setup\/[a-z-]+)'\)\}/);
-		if (href) return href[1] as string;
+		// `href={resolve('setup/xxx')}` の形を読む (SvelteKit 3 の resolve は `/` 始まりを route ID と
+		// 解釈するため pathname は `/` を付けずに書く、#5096。旧形 `resolve('/setup/xxx')` も読む)
+		const href = a.match(/href=\{resolve\('\/?(setup\/[a-z-]+)'\)\}/);
+		if (href) return `/${href[1] as string}`;
 	}
 	return null;
 }

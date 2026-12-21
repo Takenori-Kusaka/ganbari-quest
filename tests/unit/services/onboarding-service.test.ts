@@ -1,5 +1,5 @@
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { ONBOARDING_LABELS } from '$lib/domain/labels';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { ONBOARDING_LABELS } from '#lib/domain/labels.ts';
 // tests/unit/services/onboarding-service.test.ts
 // onboarding-service ユニットテスト
 
@@ -14,27 +14,27 @@ const mockSetSetting = vi.fn();
 const mockFindTemplatesByChild = vi.fn();
 const mockGetChildSpecialRewards = vi.fn();
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...args),
 }));
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: (...args: unknown[]) => mockGetSetting(...args),
 	setSetting: (...args: unknown[]) => mockSetSetting(...args),
 }));
 
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getActivities: (...args: unknown[]) => mockGetActivities(...args),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
 
 // #4910: onboarding の rewards 完了判定は per-child reward (`getChildSpecialRewards`)
 // を見る。旧実装が読んでいた family scope の `getRewardTemplates`（「特別なごほうび」
 // template、setup 4/9 の実取込先ではない別表）はここではもう参照しない。
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	getChildSpecialRewards: (...args: unknown[]) => mockGetChildSpecialRewards(...args),
 }));
 
@@ -42,7 +42,7 @@ import {
 	dismissOnboarding,
 	getOnboardingProgress,
 	markChildScreenVisited,
-} from '$lib/server/services/onboarding-service';
+} from '#lib/server/services/onboarding-service.ts';
 
 // ---- Helpers ----
 

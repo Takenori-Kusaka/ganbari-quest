@@ -1,7 +1,7 @@
 <script lang="ts">
 import { Portal } from '@ark-ui/svelte/portal';
 import { Select as ArkSelect, createListCollection } from '@ark-ui/svelte/select';
-import { UI_PRIMITIVES_LABELS } from '$lib/domain/labels';
+import { UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 
 interface SelectItem {
 	value: string;

@@ -1,20 +1,20 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { resolve } from '$app/paths';
-import { calculateAgeFromBirthDate } from '$lib/domain/date-utils';
+import { calculateAgeFromBirthDate } from '#lib/domain/date-utils.ts';
 import {
 	APP_LABELS,
 	formatAge,
 	getAgeTierLabel,
 	PAGE_TITLES,
 	SETUP_CHILDREN_LABELS,
-} from '$lib/domain/labels';
-import { AGE_TIER_CONFIG, getDefaultUiMode } from '$lib/domain/validation/age-tier';
-import TrialStartedNotice from '$lib/features/admin/components/TrialStartedNotice.svelte';
-import { ErrorAlert, SuccessAlert } from '$lib/ui/components';
-import BirthdayInput from '$lib/ui/primitives/BirthdayInput.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+} from '#lib/domain/labels.ts';
+import { AGE_TIER_CONFIG, getDefaultUiMode } from '#lib/domain/validation/age-tier.ts';
+import TrialStartedNotice from '#lib/features/admin/components/TrialStartedNotice.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
+import BirthdayInput from '#lib/ui/primitives/BirthdayInput.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import { resolve } from '$app/paths';
 
 let { data, form } = $props();
 let submitting = $state(false);
@@ -41,10 +41,13 @@ const autoUiLabel = $derived(autoUiMode ? AGE_TIER_CONFIG[autoUiMode].label : ''
 <!-- 実際の着地画面はここ (admin layout の同 component には setup gate に倒されて到達しない)。 -->
 <TrialStartedNotice endDate={data.trialStartedNoticeEndDate ?? null} />
 
-<h2 class="text-lg font-bold text-[var(--color-text)] mb-2">{SETUP_CHILDREN_LABELS.pageTitle}</h2>
-<p class="text-sm text-[var(--color-text-muted)] mb-4">
-	{SETUP_CHILDREN_LABELS.pageDesc}
-</p>
+<h2
+	class="text-lg font-bold text-[var(--color-text)] mb-2"
+>{SETUP_CHILDREN_LABELS.pageTitle}</h2>
+
+<p
+	class="text-sm text-[var(--color-text-muted)] mb-4"
+>{SETUP_CHILDREN_LABELS.pageDesc}</p>
 
 {#if form?.error}
 	<ErrorAlert message={form.error} severity="warning" action="fix_input" />
@@ -169,7 +172,7 @@ const autoUiLabel = $derived(autoUiMode ? AGE_TIER_CONFIG[autoUiMode].label : ''
 	<!-- ダミーの子供を作らずに戻せるよう、復元画面への導線を出す。 -->
 	<p>
 		<a
-			href={resolve('/admin/settings/data')}
+			href={resolve('admin/settings/data')}
 			class="text-sm text-[var(--color-text-link)] underline"
 			data-testid="setup-restore-link"
 		>{SETUP_CHILDREN_LABELS.restoreFromBackup}</a>
@@ -177,7 +180,7 @@ const autoUiLabel = $derived(autoUiMode ? AGE_TIER_CONFIG[autoUiMode].label : ''
 	{#if data.canReturnHome}
 		<p>
 			<a
-				href={resolve('/switch')}
+				href={resolve('switch')}
 				class="text-sm text-[var(--color-text-muted)] underline hover:text-[var(--color-text-link)]"
 				data-testid="setup-skip-link"
 			>{SETUP_CHILDREN_LABELS.backToHome}</a>

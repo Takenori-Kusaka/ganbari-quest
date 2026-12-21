@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatChildName, formatChildNames, type NameContext } from '$lib/domain/child-display';
+import { formatChildName, formatChildNames, type NameContext } from '#lib/domain/child-display.ts';
 
 describe('formatChildName', () => {
 	it('label: 名前をそのまま返す', () => {

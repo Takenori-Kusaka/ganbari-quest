@@ -2,16 +2,16 @@ import { json } from '@sveltejs/kit';
 import {
 	RECEIPT_OCR_QUOTA_PER_TENANT,
 	RECEIPT_OCR_QUOTA_WINDOW_MS,
-} from '$lib/domain/constants/receipt-ocr-quota';
-import { POINTS_LABELS } from '$lib/domain/labels';
-import { resolveAiUnavailableMessage } from '$lib/server/ai/unavailable-message';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { apiError, validationError } from '$lib/server/errors';
-import { validateBase64ImageMagicBytes } from '$lib/server/security/magic-bytes';
-import { checkRateLimit } from '$lib/server/security/rate-limiter';
-import { resolveMaxBase64DecodedBytes } from '$lib/server/services/function-url-limit';
-import { toDisplayMb } from '$lib/server/services/import-limit';
-import { ocrReceipt, RECEIPT_MAX_IMAGE_BYTES } from '$lib/server/services/receipt-ocr-service';
+} from '#lib/domain/constants/receipt-ocr-quota.ts';
+import { POINTS_LABELS } from '#lib/domain/labels.ts';
+import { resolveAiUnavailableMessage } from '#lib/server/ai/unavailable-message.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { apiError, validationError } from '#lib/server/errors.ts';
+import { validateBase64ImageMagicBytes } from '#lib/server/security/magic-bytes.ts';
+import { checkRateLimit } from '#lib/server/security/rate-limiter.ts';
+import { resolveMaxBase64DecodedBytes } from '#lib/server/services/function-url-limit.ts';
+import { toDisplayMb } from '#lib/server/services/import-limit.ts';
+import { ocrReceipt, RECEIPT_MAX_IMAGE_BYTES } from '#lib/server/services/receipt-ocr-service.ts';
 import type { RequestHandler } from './$types';
 
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -90,7 +90,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		// AI 側の事情 (未設定 / 権限なし / キー不正) は 503 + 手入力導線。画像起因の失敗 (422) と
 		// 混ぜると顧客が撮り直しを繰り返す (#4366)。
 		// 文言は配備で変わる — セルフホスト家庭に「運営が検知済み」は嘘になるため
-		// (`$lib/server/ai/unavailable-message` が実行モードから選ぶ)。
+		// (`#lib/server/ai/unavailable-message.ts` が実行モードから選ぶ)。
 		if (result.error === 'AI_UNAVAILABLE') {
 			return json(
 				{

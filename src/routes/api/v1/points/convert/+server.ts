@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
-import { ConvertMode, convertPointsSchema } from '$lib/domain/validation/point';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { apiError, validationError } from '$lib/server/errors';
-import { convertPoints } from '$lib/server/services/point-service';
+import { ConvertMode, convertPointsSchema } from '#lib/domain/validation/point.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { apiError, validationError } from '#lib/server/errors.ts';
+import { convertPoints } from '#lib/server/services/point-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {

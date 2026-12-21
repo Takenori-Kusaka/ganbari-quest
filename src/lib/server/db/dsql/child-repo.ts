@@ -8,7 +8,7 @@
 //   - **compute-on-read (§11.1)**: age 列は持たない。birth_date から calculateAgeFromBirthDate で
 //     導出し、ui_mode は ui_mode_manually_set=false のとき年齢から recalcUiMode で再導出する
 //     (誕生日跨ぎの tier 自動遷移。stored 値は手動 override 時のみ正)。
-//     #4718: 年齢だけで登録した子供は `$lib/domain/child-age.ts` の規約で推定誕生日
+//     #4718: 年齢だけで登録した子供は `#lib/domain/child-age.ts` の規約で推定誕生日
 //     (今年−年齢 の 1/1) を birth_date に保存し birth_date_estimated=true で印を付ける。
 //     年齢導出 (deriveChildAge) と公開 birthDate (publicBirthDate = 実誕生日のみ) は domain SSOT。
 //   - **deleteChild = 集約全削除を単一 txn** (§3「deleteChild が 11+ 表を 1 txn 削除」、DSQL は
@@ -24,15 +24,15 @@ import {
 	publicBirthDate,
 	resolveBirthDateForInsert,
 	resolveBirthDateForUpdate,
-} from '$lib/domain/child-age';
-import { asChildId } from '$lib/domain/ids';
+} from '#lib/domain/child-age.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	getDefaultUiMode,
 	isExplicitUiModeOverride,
 	isValidUiMode,
 	recalcUiMode,
 	type UiMode,
-} from '$lib/domain/validation/age-tier';
+} from '#lib/domain/validation/age-tier.ts';
 import { CHILD_SCOPED_TABLES } from '../child-scoped-tables';
 import type { ChildProgressResetCounts, IChildRepo } from '../interfaces/child-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';

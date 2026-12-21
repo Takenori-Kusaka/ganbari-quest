@@ -36,8 +36,8 @@ import {
 	RewardSetPayloadSchema,
 	type RulePresetPayload,
 	RulePresetPayloadSchema,
-} from '$lib/marketplace/schemas';
-import { MARKETPLACE_TYPE_CODES } from '$lib/marketplace/types';
+} from '#lib/marketplace/schemas/index.ts';
+import { MARKETPLACE_TYPE_CODES } from '#lib/marketplace/types.ts';
 
 /**
  * #2389 Copilot AC2 [must]: 5 type 横断テストの `as any` 排除用 typed helper。

@@ -1,7 +1,7 @@
 // tests/unit/server/ai/ai-not-configured-fallback.test.ts
 // AC5: AI 未設定環境で 5 service が全てフォールバックする (#4366)
 //
-// 既存の service test は `$lib/server/ai/factory` 自体を mock して「AI 無効」を作っていたため、
+// 既存の service test は `#lib/server/ai/factory.ts` 自体を mock して「AI 無効」を作っていたため、
 // **factory / provider の実際の判定は一度も通っていなかった**。ここでは factory を mock せず、
 // env が配られていない状態から実 provider の `isAvailable()` を経由させ、5 service の縮退を確かめる。
 
@@ -30,15 +30,15 @@ vi.mock('@google/generative-ai', () => ({
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn() },
 }));
 
-import { isAiAvailable } from '$lib/server/ai/factory';
-import { suggestActivity } from '$lib/server/services/activity-suggest-service';
-import { suggestChecklist } from '$lib/server/services/checklist-suggest-service';
-import { ocrReceipt } from '$lib/server/services/receipt-ocr-service';
-import { suggestReward } from '$lib/server/services/reward-suggest-service';
+import { isAiAvailable } from '#lib/server/ai/factory.ts';
+import { suggestActivity } from '#lib/server/services/activity-suggest-service.ts';
+import { suggestChecklist } from '#lib/server/services/checklist-suggest-service.ts';
+import { ocrReceipt } from '#lib/server/services/receipt-ocr-service.ts';
+import { suggestReward } from '#lib/server/services/reward-suggest-service.ts';
 
 beforeEach(() => {
 	// 本番 Lambda の実状態: AI_PROVIDER も BEDROCK_* も GEMINI_API_KEY も配られていない

@@ -22,11 +22,11 @@ import type { Tenant } from '../../../src/lib/server/auth/entities';
 // ---------- mocks ----------
 
 const findTenantById = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ auth: { findTenantById } }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 

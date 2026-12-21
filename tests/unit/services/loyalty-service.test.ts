@@ -3,13 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // --- Mock: settings-repo ---
 const mockGetSetting = vi.fn();
 const mockSetSetting = vi.fn();
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: (...args: unknown[]) => mockGetSetting(...args),
 	setSetting: (...args: unknown[]) => mockSetSetting(...args),
 }));
 
 const mockLoggerWarn = vi.fn();
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: (...args: unknown[]) => mockLoggerWarn(...args),
@@ -18,7 +18,7 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-import { monthKeyJST, shiftMonthKey } from '$lib/domain/date-utils';
+import { monthKeyJST, shiftMonthKey } from '#lib/domain/date-utils.ts';
 import {
 	classifyMonthKeyMatch,
 	consumeMemoryTicket,
@@ -33,7 +33,7 @@ import {
 	isSameJstMonth,
 	JST_MONTH_KEY_PREFIX,
 	toJstMonthKeyValue,
-} from '$lib/server/services/loyalty-service';
+} from '#lib/server/services/loyalty-service.ts';
 
 const TENANT = 'test-tenant';
 

@@ -1,10 +1,10 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { PMF_SURVEY_LABELS } from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+import { PMF_SURVEY_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 import type { ActionData, PageData } from './$types';
 
 interface Props {

@@ -130,12 +130,12 @@ const SQL_TABLES = `
 	CREATE INDEX idx_trial_history_tenant ON trial_history(tenant_id);
 `;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},

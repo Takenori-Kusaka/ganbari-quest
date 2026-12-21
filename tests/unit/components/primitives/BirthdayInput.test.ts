@@ -1,6 +1,6 @@
 import { fireEvent, render } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
-import BirthdayInput from '$lib/ui/primitives/BirthdayInput.svelte';
+import BirthdayInput from '#lib/ui/primitives/BirthdayInput.svelte';
 
 describe('BirthdayInput', () => {
 	it('correctly initializes from value prop', async () => {

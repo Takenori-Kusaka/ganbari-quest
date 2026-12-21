@@ -8,7 +8,7 @@ import {
 	formatWithSettings,
 	formatWithSettingsAndSign,
 	getUnitLabel,
-} from '$lib/domain/point-display';
+} from '#lib/domain/point-display.ts';
 
 describe('formatPointValue', () => {
 	describe('point mode', () => {

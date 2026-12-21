@@ -15,47 +15,47 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockGetSettings = vi.fn();
 const mockSetSetting = vi.fn();
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSettings: (...args: unknown[]) => mockGetSettings(...args),
 	setSetting: (...args: unknown[]) => mockSetSetting(...args),
 }));
 
 const mockResolveFullPlanTier = vi.fn();
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 }));
 
 const mockGetAllChildren = vi.fn();
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
 
 const mockGenerateReportsForChildren = vi.fn();
-vi.mock('$lib/server/services/weekly-report-service', () => ({
+vi.mock('#lib/server/services/weekly-report-service.ts', () => ({
 	generateReportsForChildren: (...args: unknown[]) => mockGenerateReportsForChildren(...args),
 }));
 
 const mockComputeAllChildrenDetailedReport = vi.fn();
-vi.mock('$lib/server/services/report-service', () => ({
+vi.mock('#lib/server/services/report-service.ts', () => ({
 	computeAllChildrenDetailedReport: (...args: unknown[]) =>
 		mockComputeAllChildrenDetailedReport(...args),
 }));
 
-vi.mock('$lib/server/services/sibling-ranking-service', () => ({
+vi.mock('#lib/server/services/sibling-ranking-service.ts', () => ({
 	getMonthlyRanking: vi.fn().mockResolvedValue(null),
 	getRankingTrend: vi.fn().mockResolvedValue(null),
 	getWeeklyRanking: vi.fn().mockResolvedValue(null),
 	isRankingEnabled: vi.fn().mockResolvedValue(false),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

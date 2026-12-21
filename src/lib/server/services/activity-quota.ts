@@ -47,16 +47,16 @@
 // (child_activities を新しく作る呼び出し箇所を列挙し、各経路の gate 位置を registry で宣言する。
 // 新しい producer を足すと registry 未宣言で落ちる = no-silent-gap)。
 
-import { ACTIVITY_SOURCES, countsTowardActivityQuota } from '$lib/domain/activity-source';
-import type { ArchivedReason } from '$lib/domain/archive-types';
-import { jstDateOfIso } from '$lib/domain/date-utils';
-import { PLAN_UPGRADE_URL } from '$lib/domain/errors';
-import type { ChildId } from '$lib/domain/ids';
-import { ACTIVITY_QUOTA_LABELS, PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { resolveTenantEntitlement } from '$lib/server/auth/tenant-entitlement';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import type { InsertChildActivityInput } from '$lib/server/db/types';
-import { logger } from '$lib/server/logger';
+import { ACTIVITY_SOURCES, countsTowardActivityQuota } from '#lib/domain/activity-source.ts';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
+import { jstDateOfIso } from '#lib/domain/date-utils.ts';
+import { PLAN_UPGRADE_URL } from '#lib/domain/errors.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { ACTIVITY_QUOTA_LABELS, PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { resolveTenantEntitlement } from '#lib/server/auth/tenant-entitlement.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import type { InsertChildActivityInput } from '#lib/server/db/types/index.ts';
+import { logger } from '#lib/server/logger.ts';
 import { countQuotaActivities, getPlanLimits, resolveFullPlanTier } from './plan-limit-service';
 
 /**

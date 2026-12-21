@@ -1,14 +1,14 @@
 import { json } from '@sveltejs/kit';
 import * as v from 'valibot';
-import { asActivityId } from '$lib/domain/ids';
-import { updateActivitySchema } from '$lib/domain/validation/activity';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { notFound, validationError } from '$lib/server/errors';
+import { asActivityId } from '#lib/domain/ids.ts';
+import { updateActivitySchema } from '#lib/domain/validation/activity.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { notFound, validationError } from '#lib/server/errors.ts';
 import {
 	getActivityById,
 	setActivityVisibility,
 	updateActivity,
-} from '$lib/server/services/activity-service';
+} from '#lib/server/services/activity-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, locals }) => {

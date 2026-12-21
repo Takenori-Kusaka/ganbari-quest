@@ -3,11 +3,11 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { deleteFile, listFiles } from '$lib/server/storage';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { deleteFile, listFiles } from '#lib/server/storage.ts';
 
 export const POST: RequestHandler = async ({ request }) => {
 	const authError = verifyCronAuth(request);

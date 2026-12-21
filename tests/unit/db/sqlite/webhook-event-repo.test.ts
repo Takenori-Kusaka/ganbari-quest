@@ -16,7 +16,7 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
@@ -24,7 +24,7 @@ vi.mock('$lib/server/db/client', () => ({
 }));
 
 // import after mock
-import type { WebhookEventRecord } from '$lib/server/db/interfaces/webhook-event-repo.interface';
+import type { WebhookEventRecord } from '#lib/server/db/interfaces/webhook-event-repo.interface.ts';
 import {
 	claim,
 	deleteOlderThan,
@@ -32,7 +32,7 @@ import {
 	findByEventId,
 	incrementRetryCount,
 	releaseClaim,
-} from '$lib/server/db/sqlite/webhook-event-repo';
+} from '#lib/server/db/sqlite/webhook-event-repo.ts';
 
 /** stale 判定を確実に外す (= 死んだ claim を奪わせない) 基準時刻 */
 const NEVER_STALE = '2000-01-01T00:00:00.000Z';

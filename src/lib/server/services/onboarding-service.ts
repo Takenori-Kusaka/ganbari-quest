@@ -1,13 +1,13 @@
 // src/lib/server/services/onboarding-service.ts
 // オンボーディングチェックリスト — 自動完了検知
 
-import { ONBOARDING_LABELS, OYAKAGI_LABELS, PAGE_TITLES } from '$lib/domain/labels';
-import { findTemplatesByChild } from '$lib/server/db/checklist-repo';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import { getActivities } from '$lib/server/services/activity-service';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { isSetupWizardInProgress } from '$lib/server/services/setup-service';
-import { getChildSpecialRewards } from '$lib/server/services/special-reward-service';
+import { ONBOARDING_LABELS, OYAKAGI_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
+import { findTemplatesByChild } from '#lib/server/db/checklist-repo.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import { getActivities } from '#lib/server/services/activity-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { isSetupWizardInProgress } from '#lib/server/services/setup-service.ts';
+import { getChildSpecialRewards } from '#lib/server/services/special-reward-service.ts';
 
 export interface OnboardingItem {
 	key: string;

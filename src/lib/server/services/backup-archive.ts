@@ -11,11 +11,11 @@
 // zip-slip 防御は復元側 (import-service.importStaticFiles の isSafeRelativePath) が担う（本モジュールは
 // バイト集合の抽出までで、ファイルシステムへは書かない）。
 
-import type { ExportData } from '$lib/domain/export-format';
-import { SETTINGS_LABELS } from '$lib/domain/labels';
-import { logger } from '$lib/server/logger';
-import { listFiles, readFile } from '$lib/server/storage';
-import { RECOVERY_PREFIX_SEGMENT, tenantPrefix } from '$lib/server/storage-keys';
+import type { ExportData } from '#lib/domain/export-format.ts';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { logger } from '#lib/server/logger.ts';
+import { listFiles, readFile } from '#lib/server/storage.ts';
+import { RECOVERY_PREFIX_SEGMENT, tenantPrefix } from '#lib/server/storage-keys.ts';
 import {
 	BACKUP_MANIFEST_FILENAME,
 	type BackupManifest,

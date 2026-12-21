@@ -1,5 +1,5 @@
 <script lang="ts">
-import { FEATURES_LABELS } from '$lib/domain/labels';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
 
 // Print-friendly certificate template for browser Print-to-PDF
 interface CertificateData {

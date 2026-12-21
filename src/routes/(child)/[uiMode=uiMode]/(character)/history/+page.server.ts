@@ -1,13 +1,16 @@
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { todayDateJST, toJSTDateString } from '$lib/domain/date-utils';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { getActivityLogs } from '$lib/server/services/activity-log-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { todayDateJST, toJSTDateString } from '#lib/domain/date-utils.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { getActivityLogs } from '#lib/server/services/activity-log-service.ts';
 // #2458-B: sibling-challenge-service (legacy) → child-challenge-service (per-child instance) 移行
 // #4688: 達成タブは「受取済みを含む履歴」を読む (active + 未請求だけの一覧を流用しない)
-import { getChildChallengeRecords } from '$lib/server/services/child-challenge-service';
-import { applyRetentionFilter, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
-import { getRedemptionRequestsForChild } from '$lib/server/services/reward-redemption-service';
-import { getTenantValuePreview } from '$lib/server/services/value-preview-service';
+import { getChildChallengeRecords } from '#lib/server/services/child-challenge-service.ts';
+import {
+	applyRetentionFilter,
+	resolveFullPlanTier,
+} from '#lib/server/services/plan-limit-service.ts';
+import { getRedemptionRequestsForChild } from '#lib/server/services/reward-redemption-service.ts';
+import { getTenantValuePreview } from '#lib/server/services/value-preview-service.ts';
 import type { PageServerLoad } from './$types';
 
 function getDateRange(period: string): { from: string; to: string } {

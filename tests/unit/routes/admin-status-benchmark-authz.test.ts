@@ -17,18 +17,18 @@ import type { Identity } from '../../../src/lib/server/auth/types';
 
 const mockUpsertBenchmark = vi.fn();
 const mockFindAllBenchmarks = vi.fn();
-vi.mock('$lib/server/db/status-repo', () => ({
+vi.mock('#lib/server/db/status-repo.ts', () => ({
 	upsertBenchmark: (...args: unknown[]) => mockUpsertBenchmark(...args),
 	findAllBenchmarks: (...args: unknown[]) => mockFindAllBenchmarks(...args),
 }));
 
 const mockGetAllChildren = vi.fn();
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
 
 const mockGetLevelTitleList = vi.fn();
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getBenchmarkValues: vi.fn(),
 	getChildStatus: vi.fn(),
 	getLevelTitleList: (...args: unknown[]) => mockGetLevelTitleList(...args),

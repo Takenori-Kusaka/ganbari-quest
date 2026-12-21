@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/certificate-repo.ts — Facade (delegates to factory)
 //
 // 旧実装は `db` を直 import して sqlite を強制参照していた (#2262 root cause)。

@@ -41,7 +41,7 @@
 
 import type { SQL } from 'drizzle-orm';
 import { sql } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import type { IReportDailySummaryRepo } from '../interfaces/report-daily-summary-repo.interface';
 import type { ReportDailySummary } from '../types';
 import type { SqlExecutor } from './sql-executor';

@@ -1,7 +1,7 @@
 // tests/unit/server/db/demo/daily-mission-repo.test.ts
 
 import { describe, expect, it } from 'vitest';
-import { asActivityId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
 import * as dailyMissionRepo from '../../../../../src/lib/server/db/demo/daily-mission-repo';
 import { DEMO_DAILY_MISSIONS } from '../../../../../src/lib/server/demo/demo-data';
 

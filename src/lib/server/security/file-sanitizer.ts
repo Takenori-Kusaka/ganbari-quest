@@ -1,8 +1,8 @@
 // ファイルサニタイズ — アップロードファイルからメタデータ・埋め込みペイロードを除去する
 // Polyglot攻撃、EXIFインジェクション、ID3タグインジェクションへの防御
 
-import { logger } from '$lib/server/logger';
-import { PLACEHOLDER_AVATAR_BASENAME } from '$lib/server/storage-keys';
+import { logger } from '#lib/server/logger.ts';
+import { PLACEHOLDER_AVATAR_BASENAME } from '#lib/server/storage-keys.ts';
 
 /**
  * 画像を re-encode してメタデータ・埋め込みペイロードを完全に除去する

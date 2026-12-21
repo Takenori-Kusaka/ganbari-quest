@@ -1,7 +1,7 @@
 // Demo ISettingsRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 
-import { getDemoMarketplaceRewardTemplatesForTenant } from '$lib/server/demo/demo-data';
+import { getDemoMarketplaceRewardTemplatesForTenant } from '#lib/server/demo/demo-data.ts';
 import { assertCrossTenantReadableKey } from '../interfaces/settings-repo.interface';
 
 /**

@@ -10,13 +10,13 @@
 // - CWE-598: tenant 外 child は 403 (tenant guard が壊れていない)
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 
 // #3474 item 3: 拒否 path の監査 log を assert するため logger を spy 化する。
 const mockLoggerWarn = vi.fn();
 const mockLoggerInfo = vi.fn();
 const mockLoggerError = vi.fn();
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		warn: (...a: unknown[]) => mockLoggerWarn(...a),
 		info: (...a: unknown[]) => mockLoggerInfo(...a),
@@ -29,7 +29,7 @@ const mockGetAllChildren = vi.fn();
 const mockFindAssignmentsByChild = vi.fn();
 const mockDistributeToChildren = vi.fn();
 
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	createTemplate: vi.fn(),
 	editTemplate: vi.fn(),
 	removeTemplate: vi.fn(),
@@ -40,7 +40,7 @@ vi.mock('$lib/server/services/checklist-service', () => ({
 	VALID_TIME_SLOTS: ['morning', 'afternoon', 'evening', 'anytime'],
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: vi.fn(),
 	findTemplateItems: vi.fn(),
 	findOverrides: vi.fn(),
@@ -50,12 +50,12 @@ vi.mock('$lib/server/db/checklist-repo', () => ({
 	findTemplatesByTenant: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/checklist-distribution-service', () => ({
+vi.mock('#lib/server/services/checklist-distribution-service.ts', () => ({
 	distributeToChildren: (...args: unknown[]) => mockDistributeToChildren(...args),
 	syncDistribution: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
 
@@ -64,14 +64,14 @@ vi.mock('$lib/server/services/child-service', () => ({
 // max=null は無制限プラン (standard 以上)。free は max=3。
 // current は mockRepoFindTemplatesByChild の長さ (= target child の per-child テンプレ数)。
 const mockRepoFindTemplatesByChild = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		checklist: { findTemplatesByChild: mockRepoFindTemplatesByChild },
 	}),
 }));
 
 const FREE_MAX = 3;
-vi.mock('$lib/server/services/plan-limit-service', async () => {
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
 	return {
 		resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 		isPaidTier: (tier: string) => tier === 'standard' || tier === 'family',
@@ -93,7 +93,7 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;

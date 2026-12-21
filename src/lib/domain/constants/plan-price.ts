@@ -9,7 +9,7 @@
 //   本ファイルを値の唯一の定義とし、集計・課金・表示の全経路がここから引く。
 //
 // 置き場所の判断:
-//   labels.ts / terms.ts は domain 層であり `$lib/server/**` を import できない。
+//   labels.ts / terms.ts は domain 層であり `#lib/server/**` を import できない。
 //   一方 MRR 集計と Stripe 設定は server 専用 module。したがって値を domain leaf に降ろし、
 //   server 側がここから import する (履歴保持日数を同じ理由で降ろした #4477 と同型)。
 //

@@ -38,30 +38,35 @@ vi.mock('@aws-sdk/client-ses', () => ({
 	},
 }));
 
-vi.mock('$env/dynamic/private', () => ({
-	env: {
-		SES_SENDER_EMAIL: 'noreply@ganbari-quest.com',
-		APP_BASE_URL: 'https://ganbari-quest.com',
-	},
+vi.mock('$app/env/private', () => ({
+	DISCORD_ALERT_WEBHOOK_URL: undefined,
+	DISCORD_WEBHOOK_INCIDENT: undefined,
+	DISCORD_WEBHOOK_INQUIRY: undefined,
+	FEEDBACK_DISCORD_WEBHOOK_URL: undefined,
+	SES_SENDER_EMAIL: 'noreply@ganbari-quest.com',
+	SES_CONFIG_SET_NAME: undefined,
+	APP_BASE_URL: 'https://ganbari-quest.com',
+	PRICING_TRIGGER_MIN_PAID_USERS: undefined,
+	SKIP_LOCAL_EMAIL_PREVIEW: undefined,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
 // 配信停止トークンは HMAC。鍵を固定すれば URL も決定的になり snapshot が安定する。
-vi.mock('$lib/runtime/env', () => ({
+vi.mock('#lib/runtime/env.ts', () => ({
 	getEnv: () => ({ OPS_SECRET_KEY: 'test-fixed-secret-for-snapshot', AUTH_MODE: 'cognito' }),
 	env: { OPS_SECRET_KEY: 'test-fixed-secret-for-snapshot', AUTH_MODE: 'cognito' },
 }));
 
-import { PLAN_FULL_TERMS, PLAN_RETENTION_TERMS } from '$lib/domain/terms';
-import * as emailService from '$lib/server/services/email-service';
+import { PLAN_FULL_TERMS, PLAN_RETENTION_TERMS } from '#lib/domain/terms.ts';
+import * as emailService from '#lib/server/services/email-service.ts';
 import {
 	sendTrialEndedTodayEmail,
 	sendTrialEnding1DayEmail,
 	sendTrialEnding3DaysEmail,
-} from '$lib/server/services/trial-notification-service';
+} from '#lib/server/services/trial-notification-service.ts';
 
 // ============================================================
 // 送信内容の取り出し

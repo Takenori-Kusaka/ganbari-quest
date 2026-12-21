@@ -1,19 +1,18 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { navigating, page } from '$app/stores';
 // #4715: nav の label / icon は画面名 registry を SSOT にする (nav = title = 見出し)。
-import { ADMIN_SCREENS } from '$lib/domain/admin-screens';
+import { ADMIN_SCREENS } from '#lib/domain/admin-screens.ts';
 import {
 	FEATURES_LABELS,
 	NAV_CATEGORIES,
 	NAV_ITEM_LABELS,
 	PLAN_LABELS,
 	TRIAL_LABELS,
-} from '$lib/domain/labels';
-import { CONCEPT_ICONS, TEMPLATE_TERMS } from '$lib/domain/terms';
-import Logo from '$lib/ui/components/Logo.svelte';
-import PageGuideOverlay from '$lib/ui/components/PageGuideOverlay.svelte';
-import TutorialOverlay from '$lib/ui/components/TutorialOverlay.svelte';
+} from '#lib/domain/labels.ts';
+import { CONCEPT_ICONS, TEMPLATE_TERMS } from '#lib/domain/terms.ts';
+import Logo from '#lib/ui/components/Logo.svelte';
+import PageGuideOverlay from '#lib/ui/components/PageGuideOverlay.svelte';
+import TutorialOverlay from '#lib/ui/components/TutorialOverlay.svelte';
 import {
 	filterGuideStepsByPresence,
 	filterGuideStepsByRuntime,
@@ -23,18 +22,18 @@ import {
 	filterGuideStepsToOverview,
 	getPageGuide,
 	resolvePageGuide,
-} from '$lib/ui/tutorial/page-guide-registry';
-import { startPageGuide } from '$lib/ui/tutorial/page-guide-store.svelte';
+} from '#lib/ui/tutorial/page-guide-registry.ts';
+import { startPageGuide } from '#lib/ui/tutorial/page-guide-store.svelte.ts';
 // #2375: v1 PageHelpButton + handleStartTutorial fallback 撤去 (P4)。
 // AC-V2-5 のため v2 PageGuide 起動時に v1 tutorial を強制終了する目的で endTutorial のみ import。
-import { endTutorial } from '$lib/ui/tutorial/tutorial-store.svelte';
+import { endTutorial } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { navigating, page } from '$app/state';
 
 interface NavItem {
 	href: string;
 	label: string;
 	icon: string;
 }
-
 interface NavCategory {
 	id: string;
 	label: string;
@@ -105,7 +104,7 @@ $effect(() => {
 let hasPageGuide = $state(false);
 
 $effect(() => {
-	const path = $page.url.pathname;
+	const path = page.url.pathname;
 	hasPageGuide = false;
 
 	const adminPath = path.replace(basePath, '/admin');
@@ -127,7 +126,7 @@ $effect(() => {
 async function handleStartPageGuide() {
 	// #2375 AC-V2-5: v1 tutorial (AdminHome banner 経由) を強制終了し、v1/v2 同時 active を防止
 	endTutorial();
-	const path = $page.url.pathname.replace(basePath, '/admin');
+	const path = page.url.pathname.replace(basePath, '/admin');
 	const resolved = await resolvePageGuide(path);
 	if (!resolved) return;
 	// #3304: 親フォールバックで継承したガイドは selector 付き step が親画面固有 UI を指すため、
@@ -199,6 +198,7 @@ const navCategories: NavCategory[] = $derived([
 			},
 		],
 	},
+
 	{
 		id: 'activity',
 		label: NAV_CATEGORIES.activity.label,
@@ -295,7 +295,7 @@ const navCategories: NavCategory[] = $derived([
 
 // Current active category based on URL
 const activeCategoryId = $derived.by(() => {
-	const path = $page.url.pathname;
+	const path = page.url.pathname;
 	// ホームページ（/admin または /demo/admin 等 basePath と完全一致）は 'home' として判定
 	if (path === basePath || path === `${basePath}/`) return 'home';
 	for (const cat of navCategories) {
@@ -319,7 +319,7 @@ function handleMobileCategoryClick(categoryId: string) {
 
 // Close mobile submenu on navigation
 $effect(() => {
-	$page.url.pathname;
+	page.url.pathname;
 	mobileExpandedCategory = null;
 });
 
@@ -342,7 +342,7 @@ function handleDesktopCategoryLeave() {
 }
 
 function isItemActive(itemHref: string): boolean {
-	return $page.url.pathname.startsWith(itemHref);
+	return page.url.pathname.startsWith(itemHref);
 }
 </script>
 
@@ -469,7 +469,7 @@ function isItemActive(itemHref: string): boolean {
 
 	<!-- Main content -->
 	<main class="max-w-4xl mx-auto p-4 pb-24 md:pb-4">
-		{#if $navigating}
+		{#if navigating.to}
 			<div class="flex flex-col gap-4">
 				<div class="skeleton-block h-10 w-48 rounded-lg"></div>
 				<div class="skeleton-block h-24 rounded-lg"></div>
@@ -493,7 +493,7 @@ function isItemActive(itemHref: string): boolean {
 				<button
 					type="button"
 					class="fixed inset-0 z-[-1]"
-					onclick={() => (mobileExpandedCategory = null)}
+					onclick={() => mobileExpandedCategory = null}
 					aria-label={FEATURES_LABELS.adminLayout.mobileMenuCloseAriaLabel}
 				></button>
 				<div class="mobile-submenu">
@@ -520,7 +520,7 @@ function isItemActive(itemHref: string): boolean {
 			<a
 				href={basePath}
 				class="mobile-nav-item {activeCategoryId === 'home' ? 'mobile-nav-item--active' : ''}"
-				onclick={() => (mobileExpandedCategory = null)}
+				onclick={() => mobileExpandedCategory = null}
 			>
 				<span class="text-xl" aria-hidden="true">🏠</span>
 				<span class="text-[10px] font-medium leading-none">{NAV_ITEM_LABELS.home}</span>

@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { ChildId } from '$lib/domain/ids';
-import { FEATURES_LABELS, getAgeTierLabel, getThemeLabel } from '$lib/domain/labels';
-import { imageError } from '$lib/ui/actions/image-error';
-import Card from '$lib/ui/primitives/Card.svelte';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { FEATURES_LABELS, getAgeTierLabel, getThemeLabel } from '#lib/domain/labels.ts';
+import { imageError } from '#lib/ui/actions/image-error.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 interface Props {
 	child: {

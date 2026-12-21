@@ -2,7 +2,7 @@
 import { Dialog as ArkDialog } from '@ark-ui/svelte/dialog';
 import { Portal } from '@ark-ui/svelte/portal';
 import type { Snippet } from 'svelte';
-import { UI_PRIMITIVES_LABELS } from '$lib/domain/labels';
+import { UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	open: boolean;

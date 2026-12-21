@@ -10,9 +10,9 @@
  * #4567: けいけんちはゲーム進行の指標であり、ポイントの単位にも通貨換算にも乗せない。
  * 通貨モードの家庭ではポイント行が「+¥50」、この行が「+50」と並ぶが、それが意図した表示である。
  */
-import { getCategoryDisplayName, getChildHomeLabels } from '$lib/domain/labels';
-import { getCategoryById } from '$lib/domain/validation/activity';
-import type { XpGainInfo } from '$lib/server/services/activity-log-service';
+import { getCategoryDisplayName, getChildHomeLabels } from '#lib/domain/labels.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
+import type { XpGainInfo } from '#lib/server/services/activity-log-service.ts';
 
 interface Props {
 	xp: XpGainInfo;

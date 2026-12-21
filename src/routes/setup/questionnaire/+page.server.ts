@@ -1,13 +1,13 @@
 import { redirect } from '@sveltejs/kit';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { setSetting } from '$lib/server/db/settings-repo';
-import { getAllChildren } from '$lib/server/services/child-service';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { setSetting } from '#lib/server/db/settings-repo.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
 import {
 	applyChecklistPresets,
 	getActivityDisplayCount,
 	getRecommendedPresets,
-} from '$lib/server/services/questionnaire-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
+} from '#lib/server/services/questionnaire-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

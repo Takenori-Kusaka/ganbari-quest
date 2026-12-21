@@ -30,11 +30,11 @@ const state = {
 	settings: new Map<string, string>(),
 };
 
-vi.mock('$lib/server/services/setup-service', () => ({
+vi.mock('#lib/server/services/setup-service.ts', () => ({
 	isSetupWizardInProgress: vi.fn(async () => state.wizardInProgress),
 }));
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: vi.fn(async (key: string) => state.settings.get(key) ?? null),
 	setSetting: vi.fn(async (key: string, value: string) => {
 		state.settings.set(key, value);
@@ -42,20 +42,20 @@ vi.mock('$lib/server/db/settings-repo', () => ({
 }));
 
 // required 5 項目がすべて埋まる状態を作る
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn(async () => [{ id: 'c-1', nickname: 'まさと' }]),
 }));
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getActivities: vi.fn(async () => [{ id: 'a-1', name: 'はみがき' }]),
 }));
 // #4910: rewards の完了判定は per-child reward (`getChildSpecialRewards`) を見る。
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	getChildSpecialRewards: vi.fn(async () => ({
 		rewards: [{ id: 'r-1', title: 'ごほうび', points: 10 }],
 		totalPoints: 10,
 	})),
 }));
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: vi.fn(async () => [{ id: 't-1', name: 'あさのしたく' }]),
 }));
 

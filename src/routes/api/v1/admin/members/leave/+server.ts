@@ -3,9 +3,9 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
-import { requireAppUserId } from '$lib/server/auth/guards';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { requireAppUserId } from '#lib/server/auth/guards.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export const POST: RequestHandler = async ({ locals }) => {
 	const context = locals.context;

@@ -1,17 +1,20 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
 import {
 	ACTIVITY_PRIORITY_FORM_LABELS,
 	ADMIN_ACTIVITIES_PAGE_LABELS,
 	FEATURES_LABELS,
-} from '$lib/domain/labels';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { getActivityDisplayNameForAdult, getCategoryById } from '$lib/domain/validation/activity';
-import CompoundIcon from '$lib/ui/components/CompoundIcon.svelte';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+} from '#lib/domain/labels.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import {
+	getActivityDisplayNameForAdult,
+	getCategoryById,
+} from '#lib/domain/validation/activity.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 import type { ActivityItem } from './activity-types';
 
 // #1756 (#1709-B): インライン編集を削除し、編集は /admin/activities/[id]/edit に独立 URL 分離。

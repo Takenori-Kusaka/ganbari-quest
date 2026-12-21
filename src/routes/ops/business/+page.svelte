@@ -1,8 +1,8 @@
 <script lang="ts">
-import { OPS_BUSINESS_LABELS } from '$lib/domain/labels';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Progress from '$lib/ui/primitives/Progress.svelte';
+import { OPS_BUSINESS_LABELS } from '#lib/domain/labels.ts';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Progress from '#lib/ui/primitives/Progress.svelte';
 
 let { data } = $props();
 const bep = $derived(data.breakeven);

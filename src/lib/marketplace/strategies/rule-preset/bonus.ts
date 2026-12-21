@@ -18,7 +18,7 @@
  *   - ADR-0023 archive (tenant isolation 強制)
  */
 
-import type { RulePresetPayload } from '$lib/marketplace/schemas/rule-preset-schema.js';
+import type { RulePresetPayload } from '#lib/marketplace/schemas/rule-preset-schema.js';
 import { loadBonusOverrides, saveBonusOverrides } from './bonus-state.js';
 
 export interface BonusPreviewResult {

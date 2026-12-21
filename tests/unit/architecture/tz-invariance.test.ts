@@ -32,17 +32,17 @@ import {
 // ---------- mocks (case が触れる I/O のみ) ----------
 
 const mockLoadBonusOverrides = vi.fn();
-vi.mock('$lib/marketplace/strategies/rule-preset/bonus-state', () => ({
+vi.mock('#lib/marketplace/strategies/rule-preset/bonus-state.ts', () => ({
 	loadBonusOverrides: (...args: unknown[]) => mockLoadBonusOverrides(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
 const mockFindTodayUsageLogs = vi.fn();
 const mockFindUsageLogsByChildAndDateRange = vi.fn();
-vi.mock('$lib/server/db/usage-log-repo', () => ({
+vi.mock('#lib/server/db/usage-log-repo.ts', () => ({
 	findTodayUsageLogs: (...args: unknown[]) => mockFindTodayUsageLogs(...args),
 	findUsageLogsByChildAndDateRange: (...args: unknown[]) =>
 		mockFindUsageLogsByChildAndDateRange(...args),
@@ -51,13 +51,13 @@ vi.mock('$lib/server/db/usage-log-repo', () => ({
 	updateUsageLogEnd: vi.fn(),
 }));
 
-vi.mock('$lib/runtime/env', () => ({
+vi.mock('#lib/runtime/env.ts', () => ({
 	getEnv: () => ({ DATA_SOURCE: 'sqlite' }),
 }));
 
 const mockGetSetting = vi.fn();
 const mockSetSetting = vi.fn();
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: (...args: unknown[]) => mockGetSetting(...args),
 	setSetting: (...args: unknown[]) => mockSetSetting(...args),
 }));
@@ -70,14 +70,14 @@ import {
 	prevDateJST,
 	todayDateJST,
 	weekStartJST,
-} from '$lib/domain/date-utils';
-import { asChildId } from '$lib/domain/ids';
-import { evaluateBonusHooks } from '$lib/server/services/bonus-hook-service';
-import { incrementSubscriptionMonth } from '$lib/server/services/loyalty-service';
+} from '#lib/domain/date-utils.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { evaluateBonusHooks } from '#lib/server/services/bonus-hook-service.ts';
+import { incrementSubscriptionMonth } from '#lib/server/services/loyalty-service.ts';
 import {
 	getTodayUsageSummary,
 	getWeeklyUsageSummary,
-} from '$lib/server/services/usage-log-service';
+} from '#lib/server/services/usage-log-service.ts';
 
 // ---------- harness ----------
 

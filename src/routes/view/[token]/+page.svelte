@@ -1,6 +1,6 @@
 <script lang="ts">
-import { CATEGORIES, toCategoryCode } from '$lib/domain/categories';
-import { APP_LABELS, formatAgeKana, VIEW_PAGE_LABELS } from '$lib/domain/labels';
+import { CATEGORIES, toCategoryCode } from '#lib/domain/categories.ts';
+import { APP_LABELS, formatAgeKana, VIEW_PAGE_LABELS } from '#lib/domain/labels.ts';
 
 let { data } = $props();
 

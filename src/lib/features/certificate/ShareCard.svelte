@@ -1,5 +1,5 @@
 <script lang="ts">
-import { FEATURES_LABELS } from '$lib/domain/labels';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
 
 // HTML-based shareable achievement card
 // Renders as a visually appealing card that can be screenshot/downloaded

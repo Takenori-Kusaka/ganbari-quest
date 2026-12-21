@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/checklist-distribution-service.ts
 //
 // #2362 PR-5 (ADR-0055 / data-model-resource-scope §4.2):
@@ -21,8 +21,8 @@ import {
 	findAssignmentsByTemplate as repoFindByTemplate,
 	unassignTemplateFromChildren as repoUnassign,
 	unassignTemplate as repoUnassignAll,
-} from '$lib/server/db/checklist-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/checklist-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /**
  * family checklist の配信先 child 一覧を取得。

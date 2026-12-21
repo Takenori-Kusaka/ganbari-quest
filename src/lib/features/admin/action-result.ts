@@ -11,7 +11,8 @@
 // 画面には「一括追加しました」「コピーが完了しました」と出て、**1 件も増えていない**
 // (#4693 実測)。出るべきだった上限メッセージとアップグレード導線が握り潰されていた。
 //
-// 判定を「HTTP status」ではなく **ActionResult の `type`** に統一し、成功 / 失敗の分岐と
+// SvelteKit 3 からは fail() の status が HTTP status にも載るが (#5096)、redirect / error と
+// 区別するためにも、判定を「HTTP status」ではなく **ActionResult の `type`** に統一し、成功 / 失敗の分岐と
 // エラーの取り出しをこの 1 関数に集約する。`resp.ok` を各 handler が独自に見る形には戻さない
 // (`tests/unit/architecture/admin-action-result-no-http-ok.test.ts` が検出する)。
 

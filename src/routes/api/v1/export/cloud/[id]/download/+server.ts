@@ -11,11 +11,11 @@
 //   を必須とし、presigned は対象 key 限定・短命 TTL、DL カウンタで消費上限を課す。
 
 import { json } from '@sveltejs/kit';
-import { redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { requireRole } from '$lib/server/auth/factory';
-import { getRepos } from '$lib/server/db/factory';
-import { apiError, validationError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
+import { redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { apiError, validationError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { RequestHandler } from './$types';
 
 /** presigned URL の有効秒数 (§3.4: 60〜300 秒。DL route 発行直後に使われる想定で 300 秒)。 */

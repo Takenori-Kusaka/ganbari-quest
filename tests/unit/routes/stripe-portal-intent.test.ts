@@ -14,23 +14,23 @@
 //   prefix 一致の緩い判定 (#3956 で実害) を検出できなくなるため、この file scope で許可する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { PORTAL_FALLBACK_REASON } from '$lib/domain/constants/stripe-portal';
-import { PLAN_TERMS } from '$lib/domain/terms';
+import { PORTAL_FALLBACK_REASON } from '#lib/domain/constants/stripe-portal.ts';
+import { PLAN_TERMS } from '#lib/domain/terms.ts';
 
 const mockCreatePortalSession = vi.fn();
 const mockIsPinConfigured = vi.fn();
 const mockWarn = vi.fn();
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	createPortalSession: (...args: unknown[]) => mockCreatePortalSession(...args),
 }));
 
-vi.mock('$lib/server/services/auth-service', () => ({
+vi.mock('#lib/server/services/auth-service.ts', () => ({
 	isPinConfigured: (...args: unknown[]) => mockIsPinConfigured(...args),
 	verifyPin: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: (...args: unknown[]) => mockWarn(...args), error: vi.fn() },
 }));
 

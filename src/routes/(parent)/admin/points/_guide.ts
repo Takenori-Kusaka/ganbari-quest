@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #4658 (EPIC #4650 PO 判断 4 / 5): 用語を画面側の「変換」に統一し (旧ガイドは「交換」)、タブ名 /
 // 確定ボタン名を実装文言に合わせ、3 つの入力方法と変換りれきを step 化する。

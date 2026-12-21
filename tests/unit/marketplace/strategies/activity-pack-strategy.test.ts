@@ -21,7 +21,7 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 // ---------- Top-level mocks (#2458-A1: facade rewrite で bulk path に同期) ----------
 
@@ -31,19 +31,19 @@ const mockInsertActivitiesBulk = vi.fn();
 // #2558: per-child dedup 用 (importActivities が buildExistingNamesByChild 経由で呼ぶ)
 const mockFindActivitiesByChild = vi.fn();
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: (...args: unknown[]) => mockFindActivities(...args),
 }));
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: async () => ({
 		isTrialActive: false,
 		trialUsed: false,
@@ -56,7 +56,7 @@ vi.mock('$lib/server/services/trial-service', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childActivity: {
 			insertActivitiesBulk: (...args: unknown[]) => mockInsertActivitiesBulk(...args),
@@ -81,7 +81,7 @@ vi.mock('$lib/server/db/factory', () => ({
 
 // checklist Strategy も $lib/marketplace eager-load 経由で同時 register されるため
 // 旧 service の DB 経路を mock しておく (#2367 の eager-load 副作用対応)
-vi.mock('$lib/server/services/checklist-template-import-service', () => ({
+vi.mock('#lib/server/services/checklist-template-import-service.ts', () => ({
 	previewChecklistImport: vi.fn().mockResolvedValue(null),
 	importChecklistTemplate: vi.fn().mockResolvedValue({
 		imported: 0,
@@ -91,7 +91,7 @@ vi.mock('$lib/server/services/checklist-template-import-service', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

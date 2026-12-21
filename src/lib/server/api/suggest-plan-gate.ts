@@ -2,11 +2,11 @@
 // AI 提案エンドポイント共通プランゲート (#727)
 
 import { error } from '@sveltejs/kit';
-import { isAiSuggestUnlocked } from '$lib/domain/ai-suggest-gate';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { planLimitError } from '$lib/server/errors';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { planLimitError } from '#lib/server/errors.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 
 interface PlanGateSuccess {
 	ok: true;

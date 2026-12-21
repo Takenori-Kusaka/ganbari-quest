@@ -10,7 +10,7 @@ Multi-Lambda demo deployment (`demo.ganbari-quest.com`) で稼働する demo Lam
 
 「Fake (read) + Stub (write) hybrid」:
 
-- **read API** (`find*` / `get*` / `list*` / `count*` 等): `$lib/server/demo/demo-data.ts` の fixture から該当データを返す (Fake)
+- **read API** (`find*` / `get*` / `list*` / `count*` 等): `#lib/server/demo/demo-data.ts` の fixture から該当データを返す (Fake)
 - **write API** (`insert*` / `update*` / `delete*` / `upsert*` 等): 契約を満たす最小値を返す (Stub、no-op)
 
 ## AWS Lambda Best Practices 遵守

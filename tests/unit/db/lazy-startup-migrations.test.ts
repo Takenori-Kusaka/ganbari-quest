@@ -5,7 +5,7 @@
 
 import Database from 'better-sqlite3';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { applyLazyStartupMigrations } from '$lib/server/db/migration/lazy-startup-migrations';
+import { applyLazyStartupMigrations } from '#lib/server/db/migration/lazy-startup-migrations.ts';
 
 interface ColumnInfo {
 	name: string;

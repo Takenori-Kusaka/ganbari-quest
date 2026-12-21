@@ -1,37 +1,37 @@
 import { fail } from '@sveltejs/kit';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { formIdString } from '$lib/domain/form-value';
-import { asActivityId, asCategoryId, asChildId, type CategoryId } from '$lib/domain/ids';
-import { getChildActionErrorLabels } from '$lib/domain/labels';
-import { getActivityDisplayName } from '$lib/domain/validation/activity';
-import { requireValidChildCookieFormat } from '$lib/server/auth/child-cookie-guard';
-import { isValidUuidFormField } from '$lib/server/auth/child-form-field-guard';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { logger } from '$lib/server/logger';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asActivityId, asCategoryId, asChildId, type CategoryId } from '#lib/domain/ids.ts';
+import { getChildActionErrorLabels } from '#lib/domain/labels.ts';
+import { getActivityDisplayName } from '#lib/domain/validation/activity.ts';
+import { requireValidChildCookieFormat } from '#lib/server/auth/child-cookie-guard.ts';
+import { isValidUuidFormField } from '#lib/server/auth/child-form-field-guard.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	cancelActivityLog,
 	getTodayRecordedActivityCounts,
 	hasAnyActivityRecords,
 	recordActivity,
-} from '$lib/server/services/activity-log-service';
+} from '#lib/server/services/activity-log-service.ts';
 import {
 	ActivityPinError,
 	MAX_PINS_PER_CATEGORY,
 	sortActivitiesWithPreferences,
 	toggleActivityPin,
-} from '$lib/server/services/activity-pin-service';
+} from '#lib/server/services/activity-pin-service.ts';
 import {
 	getChildActivities,
 	tryGrantMustCompletionBonus,
-} from '$lib/server/services/activity-service';
+} from '#lib/server/services/activity-service.ts';
 import {
 	claimBirthdayBonus,
 	getBirthdayBonusStatus,
-} from '$lib/server/services/birthday-bonus-service';
-import { getChecklistsForChild } from '$lib/server/services/checklist-service';
+} from '#lib/server/services/birthday-bonus-service.ts';
+import { getChecklistsForChild } from '#lib/server/services/checklist-service.ts';
 // #2295 (EPIC #2294 ①): season-event-service / seasonal-content-service 撤去済 (2026-05-19)
 // #2458-B: sibling-challenge-service (legacy family-wide) → child-challenge-service (per-child instance) 移行
-import type { ChallengeClaimErrorCode } from '$lib/server/services/child-challenge-service';
+import type { ChallengeClaimErrorCode } from '#lib/server/services/child-challenge-service.ts';
 import {
 	claimChildChallengeReward,
 	getActiveChildChallengesWithSiblings,
@@ -39,29 +39,32 @@ import {
 	markChallengeCelebrationShown,
 	resolveCelebrationChallenge,
 	resolveChallengeDisplayTitle,
-} from '$lib/server/services/child-challenge-service';
-import { getTodayMissions } from '$lib/server/services/daily-mission-service';
-import { getFamilyStreak, getNextMilestone } from '$lib/server/services/family-streak-service';
+} from '#lib/server/services/child-challenge-service.ts';
+import { getTodayMissions } from '#lib/server/services/daily-mission-service.ts';
+import { getFamilyStreak, getNextMilestone } from '#lib/server/services/family-streak-service.ts';
 import {
 	clearHabitCertificateNotice,
 	getHabitCertificateNotice,
-} from '$lib/server/services/habit-certificate-notice-service';
-import { claimLoginBonus, getLoginBonusStatus } from '$lib/server/services/login-bonus-service';
-import { getUnshownMessage } from '$lib/server/services/message-service';
-import { selectRecommendations } from '$lib/server/services/recommendation-service';
-import { getWeeklyRanking, isRankingEnabled } from '$lib/server/services/sibling-ranking-service';
-import type { SpecialRewardResult } from '$lib/server/services/special-reward-service';
+} from '#lib/server/services/habit-certificate-notice-service.ts';
+import { claimLoginBonus, getLoginBonusStatus } from '#lib/server/services/login-bonus-service.ts';
+import { getUnshownMessage } from '#lib/server/services/message-service.ts';
+import { selectRecommendations } from '#lib/server/services/recommendation-service.ts';
+import {
+	getWeeklyRanking,
+	isRankingEnabled,
+} from '#lib/server/services/sibling-ranking-service.ts';
+import type { SpecialRewardResult } from '#lib/server/services/special-reward-service.ts';
 import {
 	autoRedeemPreviousWeek,
 	getStampCardStatus,
 	redeemStampCard,
 	stampToday,
-} from '$lib/server/services/stamp-card-service';
-import { getCategoryXpSummary } from '$lib/server/services/status-service';
+} from '#lib/server/services/stamp-card-service.ts';
+import { getCategoryXpSummary } from '#lib/server/services/status-service.ts';
 import {
 	clearUiModeChangeNotice,
 	getUiModeChangeNotice,
-} from '$lib/server/services/ui-mode-change-notice-service';
+} from '#lib/server/services/ui-mode-change-notice-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**

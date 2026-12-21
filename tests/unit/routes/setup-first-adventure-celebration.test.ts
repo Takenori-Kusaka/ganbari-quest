@@ -6,7 +6,7 @@
 //   [A] `Lv. → Lv.` のように数値が空になる。
 //       原因: 画面が `resultLevelUp.levelBefore` / `.levelAfter` を読んでいたが、
 //       server (`+page.server.ts`) が返す `levelUp` の実体は `LevelUpInfo`
-//       (`$lib/server/services/status-service.ts`) で、フィールド名は
+//       (`#lib/server/services/status-service.ts`) で、フィールド名は
 //       `oldLevel` / `newLevel`。存在しないプロパティなので常に `undefined` → 空文字。
 //   [B] 「+pt ポイントゲット！」の文字がゴールドのグラデーション背景に溶けて読めない
 //       (WCAG 1.4.3 AA 未達)。`--color-gold-700` はゴールド系背景に対して 4.5:1 に届かない。

@@ -5,13 +5,16 @@
 //
 // +page.server.ts からビジネスロジックを抽出（アーキテクチャ規約準拠）。
 
-import { planMrrUnitYen } from '$lib/domain/constants/plan-price';
-import { isChurnedContract, SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { shiftMonthKey, utcMonthKey } from '$lib/domain/date-utils';
-import type { Tenant } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { isStripeEnabled } from '$lib/server/stripe/client';
+import { planMrrUnitYen } from '#lib/domain/constants/plan-price.ts';
+import {
+	isChurnedContract,
+	SUBSCRIPTION_STATUS,
+} from '#lib/domain/constants/subscription-status.ts';
+import { shiftMonthKey, utcMonthKey } from '#lib/domain/date-utils.ts';
+import type { Tenant } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { isStripeEnabled } from '#lib/server/stripe/client.ts';
 import {
 	type ActivationFunnelResult,
 	getActivationFunnelOnDemand,

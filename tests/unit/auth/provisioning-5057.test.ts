@@ -16,10 +16,10 @@ import { createDsqlTestDb, type DsqlTestDb } from '../helpers/dsql-test-db';
 
 const h = vi.hoisted(() => ({ repo: undefined as unknown as IAuthRepo }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ auth: h.repo }),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

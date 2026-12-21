@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/checklist-template-import-service.ts
 // #2137 (MP-2): event-checklist 一括追加サービス
 //
@@ -9,16 +9,16 @@ import type { ChildId } from '$lib/domain/ids';
 // 同一 (childId × presetId) のテンプレートが既に存在する場合は丸ごとスキップする。
 //
 // @deprecated #2367 (EPIC #2362 P3): 本 service は Strangler Fig pattern により
-//   `$lib/marketplace/strategies/checklist-strategy.ts` に rewrap された。
+//   `#lib/marketplace/strategies/checklist-strategy.ts` に rewrap された。
 //   新規 callsite は `dispatchImport({ typeCode: 'checklist', ... })` 経由で呼ぶこと。
 //   本 service は 1 release 並行稼働後 (別 Issue で撤去) 完全削除予定。
 //   現状の callsite (`+page.server.ts` 2 ヶ所) はすべて新 Strategy 経由に移行済み。
 
-import { getMarketplaceItem } from '$lib/data/marketplace';
-import type { ChecklistPayload, MarketplaceItem } from '$lib/domain/marketplace-item';
-import { findTemplatesByTenant } from '$lib/server/db/checklist-repo';
-import { logger } from '$lib/server/logger';
-import { addTemplateItem, createTemplate } from '$lib/server/services/checklist-service';
+import { getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import type { ChecklistPayload, MarketplaceItem } from '#lib/domain/marketplace-item.ts';
+import { findTemplatesByTenant } from '#lib/server/db/checklist-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { addTemplateItem, createTemplate } from '#lib/server/services/checklist-service.ts';
 
 export interface ChecklistImportPreview {
 	/** Preset itemId (例: 'event-pool') */
@@ -58,7 +58,7 @@ export interface ChecklistImportResult {
  * インポート対象の checklist preset をプレビュー（DB 書き込みなし）
  *
  * @deprecated #2367 (ADR-0052): checklist Strategy 経由 (`dispatchImport`) を使用してください。
- *   `$lib/marketplace/strategies/checklist-strategy` 経由で本関数を呼び出し、
+ *   `#lib/marketplace/strategies/checklist-strategy.ts` 経由で本関数を呼び出し、
  *   戻り値は `ImportPreview` shape (`duplicates === total` で alreadyImported 判定) に正規化されます。
  *   1 release 経過後撤去予定。
  *
@@ -128,7 +128,7 @@ function normalizeTimeSlot(timing: ChecklistPayload['timing']): string {
  * （preset は atomic unit として扱う、activity-import-service と同じ考え方）。
  *
  * @deprecated #2367 (ADR-0052): checklist Strategy 経由 (`dispatchImport`) を使用してください。
- *   `$lib/marketplace/strategies/checklist-strategy` 経由で本関数を呼び出し、
+ *   `#lib/marketplace/strategies/checklist-strategy.ts` 経由で本関数を呼び出し、
  *   戻り値は `ImportResult` shape (`imported / skipped / errors`) に正規化されます。
  *   1 release 経過後撤去予定。
  *

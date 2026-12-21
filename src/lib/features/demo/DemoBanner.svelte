@@ -7,7 +7,7 @@
  * - 退出ボタン（cookie を消して `/` へ）と「ほんとうに始める」CTA を常設
  * - #1181 の `?screenshot=1` / `hideDemoOverlays` band-aid は本バナー採用で撤去
  */
-import { DEMO_LABELS } from '$lib/domain/labels';
+import { DEMO_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	isDemo: boolean;

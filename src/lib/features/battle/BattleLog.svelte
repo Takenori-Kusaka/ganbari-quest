@@ -1,6 +1,6 @@
 <script lang="ts">
-import type { BattleTurnLog } from '$lib/domain/battle-types';
-import { getBattleLabels } from '$lib/domain/labels';
+import type { BattleTurnLog } from '#lib/domain/battle-types.ts';
+import { getBattleLabels } from '#lib/domain/labels.ts';
 
 let {
 	uiMode,

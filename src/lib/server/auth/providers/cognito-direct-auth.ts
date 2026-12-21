@@ -8,8 +8,8 @@ import {
 	type InitiateAuthCommandOutput,
 	ResendConfirmationCodeCommand,
 } from '@aws-sdk/client-cognito-identity-provider';
-import { SIGNUP_CODE_EXPIRY_MINUTES } from '$lib/domain/validation/auth';
-import { logger } from '$lib/server/logger';
+import { SIGNUP_CODE_EXPIRY_MINUTES } from '#lib/domain/validation/auth.ts';
+import { logger } from '#lib/server/logger.ts';
 
 interface CognitoDirectAuthConfig {
 	clientId: string;

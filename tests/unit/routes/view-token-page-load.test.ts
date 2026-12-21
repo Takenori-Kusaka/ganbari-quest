@@ -18,16 +18,16 @@ const getAllChildren = vi.fn();
 const getPointBalance = vi.fn();
 const getChildStatus = vi.fn();
 
-vi.mock('$lib/server/services/viewer-token-service', () => ({
+vi.mock('#lib/server/services/viewer-token-service.ts', () => ({
 	resolveViewerToken: (...args: unknown[]) => resolveViewerToken(...args),
 }));
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => getAllChildren(...args),
 }));
-vi.mock('$lib/server/services/point-service', () => ({
+vi.mock('#lib/server/services/point-service.ts', () => ({
 	getPointBalance: (...args: unknown[]) => getPointBalance(...args),
 }));
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getChildStatus: (...args: unknown[]) => getChildStatus(...args),
 }));
 

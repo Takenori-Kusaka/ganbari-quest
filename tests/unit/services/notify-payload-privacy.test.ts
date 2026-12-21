@@ -8,8 +8,18 @@
 
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('$app/env/private', () => ({
+	DISCORD_ALERT_WEBHOOK_URL: undefined,
+	DISCORD_WEBHOOK_INCIDENT: undefined,
+	DISCORD_WEBHOOK_INQUIRY: undefined,
+	FEEDBACK_DISCORD_WEBHOOK_URL: undefined,
+	SES_SENDER_EMAIL: undefined,
+	SES_CONFIG_SET_NAME: undefined,
+	APP_BASE_URL: undefined,
+	PRICING_TRIGGER_MIN_PAID_USERS: undefined,
+	SKIP_LOCAL_EMAIL_PREVIEW: undefined,
+}));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -18,9 +28,12 @@ import {
 	buildAlertEmbed,
 	buildThrottledAlertEmbed,
 	redactAlertOptions,
-} from '$lib/server/discord-alert';
-import { redactNotificationText, redactPathIds } from '$lib/server/notify-privacy';
-import { buildIncidentEmbed, buildInquiryEmbed } from '$lib/server/services/discord-notify-service';
+} from '#lib/server/discord-alert.ts';
+import { redactNotificationText, redactPathIds } from '#lib/server/notify-privacy.ts';
+import {
+	buildIncidentEmbed,
+	buildInquiryEmbed,
+} from '#lib/server/services/discord-notify-service.ts';
 
 /** 通知に出てはいけない値 (PO 決裁 Q3 の「載せない」列)。 */
 const CUSTOMER_IDENTIFIERS = {

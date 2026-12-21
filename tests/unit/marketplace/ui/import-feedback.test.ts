@@ -7,8 +7,8 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { ACTIVITY_QUOTA_LABELS, MARKETPLACE_IMPORT_FEEDBACK_LABELS } from '$lib/domain/labels';
-import { resolveImportFeedback } from '$lib/marketplace/ui/import-feedback';
+import { ACTIVITY_QUOTA_LABELS, MARKETPLACE_IMPORT_FEEDBACK_LABELS } from '#lib/domain/labels.ts';
+import { resolveImportFeedback } from '#lib/marketplace/ui/import-feedback.ts';
 
 const labels = {
 	success: (n: number) => `success:${n}`,

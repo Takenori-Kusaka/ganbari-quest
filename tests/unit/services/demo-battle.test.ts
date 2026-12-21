@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
-import { getDemoBattleData } from '$lib/server/demo/demo-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { getDemoBattleData } from '#lib/server/demo/demo-service.ts';
 
 describe('getDemoBattleData', () => {
 	it('returns null battle for unknown childId', () => {

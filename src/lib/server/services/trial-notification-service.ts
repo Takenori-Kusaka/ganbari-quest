@@ -3,12 +3,12 @@
 // - 終了3日前 / 1日前 / 当日のメール通知
 // - トライアル終了後の初回ログイン時モーダルフラグ管理
 
-import { getPlanLabel, TRIAL_EMAIL_LABELS } from '$lib/domain/labels';
-import { PLAN_FULL_TERMS } from '$lib/domain/terms';
-import { resolveTenantEntitlement } from '$lib/server/auth/tenant-entitlement';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { getPlanLimits } from '$lib/server/services/plan-limit-service';
+import { getPlanLabel, TRIAL_EMAIL_LABELS } from '#lib/domain/labels.ts';
+import { PLAN_FULL_TERMS } from '#lib/domain/terms.ts';
+import { resolveTenantEntitlement } from '#lib/server/auth/tenant-entitlement.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getPlanLimits } from '#lib/server/services/plan-limit-service.ts';
 import { type HtmlSafe, html } from './email-html';
 import { sendEmail } from './email-service';
 import type { TrialTier } from './trial-service';

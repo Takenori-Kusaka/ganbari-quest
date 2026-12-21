@@ -19,11 +19,15 @@
 //
 // Discord は運用者の機器ではなく外部 SaaS で、embed はチャットログとして永続化される。
 // 通知は「起きた」を伝えるのが役割で、「誰に起きた」は認証された場所 (ログ / DB) で引く。
-// 送出直前の redaction は `$lib/server/notify-privacy` に単一化してある。
+// 送出直前の redaction は `#lib/server/notify-privacy.ts` に単一化してある。
 
-import { env } from '$env/dynamic/private';
-import { logger } from '$lib/server/logger';
-import { redactNotificationText, redactPathIds } from '$lib/server/notify-privacy';
+import { logger } from '#lib/server/logger.ts';
+import { redactNotificationText, redactPathIds } from '#lib/server/notify-privacy.ts';
+import {
+	DISCORD_WEBHOOK_INCIDENT,
+	DISCORD_WEBHOOK_INQUIRY,
+	FEEDBACK_DISCORD_WEBHOOK_URL,
+} from '$app/env/private';
 
 type DiscordChannel = 'inquiry' | 'incident';
 
@@ -36,17 +40,10 @@ export interface DiscordEmbed {
 	footer?: { text: string };
 }
 
-const WEBHOOK_ENV_MAP: Record<DiscordChannel, string> = {
-	inquiry: 'DISCORD_WEBHOOK_INQUIRY',
-	incident: 'DISCORD_WEBHOOK_INCIDENT',
-};
-
 // レガシー互換: FEEDBACK_DISCORD_WEBHOOK_URL → inquiry
 function getWebhookUrl(channel: DiscordChannel): string | undefined {
-	const primary = env[WEBHOOK_ENV_MAP[channel]];
-	if (primary) return primary;
-	if (channel === 'inquiry') return env.FEEDBACK_DISCORD_WEBHOOK_URL;
-	return undefined;
+	if (channel === 'incident') return DISCORD_WEBHOOK_INCIDENT || undefined;
+	return DISCORD_WEBHOOK_INQUIRY || FEEDBACK_DISCORD_WEBHOOK_URL || undefined;
 }
 
 /**

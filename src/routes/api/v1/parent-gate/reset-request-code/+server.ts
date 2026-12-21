@@ -12,16 +12,16 @@
 //   - enumeration 防止: email はセッション既知だが、送信成否に依らず常に { ok: true } を返す。
 
 import { json } from '@sveltejs/kit';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { logger } from '$lib/server/logger';
-import { checkRateLimit } from '$lib/server/security/rate-limiter';
-import { sendPinResetCodeEmail } from '$lib/server/services/email-service';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { logger } from '#lib/server/logger.ts';
+import { checkRateLimit } from '#lib/server/security/rate-limiter.ts';
+import { sendPinResetCodeEmail } from '#lib/server/services/email-service.ts';
 import {
 	issuePinResetOtp,
 	PIN_RESET_OTP_COOKIE_MAX_AGE_SEC,
 	PIN_RESET_OTP_COOKIE_NAME,
-} from '$lib/server/services/pin-reset-otp';
+} from '#lib/server/services/pin-reset-otp.ts';
 import type { RequestHandler } from './$types';
 
 /** 確認コード送信の brute force / spam 防止 (in-memory limiter と二重) */

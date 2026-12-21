@@ -50,8 +50,8 @@
 | 層 | 使用可能な関数 | 禁止事項 |
 |----|--------------|---------|
 | **server load / action（`+page.server.ts`, `+layout.server.ts`, `+server.ts`）** | `resolveFullPlanTier(tenantId, licenseStatus, planId)` のみ | `resolvePlanTier` を直接呼ばない。`trialEndDate` / `trialTier` を呼び出し側で取得しない |
-| **service 内部の判定（`$lib/server/services/**`）** | `resolveFullPlanTier` または `getPlanLimits(tier)` | 呼び出し側から tier を受け取るのが望ましい（テスト容易性）。service 内で再度 resolve するのは service 境界を跨ぐ判定のみ |
-| **UI コンポーネント（`src/routes/**/+page.svelte`, `$lib/features/**/components`）** | props として `planTier: PlanTier` を受け取る | コンポーネント内でプラン解決をしない。`locals.context` などサーバー側 API を UI から触らない |
+| **service 内部の判定（`#lib/server/services/**`）** | `resolveFullPlanTier` または `getPlanLimits(tier)` | 呼び出し側から tier を受け取るのが望ましい（テスト容易性）。service 内で再度 resolve するのは service 境界を跨ぐ判定のみ |
+| **UI コンポーネント（`src/routes/**/+page.svelte`, `#lib/features/**/components`）** | props として `planTier: PlanTier` を受け取る | コンポーネント内でプラン解決をしない。`locals.context` などサーバー側 API を UI から触らない |
 | **ヘルパー / 純粋関数内部** | `resolvePlanTier` 低レベル API | 引数を全て与えること。optional 引数に依存しない |
 
 ### 2. 単一ソース原則

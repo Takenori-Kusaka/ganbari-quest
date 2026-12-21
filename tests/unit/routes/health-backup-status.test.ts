@@ -15,13 +15,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const probeResult = { tables: 1 };
 
-vi.mock('$lib/server/db/probe', () => ({
+vi.mock('#lib/server/db/probe.ts', () => ({
 	probePg: vi.fn(async () => probeResult),
 	probeSqlite: vi.fn(async () => probeResult),
 }));
 
 const getPgliteBackupStatus = vi.fn();
-vi.mock('$lib/server/services/pglite-backup-service', () => ({
+vi.mock('#lib/server/services/pglite-backup-service.ts', () => ({
 	getPgliteBackupStatus: (...args: unknown[]) => getPgliteBackupStatus(...args),
 }));
 

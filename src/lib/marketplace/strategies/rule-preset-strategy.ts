@@ -42,14 +42,14 @@ import * as v from 'valibot';
 import {
 	type RulePresetPayload,
 	RulePresetPayloadSchema,
-} from '$lib/marketplace/schemas/rule-preset-schema.js';
+} from '#lib/marketplace/schemas/rule-preset-schema.js';
 import type {
 	ImportContext,
 	ImportPreview,
 	ImportResult,
 	ImportStrategy,
-} from '$lib/marketplace/types.js';
-import { logger } from '$lib/server/logger';
+} from '#lib/marketplace/types.js';
+import { logger } from '#lib/server/logger.ts';
 import { applyBonus, previewBonus } from './rule-preset/bonus.js';
 import { applyExchange, previewExchange } from './rule-preset/exchange.js';
 import { applyPenalty, PENALTY_REASON } from './rule-preset/penalty.js';

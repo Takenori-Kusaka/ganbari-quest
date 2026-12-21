@@ -2,7 +2,7 @@
 // 使用時間ログのリポジトリ層 (#1292)
 
 import { and, desc, eq, gte, isNull, lt } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import type { UsageLog } from '../interfaces/usage-log-repo.interface';
 import { usageLogs } from '../schema';

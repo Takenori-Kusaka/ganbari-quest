@@ -31,11 +31,10 @@ import { OWNER_GATE_LABELS } from '../../../src/lib/domain/labels';
 // #3561 ③: requireRoleImpl を差し替えると 401 throw 等の異常系を機械的に注入できる。
 const requireRoleSpy = vi.fn();
 let requireRoleImpl: ((...args: unknown[]) => void) | null = null;
-vi.mock('$lib/server/auth/guards', async () => {
-	const actual =
-		await vi.importActual<typeof import('../../../src/lib/server/auth/guards')>(
-			'$lib/server/auth/guards',
-		);
+vi.mock('#lib/server/auth/guards.ts', async () => {
+	const actual = await vi.importActual<typeof import('../../../src/lib/server/auth/guards')>(
+		'#lib/server/auth/guards.ts',
+	);
 	return {
 		...actual,
 		requireRole: (...args: Parameters<typeof actual.requireRole>) => {
@@ -54,11 +53,11 @@ const mockRepos = {
 		updateTenantStripe: vi.fn(),
 	},
 };
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => mockRepos,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -66,17 +65,17 @@ vi.mock('$lib/server/logger', () => ({
 // DB の契約状態を書かなくなった。本 spec の関心は role gate なので service 側を丸ごと mock する。
 const mockScheduleCancellation = vi.fn();
 const mockResumeSubscription = vi.fn();
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	scheduleCancellationAtPeriodEnd: (...args: unknown[]) => mockScheduleCancellation(...args),
 	resumeSubscription: (...args: unknown[]) => mockResumeSubscription(...args),
 }));
 
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyCancellation: vi.fn().mockResolvedValue(undefined),
 	notifyCancellationReverted: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendCancellationEmail: vi.fn().mockResolvedValue(undefined),
 }));
 
@@ -84,7 +83,7 @@ const mockDeleteOwnerOnlyAccount = vi.fn();
 const mockDeleteOwnerFullDelete = vi.fn();
 const mockTransferOwnershipAndLeave = vi.fn();
 const mockGetOwnerDeletionInfo = vi.fn();
-vi.mock('$lib/server/services/account-deletion-service', () => ({
+vi.mock('#lib/server/services/account-deletion-service.ts', () => ({
 	deleteChildAccount: vi.fn(),
 	deleteMemberAccount: vi.fn(),
 	deleteOwnerFullDelete: (...args: unknown[]) => mockDeleteOwnerFullDelete(...args),
@@ -94,13 +93,13 @@ vi.mock('$lib/server/services/account-deletion-service', () => ({
 }));
 
 const mockSoftDeleteTenant = vi.fn();
-vi.mock('$lib/server/services/grace-period-service', () => ({
+vi.mock('#lib/server/services/grace-period-service.ts', () => ({
 	DELETION_GRACE_PERIOD_DAYS: { free: 0, standard: 7, premium: 30, family: 30 },
 	softDeleteTenant: (...args: unknown[]) => mockSoftDeleteTenant(...args),
 }));
 
 const mockResolveFullPlanTier = vi.fn();
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 }));
 

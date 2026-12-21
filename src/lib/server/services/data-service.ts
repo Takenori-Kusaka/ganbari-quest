@@ -3,8 +3,8 @@
 // 重要: ファクトリ層 (factory.ts) 経由でDBアクセスすること。
 // $lib/server/db/client を直接importしてはならない（DynamoDB環境でクラッシュする）。
 
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import { deleteAllChildrenData, deleteTenantScopedData } from './tenant-cleanup-service';
 
 // ============================================================

@@ -1,15 +1,15 @@
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { asChildId } from '$lib/domain/ids';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/plan-limit-service.test.ts
 // plan-limit-service ユニットテスト (#0196, #0269, #0270)
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // #2919: resolvePlanTier が getDebugPlanTier (debug-plan.ts) を参照するようになったため、
-// debug-plan が import する $app/environment.dev を切替可能に mock する
+// debug-plan が import する $app/env の dev を切替可能に mock する
 // (tests/unit/server/debug-plan.test.ts と同パターン)。
 const devState = { dev: true };
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	get dev() {
 		return devState.dev;
 	},
@@ -22,7 +22,7 @@ const mockFindActivitiesByChild = vi.fn();
 const mockFindTemplatesByChild = vi.fn();
 const mockFindTenantMembers = vi.fn();
 const mockFindTenantInvites = vi.fn().mockResolvedValue([]);
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		child: { findAllChildren: mockFindAllChildren },
 		activity: { findActivities: mockFindActivities },
@@ -34,11 +34,11 @@ vi.mock('$lib/server/db/factory', () => ({
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => process.env.AUTH_MODE ?? 'local',
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => process.env.AUTH_MODE ?? 'local',
 }));
 
@@ -53,7 +53,7 @@ const mockGetTrialStatus = vi.fn().mockResolvedValue({
 	daysRemaining: 0,
 	source: null,
 });
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: (...args: unknown[]) => mockGetTrialStatus(...args),
 }));
 
@@ -68,7 +68,7 @@ import {
 	isPaidTier,
 	resolveFullPlanTier,
 	resolvePlanTier,
-} from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/plan-limit-service.ts';
 
 describe('plan-limit-service', () => {
 	beforeEach(() => {

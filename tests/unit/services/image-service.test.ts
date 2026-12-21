@@ -1,4 +1,4 @@
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/image-service.test.ts
 // 画像 **参照系** サービスのユニットテスト。
 //
@@ -12,13 +12,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockFindChildForImage = vi.fn();
 
-vi.mock('$lib/server/db/image-repo', () => ({
+vi.mock('#lib/server/db/image-repo.ts', () => ({
 	findChildForImage: (...args: unknown[]) => mockFindChildForImage(...args),
 }));
 
 const mockFileExists = vi.fn();
 
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	fileExists: (...args: unknown[]) => mockFileExists(...args),
 }));
 

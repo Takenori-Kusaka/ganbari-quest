@@ -3,7 +3,7 @@
  *
  * Issue #2364 (EPIC #2362 P1): MarketplacePayloadMap 5 type schema SSOT.
  * Issue #3151 slice4 (ADR-0066): 値域 literal の直書きを禁止し、domain 層の値域 SSOT 定数
- * (`$lib/domain/validation/rule-preset.ts`) を参照する。
+ * (`#lib/domain/validation/rule-preset.ts`) を参照する。
  * Issue #3852 Phase B-2 (EPIC #3151 選択肢 B): 値域「定数」だけでなく field「schema 構造」も domain 層
  * の field pipe を import して組み立てる。これにより旧来 domain / wire で 2 回宣言していた
  * title/description/icon/pointCost/pointBonus の shape が単一定義になり、境界値の再ドリフト
@@ -20,7 +20,7 @@ import {
 	ruleIconSchema,
 	rulePointSchema,
 	ruleTitleSchema,
-} from '$lib/domain/validation/rule-preset.js';
+} from '#lib/domain/validation/rule-preset.js';
 
 /** ルールタイプ */
 export const RULE_TYPES = ['exchange', 'bonus', 'penalty', 'special'] as const;

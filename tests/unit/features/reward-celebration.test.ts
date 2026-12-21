@@ -24,20 +24,20 @@ vi.mock('canvas-confetti', () => ({
 	default: mocks.confetti,
 }));
 
-vi.mock('$lib/ui/sound', () => ({
+vi.mock('#lib/ui/sound/index.ts', () => ({
 	soundService: {
 		play: mocks.play,
 		ensureContext: mocks.ensureContext,
 	},
 }));
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	get browser() {
 		return mocks.browserValue.current;
 	},
 }));
 
-import { playRewardCelebration } from '$lib/features/reward-celebration';
+import { playRewardCelebration } from '#lib/features/reward-celebration/index.ts';
 
 describe('playRewardCelebration', () => {
 	beforeEach(() => {

@@ -2,13 +2,13 @@
 // ストリーク警告通知 — EventBridge / 手動トリガー用
 
 import { json } from '@sveltejs/kit';
-import { formatChildName } from '$lib/domain/child-display';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
+import { formatChildName } from '#lib/domain/child-display.ts';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	getNotificationSettings,
 	sendPushNotification,
-} from '$lib/server/services/notification-service';
+} from '#lib/server/services/notification-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

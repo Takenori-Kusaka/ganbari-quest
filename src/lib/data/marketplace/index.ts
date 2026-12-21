@@ -7,7 +7,7 @@ import type {
 	MarketplaceItem,
 	MarketplaceItemMeta,
 	MarketplaceItemType,
-} from '$lib/domain/marketplace-item';
+} from '#lib/domain/marketplace-item.ts';
 
 // ── Activity Packs ──────────────────────────────────────────
 import elementaryBoy from './activity-packs/elementary-boy.json';

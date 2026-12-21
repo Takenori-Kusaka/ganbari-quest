@@ -11,11 +11,11 @@ import { redirect } from '@sveltejs/kit';
 import {
 	ACTIVITIES_SETTINGS_DEFAULTS,
 	activitiesDefaultsToSettingPairs,
-} from '$lib/data/setup-defaults-activities';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { setSetting } from '$lib/server/db/settings-repo';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
+} from '#lib/data/setup-defaults-activities.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { setSetting } from '#lib/server/db/settings-repo.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

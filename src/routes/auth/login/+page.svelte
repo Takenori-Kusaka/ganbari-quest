@@ -1,19 +1,19 @@
 <script lang="ts">
 import { onDestroy } from 'svelte';
-import { enhance } from '$app/forms';
-import { page } from '$app/stores';
-import { APP_LABELS, AUTH_FORM_LABELS, LOGIN_LABELS, PAGE_TITLES } from '$lib/domain/labels';
+import { APP_LABELS, AUTH_FORM_LABELS, LOGIN_LABELS, PAGE_TITLES } from '#lib/domain/labels.ts';
 import {
 	encodeNextParam,
 	LOGIN_NEXT_PARAM,
 	resolveLoginNotice,
-} from '$lib/domain/validation/login-redirect';
-import GoogleSignInButton from '$lib/ui/components/GoogleSignInButton.svelte';
-import Logo from '$lib/ui/components/Logo.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Divider from '$lib/ui/primitives/Divider.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+} from '#lib/domain/validation/login-redirect.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import GoogleSignInButton from '#lib/ui/components/GoogleSignInButton.svelte';
+import Logo from '#lib/ui/components/Logo.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Divider from '#lib/ui/primitives/Divider.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import { page } from '$app/state';
 
 let { data, form } = $props();
 
@@ -64,6 +64,7 @@ function startCooldown() {
 
 // MFA ステップ: サーバーから session/challengeName が返ってきた場合
 let mfaStep = $derived((f()?.mfaStep as boolean) ?? false);
+
 let mfaSession = $derived((f()?.session as string) ?? '');
 let mfaChallengeName = $derived((f()?.challengeName as string) ?? '');
 
@@ -72,9 +73,10 @@ let confirmStep = $derived((f()?.confirmStep as boolean) ?? false);
 
 // #4701: ログイン画面に戻された理由 (registered / confirmed / passwordReset / error=* / reason=*) を
 // 顧客向け文言にマップして表示する。mapping SSOT は login-redirect.ts (送り側 4 種 + 汎用)
-const notice = $derived(resolveLoginNotice($page.url.searchParams));
+const notice = $derived(resolveLoginNotice(new URLSearchParams(page.url.search)));
 // #4701: ログイン後の戻り先 (server 側で検証済み。Google ボタン / 各 form の hidden input で往復する)
 const nextPath = $derived((data.next as string | null | undefined) ?? null);
+
 const googleHref = $derived(
 	nextPath
 		? `/auth/oauth/google?${LOGIN_NEXT_PARAM}=${encodeNextParam(nextPath)}`
@@ -108,262 +110,278 @@ $effect(() => {
 <div class="min-h-dvh flex items-center justify-center bg-[var(--gradient-brand)] p-4">
 	<Card padding="none" class="w-full max-w-[400px] px-8 py-10 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
 		{#snippet children()}
-		<div class="text-center mb-8">
-			<Logo variant="full" size={320} />
-			{#if mfaStep}
+			<div class="text-center mb-8">
+				<Logo variant="full" size={320} />
+				{#if mfaStep}
 				<p class="text-sm text-[var(--color-text-muted)] mt-2 font-semibold">{LOGIN_LABELS.mfaBadge}</p>
-			{/if}
-		</div>
+				{/if}
+			</div>
 
-		{#if notice}
-			{#if notice.kind === 'alert'}
+			{#if notice}
+				{#if notice.kind === 'alert'}
 				<div class="mb-4 p-3 bg-[var(--color-feedback-error-bg)] text-[var(--color-feedback-error-text)] border border-[var(--color-feedback-error-border)] rounded-[var(--radius-sm)] text-sm" role="alert" data-testid="login-notice" data-notice-code={notice.code}>
 					{notice.message}
 				</div>
-			{:else}
+				{:else}
 				<div class="mb-4 p-3 bg-[var(--color-feedback-success-bg)] text-[var(--color-feedback-success-text)] border border-[var(--color-feedback-success-border)] rounded-[var(--radius-sm)] text-sm" role="status" data-testid="login-notice" data-notice-code={notice.code}>
 					{notice.message}
 				</div>
+				{/if}
 			{/if}
-		{/if}
 
-		{#if nextPath && !mfaStep && !confirmStep}
+			{#if nextPath && !mfaStep && !confirmStep}
 			<p class="mb-4 text-xs text-[var(--color-text-muted)] text-center" data-testid="login-next-notice">
 				{LOGIN_LABELS.nextReturnNotice}
 			</p>
-		{/if}
+			{/if}
 
-		{#if form?.error}
+			{#if form?.error}
 			<div class="mb-4 p-3 bg-[var(--color-danger-50)] text-[var(--color-danger-600)] border border-[var(--color-danger-200)] rounded-[var(--radius-sm)] text-sm" role="alert">
 				{form.error}
 			</div>
-		{/if}
+			{/if}
 
-		{#if confirmStep}
-			<!-- UNCONFIRMED ユーザー: 確認コード入力 -->
+			{#if confirmStep}
+				<!-- UNCONFIRMED ユーザー: 確認コード入力 -->
 			<p class="text-sm text-[var(--color-text-muted)] text-center mb-2 font-semibold">{LOGIN_LABELS.confirmBadge}</p>
 
-			<form
-				method="POST"
-				action="?/confirmCode"
-				use:enhance={() => {
-					loading = true;
-					return async ({ update }) => {
-						loading = false;
-						await update({ reset: false });
-					};
-				}}
-				class="flex flex-col gap-5"
-			>
-				<input type="hidden" name="email" value={email} />
-				<input type="hidden" name="password" value={password} />
-				{#if nextPath}<input type="hidden" name={LOGIN_NEXT_PARAM} value={nextPath} />{/if}
+				<form
+					method="POST"
+					action="?/confirmCode"
+					use:enhance={() => {
+						loading = true;
+						return async ({ update }) => {
+							loading = false;
+							await update({ reset: false });
+						};
+					}}
+					class="flex flex-col gap-5"
+				>
+					<input type="hidden" name="email" value={email} />
+					<input type="hidden" name="password" value={password} />
 
-				<p class="text-sm text-[var(--color-text-muted)] text-center leading-relaxed">
-					<strong>{email}</strong>{LOGIN_LABELS.confirmDesc1Suffix}<br />
-					{LOGIN_LABELS.confirmDesc2}
-				</p>
+					{#if nextPath}
+						<input
+							type="hidden"
+							name={LOGIN_NEXT_PARAM}
+							value={nextPath}
+						/>
+					{/if}
+
+					<p
+						class="text-sm text-[var(--color-text-muted)] text-center leading-relaxed"
+					>
+						<strong>{email}</strong>{LOGIN_LABELS.confirmDesc1Suffix}<br />
+						{LOGIN_LABELS.confirmDesc2}
+					</p>
 
 				<FormField label={LOGIN_LABELS.confirmCodeLabel} id="confirmCode">
-					{#snippet children()}
-						<input
-							id="confirmCode"
-							name="code"
-							type="text"
-							bind:value={confirmCodeRaw}
-							placeholder="123456"
-							required
-							inputmode="numeric"
-							autocomplete="one-time-code"
-							class="px-4 py-3 border border-[var(--input-border)] rounded-[var(--input-radius)] text-2xl text-center tracking-[0.5em] font-mono
+						{#snippet children()}
+							<input
+								id="confirmCode"
+								name="code"
+								type="text"
+								bind:value={confirmCodeRaw}
+								placeholder="123456"
+								required
+								inputmode="numeric"
+								autocomplete="one-time-code"
+								class="px-4 py-3 border border-[var(--input-border)] rounded-[var(--input-radius)] text-2xl text-center tracking-[0.5em] font-mono
 								focus:border-[var(--input-border-focus)] focus:ring-2 focus:ring-[var(--color-brand-300)] focus:ring-opacity-50 outline-none transition-colors"
-						/>
-					{/snippet}
-				</FormField>
+							/>
+						{/snippet}
+					</FormField>
 
 				<Button type="submit" disabled={loading || confirmCode.length < 1} size="md" class="w-full">
-					{#if loading}
+						{#if loading}
 						<span class="inline-block w-4 h-4 border-2 border-current border-r-transparent rounded-full animate-spin" aria-hidden="true"></span>
-						{LOGIN_LABELS.confirmLoading}
-					{:else}
-						{LOGIN_LABELS.confirmButton}
-					{/if}
-				</Button>
-			</form>
+							{LOGIN_LABELS.confirmLoading}
+						{:else}
+							{LOGIN_LABELS.confirmButton}
+						{/if}
+					</Button>
+				</form>
 
-			{#if resendSuccess}
+				{#if resendSuccess}
 				<div class="mt-3 p-3 bg-[var(--color-feedback-success-bg)] text-[var(--color-feedback-success-text)] border border-[var(--color-feedback-success-border)] rounded-[var(--radius-sm)] text-sm text-center" role="status">
 					{LOGIN_LABELS.confirmResendSuccess}
 				</div>
-			{/if}
+				{/if}
 
-			<form
-				method="POST"
-				action="?/resendFromLogin"
-				use:enhance={() => {
-					resending = true;
-					return async ({ update }) => {
-						resending = false;
-						await update({ reset: false });
-					};
-				}}
-				class="mt-4 text-center"
-			>
-				<input type="hidden" name="email" value={email} />
-				<Button
-					type="submit"
-					variant="ghost"
-					size="sm"
-					disabled={resending || resendCooldown > 0}
+				<form
+					method="POST"
+					action="?/resendFromLogin"
+					use:enhance={() => {
+						resending = true;
+						return async ({ update }) => {
+							resending = false;
+							await update({ reset: false });
+						};
+					}}
+					class="mt-4 text-center"
 				>
-					{#if resending}
-						{LOGIN_LABELS.confirmResendLoading}
-					{:else if resendCooldown > 0}
-						{LOGIN_LABELS.confirmResendCooldown(resendCooldown)}
-					{:else}
-						{LOGIN_LABELS.confirmResendButton}
-					{/if}
-				</Button>
-			</form>
-		{:else if mfaStep}
-			<!-- MFA コード入力フォーム -->
-			<form
-				method="POST"
-				action="?/mfa"
-				use:enhance={() => {
-					loading = true;
-					return async ({ update }) => {
-						loading = false;
-						mfaCodeRaw = '';
-						await update();
-					};
-				}}
-				class="flex flex-col gap-5"
-			>
-				<input type="hidden" name="session" value={mfaSession} />
+					<input type="hidden" name="email" value={email} />
+					<Button
+						type="submit"
+						variant="ghost"
+						size="sm"
+						disabled={resending || resendCooldown > 0}
+					>
+						{#if resending}
+							{LOGIN_LABELS.confirmResendLoading}
+						{:else if resendCooldown > 0}
+							{LOGIN_LABELS.confirmResendCooldown(resendCooldown)}
+						{:else}
+							{LOGIN_LABELS.confirmResendButton}
+						{/if}
+					</Button>
+				</form>
+			{:else if mfaStep}
+				<!-- MFA コード入力フォーム -->
+				<form
+					method="POST"
+					action="?/mfa"
+					use:enhance={() => {
+						loading = true;
+						return async ({ update }) => {
+							loading = false;
+							mfaCodeRaw = '';
+							await update();
+						};
+					}}
+					class="flex flex-col gap-5"
+				>
+					<input type="hidden" name="session" value={mfaSession} />
 				<input type="hidden" name="challengeName" value={mfaChallengeName} />
-				<input type="hidden" name="email" value={email} />
-				{#if nextPath}<input type="hidden" name={LOGIN_NEXT_PARAM} value={nextPath} />{/if}
+					<input type="hidden" name="email" value={email} />
 
-				<p class="text-sm text-[var(--color-text-muted)] text-center">
-					{LOGIN_LABELS.mfaDesc}
-				</p>
-
-				<FormField label={LOGIN_LABELS.mfaCodeLabel} id="mfaCode">
-					{#snippet children()}
+					{#if nextPath}
 						<input
-							id="mfaCode"
-							name="mfaCode"
-							type="text"
-							bind:value={mfaCodeRaw}
-							placeholder="000000"
-							required
-							maxlength="12"
-							inputmode="numeric"
-							autocomplete="one-time-code"
-							class="px-4 py-3 border border-[var(--input-border)] rounded-[var(--input-radius)] text-2xl text-center tracking-[0.5em] font-mono
-								focus:border-[var(--input-border-focus)] focus:ring-2 focus:ring-[var(--color-brand-300)] focus:ring-opacity-50 outline-none transition-colors"
+							type="hidden"
+							name={LOGIN_NEXT_PARAM}
+							value={nextPath}
 						/>
-					{/snippet}
-				</FormField>
+					{/if}
+
+					<p
+						class="text-sm text-[var(--color-text-muted)] text-center"
+					>{LOGIN_LABELS.mfaDesc}</p>
+
+					<FormField label={LOGIN_LABELS.mfaCodeLabel} id="mfaCode">
+						{#snippet children()}
+							<input
+								id="mfaCode"
+								name="mfaCode"
+								type="text"
+								bind:value={mfaCodeRaw}
+								placeholder="000000"
+								required
+								maxlength="12"
+								inputmode="numeric"
+								autocomplete="one-time-code"
+								class="px-4 py-3 border border-[var(--input-border)] rounded-[var(--input-radius)] text-2xl text-center tracking-[0.5em] font-mono
+								focus:border-[var(--input-border-focus)] focus:ring-2 focus:ring-[var(--color-brand-300)] focus:ring-opacity-50 outline-none transition-colors"
+							/>
+						{/snippet}
+					</FormField>
 
 				<Button type="submit" disabled={loading || mfaCode.length !== 6} size="md" class="w-full">
-					{#if loading}
+						{#if loading}
 						<span class="inline-block w-4 h-4 border-2 border-current border-r-transparent rounded-full animate-spin" aria-hidden="true"></span>
-						{LOGIN_LABELS.mfaLoading}
-					{:else}
-						{LOGIN_LABELS.mfaButton}
-					{/if}
-				</Button>
-			</form>
-		{:else}
-			<!-- Google OAuth ログイン -->
-			{#if !data.devMode}
-				<GoogleSignInButton href={googleHref} />
-				<Divider label={LOGIN_LABELS.dividerLabel} spacing="sm" />
-			{/if}
+							{LOGIN_LABELS.mfaLoading}
+						{:else}
+							{LOGIN_LABELS.mfaButton}
+						{/if}
+					</Button>
+				</form>
+			{:else}
+				<!-- Google OAuth ログイン -->
+				{#if !data.devMode}
+					<GoogleSignInButton href={googleHref} />
+					<Divider label={LOGIN_LABELS.dividerLabel} spacing="sm" />
+				{/if}
 
-			<!-- 通常ログインフォーム -->
-			<form
-				method="POST"
-				action="?/login"
-				use:enhance={() => {
-					loading = true;
-					return async ({ update }) => {
-						loading = false;
-						password = '';
-						await update();
-					};
-				}}
-				class="flex flex-col gap-5"
-			>
+				<!-- 通常ログインフォーム -->
+				<form
+					method="POST"
+					action="?/login"
+					use:enhance={() => {
+						loading = true;
+						return async ({ update }) => {
+							loading = false;
+							password = '';
+							await update();
+						};
+					}}
+					class="flex flex-col gap-5"
+				>
 				{#if nextPath}<input type="hidden" name={LOGIN_NEXT_PARAM} value={nextPath} />{/if}
-				<FormField
-					label={AUTH_FORM_LABELS.emailLabel}
-					type="email"
-					id="email"
-					name="email"
-					bind:value={email}
-					placeholder={LOGIN_LABELS.emailPlaceholder}
-					required
-					autocomplete="email"
-				/>
+					<FormField
+						label={AUTH_FORM_LABELS.emailLabel}
+						type="email"
+						id="email"
+						name="email"
+						bind:value={email}
+						placeholder={LOGIN_LABELS.emailPlaceholder}
+						required
+						autocomplete="email"
+					/>
 
-				<FormField
-					label={AUTH_FORM_LABELS.passwordLabel}
-					type="password"
-					id="password"
-					name="password"
-					bind:value={password}
-					placeholder={LOGIN_LABELS.passwordPlaceholder}
-					required
-					minlength={8}
-					autocomplete="current-password"
-					showToggle
-				/>
+					<FormField
+						label={AUTH_FORM_LABELS.passwordLabel}
+						type="password"
+						id="password"
+						name="password"
+						bind:value={password}
+						placeholder={LOGIN_LABELS.passwordPlaceholder}
+						required
+						minlength={8}
+						autocomplete="current-password"
+						showToggle
+					/>
 
-				<div class="-mt-2 text-right">
+					<div class="-mt-2 text-right">
 					<a href="/auth/forgot-password" class="text-xs text-[var(--color-text-link)] hover:underline">
 						{LOGIN_LABELS.forgotPasswordLink}
 					</a>
-				</div>
+					</div>
 
 				<Button type="submit" disabled={loading || !email || !password} size="md" class="w-full">
-					{#if loading}
+						{#if loading}
 						<span class="inline-block w-4 h-4 border-2 border-current border-r-transparent rounded-full animate-spin" aria-hidden="true"></span>
-						{LOGIN_LABELS.loginLoading}
-					{:else}
-						{LOGIN_LABELS.loginButton}
-					{/if}
-				</Button>
-			</form>
+							{LOGIN_LABELS.loginLoading}
+						{:else}
+							{LOGIN_LABELS.loginButton}
+						{/if}
+					</Button>
+				</form>
 
-			{#if !data.devMode}
-				<div class="mt-5 text-center">
+				{#if !data.devMode}
+					<div class="mt-5 text-center">
 					<a href="/auth/signup" class="text-sm text-[var(--color-text-link)] hover:underline">
 						{LOGIN_LABELS.signupLink}
 					</a>
-				</div>
+					</div>
+				{/if}
 			{/if}
-		{/if}
 
-		{#if data.devMode}
+			{#if data.devMode}
 			<div class="mt-6 pt-4 border-t border-[var(--color-border-default)]">
-				<details>
+					<details>
 					<summary class="text-xs text-[var(--color-text-muted)] cursor-pointer">{LOGIN_LABELS.devAccountsSummary}</summary>
 					<ul class="mt-2 pl-4 text-xs text-[var(--color-text-muted)] leading-7">
-						{#each data.devAccounts as acct (acct.email)}
-							<li>
+							{#each data.devAccounts as acct (acct.email)}
+								<li>
 								<code class="bg-[var(--color-neutral-100)] px-1 rounded text-[0.7rem]">{acct.email}</code>
-								/
+									/
 								<code class="bg-[var(--color-neutral-100)] px-1 rounded text-[0.7rem]">{acct.password}</code>
-								{LOGIN_LABELS.devAccountRoles[acct.role]}
-							</li>
-						{/each}
-					</ul>
-				</details>
-			</div>
-		{/if}
+									{LOGIN_LABELS.devAccountRoles[acct.role]}
+								</li>
+							{/each}
+						</ul>
+					</details>
+				</div>
+			{/if}
 		{/snippet}
 	</Card>
 </div>

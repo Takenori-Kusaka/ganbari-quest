@@ -5,7 +5,11 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { computeChecksum, deterministicStringify, verifyChecksum } from '$lib/marketplace/checksum';
+import {
+	computeChecksum,
+	deterministicStringify,
+	verifyChecksum,
+} from '#lib/marketplace/checksum.ts';
 
 describe('deterministicStringify', () => {
 	it('object key を再帰的に sort する', () => {

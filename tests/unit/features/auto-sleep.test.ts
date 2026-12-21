@@ -2,7 +2,7 @@
 // #1292 自動スリープ — タイマーロジック単体テスト
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { startAutoSleep } from '$lib/features/auto-sleep';
+import { startAutoSleep } from '#lib/features/auto-sleep.ts';
 
 describe('startAutoSleep', () => {
 	beforeEach(() => {

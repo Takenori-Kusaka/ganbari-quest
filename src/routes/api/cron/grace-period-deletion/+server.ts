@@ -26,14 +26,14 @@
 //   500 Internal Error
 
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { isScheduledCronTrigger } from '$lib/server/cron/cron-trigger';
-import { sendDiscordAlert } from '$lib/server/discord-alert';
-import { logger } from '$lib/server/logger';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { isScheduledCronTrigger } from '#lib/server/cron/cron-trigger.ts';
+import { sendDiscordAlert } from '#lib/server/discord-alert.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	GRACE_PERIOD_PARTIAL_FAILURE_LOG_TERM,
 	purgeExpiredSoftDeletedTenants,
-} from '$lib/server/services/grace-period-service';
+} from '#lib/server/services/grace-period-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

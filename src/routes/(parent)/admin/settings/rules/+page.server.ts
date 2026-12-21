@@ -14,20 +14,20 @@
 // (graceful degradation、loadBonusOverrides 参照)。
 
 import { fail } from '@sveltejs/kit';
-import { getMarketplaceItem } from '$lib/data/marketplace';
+import { getMarketplaceItem } from '#lib/data/marketplace/index.ts';
 // #4512: form action のエラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { ADMIN_FORM_ERROR_LABELS, ADMIN_RULES_PAGE_LABELS } from '$lib/domain/labels';
+import { ADMIN_FORM_ERROR_LABELS, ADMIN_RULES_PAGE_LABELS } from '#lib/domain/labels.ts';
 // #2368 (ADR-0052): bonus state SSOT は marketplace strategy 配下に移動済。
-import { dispatchImport } from '$lib/marketplace';
+import { dispatchImport } from '#lib/marketplace/index.ts';
 import {
 	loadBonusOverrides,
 	removeBonusPreset,
 	setBonusPresetEnabled,
-} from '$lib/marketplace/strategies/rule-preset/bonus-state';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/marketplace/strategies/rule-preset/bonus-state.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

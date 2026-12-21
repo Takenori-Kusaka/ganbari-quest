@@ -1,5 +1,5 @@
 <script lang="ts">
-import { ADMIN_HOME_LABELS } from '$lib/domain/labels';
+import { ADMIN_HOME_LABELS } from '#lib/domain/labels.ts';
 
 // #3144 / #3148: ごほうび交換の承認待ち導線バナー。
 // - variant='pending': pending > 0 の発見性バナー (件数を表示)。

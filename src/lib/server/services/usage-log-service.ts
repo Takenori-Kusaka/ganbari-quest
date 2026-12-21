@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/usage-log-service.ts
 // 子供の使用時間ログ管理サービス (#1292)
 //
@@ -11,15 +11,15 @@ import {
 	jstDayStartUtcIso,
 	todayDateJST,
 	toJSTDateString,
-} from '$lib/domain/date-utils';
+} from '#lib/domain/date-utils.ts';
 import {
 	closeOpenSessions,
 	findTodayUsageLogs,
 	findUsageLogsByChildAndDateRange,
 	insertUsageLog,
 	updateUsageLogEnd,
-} from '$lib/server/db/usage-log-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/usage-log-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** セッション開始を記録する */
 export async function startUsageSession(

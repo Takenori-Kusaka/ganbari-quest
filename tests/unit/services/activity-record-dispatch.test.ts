@@ -1,4 +1,4 @@
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/activity-record-dispatch.test.ts
 // EPIC #3424 / 実装 #3541 Phase Z (+ #3550 ①) / 設計 SSOT: dsql-data-model.md §8
 //
@@ -36,33 +36,33 @@ const h = vi.hoisted(() => ({ isDsql: false }));
 
 // todayDate をモックして日付を制御 (既存 activity-log-service.test.ts と同一 pattern)
 const mockToday = '2026-02-20';
-vi.mock('$lib/domain/date-utils', async (importOriginal) => ({
+vi.mock('#lib/domain/date-utils.ts', async (importOriginal) => ({
 	// 部分 mock。今日だけを固定し、他の JST ヘルパは実装をそのまま使う (#4127)
-	...(await importOriginal<typeof import('$lib/domain/date-utils')>()),
+	...(await importOriginal<typeof import('#lib/domain/date-utils.ts')>()),
 	todayDateJST: () => mockToday,
 }));
 
 // DB モック: SQLite リポジトリがテスト用インメモリ DB を使うようにする
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
 
 // backend 判定のみ差し替え (resolveDbBackend 等は原本のまま)
-vi.mock('$lib/server/db/backend', async (importOriginal) => {
+vi.mock('#lib/server/db/backend.ts', async (importOriginal) => {
 	const orig = await importOriginal<typeof import('../../../src/lib/server/db/backend')>();
 	return { ...orig, isPgBackend: () => h.isDsql };
 });
 
 // #4720: pg 専用経路は factory の getPgTransactionRunner から runner 注入を受ける (dsql/connection 直 import 廃止)。
 // sqlite test-db 上で dispatch を検証するため runner だけダミー化する (core 自体を mock するため未使用)。
-vi.mock('$lib/server/db/factory', async (importOriginal) => {
+vi.mock('#lib/server/db/factory.ts', async (importOriginal) => {
 	const orig = await importOriginal<typeof import('../../../src/lib/server/db/factory')>();
 	return {
 		...orig,
@@ -73,7 +73,7 @@ vi.mock('$lib/server/db/factory', async (importOriginal) => {
 });
 
 // DSQL 接続層: 実 pool を張らないダミー runner (core 自体を mock するため未使用)
-vi.mock('$lib/server/db/dsql/connection', () => ({
+vi.mock('#lib/server/db/dsql/connection.ts', () => ({
 	getDsqlDb: vi.fn(),
 	getDsqlTransactionRunner: vi.fn(() => ({
 		runInTransaction: async <T>(work: (tx: unknown) => Promise<T>) => work({}),
@@ -81,17 +81,17 @@ vi.mock('$lib/server/db/dsql/connection', () => ({
 }));
 
 // core 単一 txn を mock (Input 検証 + Result 写像検証の要)
-vi.mock('$lib/server/db/dsql/record-activity-core', () => ({
+vi.mock('#lib/server/db/dsql/record-activity-core.ts', () => ({
 	recordActivityCore: vi.fn(),
 }));
 
 // optional の 1 項目 (challenge 進捗) を制御可能にする ([D5] 隔離検証用)
-vi.mock('$lib/server/services/child-challenge-service', () => ({
+vi.mock('#lib/server/services/child-challenge-service.ts', () => ({
 	updateChildChallengeProgress: vi.fn(async () => []),
 }));
 
 // ロガー / Discord alert (fitness#11 emit の観測点)
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -99,7 +99,7 @@ vi.mock('$lib/server/logger', () => ({
 		debug: vi.fn(),
 	},
 }));
-vi.mock('$lib/server/discord-alert', () => ({
+vi.mock('#lib/server/discord-alert.ts', () => ({
 	sendDiscordAlert: vi.fn(async () => undefined),
 }));
 

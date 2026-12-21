@@ -2,9 +2,9 @@
 // SQLite stub for IAuthRepo — local mode does not use auth entities.
 // All methods throw to catch accidental usage in local mode.
 
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { LOCAL_DEPLOYMENT_LABELS } from '$lib/domain/labels';
-import type { Tenant } from '$lib/server/auth/entities';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { LOCAL_DEPLOYMENT_LABELS } from '#lib/domain/labels.ts';
+import type { Tenant } from '#lib/server/auth/entities.ts';
 import type { IAuthRepo } from '../interfaces/auth-repo.interface';
 import { getSetting, setSetting } from './settings-repo';
 

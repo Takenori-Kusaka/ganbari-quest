@@ -22,7 +22,7 @@
 // result に写像し、呼び出し側には throw しない)。
 
 import { sql } from 'drizzle-orm';
-import type { Role } from '$lib/server/auth/types';
+import type { Role } from '#lib/server/auth/types.ts';
 import { checkInviteEmailBinding } from '../../auth/invite-email-binding';
 import type {
 	AcceptInviteFailure,

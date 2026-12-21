@@ -25,7 +25,7 @@
 //     Postgres 既定 (NULLS LAST) と異なるため NULLS FIRST を明示する。
 
 import { sql } from 'drizzle-orm';
-import { asActivityId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
 import type { IActivityPrefRepo } from '../interfaces/activity-pref-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type { ChildActivityPreference } from '../types';

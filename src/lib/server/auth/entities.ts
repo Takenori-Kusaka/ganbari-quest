@@ -1,9 +1,9 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/auth/entities.ts
 // マルチテナント認証エンティティの型定義 (#0123)
 
-import type { SubscriptionPlan } from '$lib/domain/constants/subscription-plan';
-import type { SubscriptionStatus } from '$lib/domain/constants/subscription-status';
+import type { SubscriptionPlan } from '#lib/domain/constants/subscription-plan.ts';
+import type { SubscriptionStatus } from '#lib/domain/constants/subscription-status.ts';
 import type { Role } from './types';
 
 /** 認証プロバイダの固定集合。

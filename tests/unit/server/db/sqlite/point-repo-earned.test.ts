@@ -6,8 +6,8 @@
 // 本テストは repo の集計契約 (期間 / 正の amount のみ / 子供ごと) を固定する。
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { jstDateOfIso, monthEndOfKey } from '$lib/domain/date-utils';
-import { asChildId } from '$lib/domain/ids';
+import { jstDateOfIso, monthEndOfKey } from '#lib/domain/date-utils.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 import * as schema from '../../../../../src/lib/server/db/schema';
 import {
 	expectedEarnedInJstMonth,
@@ -25,12 +25,12 @@ import {
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},

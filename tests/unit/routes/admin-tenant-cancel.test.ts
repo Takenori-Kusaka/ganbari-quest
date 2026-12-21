@@ -18,7 +18,7 @@ const mockUpdateTenantStripe = vi.fn();
 const mockScheduleCancellation = vi.fn();
 const mockResumeSubscription = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findTenantById: mockFindTenantById,
@@ -27,29 +27,29 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	scheduleCancellationAtPeriodEnd: (...args: unknown[]) => mockScheduleCancellation(...args),
 	resumeSubscription: (...args: unknown[]) => mockResumeSubscription(...args),
 }));
 
 const mockSendCancellationEmail = vi.fn().mockResolvedValue(undefined);
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendCancellationEmail: (...args: unknown[]) => mockSendCancellationEmail(...args),
 }));
 
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyCancellation: vi.fn().mockResolvedValue(undefined),
 	notifyCancellationReverted: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

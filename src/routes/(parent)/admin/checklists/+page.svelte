@@ -1,9 +1,7 @@
 <script lang="ts">
-import { deserialize, enhance } from '$app/forms';
-import { goto, invalidateAll } from '$app/navigation';
-import { isAiSuggestUnlocked } from '$lib/domain/ai-suggest-gate';
-import { getActionErrorDisplay } from '$lib/domain/errors';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
+import { getActionErrorDisplay } from '#lib/domain/errors.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import {
 	ADMIN_CHECKLISTS_PAGE_LABELS,
 	APP_LABELS,
@@ -14,36 +12,39 @@ import {
 	PLAN_GATE_LABELS,
 	UI_LABELS,
 	UNRESOLVED_ENTITY_LABELS,
-} from '$lib/domain/labels';
-import { CONCEPT_ICONS } from '$lib/domain/terms';
-import AdminResourceHeader from '$lib/features/admin/components/AdminResourceHeader.svelte';
-import type { ChecklistPreviewData } from '$lib/features/admin/components/AiSuggestChecklistPanel.svelte';
-import AiSuggestChecklistPanel from '$lib/features/admin/components/AiSuggestChecklistPanel.svelte';
-import ImportNeedsChildNotice from '$lib/features/admin/components/ImportNeedsChildNotice.svelte';
+} from '#lib/domain/labels.ts';
+import { CONCEPT_ICONS } from '#lib/domain/terms.ts';
+import AdminResourceHeader from '#lib/features/admin/components/AdminResourceHeader.svelte';
+import type { ChecklistPreviewData } from '#lib/features/admin/components/AiSuggestChecklistPanel.svelte';
+import AiSuggestChecklistPanel from '#lib/features/admin/components/AiSuggestChecklistPanel.svelte';
+import ImportNeedsChildNotice from '#lib/features/admin/components/ImportNeedsChildNotice.svelte';
 // #2558 段階2 横展開: admin 内 marketplace 風 browse UI (UnifiedImportHub) を撤去し
 // `/marketplace?type=checklist` への画面遷移に統一 (DESIGN.md §10)。
 // CX-DoR #9・#11 横展開 (Round 18): empty state を共通 SSOT に統一 (NN/G #4 consistency)
-import { resolveImportFeedback } from '$lib/marketplace/ui/import-feedback';
-import UnifiedEmptyState from '$lib/marketplace/ui/UnifiedEmptyState.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { resolveImportFeedback } from '#lib/marketplace/ui/import-feedback.ts';
+import UnifiedEmptyState from '#lib/marketplace/ui/UnifiedEmptyState.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 import ChildSelectionDialog, {
 	type ChildOption,
-} from '$lib/ui/primitives/ChildSelectionDialog.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+} from '#lib/ui/primitives/ChildSelectionDialog.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 // #2778 (Cluster D): 「+ 追加」dropdown menu 用 (User 指摘 #1 ボタン重複解消、Hick's Law / DESIGN.md §10 add 経路 ≤ 4 統合)
 // #2998: Menu component 自体は AdminResourceHeader 内で描画するため、本 page では MenuItem 型のみ参照。
-import type { MenuItem } from '$lib/ui/primitives/Menu.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
-import OverflowMenu, { type OverflowMenuItem } from '$lib/ui/primitives/OverflowMenu.svelte';
+import type { MenuItem } from '#lib/ui/primitives/Menu.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
+import OverflowMenu, { type OverflowMenuItem } from '#lib/ui/primitives/OverflowMenu.svelte';
 // CX-DoR #9 NN/G #4 consistency (Round 18): 取込/配信結果を Toast primitive で一次通知。
 // admin/activities (#2745/#2748 fix) と同型の 2 層防御 — Toast (`role="alert"`) を primary、
 // in-page banner (`role="status"`) を Toast micro-task race の保険として同期 set する。
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 import VisibilityChipGroup, {
 	type VisibilityChild,
-} from '$lib/ui/primitives/VisibilityChipGroup.svelte';
+} from '#lib/ui/primitives/VisibilityChipGroup.svelte';
+import { deserialize } from '$app/forms';
+import { goto, invalidateAll } from '$app/navigation';
 
 let { data, form } = $props();
 

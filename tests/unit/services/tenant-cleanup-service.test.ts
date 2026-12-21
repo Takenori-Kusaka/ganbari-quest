@@ -81,7 +81,7 @@ const mockSiblingCheerRepo = mkTenantDelete();
 const mockReportDailySummaryRepo = mkTenantDelete();
 const mockImageRepo = mkTenantDelete();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		child: mockChildRepo,
 		activity: mockActivityRepo,
@@ -112,16 +112,16 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	invalidateRequestCaches: vi.fn(),
 }));
 
 const mockDeleteChildFiles = vi.fn().mockResolvedValue(undefined);
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	deleteChildFiles: (...args: unknown[]) => mockDeleteChildFiles(...args),
 }));
 vi.mock('./child-service', () => ({
@@ -130,12 +130,12 @@ vi.mock('./child-service', () => ({
 
 // --- Imports (after mocks) ---
 
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 import {
 	ChildDeletionFailedError,
 	deleteAllChildrenData,
 	deleteTenantScopedData,
-} from '$lib/server/services/tenant-cleanup-service';
+} from '#lib/server/services/tenant-cleanup-service.ts';
 
 const TENANT = 'test-tenant-739';
 

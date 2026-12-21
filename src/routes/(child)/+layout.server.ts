@@ -1,26 +1,26 @@
 import { redirect } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import type { CurrencyCode, PointSettings, PointUnitMode } from '$lib/domain/point-display';
-import { DEFAULT_POINT_SETTINGS } from '$lib/domain/point-display';
-import { hasAgeTierCapability, UI_MODES } from '$lib/domain/validation/age-tier';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { setSelectedChildCookie } from '$lib/server/auth/selected-child-cookie';
-import { getSetting, getSettings } from '$lib/server/db/settings-repo';
-import { getAllChildren, getChildById } from '$lib/server/services/child-service';
-import { markChildScreenVisited } from '$lib/server/services/onboarding-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import type { CurrencyCode, PointSettings, PointUnitMode } from '#lib/domain/point-display.ts';
+import { DEFAULT_POINT_SETTINGS } from '#lib/domain/point-display.ts';
+import { hasAgeTierCapability, UI_MODES } from '#lib/domain/validation/age-tier.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { setSelectedChildCookie } from '#lib/server/auth/selected-child-cookie.ts';
+import { getSetting, getSettings } from '#lib/server/db/settings-repo.ts';
+import { getAllChildren, getChildById } from '#lib/server/services/child-service.ts';
+import { markChildScreenVisited } from '#lib/server/services/onboarding-service.ts';
 import {
 	getPlanLimits,
 	isPaidTier,
 	resolveFullPlanTier,
-} from '$lib/server/services/plan-limit-service';
-import { getPointBalance } from '$lib/server/services/point-service';
-import { getStampCardStatus } from '$lib/server/services/stamp-card-service';
-import { getChildStatus } from '$lib/server/services/status-service';
+} from '#lib/server/services/plan-limit-service.ts';
+import { getPointBalance } from '#lib/server/services/point-service.ts';
+import { getStampCardStatus } from '#lib/server/services/stamp-card-service.ts';
+import { getChildStatus } from '#lib/server/services/status-service.ts';
 import {
 	getTenantValuePreview,
 	type MilestoneAchievement,
-} from '$lib/server/services/value-preview-service';
+} from '#lib/server/services/value-preview-service.ts';
 import type { LayoutServerLoad } from './$types';
 
 /**

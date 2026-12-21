@@ -2,7 +2,7 @@
 // #2362 PR-5 (ADR-0055): checklist-distribution-service unit test
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const mockAssign = vi.fn();
 const mockUnassignFromChildren = vi.fn();
@@ -11,7 +11,7 @@ const mockFindByTemplate = vi.fn();
 const mockFindByChild = vi.fn();
 const mockFindTemplateById = vi.fn();
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	assignTemplateToChildren: (...args: unknown[]) => mockAssign(...args),
 	unassignTemplateFromChildren: (...args: unknown[]) => mockUnassignFromChildren(...args),
 	unassignTemplate: (...args: unknown[]) => mockUnassignAll(...args),
@@ -20,7 +20,7 @@ vi.mock('$lib/server/db/checklist-repo', () => ({
 	findTemplateById: (...args: unknown[]) => mockFindTemplateById(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

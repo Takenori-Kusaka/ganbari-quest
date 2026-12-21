@@ -1,4 +1,4 @@
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/activity-mastery-repo.ts
 // 活動習熟度リポジトリ（Facade）
 

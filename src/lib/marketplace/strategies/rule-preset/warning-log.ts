@@ -11,7 +11,7 @@
  *   - ADR-0052 (Strategy 内部 sub-dispatcher における共有 helper)
  */
 
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
 
 /** penalty / special 取込試行 warning */
 export interface RulePresetWarning {

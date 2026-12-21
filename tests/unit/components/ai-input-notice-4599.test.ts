@@ -17,12 +17,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { AI_INPUT_NOTICE_LABELS } from '$lib/domain/labels';
-import { AI_TRANSFER_TERMS } from '$lib/domain/terms';
-import AiInputNotice from '$lib/features/admin/components/AiInputNotice.svelte';
-import AiSuggestChecklistPanel from '$lib/features/admin/components/AiSuggestChecklistPanel.svelte';
-import AiSuggestPanel from '$lib/features/admin/components/AiSuggestPanel.svelte';
-import AiSuggestRewardPanel from '$lib/features/admin/components/AiSuggestRewardPanel.svelte';
+import { AI_INPUT_NOTICE_LABELS } from '#lib/domain/labels.ts';
+import { AI_TRANSFER_TERMS } from '#lib/domain/terms.ts';
+import AiInputNotice from '#lib/features/admin/components/AiInputNotice.svelte';
+import AiSuggestChecklistPanel from '#lib/features/admin/components/AiSuggestChecklistPanel.svelte';
+import AiSuggestPanel from '#lib/features/admin/components/AiSuggestPanel.svelte';
+import AiSuggestRewardPanel from '#lib/features/admin/components/AiSuggestRewardPanel.svelte';
 
 /** vitest は repo root を cwd として起動する (`vite.config.ts` の root と一致)。 */
 const repoRoot = process.cwd();

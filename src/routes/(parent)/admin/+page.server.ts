@@ -1,27 +1,30 @@
 import { fail } from '@sveltejs/kit';
-import { monthKeyJST } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
+import { monthKeyJST } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
 // #2295 (EPIC #2294 ①): season-event-repo / seasonal-content-service 削除済 (2026-05-19)
-import { getSettings, setSetting } from '$lib/server/db/settings-repo';
-import { DEMO_FIXTURE_MONTH_KEY } from '$lib/server/demo/demo-data';
-import { logger } from '$lib/server/logger';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { dismissOnboarding, getOnboardingProgress } from '$lib/server/services/onboarding-service';
-import { isPaidTier } from '$lib/server/services/plan-limit-service';
-import { getPointBalance } from '$lib/server/services/point-service';
-import { getAllChildrenSimpleSummary } from '$lib/server/services/report-service';
-import { countPendingRedemptionsForParent } from '$lib/server/services/reward-redemption-service';
-import { getChildStatus } from '$lib/server/services/status-service';
+import { getSettings, setSetting } from '#lib/server/db/settings-repo.ts';
+import { DEMO_FIXTURE_MONTH_KEY } from '#lib/server/demo/demo-data.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import {
+	dismissOnboarding,
+	getOnboardingProgress,
+} from '#lib/server/services/onboarding-service.ts';
+import { isPaidTier } from '#lib/server/services/plan-limit-service.ts';
+import { getPointBalance } from '#lib/server/services/point-service.ts';
+import { getAllChildrenSimpleSummary } from '#lib/server/services/report-service.ts';
+import { countPendingRedemptionsForParent } from '#lib/server/services/reward-redemption-service.ts';
+import { getChildStatus } from '#lib/server/services/status-service.ts';
 import {
 	getTodayUsageSummary,
 	getWeeklyUsageSummary,
-} from '$lib/server/services/usage-log-service';
+} from '#lib/server/services/usage-log-service.ts';
 import {
 	getTenantValuePreview,
 	type TenantValuePreview,
-} from '$lib/server/services/value-preview-service';
+} from '#lib/server/services/value-preview-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // #3088: admin landing の load を高速化するための独立ブロック helper 群。

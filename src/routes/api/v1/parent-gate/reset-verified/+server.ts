@@ -18,20 +18,23 @@
 
 import { error, json } from '@sveltejs/kit';
 // #4661 / #4698: おやカギコードの形式は constants/oyakagi.ts が唯一の SSOT。
-import { isValidPinFormat } from '$lib/domain/constants/oyakagi';
-import { PIN_RESET_OTP_PATTERN } from '$lib/domain/constants/pin-reset-otp';
-import { isCognitoDevMode, requireTenantId } from '$lib/server/auth/factory';
-import { authenticateDevUser } from '$lib/server/auth/providers/cognito-dev';
-import { authenticateWithCognito } from '$lib/server/auth/providers/cognito-direct-auth';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { logger } from '$lib/server/logger';
-import { checkRateLimit } from '$lib/server/security/rate-limiter';
-import { setupPin } from '$lib/server/services/auth-service';
+import { isValidPinFormat } from '#lib/domain/constants/oyakagi.ts';
+import { PIN_RESET_OTP_PATTERN } from '#lib/domain/constants/pin-reset-otp.ts';
+import { isCognitoDevMode, requireTenantId } from '#lib/server/auth/factory.ts';
+import { authenticateDevUser } from '#lib/server/auth/providers/cognito-dev.ts';
+import { authenticateWithCognito } from '#lib/server/auth/providers/cognito-direct-auth.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { logger } from '#lib/server/logger.ts';
+import { checkRateLimit } from '#lib/server/security/rate-limiter.ts';
+import { setupPin } from '#lib/server/services/auth-service.ts';
 import {
 	createParentSession,
 	PARENT_SESSION_COOKIE_NAME,
-} from '$lib/server/services/parent-gate-session';
-import { PIN_RESET_OTP_COOKIE_NAME, verifyPinResetOtp } from '$lib/server/services/pin-reset-otp';
+} from '#lib/server/services/parent-gate-session.ts';
+import {
+	PIN_RESET_OTP_COOKIE_NAME,
+	verifyPinResetOtp,
+} from '#lib/server/services/pin-reset-otp.ts';
 import type { RequestHandler } from './$types';
 
 // #4661: 確認コードの形式は domain/constants/pin-reset-otp.ts が SSOT (おやカギ本体とは別概念)。

@@ -6,8 +6,8 @@
 //   - [閉じる] を押した端末には二度と出さない (localStorage、pwa-install.ts が SSOT)
 //   - インストール完了 (`appinstalled`) でも二度と出さない
 //   - 常時 FAB 等の恒常露出は作らない。恒久導線は 設定 > サポート の 1 箇所
-import { PWA_INSTALL_LABELS } from '$lib/domain/labels';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
+import { PWA_INSTALL_LABELS } from '#lib/domain/labels.ts';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import PwaInstallBanner from './PwaInstallBanner.svelte';
 import PwaInstallGuide from './PwaInstallGuide.svelte';
 import {

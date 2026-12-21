@@ -11,7 +11,7 @@ const mockSignUp = vi.fn();
 const mockConfirmSignUp = vi.fn();
 const mockAuthenticate = vi.fn();
 const mockResendConfirmationCode = vi.fn();
-vi.mock('$lib/server/auth/providers/cognito-direct-auth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-direct-auth.ts', () => ({
 	signUpWithCognito: (...args: unknown[]) => mockSignUp(...args),
 	confirmSignUp: (...args: unknown[]) => mockConfirmSignUp(...args),
 	authenticateWithCognito: (...args: unknown[]) => mockAuthenticate(...args),
@@ -20,13 +20,13 @@ vi.mock('$lib/server/auth/providers/cognito-direct-auth', () => ({
 
 // --- Cognito OAuth モック ---
 const mockSetIdentityCookie = vi.fn();
-vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-oauth.ts', () => ({
 	setIdentityCookie: (...args: unknown[]) => mockSetIdentityCookie(...args),
 }));
 
 // --- Cognito JWT モック (#589: confirm action で identity 解決のため追加) ---
 const mockVerifyIdentityToken = vi.fn();
-vi.mock('$lib/server/auth/providers/cognito-jwt', () => ({
+vi.mock('#lib/server/auth/providers/cognito-jwt.ts', () => ({
 	verifyIdentityToken: (...args: unknown[]) => mockVerifyIdentityToken(...args),
 }));
 
@@ -36,25 +36,25 @@ const mockResolveContext = vi.fn();
 const mockAuthProvider = { resolveContext: mockResolveContext };
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 	isCognitoDevMode: () => false,
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 	isCognitoDevMode: () => false,
 	getAuthProvider: () => mockAuthProvider,
 }));
 
 // --- Logger モック ---
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
 // --- Consent Service モック ---
 const mockRecordConsent = vi.fn();
-vi.mock('$lib/server/services/consent-service', () => ({
+vi.mock('#lib/server/services/consent-service.ts', () => ({
 	recordConsent: (...args: unknown[]) => mockRecordConsent(...args),
 	checkConsent: vi.fn().mockResolvedValue({ needsReconsent: false }),
 	CURRENT_TERMS_VERSION: '2026-03-29',
@@ -62,7 +62,7 @@ vi.mock('$lib/server/services/consent-service', () => ({
 }));
 
 // --- Discord Notify Service モック ---
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyNewSignup: vi.fn().mockResolvedValue(undefined),
 }));
 
@@ -74,7 +74,7 @@ vi.mock('$lib/server/services/discord-notify-service', () => ({
 
 // --- Trial Service モック (#766) ---
 const mockStartTrial = vi.fn();
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	startTrial: (...args: unknown[]) => mockStartTrial(...args),
 	// #4501: tier は呼び出し側が選ばず、この定数で固定される (FR-2 premium 固定)
 	TRIAL_TIER: 'family',
