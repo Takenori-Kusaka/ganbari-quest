@@ -244,7 +244,7 @@ cron endpoint が実際に呼ばれた時刻を記録し、想定間隔の 3 倍
 
 **SNS 通知基盤:**
 - トピック名: `ganbari-quest-ops-alerts`
-- サブスクリプション: メール（`-c opsEmail=xxx` で指定）
+- サブスクリプション: メール（運用 AI ボット宛。GitHub Secret `OPS_ALERT_EMAIL` → `-c opsEmail`）+ Discord 転送 Lambda
 
 **CloudWatch Alarms / Dashboard / Budgets:** alarm 名・メトリクス・閾値・評価窓、dashboard の widget 構成、Budget の金額と通知段階は **`infra/lib/ops-stack.ts` が SSOT**（本書に値を複製しない。複製すると CDK の変更に追随しない）。通知方針（どの alarm が Discord / メールに届くか）の SSOT は `infra/lib/ops-alert-policy.ts`。DSQL の alarm と Budget は `infra/lib/dsql-stack.ts`。
 

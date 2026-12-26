@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
+      - uses: actions/checkout@v7
+
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
@@ -111,6 +113,7 @@ jobs:
 
       - name: Cost Summary (previous month)
         run: |
+          {
           echo "========================================"
           echo "  Cost Summary"
           echo "========================================"
@@ -136,6 +139,18 @@ jobs:
             --metrics "UnblendedCost" \
             --query 'ResultsByTime[0].Total.UnblendedCost.{Amount:Amount,Unit:Unit}' \
             --output table 2>/dev/null || echo "Cost Explorer not available"
+          } | tee "$RUNNER_TEMP/cost-summary.txt"
+
+      - name: Email cost summary
+        env:
+          REPORT_EMAIL: ${{ secrets.OPS_ALERT_EMAIL }}
+        run: |
+          if [ -z "$REPORT_EMAIL" ]; then
+            echo "::warning::OPS_ALERT_EMAIL secret が未設定のため費用レポートをメールで送りません"
+            exit 0
+          fi
+          bash scripts/send-ops-email.sh "[がんばりクエスト] 月次 AWS 費用レポート（$(date -u +%Y-%m-%d)）" \
+            < "$RUNNER_TEMP/cost-summary.txt"
 
       - name: Orphaned Resources Check
         run: |

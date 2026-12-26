@@ -101,10 +101,12 @@ jobs:
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
           echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
 
-      - name: Format and send Discord report
+      - name: Format and send report (email / Discord)
         env:
           # #4994: webhook URL は Secret (Variable はログでマスクされない)
           WEBHOOK_URL: ${{ secrets.DISCORD_WEEKLY_REPORT_WEBHOOK_URL }}
+          # 運用 AI ボットの受信アドレス
+          REPORT_EMAIL: ${{ secrets.OPS_ALERT_EMAIL }}
           COSTS_JSON: ${{ steps.aws-costs.outputs.costs }}
           START_JP: ${{ steps.aws-costs.outputs.start_jp }}
           END_JP: ${{ steps.aws-costs.outputs.end_jp }}
@@ -114,9 +116,9 @@ jobs:
           STRIPE_COUNT: ${{ steps.stripe-revenue.outputs.count }}
           STRIPE_TOTAL: ${{ steps.stripe-revenue.outputs.total }}
         run: |
-          if [ -z "$WEBHOOK_URL" ]; then
-            echo "::warning::DISCORD_WEEKLY_REPORT_WEBHOOK_URL secret is not set. Skipping."
-            exit 0
+          if [ -z "$WEBHOOK_URL" ] && [ -z "$REPORT_EMAIL" ]; then
+            echo "::error::OPS_ALERT_EMAIL と DISCORD_WEEKLY_REPORT_WEBHOOK_URL がどちらも未設定で、レポートの宛先がありません"
+            exit 1
           fi
 
           # AWS 費用（円換算: 1USD=150円）。サービスを固定で列挙せず、費用の大きい順に上位 5 件 +
@@ -139,6 +141,17 @@ jobs:
           fi
 
           STRIPE_SEC=$(printf '決済件数 : %s 件\n売上合計 : ¥ %s' "$STRIPE_COUNT" "$STRIPE_TOTAL")
+
+          if [ -n "$REPORT_EMAIL" ]; then
+            BODY=$(printf '利用状況\n%s\n\n先週のAWSコスト（概算、$1=¥150）\n%s\n\nStripe 売上（先週）\n%s\n\nサマリー\n%s\n\n次回レポート: %s（月）\n' \
+              "$TENANT_SEC" "$COST_SEC" "$STRIPE_SEC" "$SUMMARY_SEC" "$NEXT_JP")
+            bash scripts/send-ops-email.sh "[がんばりクエスト] 週次レポート（${START_JP} 〜 ${END_JP}）" <<< "$BODY"
+          fi
+
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "::notice::DISCORD_WEEKLY_REPORT_WEBHOOK_URL が未設定のため Discord には送りません"
+            exit 0
+          fi
 
           # Discord embed（jq でJSON構築。--arg は "\n" を解釈しないため、各節は実改行で組み立てる）
           EMBED=$(jq -n \

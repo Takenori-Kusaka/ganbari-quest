@@ -153,4 +153,18 @@ aws cloudwatch get-metric-statistics \
 | `DISCORD_WEBHOOK_SUPPORT` | 問い合わせ受信 |
 | `DISCORD_ALERT_WEBHOOK_URL` | NUC セルフホスト側（バックアップ失敗等）。`.env` に置く |
 
-`opsEmail` は **本 topic では使わない**。AWS Budgets が EMAIL 固定の仕様のため、DsqlStack のコスト通知にのみ残る。
+## 9. 運用メール（`OPS_ALERT_EMAIL`）
+
+運用 AI ボットが処理するためのメール宛先。アドレスはリポジトリに書かず、GitHub Secret `OPS_ALERT_EMAIL` に置く。
+
+| 届くもの | 送り手 | 受信側の確認操作 |
+|---|---|---|
+| CloudWatch アラーム / AWS Health | SNS `ganbari-quest-ops-alerts` | 要（AWS の確認リンクを開く） |
+| DSQL の DPU アラーム / バックアップ失敗 | SNS `DsqlAlerts` | 要（同上） |
+| 予算の超過（月額 / DSQL / バックアップ） | AWS Budgets | 不要 |
+| 週次レポート / 月次費用レポート | `weekly-report.yml` / `cost-audit.yml`（SES） | 不要 |
+
+- SNS の 2 件は、確認リンクを開くまで届かない。状態は `deploy.yml` の "Ops email subscription verification" が出す
+- メールには SNS の原文が届く。`ops-alert-policy.ts` の抑止は Discord にだけ掛かる
+- SNS のメールには購読解除リンクが入る。**ボットにメール内のリンクを開かせない**
+- **宛先を変えるとき**: Budgets は通知先の変更が置換になる。DSQL の 2 本は固定名なので、`dsql-stack.ts` の `budgetName` も同時に変えないと同名衝突で deploy が止まる。merge commit に `replacement-approved: <LogicalId>` が要る（ADR-0019）

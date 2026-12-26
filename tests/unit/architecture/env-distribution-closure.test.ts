@@ -428,12 +428,6 @@ const NOT_DISTRIBUTED: Array<{
 		keys: ['demoCertificateArn'],
 		why: 'default が本番 certificateArn (infra/bin/app.ts)。wildcard 証明書を共用するため未指定が正常系',
 	},
-	{
-		readers: ['cdk-context'],
-		keys: ['opsEmail'],
-		why: '未指定だと OpsStack の SNS topic に subscription が 1 件も付かず、全 CloudWatch alarm が宛先なしになる。配布すべき通知先アドレスが未決のため塞げていない',
-		followUp: '#4189',
-	},
 
 	// ---- NUC 上で動く script ----
 	{
@@ -566,18 +560,10 @@ describe('#4191 env / context 配布の closure (経路横断)', () => {
 			'discordWebhookIncident が消えると本番 Lambda の incident 通知が 0 通になる (#4174)',
 		).toContain('discordWebhookIncident');
 
-		// opsEmail (#4189) はまだ配れていない。**塞げていないことを追跡できている**ことを pin する
-		// (免除が理由と followUp を持たないまま放置される状態に戻さない)。
-		const opsEmail = NOT_DISTRIBUTED.find(
-			(e) => e.readers.includes('cdk-context') && e.keys.includes('opsEmail'),
-		);
 		expect(
-			opsEmail,
-			'opsEmail の宣言が消えています (配れたなら宣言ごと削除してください)',
-		).toBeDefined();
-		expect(opsEmail?.followUp, 'opsEmail は未解決なので followUp Issue を持つ必要があります').toBe(
-			'#4189',
-		);
+			CHANNELS['aws-deploy-context'].keys(),
+			'opsEmail が消えると予算と DSQL バックアップ失敗の通知が 0 通になる (#4189)',
+		).toContain('opsEmail');
 	});
 });
 

@@ -386,7 +386,6 @@ const NAMED_RESOURCE_ALLOWLIST: readonly NamedResourceEntry[] = [
 	...group('Budgets budgetName は console / cost 監視の識別子 (account 内 unique 制約)', [
 		'GanbariQuestDsql/AWS::Budgets::Budget/ganbari-quest-dsql-backup-guardrail',
 		'GanbariQuestDsql/AWS::Budgets::Budget/ganbari-quest-dsql-guardrail',
-		'GanbariQuestOps/AWS::Budgets::Budget/ganbari-quest-monthly',
 	]),
 	...group('demo Lambda 実行 role (ADR-0048 IAM role 分離)。deploy 運用で固定名参照', [
 		'GanbariQuestCompute/AWS::IAM::Role/ganbari-quest-app-demo-role',
