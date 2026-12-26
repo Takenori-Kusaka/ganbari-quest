@@ -1,6 +1,6 @@
 // scripts/ops-sales-report.ts — 営業レポート (前日の新規登録など) の本文を書き出す CLI
 //
-// 集計と文面の SSOT は src/lib/server/services/sales-report-service.ts。sales-report.yml が使う。
+// 集計と文面の SSOT は src/lib/server/services/ops-service.ts。sales-report.yml が使う。
 // 動きが無い日はファイルを作らない (= 送らない)。`--force` で必ず書き出す。
 //
 //   DATA_SOURCE=dsql DSQL_ENDPOINT=... npx tsx scripts/ops-sales-report.ts --out report.txt [--force]
@@ -10,7 +10,7 @@ import {
 	formatSalesReportText,
 	getSalesReport,
 	hasSalesActivity,
-} from '../src/lib/server/services/sales-report-service';
+} from '../src/lib/server/services/ops-service';
 
 async function main(): Promise<void> {
 	const argv = process.argv.slice(2);

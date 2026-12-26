@@ -44,7 +44,7 @@ export const OPS_LABELS = {
 	kpiLabelTerminated: `${CANCEL_TERMS.account}済み`,
 	kpiNewThisMonth: (n: number | string) => `+${n} 今月`,
 
-	// 営業レポート (sales-report-service)
+	// 営業レポート (ops-service)
 	salesReportTitle: (date: string) => `営業レポート（${date}）`,
 	salesReportNewTenants: (n: number) => `新規登録: ${n} 件`,
 	salesReportTrialsStarted: (n: number) => `無料体験の開始: ${n} 件`,

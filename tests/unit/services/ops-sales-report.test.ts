@@ -6,7 +6,7 @@ import {
 	formatSalesReportText,
 	getSalesReport,
 	hasSalesActivity,
-} from '../../../src/lib/server/services/sales-report-service';
+} from '../../../src/lib/server/services/ops-service';
 
 const repos = vi.hoisted(() => ({
 	auth: { listAllTenants: vi.fn() },
@@ -28,7 +28,7 @@ const tenant = (id: string, createdAt: string) => ({
 	updatedAt: createdAt,
 });
 
-describe('sales-report-service', () => {
+describe('営業レポート (ops-service)', () => {
 	beforeEach(() => {
 		repos.auth.listAllTenants.mockResolvedValue([
 			tenant('tenant-secret-1', '2026-12-25T14:59:59.000Z'), // JST 12/25 23:59
