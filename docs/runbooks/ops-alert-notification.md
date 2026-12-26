@@ -160,6 +160,7 @@ aws cloudwatch get-metric-statistics \
 | 届くもの | 送り手 | 受信側の確認操作 |
 |---|---|---|
 | CloudWatch アラーム / AWS Health | SNS `ganbari-quest-ops-alerts` | 要（AWS の確認リンクを開く） |
+| 営業レポート（新規登録・無料体験の開始があった日だけ、09:00 JST 以降） | `sales-report.yml` → SNS `ganbari-quest-ops-alerts` | 上と同じ購読 |
 | DSQL の DPU アラーム / バックアップ失敗 | SNS `DsqlAlerts` | 要（同上） |
 | 予算の超過（月額 / DSQL / バックアップ） | AWS Budgets | 不要 |
 | 週次レポート / 月次費用レポート | `weekly-report.yml` / `cost-audit.yml`（SES） | 不要 |
