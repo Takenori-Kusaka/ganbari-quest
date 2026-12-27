@@ -59,7 +59,11 @@ interface CloudWatchAlarmMessage {
 }
 
 interface SnsEventRecord {
-	Sns?: { Message?: string; Subject?: string | null };
+	Sns?: {
+		Message?: string;
+		Subject?: string | null;
+		MessageAttributes?: Record<string, { Value?: string }>;
+	};
 }
 
 interface SnsEvent {
@@ -77,6 +81,14 @@ export async function handler(event: SnsEvent): Promise<void> {
 	const records = event.Records ?? [];
 
 	for (const record of records) {
+		// ヘルスチェックは送り手が Discord へ直接出すため転送しない (二重投稿の防止)。
+		// 購読の filterPolicy は使わない: `exists: false` は属性が空の message に一致せず、
+		// 属性を付けない alarm と営業レポートの転送まで止まる。
+		if (record.Sns?.MessageAttributes?.emailOnly) {
+			console.log('[ops-alert] emailOnly の message は転送しません');
+			continue;
+		}
+
 		const raw = record.Sns?.Message;
 		if (!raw) {
 			console.warn('[ops-alert] SNS message が空です (skip)');

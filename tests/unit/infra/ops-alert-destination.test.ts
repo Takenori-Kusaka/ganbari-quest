@@ -169,6 +169,29 @@ describe('#4189 ops alarm の宛先', () => {
 		});
 	});
 
+	it('ヘルスチェックは運用 topic と公開 URL を持ち、再確認まで終えて通知できる時間がある', () => {
+		template.hasResourceProperties('AWS::Lambda::Function', {
+			FunctionName: 'ganbari-quest-health-check',
+			Timeout: 60,
+			Environment: {
+				Variables: Match.objectLike({
+					EDGE_CHECK_URL: 'https://ganbari-quest.com/',
+					OPS_TOPIC_ARN: Match.anyValue(),
+				}),
+			},
+		});
+		template.hasResourceProperties('AWS::IAM::Policy', {
+			PolicyDocument: {
+				Statement: Match.arrayWith([Match.objectLike({ Effect: 'Allow', Action: 'sns:Publish' })]),
+			},
+		});
+		// `exists: false` は属性の無い message に一致せず、alarm の転送が止まる。除外は転送 Lambda が行う
+		template.hasResourceProperties('AWS::SNS::Subscription', {
+			Protocol: 'lambda',
+			FilterPolicy: Match.absent(),
+		});
+	});
+
 	it('転送 Lambda に webhook が env として渡る', () => {
 		template.hasResourceProperties('AWS::Lambda::Function', {
 			FunctionName: 'ganbari-quest-ops-alert-forwarder',
