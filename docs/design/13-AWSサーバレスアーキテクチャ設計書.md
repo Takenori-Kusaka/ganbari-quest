@@ -282,7 +282,7 @@ dashboard `ganbari-quest-ops` には SLO 行（直近 30 日の可用性とレ�
 | 層 | 実装 | 対象 | 検知できる障害 | 検知できない障害 |
 |----|------|------|--------------|----------------|
 | L1: アプリ層 | Health Check Lambda (`ganbari-quest-health-check`) → **Lambda Function URL** を 1 時間ごとに GET | Lambda / DSQL / アプリケーションコード | 500 / タイムアウト / DB 接続失敗 | CloudFront 障害 / WAF 誤検知 / DNS 障害 / TLS 証明書期限切れ |
-| L2: エッジ層 | 同じ Lambda → 公開 URL（`https://ganbari-quest.com/`）を同時に GET。us-east-1 からは地理制限の 403 が正常な応答のため、**500 未満なら生存**とみなす | DNS / TLS 証明書 / CloudFront | 名前解決の失敗 / 証明書期限切れ / 接続不可 / 5xx | 日本からのアクセスだけに起きる障害（CloudFront → Lambda 間の不通、WAF 誤検知など） |
+| L2: エッジ層 | 同じ Lambda → 公開 URL（`https://ganbari-quest.com/`）を同時に GET。us-east-1 からは地理制限の 403 が正常な応答のため、**500 未満なら生存**とみなす | DNS / TLS 証明書 / CloudFront | 名前解決の失敗 / 証明書期限切れ / 接続不可 / 5xx | 日本からのアクセスだけに起きる障害（CloudFront → Lambda 間の不通、WAF 誤検知など）/ 地理制限以外の原因で CloudFront が 4xx を返す障害（正常時の 403 と区別できない） |
 
 **なぜ L1 が Function URL 直叩きなのか（#1214）**: CloudFront に `geoRestriction('JP')` (`infra/lib/network-stack.ts`) が掛かっているため、us-east-1 の Lambda IP から `https://ganbari-quest.com/api/health` を叩くと常時 403 になる（#1121 導入時の盲点）。Function URL (`authType: NONE`) を直接叩くことで地理制限を迂回し、「L1 = アプリ層の生存確認」という責務に集中させる。Function URL は CloudFront 背後の実体なので公開 URL としては露出しない方針を維持する。
 

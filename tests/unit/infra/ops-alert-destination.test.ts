@@ -185,10 +185,10 @@ describe('#4189 ops alarm の宛先', () => {
 				Statement: Match.arrayWith([Match.objectLike({ Effect: 'Allow', Action: 'sns:Publish' })]),
 			},
 		});
-		// 送り手が Discord へ直接出す message は転送しない (二重投稿の防止)
+		// `exists: false` は属性の無い message に一致せず、alarm の転送が止まる。除外は転送 Lambda が行う
 		template.hasResourceProperties('AWS::SNS::Subscription', {
 			Protocol: 'lambda',
-			FilterPolicy: { emailOnly: [{ exists: false }] },
+			FilterPolicy: Match.absent(),
 		});
 	});
 

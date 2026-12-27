@@ -229,12 +229,7 @@ export class OpsStack extends cdk.Stack {
 		});
 		opsAlertForwarder.node.addDependency(opsAlertForwarderLogGroup);
 
-		// `emailOnly` 付き (ヘルスチェック) は送り手が Discord へ直接出すため転送しない。
-		opsTopic.addSubscription(
-			new subscriptions.LambdaSubscription(opsAlertForwarder, {
-				filterPolicy: { emailOnly: sns.SubscriptionFilter.notExistsFilter() },
-			}),
-		);
+		opsTopic.addSubscription(new subscriptions.LambdaSubscription(opsAlertForwarder));
 
 		const alarmAction = new cw_actions.SnsAction(opsTopic);
 
