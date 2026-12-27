@@ -57,6 +57,18 @@ aws cloudwatch get-metric-statistics --region us-east-1 --namespace AWS/AuroraDS
 3. アプリ症状の確認: `VALIDATION_ERROR` / `Failed query: commit` がユーザー操作で出ていないか (Discord alert / CloudWatch Logs)
 4. 恒久対処は「child/行単位の直列化 or write 束ね」(ADR-0065 原則 2)。`tests/integration/db/dsql-staging-concurrency.test.ts` で staging 再現→修正検証する
 
+## アプリログの `Failed query` の理由を調べる
+
+`Failed query: <SQL>` は Drizzle が包んだ外側のエラーで、理由は含まれない。直前に出る `[dsql] database driver error`（WARN、`/aws/lambda/ganbari-quest-app`）の `error` / `code` / `phase` を見る。全クエリが通る接続層（`src/lib/server/db/dsql/driver-error-log.ts`）が記録する。
+
+| `phase` | 意味 |
+|---|---|
+| `connect` | 接続を確立できなかった（timeout / 認証 / ネットワーク）。transaction の開始時 |
+| `query` | SQL の失敗、またはクエリ中の切断。transaction の外では接続の確立失敗もここに出る（`code` と `error` で見分ける） |
+| `idle` | 使っていない接続が切れた。次のクエリは新しい接続を使うので、単発なら対応不要 |
+
+`40001`（OCC 競合。再試行される）と `23505`（一意制約違反。業務エラーとして扱う）は正常系で起きるため記録しない。
+
 ## Dashboard 観測: QueryTimeouts 発生 (5 分上限)
 
 **意味**: DSQL の txn 5 分上限に接触するクエリがある。正常値 0。

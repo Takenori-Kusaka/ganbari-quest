@@ -30,6 +30,9 @@ vi.mock('@aws/aurora-dsql-node-postgres-connector', () => {
 	class FakeAuroraDSQLPool {
 		config: unknown;
 		end = vi.fn(async () => {});
+		query = vi.fn(async () => ({ rows: [] }));
+		connect = vi.fn(async () => ({}));
+		on = vi.fn();
 		constructor(config: unknown) {
 			this.config = config;
 			poolCtor(config);
@@ -88,6 +91,11 @@ describe('dsql/connection 接続層 (M4-B②、§3.3)', () => {
 		);
 		const cfg = poolCtor.mock.calls[0]?.[0] as Record<string, unknown>;
 		expect(cfg).not.toHaveProperty('region');
+	});
+
+	it('[T1c] pool にドライバエラーの記録を付ける (待機中の接続切れの listener を含む)', () => {
+		const pool = getDsqlPool() as unknown as { on: ReturnType<typeof vi.fn> };
+		expect(pool.on).toHaveBeenCalledWith('error', expect.any(Function));
 	});
 
 	it('[T2] getDsqlDb は singleton + drizzle(pool) を 1 箇所集約 (2 回で同一 db、drizzle は pool 引数で 1 回)', () => {
