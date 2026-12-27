@@ -173,6 +173,18 @@ export class OpsStack extends cdk.Stack {
 			displayName: 'がんばりクエスト 運用通知',
 		});
 
+		// EventBridge の SnsTopic target が topic policy を作ると、同一アカウントからの送信を許す
+		// SNS 既定の policy が置き換わる。CloudWatch Alarms も明示しないと alarm は 1 通も届かない。
+		opsTopic.addToResourcePolicy(
+			new iam.PolicyStatement({
+				sid: 'AllowCloudWatchAlarms',
+				principals: [new iam.ServicePrincipal('cloudwatch.amazonaws.com')],
+				actions: ['sns:Publish'],
+				resources: [opsTopic.topicArn],
+				conditions: { StringEquals: { 'aws:SourceAccount': this.account } },
+			}),
+		);
+
 		// 宛先は 2 系統。
 		//   - メール (`opsEmail`): 運用 AI ボットが受信して処理する。SNS の原文がそのまま届き、
 		//     `ops-alert-policy.ts` の抑止は掛からない
@@ -280,6 +292,7 @@ export class OpsStack extends cdk.Stack {
 				threshold: 3,
 				evaluationPeriods: 1,
 				comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+				treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
 			});
 		lambdaErrors.addAlarmAction(alarmAction);
 		lambdaErrors.addOkAction(alarmAction);
@@ -302,6 +315,7 @@ export class OpsStack extends cdk.Stack {
 			threshold: 5,
 			evaluationPeriods: 1,
 			comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+			treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
 		});
 		lambdaUrl5xx.addAlarmAction(alarmAction);
 		lambdaUrl5xx.addOkAction(alarmAction);
@@ -323,6 +337,7 @@ export class OpsStack extends cdk.Stack {
 			threshold: 5,
 			evaluationPeriods: 1,
 			comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+			treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
 		});
 		cf5xx.addAlarmAction(alarmAction);
 		cf5xx.addOkAction(alarmAction);
@@ -608,6 +623,7 @@ export class OpsStack extends cdk.Stack {
 					threshold: 1,
 					evaluationPeriods: 1,
 					comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+					treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
 				});
 			cronDispatcherErrors.addAlarmAction(alarmAction);
 			cronDispatcherErrors.addOkAction(alarmAction);
