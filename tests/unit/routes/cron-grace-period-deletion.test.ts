@@ -5,7 +5,7 @@
 // 扱うためどの alarm にも乗らず、「途中まで消えたテナント」が誰にも観測されないまま残る
 // (#4327 product-2 / security-2)。endpoint が 500 を返すことで
 //   - dispatcher の httpPost が非 2xx を reject → Lambda invocation error
-//   - → 既存の `ganbari-quest-cron-dispatcher-errors` alarm が発火する
+//   - → 自動再試行も失敗すると `ganbari-quest-cron-dispatcher-errors` alarm が発火する
 // という既存経路に載る。あわせて Discord の incident webhook にも直接出す。
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

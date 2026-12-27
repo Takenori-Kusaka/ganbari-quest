@@ -253,7 +253,7 @@ cron-dispatcher は **CRON_SECRET** または **OPS_SECRET_KEY** 最低 1 本必
 
 ### CloudWatch Alarm
 
-`ganbari-quest-cron-dispatcher-errors` (`ops-stack.ts`) が dispatcher Lambda Errors metric 監視。5 分内 1 回以上で SNS topic `ganbari-quest-ops-alerts` 通知。
+`ganbari-quest-cron-dispatcher-errors` (`ops-stack.ts`) が dispatcher Lambda の `AsyncEventsDropped` metric を監視。Lambda の自動再試行（1 分後・2 分後）を使い切った cron が 5 分内に 1 回以上あれば SNS topic `ganbari-quest-ops-alerts` 通知。再試行で回復した失敗では鳴らない（回数は Errors metric で見る）。手動の同期 invoke の失敗は対象外。
 
 **alarm は CloudWatch の無料枠 (10 alarm-metric) に収める (#5109)。** alarm は `ActionsEnabled=false` でも課金される。全 stack の alarm は 10 本で、本数と名前は `tests/unit/infra/cloudwatch-alarm-budget.test.ts` が synth 結果で固定する。足すときは同じ PR で 1 本減らす (11 本目からは課金が始まるため、増やす判断はオーナーが行う)。staging の DSQL stack には alarm を作らない。
 

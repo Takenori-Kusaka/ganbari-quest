@@ -68,7 +68,7 @@ aws lambda update-function-configuration --function-name ganbari-quest-app --reg
 
 | 事象 | どこに出るか |
 |---|---|
-| 部分失敗（`tenantsFailed > 0`） | endpoint が **HTTP 500** を返す → dispatcher の Lambda invocation error → alarm `ganbari-quest-cron-dispatcher-errors` |
+| 部分失敗（`tenantsFailed > 0`） | endpoint が **HTTP 500** を返す → dispatcher の Lambda invocation error。自動再試行も失敗したときに alarm `ganbari-quest-cron-dispatcher-errors`（1 回目から気付く経路は次の行） |
 | 同上（cron の切り分け用） | log `[grace-period-deletion] partial failure` → metric `GanbariQuest/Deletion / GracePeriodPartialFailure` → alarm `ganbari-quest-grace-period-partial-failure`（1 件で即発火） |
 | 同上（人に届く経路） | Discord incident webhook（`sendDiscordAlert`、level=critical）。件数のみで**テナント識別子は載せない** |
 | 削除メタデータの欠落 | log `[grace-period] soft-delete metadata incomplete`（#4321。該当テナントは削除対象から外れ復元可能） |

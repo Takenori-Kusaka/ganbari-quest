@@ -233,3 +233,18 @@ describe('#4189 ops alarm の宛先', () => {
 		).toBe(false);
 	});
 });
+
+describe('cron の失敗アラーム', () => {
+	it('自動の再試行を使い切ったときだけ鳴る (1 回目の失敗で増える Errors は見ない)', () => {
+		template.hasResourceProperties('AWS::CloudWatch::Alarm', {
+			AlarmName: 'ganbari-quest-cron-dispatcher-errors',
+			Namespace: 'AWS/Lambda',
+			MetricName: 'AsyncEventsDropped',
+			Dimensions: [{ Name: 'FunctionName', Value: Match.anyValue() }],
+			Statistic: 'Sum',
+			Threshold: 1,
+			TreatMissingData: 'notBreaching',
+			AlarmActions: Match.anyValue(),
+		});
+	});
+});
