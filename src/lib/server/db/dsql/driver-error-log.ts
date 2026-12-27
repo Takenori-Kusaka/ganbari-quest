@@ -18,12 +18,19 @@ interface PoolLike {
 	on(event: 'error', listener: (err: unknown) => void): unknown;
 }
 
-type Phase = 'connect' | 'query' | 'idle';
+type Phase = 'connect' | 'query' | 'disconnect';
 
 /** 正常系で起きる SQLSTATE。40001 は withOccRetry が再試行し、23505 は repo が業務エラーに写像する。 */
 const EXPECTED_CODES = new Set(['40001', '23505']);
 
+/** 1 回の切断は query の失敗・client・pool の複数経路に同じ Error で届くため、記録済みを覚えておく。 */
+const reported = new WeakSet<object>();
+
 function report(err: unknown, phase: Phase, durationMs?: number): void {
+	if (typeof err === 'object' && err !== null) {
+		if (reported.has(err)) return;
+		reported.add(err);
+	}
 	const code = sqlstateOf(err);
 	if (code !== undefined && EXPECTED_CODES.has(code)) return;
 	// pg の `detail` は行の値 (子供の名前等) を含みうるので記録しない。
@@ -69,9 +76,12 @@ export function logDriverErrors(pool: object): void {
 	reportRejection(target, 'connect', (client) => {
 		if (typeof client !== 'object' || client === null || wrappedClients.has(client)) return;
 		wrappedClients.add(client);
-		reportRejection(client as PoolLike, 'query');
+		const taken = client as PoolLike;
+		reportRejection(taken, 'query');
+		// 貸し出し中は pg-pool が自分の listener を外すので、transaction 中の切断はここで受ける。
+		taken.on('error', (err) => report(err, 'disconnect'));
 	});
-	// 待機中の接続が切れると pool が 'error' を出す。listener が無いと Node はプロセスごと落ちる。
-	// 切れた接続は pg が pool から外し、次のクエリは新しい接続を使う。
-	target.on('error', (err) => report(err, 'idle'));
+	// 待機中の接続が切れると pool が 'error' を出す。client / pool とも、listener が無いと
+	// Node はプロセスごと落ちる。切れた接続は pg が pool から外し、次のクエリは新しい接続を使う。
+	target.on('error', (err) => report(err, 'disconnect'));
 }

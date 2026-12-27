@@ -64,8 +64,8 @@ aws cloudwatch get-metric-statistics --region us-east-1 --namespace AWS/AuroraDS
 | `phase` | 意味 |
 |---|---|
 | `connect` | 接続を確立できなかった（timeout / 認証 / ネットワーク）。transaction の開始時 |
-| `query` | SQL の失敗、またはクエリ中の切断。transaction の外では接続の確立失敗もここに出る（`code` と `error` で見分ける） |
-| `idle` | 使っていない接続が切れた。次のクエリは新しい接続を使うので、単発なら対応不要 |
+| `query` | SQL の失敗、またはクエリ中の切断（transaction 中の切断は `disconnect` に出る）。transaction の外では接続の確立失敗もここに出る（`code` と `error` で見分ける） |
+| `disconnect` | 接続が切れた。待機中なら、次のクエリは新しい接続を使うので単発は対応不要。transaction の途中なら、その処理は失敗している（同じ時刻の呼び出し側のエラーを見る） |
 
 `40001`（OCC 競合。再試行される）と `23505`（一意制約違反。業務エラーとして扱う）は正常系で起きるため記録しない。
 
