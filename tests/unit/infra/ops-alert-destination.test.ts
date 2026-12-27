@@ -124,6 +124,34 @@ describe('#4189 ops alarm の宛先', () => {
 		}
 	});
 
+	it('alarm の通知先 topic は CloudWatch からの publish を許可する (無いと alarm は 1 通も届かない)', () => {
+		const app = makeApp();
+		const dsql = new DsqlStack(app, 'TestDsqlPolicy', { env, opsEmail: 'ops@example.com' });
+		for (const t of [template, Template.fromStack(dsql as unknown as cdk.Stack)]) {
+			t.hasResourceProperties('AWS::SNS::TopicPolicy', {
+				PolicyDocument: {
+					Statement: Match.arrayWith([
+						Match.objectLike({
+							Effect: 'Allow',
+							Principal: { Service: 'cloudwatch.amazonaws.com' },
+							Action: 'sns:Publish',
+							Condition: { StringEquals: { 'aws:SourceAccount': '000000000000' } },
+						}),
+					]),
+				},
+			});
+		}
+	});
+
+	it('OK 通知を持つ alarm は欠測を正常とみなす (欠測の往復で復旧通知が出続けるのを防ぐ)', () => {
+		const alarms = template.findResources('AWS::CloudWatch::Alarm');
+		const flapping = Object.values(alarms)
+			.filter((a) => (a.Properties.OKActions ?? []).length > 0)
+			.filter((a) => a.Properties.TreatMissingData !== 'notBreaching')
+			.map((a) => a.Properties.AlarmName);
+		expect(flapping).toEqual([]);
+	});
+
 	it('月額 Budget は opsEmail に通知し、固定名を持たない (宛先変更 = 置換で同名衝突するため)', () => {
 		const budgets = Object.values(template.findResources('AWS::Budgets::Budget'));
 		expect(budgets).toHaveLength(1);
@@ -138,6 +166,29 @@ describe('#4189 ops alarm の宛先', () => {
 	it('lambda subscription が 1 件以上ある (宛先ゼロに戻らない)', () => {
 		template.hasResourceProperties('AWS::SNS::Subscription', {
 			Protocol: 'lambda',
+		});
+	});
+
+	it('ヘルスチェックは運用 topic と公開 URL を持ち、再確認まで終えて通知できる時間がある', () => {
+		template.hasResourceProperties('AWS::Lambda::Function', {
+			FunctionName: 'ganbari-quest-health-check',
+			Timeout: 60,
+			Environment: {
+				Variables: Match.objectLike({
+					EDGE_CHECK_URL: 'https://ganbari-quest.com/',
+					OPS_TOPIC_ARN: Match.anyValue(),
+				}),
+			},
+		});
+		template.hasResourceProperties('AWS::IAM::Policy', {
+			PolicyDocument: {
+				Statement: Match.arrayWith([Match.objectLike({ Effect: 'Allow', Action: 'sns:Publish' })]),
+			},
+		});
+		// `exists: false` は属性の無い message に一致せず、alarm の転送が止まる。除外は転送 Lambda が行う
+		template.hasResourceProperties('AWS::SNS::Subscription', {
+			Protocol: 'lambda',
+			FilterPolicy: Match.absent(),
 		});
 	});
 

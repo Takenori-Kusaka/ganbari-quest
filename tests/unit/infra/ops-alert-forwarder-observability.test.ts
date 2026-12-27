@@ -243,6 +243,33 @@ describe('[A] 転送 Lambda が「届いた / 届かなかった」を log に�
 		expect(failed[0]).toContain('reason=no-webhook');
 	});
 
+	it('emailOnly 付きの message は転送せず、属性の無い alarm と営業レポートは転送する', async () => {
+		const stub = await startDiscordStub({ statusCode: 204 });
+		const cap = captureConsole();
+		try {
+			const handler = await loadHandler(`http://127.0.0.1:${stub.port}/webhook`);
+			const emailOnly = {
+				Sns: { Message: 'health check', MessageAttributes: { emailOnly: { Value: 'true' } } },
+			};
+
+			await handler({ Records: [emailOnly] });
+			expect(stub.received, 'ヘルスチェックが Discord に二重投稿されます').toBe(0);
+
+			// 除外した message が、同じ event の後続を止めないことも見る
+			await handler({
+				Records: [
+					emailOnly,
+					...snsEvent().Records,
+					{ Sns: { Message: '営業レポート', MessageAttributes: {} } },
+				],
+			});
+			expect(stub.received, '属性の無い通知が Discord に転送されていません').toBe(2);
+		} finally {
+			cap.restore();
+			await stopDiscordStub(stub);
+		}
+	});
+
 	it('抑止 (notify: false) は成功にも失敗にも数えない', async () => {
 		// 抑止は「送っていない」であって「届かなかった」ではない。両者を混ぜると
 		// 流入量も失敗率も読めなくなる。

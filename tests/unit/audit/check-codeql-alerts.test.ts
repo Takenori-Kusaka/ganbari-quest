@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import {
 	BASELINE_PATH,
 	evaluateCodeqlAlerts,
@@ -325,5 +326,17 @@ describe('formatCodeqlMarkdown', () => {
 		expect(md).toMatch(/✅ PASS/);
 		expect(md).toMatch(/required_status_checks 非該当/);
 		expect(md).toMatch(/refs\/pull\/4155\/merge/);
+	});
+});
+
+describe('codeql.yml の trigger', () => {
+	it('main 向け PR では変更 file に依らず必ずスキャンする', () => {
+		// integration-evidence は PR の ref の解析 0 件を fail にする。paths で絞ると、
+		// 対象外の file だけの release (infra のみ等) が必ず止まる (実例: PR #5174)。
+		const workflow = parse(readFileSync('.github/workflows/codeql.yml', 'utf8'));
+		const pullRequest = workflow.on.pull_request;
+		expect(pullRequest.branches).toContain('main');
+		expect(pullRequest).not.toHaveProperty('paths');
+		expect(pullRequest).not.toHaveProperty('paths-ignore');
 	});
 });

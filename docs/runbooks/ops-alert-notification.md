@@ -139,8 +139,11 @@ aws cloudwatch get-metric-statistics \
 | alarm は ALARM だが Discord に出ない | 転送 Lambda の log。`suppressed alarm=...` があれば **仕様どおり抑止**（方針表が `notify: false`）。`forward-failed reason=...` があれば転送が失敗している（§6） |
 | log に `DISCORD_WEBHOOK_INCIDENT が未設定` | secret が未登録。deploy gate をすり抜けている（gate 自体を疑う） |
 | log が 1 行も無い | SNS subscription が無い。上記 §5 を確認 |
+| 営業レポートは届くが alarm だけ届かない | alarm の履歴（`aws cloudwatch describe-alarm-history --history-item-type Action`）に `Failed to execute action` があれば、topic policy が `cloudwatch.amazonaws.com` の `sns:Publish` を許可していない |
 
 **「通知が来ない」と「抑止した」は log で区別できる。** 転送 Lambda は抑止したことも必ず残す。
+
+**疎通確認は topic への直接 publish で済ませない。** publish 元の権限が違うため、alarm が届かない不具合を見逃す。`aws cloudwatch set-alarm-state` で alarm を一時的に ALARM にして確かめる（次の評価で自動的に戻る）。
 
 ---
 
@@ -161,6 +164,7 @@ aws cloudwatch get-metric-statistics \
 |---|---|---|
 | CloudWatch アラーム / AWS Health | SNS `ganbari-quest-ops-alerts` | 要（AWS の確認リンクを開く） |
 | 営業レポート（新規登録・無料体験の開始があった日だけ、09:00 JST 以降） | `sales-report.yml` → SNS `ganbari-quest-ops-alerts` | 上と同じ購読 |
+| ヘルスチェックの異常・復旧・週次サマリー（1 時間ごとに確認。異常が続く間は毎時届く） | `ganbari-quest-health-check` → SNS `ganbari-quest-ops-alerts` | 上と同じ購読 |
 | DSQL の DPU アラーム / バックアップ失敗 | SNS `DsqlAlerts` | 要（同上） |
 | 予算の超過（月額 / DSQL / バックアップ） | AWS Budgets | 不要 |
 | 週次レポート / 月次費用レポート | `weekly-report.yml` / `cost-audit.yml`（SES） | 不要 |
