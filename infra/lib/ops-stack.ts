@@ -179,8 +179,14 @@ export class OpsStack extends cdk.Stack {
 		//   - Discord (#4189): 人が読む。下記 OpsAlertForwarder が転送し、alarm ごとに出す /
 		//     出さないを `ops-alert-policy.ts` で判定する（**既定は出す**）
 		// メールは受信者が AWS の確認リンクを開くまで配信されない（PendingConfirmation）。
+		// EmailSubscription は使わない。アドレス由来の論理 ID が cdk diff / deploy の公開ログに出て、
+		// secret と完全一致しないため GitHub の伏せ字も効かない。
 		if (opsEmail) {
-			opsTopic.addSubscription(new subscriptions.EmailSubscription(opsEmail));
+			new sns.Subscription(this, 'OpsEmailSubscription', {
+				topic: opsTopic,
+				protocol: sns.SubscriptionProtocol.EMAIL,
+				endpoint: opsEmail,
+			});
 		}
 
 		const discordWebhookIncident =

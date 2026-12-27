@@ -21,6 +21,7 @@ import * as cdk from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ComputeStack } from '../../../infra/lib/compute-stack';
+import { DsqlStack } from '../../../infra/lib/dsql-stack';
 import { NetworkStack } from '../../../infra/lib/network-stack';
 import { OpsStack } from '../../../infra/lib/ops-stack';
 import { StorageStack } from '../../../infra/lib/storage-stack';
@@ -108,6 +109,19 @@ describe('#4189 ops alarm の宛先', () => {
 			Protocol: 'email',
 			Endpoint: 'ops@example.com',
 		});
+	});
+
+	it('論理 ID に宛先アドレスが入らない (公開リポジトリの deploy ログに出るため)', () => {
+		const app = makeApp();
+		const dsql = new DsqlStack(app, 'TestDsql', { env, opsEmail: 'ops@example.com' });
+		for (const t of [template, Template.fromStack(dsql as unknown as cdk.Stack)]) {
+			const resources = t.toJSON().Resources as Record<string, { Type: string }>;
+			const emailSubs = Object.values(
+				t.findResources('AWS::SNS::Subscription', { Properties: { Protocol: 'email' } }),
+			);
+			expect(emailSubs).toHaveLength(1);
+			expect(Object.keys(resources).filter((id) => /ops@?example/i.test(id))).toEqual([]);
+		}
 	});
 
 	it('月額 Budget は opsEmail に通知し、固定名を持たない (宛先変更 = 置換で同名衝突するため)', () => {
