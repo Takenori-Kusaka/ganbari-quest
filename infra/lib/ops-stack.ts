@@ -614,12 +614,17 @@ export class OpsStack extends cdk.Stack {
 
 		// P0: Cron Dispatcher Lambda Errors (#1376 AC6)
 		// CronDispatcherFn が prop として渡された場合のみアラームを作成する（最小構成）
+		//
+		// Errors ではなく AsyncEventsDropped を見る。EventBridge からの非同期呼び出しは、失敗すると
+		// Lambda が 1 分後と 2 分後に自動で再試行する。Errors は 1 回目の失敗で増えるため、再試行で
+		// 回復した一時的な失敗でも鳴る (2026-12-23 / 12-27 の 2 件とも回復済みだった)。
+		// AsyncEventsDropped は再試行を使い切った分だけ増える = その回の cron が実行できなかった。
 		if (props.cronDispatcherFn) {
 			const cronDispatcherErrors = props.cronDispatcherFn
-				.metricErrors({ period: cdk.Duration.minutes(5) })
+				.metric('AsyncEventsDropped', { period: cdk.Duration.minutes(5), statistic: 'Sum' })
 				.createAlarm(this, 'CronDispatcherErrors', {
 					alarmName: 'ganbari-quest-cron-dispatcher-errors',
-					alarmDescription: 'Cron Dispatcher Lambda エラー: 5分間に1回以上 (#1376)',
+					alarmDescription: 'Cron が自動の再試行を使い切っても失敗した: 5分間に1回以上 (#1376)',
 					threshold: 1,
 					evaluationPeriods: 1,
 					comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
