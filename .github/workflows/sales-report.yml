@@ -1,0 +1,69 @@
+name: Daily Sales Report
+
+# 前日 (JST) の新規登録・無料体験の開始を SNS topic `ganbari-quest-ops-alerts` に流す。
+# topic の購読者 (運用メール / Discord 転送 Lambda) の両方に届く。動きが無い日は送らない。
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # 毎日 0:00 UTC (= 09:00 JST)
+  workflow_dispatch: # 手動実行は動きが無くても必ず送る (疎通確認用)
+
+env:
+  AWS_REGION: us-east-1
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+
+      - run: npm ci
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_IAMROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Resolve DSQL endpoint (production)
+        run: |
+          ENDPOINT=$(aws cloudformation describe-stacks --stack-name GanbariQuestDsql \
+            --query "Stacks[0].Outputs[?OutputKey=='ClusterEndpoint'].OutputValue" --output text)
+          if [ -z "$ENDPOINT" ] || [ "$ENDPOINT" = "None" ]; then
+            echo "::error::DSQL の ClusterEndpoint を取得できませんでした"
+            exit 1
+          fi
+          echo "DSQL_ENDPOINT=$ENDPOINT" >> "$GITHUB_ENV"
+
+      - name: Build sales report
+        env:
+          DATA_SOURCE: dsql
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        run: |
+          npx svelte-kit sync
+          npx tsx scripts/ops-sales-report.ts --out "$RUNNER_TEMP/sales-report.txt" $FORCE
+
+      - name: Publish to ops-alerts topic
+        run: |
+          if [ ! -s "$RUNNER_TEMP/sales-report.txt" ]; then
+            echo "::notice::前日の新規登録・無料体験の開始が無いため送りません"
+            exit 0
+          fi
+          TOPIC_ARN=$(aws sns list-topics \
+            --query "Topics[?ends_with(TopicArn, ':ganbari-quest-ops-alerts')].TopicArn | [0]" --output text)
+          if [ -z "$TOPIC_ARN" ] || [ "$TOPIC_ARN" = "None" ]; then
+            echo "::error::SNS topic 'ganbari-quest-ops-alerts' が見つかりません"
+            exit 1
+          fi
+          # SNS の件名は ASCII のみ
+          aws sns publish --topic-arn "$TOPIC_ARN" \
+            --subject "[ganbari-quest] Sales report" \
+            --message "file://$RUNNER_TEMP/sales-report.txt"

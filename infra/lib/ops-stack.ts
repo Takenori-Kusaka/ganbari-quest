@@ -173,13 +173,21 @@ export class OpsStack extends cdk.Stack {
 			displayName: 'がんばりクエスト 運用通知',
 		});
 
-		// #4189: 宛先は **Discord に寄せる**。メール subscription は張らない。転送は下記
-		// OpsAlertForwarder が担い、alarm ごとに出す / 出さないを `ops-alert-policy.ts` で
-		// 判定する（**既定は出す**。抑止は恒常発火の是正が進行中の alarm に限った例外）。
-		//
-		// `opsEmail` は DsqlStack の Budget 通知（EMAIL 固定の AWS 仕様）でまだ使うため
-		// props 自体は残すが、**本 topic には subscribe しない**。
-		void opsEmail;
+		// 宛先は 2 系統。
+		//   - メール (`opsEmail`): 運用 AI ボットが受信して処理する。SNS の原文がそのまま届き、
+		//     `ops-alert-policy.ts` の抑止は掛からない
+		//   - Discord (#4189): 人が読む。下記 OpsAlertForwarder が転送し、alarm ごとに出す /
+		//     出さないを `ops-alert-policy.ts` で判定する（**既定は出す**）
+		// メールは受信者が AWS の確認リンクを開くまで配信されない（PendingConfirmation）。
+		// EmailSubscription は使わない。アドレス由来の論理 ID が cdk diff / deploy の公開ログに出て、
+		// secret と完全一致しないため GitHub の伏せ字も効かない。
+		if (opsEmail) {
+			new sns.Subscription(this, 'OpsEmailSubscription', {
+				topic: opsTopic,
+				protocol: sns.SubscriptionProtocol.EMAIL,
+				endpoint: opsEmail,
+			});
+		}
 
 		const discordWebhookIncident =
 			props.discordWebhookIncident ??
@@ -719,7 +727,8 @@ export class OpsStack extends cdk.Stack {
 		// ================================================================
 		new budgets.CfnBudget(this, 'MonthlyBudget', {
 			budget: {
-				budgetName: 'ganbari-quest-monthly',
+				// budgetName は固定しない。通知先の変更は CloudFormation では置換になり、
+				// 固定名だと新旧が同名で衝突して deploy が失敗する。
 				budgetLimit: { amount: 5, unit: 'USD' },
 				budgetType: 'COST',
 				timeUnit: 'MONTHLY',

@@ -1,5 +1,5 @@
 // tests/unit/infra/ops-alert-destination.test.ts
-// #4189 — CloudWatch アラームの宛先が「メール」から「Discord 転送 Lambda」に移ったことを固定する。
+// CloudWatch アラームの宛先（運用メール + #4189 の Discord 転送 Lambda）を固定する。
 //
 // ## なぜ test で押さえるか
 //
@@ -7,7 +7,7 @@
 // 目視では確認しづらく（synth 結果を人が読む必要がある）、退行しても alarm は
 // 作られ続けるため**画面上は何も壊れて見えない**。以下 3 点を機械で固定する。
 //
-//   1. topic に **email subscription を張らない**（案 B: メールはやめる）
+//   1. topic に **opsEmail 宛の email subscription が 1 件ある**（運用 AI ボットの受信口）
 //   2. topic に **lambda subscription が 1 件ある**（宛先ゼロに戻らない）
 //   3. **staging に alarm を作らない**（オーナー決裁の制約 ①: stg のノイズで本番を見落とさない）
 //
@@ -21,6 +21,7 @@ import * as cdk from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ComputeStack } from '../../../infra/lib/compute-stack';
+import { DsqlStack } from '../../../infra/lib/dsql-stack';
 import { NetworkStack } from '../../../infra/lib/network-stack';
 import { OpsStack } from '../../../infra/lib/ops-stack';
 import { StorageStack } from '../../../infra/lib/storage-stack';
@@ -50,7 +51,6 @@ function makeApp(): cdk.App {
 	});
 }
 
-/** opsEmail を **あえて渡して** も email subscription が作られないことを見る。 */
 function buildOpsTemplate(sourceDir: string): Template {
 	const app = makeApp();
 	const storage = new StorageStack(app, 'TestStorage', { env });
@@ -99,15 +99,40 @@ afterAll(() => {
 });
 
 describe('#4189 ops alarm の宛先', () => {
-	it('email subscription を張らない (opsEmail を渡しても)', () => {
+	it('opsEmail 宛の email subscription が 1 件ある', () => {
 		const subs = template.findResources('AWS::SNS::Subscription');
 		const emailSubs = Object.values(subs).filter(
 			(r) => (r as { Properties?: { Protocol?: string } }).Properties?.Protocol === 'email',
 		);
-		expect(
-			emailSubs,
-			'ops-alerts topic に email subscription があります。案 B (Discord に寄せる) では張りません',
-		).toEqual([]);
+		expect(emailSubs).toHaveLength(1);
+		template.hasResourceProperties('AWS::SNS::Subscription', {
+			Protocol: 'email',
+			Endpoint: 'ops@example.com',
+		});
+	});
+
+	it('論理 ID に宛先アドレスが入らない (公開リポジトリの deploy ログに出るため)', () => {
+		const app = makeApp();
+		const dsql = new DsqlStack(app, 'TestDsql', { env, opsEmail: 'ops@example.com' });
+		for (const t of [template, Template.fromStack(dsql as unknown as cdk.Stack)]) {
+			const resources = t.toJSON().Resources as Record<string, { Type: string }>;
+			const emailSubs = Object.values(
+				t.findResources('AWS::SNS::Subscription', { Properties: { Protocol: 'email' } }),
+			);
+			expect(emailSubs).toHaveLength(1);
+			expect(Object.keys(resources).filter((id) => /ops@?example/i.test(id))).toEqual([]);
+		}
+	});
+
+	it('月額 Budget は opsEmail に通知し、固定名を持たない (宛先変更 = 置換で同名衝突するため)', () => {
+		const budgets = Object.values(template.findResources('AWS::Budgets::Budget'));
+		expect(budgets).toHaveLength(1);
+		const props = budgets[0]?.Properties;
+		expect(props.Budget.BudgetName).toBeUndefined();
+		expect(props.NotificationsWithSubscribers).toHaveLength(3);
+		for (const n of props.NotificationsWithSubscribers) {
+			expect(n.Subscribers).toEqual([{ SubscriptionType: 'EMAIL', Address: 'ops@example.com' }]);
+		}
 	});
 
 	it('lambda subscription が 1 件以上ある (宛先ゼロに戻らない)', () => {
