@@ -33,21 +33,31 @@ jobs:
       - name: Collect AWS costs (Cost Explorer)
         id: aws-costs
         run: |
-          START=$(date -d 'last Monday' +%Y-%m-%d)
-          END=$(date -d 'last Sunday + 1 day' +%Y-%m-%d)
+          # 対象は「今週の月曜より前の 1 週間」(月〜日)。何曜日に実行しても同じ週になる。
+          END=$(date -d "$(( $(date +%u) - 1 )) days ago" +%Y-%m-%d) # 今週の月曜 (この日は含まない)
+          START=$(date -d "$END - 7 days" +%Y-%m-%d)
           START_JP=$(date -d "$START" +"%Y年%-m月%-d日")
-          END_JP=$(date -d 'last Sunday' +"%Y年%-m月%-d日")
-          NEXT_JP=$(date -d "next Monday" +"%Y年%-m月%-d日")
+          END_JP=$(date -d "$END - 1 day" +"%Y年%-m月%-d日")
+          NEXT_JP=$(date -d "$END + 7 days" +"%Y年%-m月%-d日")
 
-          RESULT=$(aws ce get-cost-and-usage \
+          # Cost Explorer の粒度は DAILY / MONTHLY / HOURLY だけ。日別に取り、サービスごとに合算する。
+          # 失敗は空文字で渡し、レポートに「取得失敗」と出す (¥0 と区別する)。
+          if RAW=$(aws ce get-cost-and-usage \
             --time-period Start=$START,End=$END \
-            --granularity WEEKLY \
+            --granularity DAILY \
             --group-by Type=DIMENSION,Key=SERVICE \
             --metrics UnblendedCost \
-            --query 'ResultsByTime[0].Groups' \
-            --output json 2>/dev/null || echo '[]')
+            --output json); then
+            RESULT=$(echo "$RAW" | jq -c '[.ResultsByTime[].Groups[]] | group_by(.Keys[0])
+              | map({Keys: .[0].Keys, Metrics: {UnblendedCost: {Amount: (map(.Metrics.UnblendedCost.Amount | tonumber) | add)}}})')
+          else
+            echo "::error::Cost Explorer から費用を取得できませんでした"
+            RESULT=""
+          fi
 
-          echo "costs=$(echo "$RESULT" | jq -c '.')" >> "$GITHUB_OUTPUT"
+          echo "costs=$RESULT" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
           echo "start_jp=$START_JP" >> "$GITHUB_OUTPUT"
           echo "end_jp=$END_JP" >> "$GITHUB_OUTPUT"
           echo "next_jp=$NEXT_JP" >> "$GITHUB_OUTPUT"
@@ -82,6 +92,8 @@ jobs:
         id: stripe-revenue
         env:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          START: ${{ steps.aws-costs.outputs.start }}
+          END: ${{ steps.aws-costs.outputs.end }}
         run: |
           if [ -z "$STRIPE_SECRET_KEY" ]; then
             echo "count=0" >> "$GITHUB_OUTPUT"
@@ -89,11 +101,15 @@ jobs:
             exit 0
           fi
 
-          START_TS=$(date -d 'last Monday' +%s)
-          END_TS=$(date -d 'last Sunday 23:59:59' +%s)
+          START_TS=$(date -d "$START" +%s)
+          END_TS=$(date -d "$END" +%s)
 
-          RESULT=$(curl -s "https://api.stripe.com/v1/invoices?status=paid&created[gte]=${START_TS}&created[lte]=${END_TS}&limit=100" \
-            -u "${STRIPE_SECRET_KEY}:" 2>/dev/null || echo '{"data":[]}')
+          if ! RESULT=$(curl -sSf -g "https://api.stripe.com/v1/invoices?status=paid&created[gte]=${START_TS}&created[lt]=${END_TS}&limit=100" \
+            -u "${STRIPE_SECRET_KEY}:"); then
+            echo "::error::Stripe から売上を取得できませんでした"
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           COUNT=$(echo "$RESULT" | jq '.data | length')
           TOTAL=$(echo "$RESULT" | jq '[.data[].amount_paid] | add // 0')
@@ -115,6 +131,7 @@ jobs:
           MRR: ${{ steps.tenant-stats.outputs.mrr }}
           STRIPE_COUNT: ${{ steps.stripe-revenue.outputs.count }}
           STRIPE_TOTAL: ${{ steps.stripe-revenue.outputs.total }}
+          STRIPE_FAILED: ${{ steps.stripe-revenue.outputs.failed }}
         run: |
           if [ -z "$WEBHOOK_URL" ] && [ -z "$REPORT_EMAIL" ]; then
             echo "::error::OPS_ALERT_EMAIL と DISCORD_WEEKLY_REPORT_WEBHOOK_URL がどちらも未設定で、レポートの宛先がありません"
@@ -123,24 +140,34 @@ jobs:
 
           # AWS 費用（円換算: 1USD=150円）。サービスを固定で列挙せず、費用の大きい順に上位 5 件 +
           # その他を出し、合計は全サービスの和にする（列挙から漏れたサービスが合計から消えないように）。
-          TOTAL_JPY=$(echo "$COSTS_JSON" | jq '[.[].Metrics.UnblendedCost.Amount | tonumber] | add // 0 | . * 150 | round')
-          COST_SEC=$(echo "$COSTS_JSON" | jq -r --arg total "$TOTAL_JPY" '
-            [.[] | {svc: .Keys[0], usd: (.Metrics.UnblendedCost.Amount | tonumber)}]
-            | sort_by(-.usd) as $all
-            | [($all[:5][] | "\(.svc) : ¥ \(.usd * 150 | round)")]
-              + (if ($all | length) > 5 then ["その他 : ¥ \([$all[5:][].usd] | add * 150 | round)"] else [] end)
-              + ["合計 : ¥ \($total)"]
-            | join("\n")')
+          if [ -n "$COSTS_JSON" ]; then
+            TOTAL_JPY=$(echo "$COSTS_JSON" | jq '[.[].Metrics.UnblendedCost.Amount | tonumber] | add // 0 | . * 150 | round')
+            COST_SEC=$(echo "$COSTS_JSON" | jq -r --arg total "$TOTAL_JPY" '
+              [.[] | {svc: .Keys[0], usd: (.Metrics.UnblendedCost.Amount | tonumber)}]
+              | sort_by(-.usd) as $all
+              | [($all[:5][] | "\(.svc) : ¥ \(.usd * 150 | round)")]
+                + (if ($all | length) > 5 then ["その他 : ¥ \([$all[5:][].usd] | add * 150 | round)"] else [] end)
+                + ["合計 : ¥ \($total)"]
+              | join("\n")')
+            WEEK_COST="¥ $TOTAL_JPY"
+          else
+            COST_SEC="取得に失敗しました (Cost Explorer)"
+            WEEK_COST="取得失敗"
+          fi
 
           if [ "$TENANT_STATS_OUTCOME" = "success" ] && [ -s "$RUNNER_TEMP/ops-kpi.txt" ]; then
             TENANT_SEC=$(cat "$RUNNER_TEMP/ops-kpi.txt")
-            SUMMARY_SEC=$(printf 'MRR概算 (月)  : ¥ %s\n今週のAWS費用 : ¥ %s' "$MRR" "$TOTAL_JPY")
+            SUMMARY_SEC=$(printf 'MRR概算 (月)  : ¥ %s\n先週のAWS費用 : %s' "$MRR" "$WEEK_COST")
           else
             TENANT_SEC="取得に失敗しました (DSQL)。GitHub Actions の Weekly Operations Report のログを確認してください"
-            SUMMARY_SEC=$(printf 'MRR概算 (月)  : 取得失敗\n今週のAWS費用 : ¥ %s' "$TOTAL_JPY")
+            SUMMARY_SEC=$(printf 'MRR概算 (月)  : 取得失敗\n先週のAWS費用 : %s' "$WEEK_COST")
           fi
 
-          STRIPE_SEC=$(printf '決済件数 : %s 件\n売上合計 : ¥ %s' "$STRIPE_COUNT" "$STRIPE_TOTAL")
+          if [ "$STRIPE_FAILED" = "true" ]; then
+            STRIPE_SEC="取得に失敗しました (Stripe)"
+          else
+            STRIPE_SEC=$(printf '決済件数 : %s 件\n売上合計 : ¥ %s' "$STRIPE_COUNT" "$STRIPE_TOTAL")
+          fi
 
           if [ -n "$REPORT_EMAIL" ]; then
             BODY=$(printf '利用状況\n%s\n\n先週のAWSコスト（概算、$1=¥150）\n%s\n\nStripe 売上（先週）\n%s\n\nサマリー\n%s\n\n次回レポート: %s（月）\n' \
@@ -184,4 +211,10 @@ jobs:
         if: steps.tenant-stats.outcome == 'failure'
         run: |
           echo "::error::テナント統計 (DSQL) の取得に失敗しました。レポートは失敗の旨を明記して送信済みです"
+          exit 1
+
+      - name: Fail if costs or revenue could not be collected
+        if: steps.aws-costs.outputs.costs == '' || steps.stripe-revenue.outputs.failed == 'true'
+        run: |
+          echo "::error::AWS 費用または Stripe 売上の取得に失敗しました。レポートは失敗の旨を明記して送信済みです"
           exit 1
