@@ -20,12 +20,9 @@ on:
     branches: [main]
     # #1218: ready_for_review は除外（Draft でも走るため再実行は無駄）。
     types: [opened, synchronize, reopened]
-    # #1553: プロダクションコード変更時のみ実行（tests/ scripts/ docs/ site/ 変更は不要）
-    paths:
-      - 'src/**'
-      - 'static/**'
-      - 'package.json'
-      - 'package-lock.json'
+    # paths filter は置かない。統合 PR の integration-evidence job (ci.yml) は PR の ref に
+    # CodeQL の解析結果があることを必須とし、未スキャンを fail にする (#4155)。
+    # 絞ると、対象外の file だけの release (infra のみ等) が必ず止まる (実例: PR #5174)。
   schedule:
     - cron: "0 6 * * 1" # Every Monday at 6:00 UTC
 

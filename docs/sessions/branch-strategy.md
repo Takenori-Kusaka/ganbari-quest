@@ -176,7 +176,7 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 | `app-visual-regression.yml` | integration+hotfix（`branches:[main]`）+ push[main] | — | なし（develop PR で skip、VR warn） | 重量 |
 | `deploy-aws-staging.yml` | integration+hotfix（`branches:[main]` PR、paths filter 撤去で常時発火） | `deploy-aws-staging`（required 化の手順は [runbooks/staging-gate-required-checks.md](../runbooks/staging-gate-required-checks.md)） | なし（main 向け PR で発火、actor allowlist） | 重量 |
 | `deploy-nuc-staging.yml` | integration+hotfix（`branches:[main]` PR） | — | なし（actor allowlist） | 重量 |
-| `codeql.yml` | integration+hotfix（`branches:[main]` PR）+ push[main]+schedule | `CodeQL`（required にはしない方針。代替条件は下記「CodeQL の扱い」） | なし（develop PR で skip、main 経路で coverage 維持、#2931） | 重量 |
+| `codeql.yml` | integration+hotfix（`branches:[main]` PR、paths filter なしで常時発火）+ push[main]（paths filter あり）+schedule | `CodeQL`（required にはしない方針。代替条件は下記「CodeQL の扱い」） | なし（develop PR で skip、main 経路で coverage 維持、#2931） | 重量 |
 | `deploy.yml` | N/A（push[main] / tags / dispatch） | — | — | 本番 deploy |
 | `deploy-nuc.yml` | N/A（push[main] / dispatch） | — | — | 本番 deploy |
 | `pages.yml` | N/A（push[main] / dispatch、LP 配信 + SS 撮影） | — | — | 本番 deploy |
@@ -216,7 +216,7 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 
 - **`ci.yml`**: `pull_request: branches: [main, develop]` 化。重量 job（`storybook-test` / `e2e-test` / `a11y` / `e2e-cognito-dev` / `docker-build` / `e2e-demo-lambda`）は `github.base_ref != 'develop'` 条件で develop 向け PR では skip。`ci-gate` の required status check context 名は互換維持（skip job は gate を block しない）。
 - **#2874 拡張**: 統合 PR（base==main && head==develop、`scripts/pr-lane.mjs` rule 2 が判定 SSOT）では重量 job 6 種を paths filter に依らず**保証発火**（inline `if:` OR）。`e2e-matrix`（mode×plan matrix 4 project）を重量レーンに新設し `ci-gate` needs へ追加。`integration-evidence` job が §3.5 #3/#4 エビデンスを artifact `integration-pr-evidence-<run_id>` として自動生成（`if: always()`、ci-gate needs 非所属 = gate ではない）。`deploy-aws-staging.yml` は paths filter を撤去し main 向け PR で常時発火（required 化前提、段階導入は [runbooks/staging-gate-required-checks.md](../runbooks/staging-gate-required-checks.md)）。
-- **`codeql.yml`**: 改修なし = 重量レーン扱い。develop 向け PR では発火せず、develop → main 統合 PR（pull_request → main）+ main push で coverage を維持する（per-PR の数分のスキャンコストを軽量レーンから排除する判断、#2931）。
+- **`codeql.yml`**: 重量レーン扱い。main 向け PR には paths filter を置かない（`integration-evidence` が未スキャンを fail にするため、絞ると対象外の file だけの release が必ず止まる）。develop 向け PR では発火せず、develop → main 統合 PR（pull_request → main）+ main push で coverage を維持する（per-PR の数分のスキャンコストを軽量レーンから排除する判断、#2931）。
 
 ## §5 hotfix 経路
 
