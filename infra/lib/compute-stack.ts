@@ -34,7 +34,7 @@ const CRON_JOBS = [
 	// PR #4340 で 4 条件のうち 3 つ (宙吊り行 / 観測不能 / 停止不能) は解消済。復活は残る復旧不能 (#4338) と
 	// dry-run の件数を出したオーナー承認が揃ってから。
 	// 復活時は**この配列に戻すだけでは足りない**。dispatcher は失敗すると Lambda が自動で 2 回
-	// 再試行するため、専用の関数に分けて再試行を 0 にする (手順: 下記 runbook §4)。
+	// 再試行するため、専用の関数に分けて再試行を 0 にし、Rule は無効の状態で作る (手順: 下記 runbook §4)。
 	// docs/runbooks/grace-period-deletion-operations.md
 	// (dispatcher の KNOWN_ENDPOINTS には残す — Rule が無ければ発火しないため無害で、
 	//  復活時に endpoint 側の追従漏れを起こさない)

@@ -242,17 +242,22 @@ families 行より前で失敗した窓では、テナントがまだ生きて�
    （Lambda 側の `MaximumRetryAttempts`）
 2. EventBridge の target に付ける `retryAttempts` では**止まらない**（届けられなかったときの再送回数でしかない）
 3. 共有の dispatcher を 0 にしない（他の cron の再試行も止まる）
-4. 専用の関数にも失敗のアラームを付ける（既存の `ganbari-quest-cron-dispatcher-errors` は共有の dispatcher しか見ない）
-5. 削除を同じテナントに 2 回実行しても壊れないことを確かめる。0 にしても、同じ event が 2 回以上届くことや、
+4. Rule は `enabled: false` を付け、**無効の状態で作る**。既定では有効になり、件数を見る前に削除が走りうる
+5. env `GRACE_PERIOD_DELETION_DISABLED` の導出を直す。今は `CRON_JOBS` に名前があるかで決まる
+   （`compute-stack.ts` の `gracePeriodJobScheduled`）ため、専用の関数に分けて `CRON_JOBS` に載せないと、
+   repository variable を `false` にしても停止のままになる
+6. 専用の関数にも失敗のアラームを付ける（既存の `ganbari-quest-cron-dispatcher-errors` は共有の dispatcher しか見ない）
+7. 削除を同じテナントに 2 回実行しても壊れないことを確かめる。0 にしても、同じ event が 2 回以上届くことや、
    429 / 5xx による再実行は残る。失敗したテナントは翌日の cron でも再実行される
 
-1〜3 を満たさないまま Rule を戻すと `tests/unit/infra/grace-period-deletion-safety.test.ts` の [C4] が落ちる。
-[C1] は Rule が無いことを固定しているので、オーナーの承認を得た PR で書き換える。
+1〜3 を満たさないまま削除を有効にすると `tests/unit/infra/grace-period-deletion-safety.test.ts` の [C4] が落ちる。
+4〜7 は機械では検査していないので、レビューで確かめる。
+[C1] は削除の起動元が無いことを固定しているので、オーナーの承認を得た PR で書き換える。
 
 ### 戻す手順
 
-1. §1 の層 2（env / repository variable）を `false` に戻し deploy する
-   - deploy すると Rule は**有効な状態**になる。次の 02:00 JST に削除が走るため、deploy 直後に §1 層 1 で無効化してから 2 へ進む
+1. 上の PR を入れ、repository variable `GRACE_PERIOD_DELETION_DISABLED` を `false` にして deploy する。
+   **Rule が無効であることを確かめる**（§1 層 1 の `describe-rule` が `DISABLED` を返す）
 2. **dry-run で対象件数を実測する**（実削除しない）
 
    ```bash
@@ -262,9 +267,12 @@ families 行より前で失敗した窓では、テナントがまだ生きて�
    根拠に使うのは `expired`（対象の一覧）・`tenantsProcessed`（次の 1 回で処理する件数）・
    `tenantsRemaining`（翌日以降に持ち越す件数）。**`disabled: true` なら停止中で、対象を数えていない**
    （件数は常に 0 になる）。0 件を「安全」の根拠にしない。
-3. `expired` が想定より多い場合は止めたまま原因を確認する（想定外の soft-delete が起きていないか）
-4. §1 層 1 で Rule を有効化する
-5. 初回実行後、実際の削除件数（`tenantsProcessed` / `tenantsDeleted`）を記録する
+3. `expired` が想定より多い場合は、原因を確認するまで先へ進まない（想定外の soft-delete が起きていないか）
+4. 件数を示してオーナーの承認を得る。env が `false` の間は、Rule が無効でも**削除予告メールが送られ、
+   手動 POST では実際に削除される**。承認されない・長引く場合は variable を `true` に戻して deploy する
+5. コードの `enabled` を `true` に変えて deploy し、Rule を有効にする
+   （手で有効にするだけだと、コードとずれたままになる）
+6. 初回実行後、実際の削除件数（`tenantsProcessed` / `tenantsDeleted`）を記録する
 
 ---
 

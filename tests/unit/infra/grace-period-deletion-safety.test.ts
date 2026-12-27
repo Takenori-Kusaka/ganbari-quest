@@ -17,6 +17,7 @@ import { Match, Template } from 'aws-cdk-lib/assertions';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as eventsTargets from 'aws-cdk-lib/aws-events-targets';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as scheduler from 'aws-cdk-lib/aws-scheduler';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ComputeStack } from '../../../infra/lib/compute-stack';
 import { NetworkStack } from '../../../infra/lib/network-stack';
@@ -149,29 +150,62 @@ describe('#4327 [C] cron の自動リトライ', () => {
 	// 失敗した cron を再試行するのは **Lambda の非同期呼び出し** (既定 2 回) であって EventBridge
 	// ではない。target の RetryPolicy は「Lambda に届けられなかったとき」の再送回数でしかなく、
 	// 0 にしても関数の失敗は再試行される。よって検査は Lambda 側の EventInvokeConfig を見る。
-	const DELETION_RULE = 'ganbari-quest-cron-grace-period-deletion';
+	const DELETION_JOB = 'grace-period-deletion';
+	const KILL_SWITCH_ENV = 'GRACE_PERIOD_DELETION_DISABLED';
 	/** Lambda 非同期呼び出しの既定の再試行回数。 */
 	const LAMBDA_DEFAULT_RETRIES = 2;
 
-	interface CronRule {
-		name: string;
+	/** 関数を起動しうるもの (EventBridge Rule / EventBridge Scheduler)。名前では絞らない。 */
+	interface Trigger {
+		label: string;
 		targets: Array<Record<string, unknown>>;
 		/** target の関数の logical ID。関数そのものを指していなければ undefined。 */
 		functionIds: Array<string | undefined>;
+		/** 物理削除を起動すると名前か送信内容から分かるもの。 */
+		isDeletion: boolean;
 	}
 
-	function cronRules(template: Template): CronRule[] {
-		return Object.values(template.findResources('AWS::Events::Rule'))
-			.map((r) => r.Properties as { Name?: string; Targets?: Array<Record<string, unknown>> })
-			.filter((p) => String(p.Name ?? '').includes('-cron-'))
-			.map((p) => ({
-				name: String(p.Name),
-				targets: p.Targets ?? [],
-				functionIds: (p.Targets ?? []).map((t) => {
-					const getAtt = (t.Arn as { 'Fn::GetAtt'?: [string, string] })['Fn::GetAtt'];
-					return getAtt?.[1] === 'Arn' ? getAtt[0] : undefined;
-				}),
-			}));
+	function toTrigger(
+		logicalId: string,
+		name: unknown,
+		targets: Array<Record<string, unknown>>,
+	): Trigger {
+		return {
+			label: typeof name === 'string' ? name : logicalId,
+			targets,
+			functionIds: targets.map((t) => {
+				const getAtt = (t.Arn as { 'Fn::GetAtt'?: [string, string] } | undefined)?.['Fn::GetAtt'];
+				return getAtt?.[1] === 'Arn' ? getAtt[0] : undefined;
+			}),
+			isDeletion: JSON.stringify([name, targets]).includes(DELETION_JOB),
+		};
+	}
+
+	function triggers(template: Template): Trigger[] {
+		const rules = Object.entries(template.findResources('AWS::Events::Rule')).map(([id, r]) => {
+			const p = r.Properties as { Name?: unknown; Targets?: Array<Record<string, unknown>> };
+			return toTrigger(id, p.Name, p.Targets ?? []);
+		});
+		const schedules = Object.entries(template.findResources('AWS::Scheduler::Schedule')).map(
+			([id, r]) => {
+				const p = r.Properties as { Name?: unknown; Target?: Record<string, unknown> };
+				return toTrigger(id, p.Name, p.Target ? [p.Target] : []);
+			},
+		);
+		return [...rules, ...schedules];
+	}
+
+	/** 物理削除が「呼ばれたら消す」状態で配られるか。停止と言い切れなければ有効とみなす。 */
+	function isDeletionEnabled(template: Template): boolean {
+		const values = Object.values(template.findResources('AWS::Lambda::Function'))
+			.map(
+				(r) =>
+					(r.Properties as { Environment?: { Variables?: Record<string, unknown> } }).Environment
+						?.Variables ?? {},
+			)
+			.filter((v) => KILL_SWITCH_ENV in v)
+			.map((v) => v[KILL_SWITCH_ENV]);
+		return values.length === 0 || values.some((v) => v !== 'true');
 	}
 
 	/** 関数が失敗したときに Lambda が再試行する回数。 */
@@ -189,36 +223,44 @@ describe('#4327 [C] cron の自動リトライ', () => {
 		return config?.MaximumRetryAttempts ?? LAMBDA_DEFAULT_RETRIES;
 	}
 
-	/** 物理削除の Rule が、失敗時に自動で再走しうる理由の一覧 (Rule が無ければ空)。 */
+	/** 物理削除が、失敗時に自動で再走しうる理由の一覧。 */
 	function deletionRetryProblems(template: Template): string[] {
-		const rules = cronRules(template);
-		const rule = rules.find((r) => r.name === DELETION_RULE);
-		if (!rule) return [];
-		if (rule.functionIds.length === 0) return ['target が無い'];
-		return rule.functionIds.flatMap((id) => {
-			if (!id) return ['target の関数を特定できない (関数を直接 target にする)'];
-			const problems: string[] = [];
-			if (lambdaRetries(template, id) !== 0) {
-				problems.push('Lambda 側の MaximumRetryAttempts が 0 でない');
-			}
-			const sharedWith = rules.filter((r) => r !== rule && r.functionIds.includes(id));
-			if (sharedWith.length > 0) {
-				problems.push(
-					`他の cron と関数を共有している: ${sharedWith.map((r) => r.name).join(', ')}`,
-				);
-			}
-			return problems;
+		const all = triggers(template);
+		const deletions = all.filter((t) => t.isDeletion);
+		// 起動元の名前や種類は網羅できない。「削除は有効なのに起動元が分からない」を不合格にして、
+		// 検査が何も見ないまま通るのを防ぐ。
+		if (deletions.length === 0) {
+			return isDeletionEnabled(template) ? ['削除が有効なのに、起動元を特定できない'] : [];
+		}
+		return deletions.flatMap((deletion) => {
+			if (deletion.functionIds.length === 0) return ['target が無い'];
+			return deletion.functionIds.flatMap((id) => {
+				if (!id) return ['target の関数を特定できない (関数を直接 target にする)'];
+				const problems: string[] = [];
+				if (lambdaRetries(template, id) !== 0) {
+					problems.push('Lambda 側の MaximumRetryAttempts が 0 でない');
+				}
+				const sharedWith = all.filter((t) => !t.isDeletion && t.functionIds.includes(id));
+				if (sharedWith.length > 0) {
+					problems.push(
+						`他の起動元と関数を共有している: ${sharedWith.map((t) => t.label).join(', ')}`,
+					);
+				}
+				return problems;
+			});
 		});
 	}
 
 	// #4304 back-merge: grace-period-deletion の EventBridge Rule は監査 revert + PO 決裁により
-	// **作られていない**。復活にはオーナーの承認が要るため「Rule 自体が無いこと」を固定する。
+	// **作られていない**。復活にはオーナーの承認が要るため「起動元が無いこと」を固定する。
 	// 承認を得て復活させる PR では本 test を書き換える。その場合も [C4] は残すこと。
-	it('[C1] grace-period-deletion の Rule は作られていない (監査 revert + PO 決裁 2026-08-06)', () => {
+	it('[C1] 物理削除を起動するものは作られていない (監査 revert + PO 決裁 2026-08-06)', () => {
 		expect(
-			cronRules(computeTemplate).map((r) => r.name),
-			'grace-period-deletion の Rule が復活している。戻す条件: docs/runbooks/grace-period-deletion-operations.md §4',
-		).not.toContain(DELETION_RULE);
+			triggers(computeTemplate)
+				.filter((t) => t.isDeletion)
+				.map((t) => t.label),
+			'物理削除の起動元が復活している。戻す条件: docs/runbooks/grace-period-deletion-operations.md §4',
+		).toEqual([]);
 	});
 
 	// 一律 0 にすると「1 回の失敗で取りこぼす」方向に倒れる。とくに deletion-warning-emails は
@@ -230,7 +272,7 @@ describe('#4327 [C] cron の自動リトライ', () => {
 		'export-build',
 		'retention-cleanup',
 	])('[C2] 冪等な cron (%s) は Lambda の既定のリトライを維持する', (jobName) => {
-		const rule = cronRules(computeTemplate).find((r) => r.name === `ganbari-quest-cron-${jobName}`);
+		const rule = triggers(computeTemplate).find((t) => t.label === `ganbari-quest-cron-${jobName}`);
 		expect(rule?.functionIds.length, `cron rule ${jobName} の target が無い`).toBeGreaterThan(0);
 		for (const id of rule?.functionIds ?? []) {
 			expect(id, `${jobName} の target の関数を特定できない`).toBeDefined();
@@ -240,59 +282,114 @@ describe('#4327 [C] cron の自動リトライ', () => {
 
 	// 効かない設定が「再試行は切ってある」という誤解を生むため、置くこと自体を禁じる。
 	it('[C3] EventBridge target の RetryPolicy を使っている cron は無い (関数の失敗には効かない)', () => {
-		const rules = cronRules(computeTemplate);
+		const all = triggers(computeTemplate);
 		// gate 自身の故障検出 (抽出が壊れて 0 件になると全部素通りする)
-		expect(rules.length).toBeGreaterThanOrEqual(5);
+		expect(all.length).toBeGreaterThanOrEqual(5);
 		expect(
-			rules.filter((r) => r.targets.some((t) => t.RetryPolicy !== undefined)).map((r) => r.name),
+			all.filter((t) => t.targets.some((x) => x.RetryPolicy !== undefined)).map((t) => t.label),
 		).toEqual([]);
 	});
 
-	it('[C4] 物理削除の Rule があるなら、自動で再走しない関数に繋がっている', () => {
+	it('[C4] 物理削除が有効なら、自動で再走しない専用の関数から起動される', () => {
 		expect(deletionRetryProblems(computeTemplate)).toEqual([]);
 	});
 
-	// Rule が無い間 [C4] は必ず通る。復活させたときに本当に落ちるかを、小さな stack で確かめる。
+	// 削除が停止している間 [C4] は必ず通る。復活させたときに本当に落ちるかを、小さな stack で確かめる。
 	describe('[C4b] 判定そのものの検査', () => {
-		function synth(opts: {
-			lambdaRetryAttempts?: number;
-			targetRetryAttempts?: number;
-			shared?: boolean;
-		}): Template {
+		const NOT_ZERO = 'Lambda 側の MaximumRetryAttempts が 0 でない';
+		const UNKNOWN = '削除が有効なのに、起動元を特定できない';
+
+		/** 関数 1 つの stack を作り、`wire` で起動元を足す。 */
+		function problems(
+			opts: { lambdaRetries?: number; disabled?: string },
+			wire: (stack: cdk.Stack, fn: lambda.Function) => void,
+		): string[] {
 			const stack = new cdk.Stack(new cdk.App(), 'Probe');
 			const fn = new lambda.Function(stack, 'Fn', {
 				runtime: lambda.Runtime.NODEJS_22_X,
 				handler: 'index.handler',
 				code: lambda.Code.fromInline('exports.handler = async () => {};'),
-				retryAttempts: opts.lambdaRetryAttempts,
+				retryAttempts: opts.lambdaRetries,
+				environment: { [KILL_SWITCH_ENV]: opts.disabled ?? 'false' },
 			});
-			const jobs = ['grace-period-deletion', ...(opts.shared ? ['retention-cleanup'] : [])];
-			for (const job of jobs) {
-				new events.Rule(stack, job, {
-					ruleName: `ganbari-quest-cron-${job}`,
-					schedule: events.Schedule.expression('cron(0 17 * * ? *)'),
-					targets: [
-						new eventsTargets.LambdaFunction(fn, { retryAttempts: opts.targetRetryAttempts }),
-					],
-				});
-			}
-			return Template.fromStack(stack);
+			wire(stack, fn);
+			return deletionRetryProblems(Template.fromStack(stack));
+		}
+
+		function addRule(
+			stack: cdk.Stack,
+			fn: lambda.Function,
+			opts: { id?: string; ruleName?: string; cronJob?: string; targetRetries?: number },
+		): void {
+			new events.Rule(stack, opts.id ?? 'Rule', {
+				ruleName: opts.ruleName,
+				schedule: events.Schedule.expression('cron(0 17 * * ? *)'),
+				targets: [
+					new eventsTargets.LambdaFunction(fn, {
+						retryAttempts: opts.targetRetries,
+						...(opts.cronJob
+							? { event: events.RuleTargetInput.fromObject({ cronJob: opts.cronJob }) }
+							: {}),
+					}),
+				],
+			});
 		}
 
 		it('EventBridge 側だけ 0 にしても不合格', () => {
-			expect(deletionRetryProblems(synth({ targetRetryAttempts: 0 }))).toEqual([
-				'Lambda 側の MaximumRetryAttempts が 0 でない',
-			]);
+			expect(
+				problems({}, (s, fn) => addRule(s, fn, { cronJob: DELETION_JOB, targetRetries: 0 })),
+			).toEqual([NOT_ZERO]);
 		});
 
-		it('共有の関数を 0 にしても不合格 (他の cron の再試行まで止まる)', () => {
-			expect(deletionRetryProblems(synth({ lambdaRetryAttempts: 0, shared: true }))).toEqual([
-				'他の cron と関数を共有している: ganbari-quest-cron-retention-cleanup',
+		it('名前なし / 別名の Rule でも、送信内容から見つけて不合格にする', () => {
+			expect(problems({}, (s, fn) => addRule(s, fn, { cronJob: DELETION_JOB }))).toEqual([
+				NOT_ZERO,
 			]);
+			expect(
+				problems({}, (s, fn) =>
+					addRule(s, fn, {
+						ruleName: 'ganbari-quest-cron-physical-deletion',
+						cronJob: DELETION_JOB,
+					}),
+				),
+			).toEqual([NOT_ZERO]);
+		});
+
+		it('EventBridge Scheduler からの起動も不合格にする', () => {
+			expect(
+				problems({}, (s, fn) => {
+					new scheduler.CfnSchedule(s, 'Schedule', {
+						flexibleTimeWindow: { mode: 'OFF' },
+						scheduleExpression: 'cron(0 17 * * ? *)',
+						target: {
+							arn: fn.functionArn,
+							roleArn: 'arn:aws:iam::000000000000:role/test',
+							input: JSON.stringify({ cronJob: DELETION_JOB }),
+						},
+					});
+				}),
+			).toEqual([NOT_ZERO]);
+		});
+
+		it('削除が有効なのに起動元が分からなければ不合格 / 停止中なら合格', () => {
+			const wire = (s: cdk.Stack, fn: lambda.Function) => addRule(s, fn, { ruleName: 'nightly' });
+			expect(problems({ lambdaRetries: 0 }, wire)).toEqual([UNKNOWN]);
+			expect(problems({ lambdaRetries: 0, disabled: 'true' }, wire)).toEqual([]);
+		});
+
+		it('関数を共有していれば、相手の名前によらず不合格 (相手の再試行まで止まる)', () => {
+			expect(
+				problems({ lambdaRetries: 0 }, (s, fn) => {
+					addRule(s, fn, { cronJob: DELETION_JOB });
+					addRule(s, fn, { id: 'Other', ruleName: 'nightly-report' });
+				}),
+			).toEqual(['他の起動元と関数を共有している: nightly-report']);
 		});
 
 		it('専用の関数で Lambda 側が 0 なら合格', () => {
-			expect(deletionRetryProblems(synth({ lambdaRetryAttempts: 0 }))).toEqual([]);
+			expect(
+				problems({ lambdaRetries: 0 }, (s, fn) => addRule(s, fn, { cronJob: DELETION_JOB })),
+			).toEqual([]);
 		});
 	});
 });
