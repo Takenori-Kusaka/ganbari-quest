@@ -2,8 +2,8 @@
 // 閲覧専用リンク管理サービス (#371)
 
 import { randomBytes } from 'node:crypto';
-import { getRepos } from '$lib/server/db/factory';
-import type { ViewerToken } from '$lib/server/db/types';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { ViewerToken } from '#lib/server/db/types/index.ts';
 
 /** トークン文字列を生成（URL-safe, 32 bytes = 43 chars base64url） */
 function generateToken(): string {

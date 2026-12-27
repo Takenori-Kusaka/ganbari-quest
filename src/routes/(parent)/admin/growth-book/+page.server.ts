@@ -1,10 +1,10 @@
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { jstYearMonth } from '$lib/domain/date-utils';
-import { asChildId } from '$lib/domain/ids';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { buildGrowthBook } from '$lib/server/services/growth-book-service';
-import { isPaidTier, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { jstYearMonth } from '#lib/domain/date-utils.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { buildGrowthBook } from '#lib/server/services/growth-book-service.ts';
+import { isPaidTier, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { PageServerLoad } from './$types';
 
 // 年度判定は JST SSOT 経由 (#4015)。ローカル getter だと Lambda (UTC) で

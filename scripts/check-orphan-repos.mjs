@@ -136,7 +136,7 @@ function main() {
 				const importers = repoWideSources.filter(
 					(s) =>
 						s.file !== repoFile &&
-						new RegExp(`from\\s+['"][^'"]*\\b${base}(\\.js)?['"]`).test(s.text),
+						new RegExp(`from\\s+['"][^'"]*\\b${base}(\\.[jt]s)?['"]`).test(s.text),
 				);
 				if (importers.length > 0) return null;
 				return {
@@ -155,7 +155,7 @@ function main() {
 			// #4030: 素の includes() だと `sqlite/activity-repo` が
 			// `sqlite/activity-repo-archive` の import にも一致し、結線が切れているのに
 			// 「結線済」と誤判定する。末尾に単語文字 / ハイフンが続かないことを要求する。
-			const needleRe = new RegExp(`${escapeRegExp(importNeedle)}(\\.js)?(?![\\w-])`);
+			const needleRe = new RegExp(`${escapeRegExp(importNeedle)}(\\.[jt]s)?(?![\\w-])`);
 			for (const src of callerSources) {
 				// 自分自身は除く
 				if (src.file === repoFile) continue;

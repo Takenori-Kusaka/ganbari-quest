@@ -348,7 +348,7 @@ test.describe('#2525 /help/license-key → /admin/subscription (Phase 1 補強 3
 
 #### B. キャッシュ層
 
-- [ ] **4. Service Worker / browser cache**: `src/service-worker.ts` が `/admin/license` を precache していないか確認 (current 実装では route 一覧未 precache、影響なし想定)
+- [ ] **4. Service Worker / browser cache**: `src/service-worker/index.ts` が `/admin/license` を precache していないか確認 (current 実装では route 一覧未 precache、影響なし想定)
 - [ ] **5. CDN cache (CloudFront)**: 308 redirect レスポンスの TTL 設定確認 (CloudFront default は 24h、永久 redirect には `Cache-Control: max-age=31536000` 推奨だが本プロジェクトは hooks.server.ts で動的処理のため対象外)
 - [ ] **6. server-side cache**: 該当なし (Redis/Memcached 未使用)
 

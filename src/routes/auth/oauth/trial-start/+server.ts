@@ -9,11 +9,14 @@
 // Google で登録したときだけ無料プランに着地する不整合 (#4702 症状 3) をここで塞ぐ。
 
 import { redirect } from '@sveltejs/kit';
-import { TRIAL_STARTED_QUERY_KEY } from '$lib/domain/trial-started-notice';
-import { resolveSafeNextPath } from '$lib/domain/validation/login-redirect';
-import { OAUTH_PLAN_COOKIE_NAME, parseSignupPlanParam } from '$lib/domain/validation/signup-plan';
-import { logger } from '$lib/server/logger';
-import { startTrial, TRIAL_TIER } from '$lib/server/services/trial-service';
+import { TRIAL_STARTED_QUERY_KEY } from '#lib/domain/trial-started-notice.ts';
+import { resolveSafeNextPath } from '#lib/domain/validation/login-redirect.ts';
+import {
+	OAUTH_PLAN_COOKIE_NAME,
+	parseSignupPlanParam,
+} from '#lib/domain/validation/signup-plan.ts';
+import { logger } from '#lib/server/logger.ts';
+import { startTrial, TRIAL_TIER } from '#lib/server/services/trial-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ cookies, locals, url }) => {

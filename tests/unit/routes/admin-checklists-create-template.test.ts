@@ -8,7 +8,7 @@
 // - バリデーション (childId/name/timeSlot) は上限チェックより先に走る
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 
 const mockCreateTemplate = vi.fn();
 const mockAddTemplateItem = vi.fn();
@@ -18,7 +18,7 @@ const mockFindTemplateItems = vi.fn();
 const mockGetAllChildren = vi.fn();
 const mockResolveFullPlanTier = vi.fn();
 
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	createTemplate: (...args: unknown[]) => mockCreateTemplate(...args),
 	editTemplate: vi.fn(),
 	removeTemplate: vi.fn(),
@@ -29,26 +29,26 @@ vi.mock('$lib/server/services/checklist-service', () => ({
 	VALID_TIME_SLOTS: ['morning', 'afternoon', 'evening', 'anytime'],
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...args),
 	findTemplateItems: (...args: unknown[]) => mockFindTemplateItems(...args),
 	findOverrides: (...args: unknown[]) => mockFindOverrides(...args),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
 
 // plan-limit-service は getRepos().checklist.findTemplatesByChild を通すので、
 // そこを mock して上限チェック結果を制御する。
 const mockRepoFindTemplatesByChild = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		checklist: { findTemplatesByChild: mockRepoFindTemplatesByChild },
 	}),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', async () => {
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
 	// 実装を使いたいが trial-service / auth/factory の副作用を避けたいため、
 	// resolveFullPlanTier と isPaidTier / getPlanLimits / checkChecklistTemplateLimit
 	// だけ薄く再実装してテスト駆動にする。
@@ -73,7 +73,7 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;

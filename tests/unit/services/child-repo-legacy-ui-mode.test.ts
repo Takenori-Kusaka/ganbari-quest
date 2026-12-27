@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/child-repo-legacy-ui-mode.test.ts
 // #571: SQLite child-repo が旧 ui_mode コード（kinder/lower/upper/teen）を
 // 自動正規化することを検証する。
@@ -15,12 +15,12 @@ import { closeDb, createTestDb, resetDb, type TestDb, type TestSqlite } from '..
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -30,7 +30,7 @@ import {
 	findAllChildren,
 	findChildById,
 	findChildByUserId,
-} from '$lib/server/db/sqlite/child-repo';
+} from '#lib/server/db/sqlite/child-repo.ts';
 
 beforeAll(() => {
 	const result = createTestDb();

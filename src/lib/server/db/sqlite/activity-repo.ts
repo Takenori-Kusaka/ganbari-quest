@@ -35,7 +35,7 @@ import {
 	or,
 	sql,
 } from 'drizzle-orm';
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import {
 	type ActivityId,
 	asActivityId,
@@ -43,7 +43,7 @@ import {
 	asChildId,
 	type CategoryId,
 	type ChildId,
-} from '$lib/domain/ids';
+} from '#lib/domain/ids.ts';
 import { db } from '../client';
 import { activityLogs, childActivities, children, dailyMissions, pointLedger } from '../schema';
 import type {

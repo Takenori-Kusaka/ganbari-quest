@@ -16,8 +16,8 @@
 //     不可分に保つ (fitness#7: work 内 await は tx.execute 直呼びのみ、helper 閉包禁止)。
 
 import { sql } from 'drizzle-orm';
-import { asChildId } from '$lib/domain/ids';
-import { assertTenantScopedStorageKey } from '$lib/server/storage-keys';
+import { asChildId } from '#lib/domain/ids.ts';
+import { assertTenantScopedStorageKey } from '#lib/server/storage-keys.ts';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type { IVoiceRepo } from '../interfaces/voice-repo.interface';
 import type { ChildCustomVoice } from '../types';

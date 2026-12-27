@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/login-bonus-service.test.ts
 // ログインボーナスサービスのユニットテスト (#3330 案 B counter 縮約)
 //
@@ -19,12 +19,12 @@ import {
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -32,9 +32,9 @@ vi.mock('$lib/server/db/client', () => ({
 
 // todayDateJST をモックして日付を制御（prevDateJST は実際の計算を使う）
 let mockToday = '2026-03-10';
-vi.mock('$lib/domain/date-utils', async (importOriginal) => ({
+vi.mock('#lib/domain/date-utils.ts', async (importOriginal) => ({
 	// 部分 mock。今日だけを固定し、他の JST ヘルパは実装をそのまま使う (#4127)
-	...(await importOriginal<typeof import('$lib/domain/date-utils')>()),
+	...(await importOriginal<typeof import('#lib/domain/date-utils.ts')>()),
 	todayDateJST: () => mockToday,
 }));
 

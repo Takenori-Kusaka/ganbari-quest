@@ -31,7 +31,7 @@ describe('GET /api/ready (#3657 LWA readiness shallow probe)', () => {
 		// deep probe 化 (probe facade / db client / drizzle への依存追加) を regression として検出する。
 		// readiness を deep DB probe に再結合すると DB 障害時に LWA never-ready → 全 502 +
 		// cold start init timeout ループが再発する (#3657 / 13-AWS設計書 §3.3)。
-		expect(src).not.toMatch(/\$lib\/server\/db/);
+		expect(src).not.toMatch(/[$#]lib\/server\/db/);
 		expect(src).not.toMatch(/drizzle/);
 	});
 });

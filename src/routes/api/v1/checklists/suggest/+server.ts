@@ -2,8 +2,8 @@
 // AI チェックリスト提案 API — プランゲート必須 (#720)
 
 import { json } from '@sveltejs/kit';
-import { validateSuggestRequest } from '$lib/server/api/suggest-plan-gate';
-import { suggestChecklist } from '$lib/server/services/checklist-suggest-service';
+import { validateSuggestRequest } from '#lib/server/api/suggest-plan-gate.ts';
+import { suggestChecklist } from '#lib/server/services/checklist-suggest-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {

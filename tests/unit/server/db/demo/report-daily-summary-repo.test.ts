@@ -10,8 +10,12 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
-import { DEMO_ACTIVITY_LOGS, DEMO_POINT_BALANCES, DEMO_STATUSES } from '$lib/server/demo/demo-data';
+import { asChildId } from '#lib/domain/ids.ts';
+import {
+	DEMO_ACTIVITY_LOGS,
+	DEMO_POINT_BALANCES,
+	DEMO_STATUSES,
+} from '#lib/server/demo/demo-data.ts';
 import * as repo from '../../../../../src/lib/server/db/demo/report-daily-summary-repo';
 
 const TENANT = 'demo';

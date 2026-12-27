@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes, HTMLTextareaAttributes } from 'svelte/elements';
-import { UI_PRIMITIVES_LABELS } from '$lib/domain/labels';
+import { UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 
 type InputType =
 	| 'text'

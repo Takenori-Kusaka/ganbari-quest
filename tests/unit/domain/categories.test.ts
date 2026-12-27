@@ -18,7 +18,7 @@ import {
 	type CategoryNumericId,
 	toCategoryCode,
 	toLegacyCategoryId,
-} from '$lib/domain/categories';
+} from '#lib/domain/categories.ts';
 
 describe('categories SSOT (#3607)', () => {
 	describe('型レベル網羅性 (AC4)', () => {

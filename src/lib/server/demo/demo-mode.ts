@@ -21,7 +21,7 @@
  */
 
 import * as devalue from 'devalue';
-import type { TypedEnv } from '$lib/runtime/env';
+import type { TypedEnv } from '#lib/runtime/env.ts';
 
 /** デモモードで書き込みを no-op 化する HTTP メソッド。 */
 export const DEMO_WRITE_METHODS: ReadonlySet<string> = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);

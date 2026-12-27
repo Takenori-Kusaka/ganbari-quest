@@ -128,6 +128,10 @@ export const PR_TRIGGER_LANE_REGISTRY = {
 		bodyGate: true,
 		note: 'ADR-0038 AC 検証マップを本文から検査する (実測 9〜13 秒)',
 	},
+	'.github/workflows/pr-base-change-guard.yml': {
+		bodyGate: true,
+		note: '本文ではなく edited に載る base 変更が入力 (#5097)。main へ変わったら auto-merge を解除する。job は changes.base で絞るので本文編集では起動しない。checkout なしの gh 1〜2 回で軽量',
+	},
 
 	// --- bodyGate: false (commit-less 活動 type を購読しない) ---
 	'.github/workflows/ci.yml': {

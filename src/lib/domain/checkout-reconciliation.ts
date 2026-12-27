@@ -1,7 +1,7 @@
 // src/lib/domain/checkout-reconciliation.ts
 // #3958: checkout 完了照合 — クライアント/サーバー共有型
 //
-// 実体 (Stripe への照会 + 反映) は `$lib/server/services/stripe-service` の
+// 実体 (Stripe への照会 + 反映) は `#lib/server/services/stripe-service.ts` の
 // `reconcileCheckoutSession`。型だけを domain に置き、UI 側が server module を
 // import せずに結果を扱えるようにする。
 

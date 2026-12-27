@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // src/lib/server/auth/context-token.ts
 // サーバーサイド Context トークン（署名付き短命トークン）
 // JWE ではなく HMAC-SHA256 で署名した JSON。サーバーサイドのみで使用。

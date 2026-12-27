@@ -20,7 +20,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		debug: vi.fn(),
 		info: vi.fn(),
@@ -33,17 +33,17 @@ vi.mock('$lib/server/logger', () => ({
 }));
 
 const cleanupExpiredDataMock = vi.fn();
-vi.mock('$lib/server/services/retention-cleanup-service', () => ({
+vi.mock('#lib/server/services/retention-cleanup-service.ts', () => ({
 	cleanupExpiredData: cleanupExpiredDataMock,
 }));
 
 const processTrialNotificationsMock = vi.fn();
-vi.mock('$lib/server/services/trial-notification-service', () => ({
+vi.mock('#lib/server/services/trial-notification-service.ts', () => ({
 	processTrialNotifications: processTrialNotificationsMock,
 }));
 
 const findActiveTrialsMock = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		trialHistory: {
 			findActiveTrials: findActiveTrialsMock,

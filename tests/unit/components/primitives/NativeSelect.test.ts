@@ -7,7 +7,7 @@
 
 import { render } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 
 const options = [
 	{ value: 'a', label: 'A' },

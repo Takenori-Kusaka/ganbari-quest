@@ -3,15 +3,15 @@
 // 無料プランは通常のエクスポート (`/api/v1/export`) を使えないため、退会画面のこの導線が
 // 唯一のデータ持ち出し手段になる。プランで出し分けず、退会を実行する前に押せる位置に置く。
 
-import type { PlanTier } from '$lib/domain/constants/plan-tier';
-import { resolveExportScope } from '$lib/domain/deletion-export-scope';
-import { SETTINGS_LABELS } from '$lib/domain/labels';
+import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
+import { resolveExportScope } from '#lib/domain/deletion-export-scope.ts';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
 import {
 	type DeletionExportDownloadResult,
 	downloadDeletionExport,
-} from '$lib/features/admin/deletion-export-download';
-import { ErrorAlert, SuccessAlert } from '$lib/ui/components';
-import Button from '$lib/ui/primitives/Button.svelte';
+} from '#lib/features/admin/deletion-export-download.ts';
+import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 interface Props {
 	planTier: PlanTier;

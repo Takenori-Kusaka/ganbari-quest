@@ -13,7 +13,7 @@
 //   - ADR-0055 §3.1 (childId 必須化、cross-child access 防止)
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId, asChildId, type ChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId, type ChildId } from '#lib/domain/ids.ts';
 
 // Mocks (top-level)
 const mockFetchCloudExport = vi.fn();
@@ -31,36 +31,36 @@ const mockInsertActivitiesBulk = vi.fn();
 // gate は「何も archived にしない」stub にする。
 const mockArchiveActivityQuotaOverflow = vi.fn();
 const mockRecordActivityQuotaArchiveMarker = vi.fn(async (_t: string, _o: unknown) => {});
-vi.mock('$lib/server/services/activity-quota', () => ({
+vi.mock('#lib/server/services/activity-quota.ts', () => ({
 	archiveActivityQuotaOverflow: (...args: unknown[]) => mockArchiveActivityQuotaOverflow(...args),
 	recordActivityQuotaArchiveMarker: (tenantId: string, outcome: unknown) =>
 		mockRecordActivityQuotaArchiveMarker(tenantId, outcome),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireRole: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/cloud-export-service', () => ({
+vi.mock('#lib/server/services/cloud-export-service.ts', () => ({
 	fetchCloudExportByPin: (...args: unknown[]) => mockFetchCloudExport(...args),
 	consumeCloudExportDownload: (...args: unknown[]) => mockConsumeDownload(...args),
 }));
 
-vi.mock('$lib/server/services/data-service', () => ({
+vi.mock('#lib/server/services/data-service.ts', () => ({
 	clearAllFamilyData: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/import-service', () => ({
+vi.mock('#lib/server/services/import-service.ts', () => ({
 	importFamilyData: vi.fn(),
 	previewImport: vi.fn(),
 	validateExportData: vi.fn(() => ({ valid: false, error: 'unused' })),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		child: { findAllChildren: mockFindAllChildren },
 		childActivity: {

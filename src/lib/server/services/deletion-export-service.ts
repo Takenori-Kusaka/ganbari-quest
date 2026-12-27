@@ -6,14 +6,14 @@
 // - standard: フルエクスポート（活動ログ全件、スタンプカード、特別報酬、メッセージ）
 // - family:   上記 + きょうだい比較データ
 
-import { jstDateOfIso } from '$lib/domain/date-utils';
-import type { ExportScope } from '$lib/domain/deletion-export-scope';
-import { resolveExportScope } from '$lib/domain/deletion-export-scope';
-import type { ExportData } from '$lib/domain/export-format';
-import { DELETION_EXPORT_NOTE_LABELS } from '$lib/domain/labels';
-import { getCategoryById } from '$lib/domain/validation/activity';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { jstDateOfIso } from '#lib/domain/date-utils.ts';
+import type { ExportScope } from '#lib/domain/deletion-export-scope.ts';
+import { resolveExportScope } from '#lib/domain/deletion-export-scope.ts';
+import type { ExportData } from '#lib/domain/export-format.ts';
+import { DELETION_EXPORT_NOTE_LABELS } from '#lib/domain/labels.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { PlanTier } from './plan-limit-service';
 import { getPlanLimits, resolveFullPlanTier } from './plan-limit-service';
 

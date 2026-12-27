@@ -1,14 +1,14 @@
 import { fail } from '@sveltejs/kit';
-import { formIdString } from '$lib/domain/form-value';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 // #4512: form action のエラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { ADMIN_FORM_ERROR_LABELS, STATUS_LABELS } from '$lib/domain/labels';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { isOpsMember, requireGlobalMasterWriteAccess } from '$lib/server/auth/ops-authz';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { findAllBenchmarks, upsertBenchmark } from '$lib/server/db/status-repo';
-import { getAllChildren } from '$lib/server/services/child-service';
+import { ADMIN_FORM_ERROR_LABELS, STATUS_LABELS } from '#lib/domain/labels.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { isOpsMember, requireGlobalMasterWriteAccess } from '#lib/server/auth/ops-authz.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { findAllBenchmarks, upsertBenchmark } from '#lib/server/db/status-repo.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
 import {
 	getBenchmarkValues,
 	getChildStatus,
@@ -17,7 +17,7 @@ import {
 	resetAllLevelTitles,
 	resetLevelTitle,
 	saveLevelTitle,
-} from '$lib/server/services/status-service';
+} from '#lib/server/services/status-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

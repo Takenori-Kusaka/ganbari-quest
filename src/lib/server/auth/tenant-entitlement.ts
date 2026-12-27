@@ -10,12 +10,12 @@
 // 対応 (#3963 案 1): token には tenantId / role / childId だけを持たせ、課金状態は
 // 毎リクエスト DB から引く。リクエスト単位のキャッシュで DB アクセスは 1 回/req に抑える。
 
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { deriveLicenseStatus } from '$lib/domain/contract-state';
-import type { Tenant } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { getRequestContext } from '$lib/server/request-context';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { deriveLicenseStatus } from '#lib/domain/contract-state.ts';
+import type { Tenant } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getRequestContext } from '#lib/server/request-context.ts';
 import type { AuthContext, TenantEntitlement } from './types';
 
 export type { TenantEntitlement };

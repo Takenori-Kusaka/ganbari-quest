@@ -19,7 +19,7 @@
  * - 既存の `event.locals.*` / `resolvePlanTier` / `getTrialStatus` は変更しない (共存期間)
  */
 
-import { getRequestContext } from '$lib/server/request-context';
+import { getRequestContext } from '#lib/server/request-context.ts';
 import type { RuntimeMode } from './runtime-mode';
 
 /** 認証されたユーザーの識別情報（投影） */

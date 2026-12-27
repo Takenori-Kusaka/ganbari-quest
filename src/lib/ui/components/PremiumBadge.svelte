@@ -1,5 +1,5 @@
 <script lang="ts">
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	/** バッジのサイズ */

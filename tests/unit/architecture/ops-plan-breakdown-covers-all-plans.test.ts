@@ -23,14 +23,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { PLAN_MRR_UNIT_YEN } from '$lib/domain/constants/plan-price';
+import { PLAN_MRR_UNIT_YEN } from '#lib/domain/constants/plan-price.ts';
 import {
 	ALL_SUBSCRIPTION_PLANS,
 	SUBSCRIPTION_PLAN,
 	type SubscriptionPlan,
-} from '$lib/domain/constants/subscription-plan';
-import { OPS_LABELS } from '$lib/domain/labels';
-import { buildOpsPlanRows, sumOpsPlanMrr } from '$lib/domain/ops-plan-rows';
+} from '#lib/domain/constants/subscription-plan.ts';
+import { OPS_LABELS } from '#lib/domain/labels.ts';
+import { buildOpsPlanRows, sumOpsPlanMrr } from '#lib/domain/ops-plan-rows.ts';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const OPS_PAGE = join(REPO_ROOT, 'src/routes/ops/+page.svelte');

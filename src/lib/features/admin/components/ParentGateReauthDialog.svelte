@@ -13,14 +13,14 @@
 // この旗は `withParentGate` (単一の seam) が立てるので、**どの画面のどの action で
 // 起きても同じ体験になる** (各 page が `form?.error` を描いているとは限らない)。
 
+import { PIN_LENGTH } from '#lib/domain/constants/oyakagi.ts';
+import { OYAKAGI_LABELS } from '#lib/domain/labels.ts';
+import { resolvePinVerifyError } from '#lib/features/parent-gate/pin-verify-error.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import PinInput from '#lib/ui/primitives/PinInput.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 import { resolve } from '$app/paths';
-import { PIN_LENGTH } from '$lib/domain/constants/oyakagi';
-import { OYAKAGI_LABELS } from '$lib/domain/labels';
-import { resolvePinVerifyError } from '$lib/features/parent-gate/pin-verify-error';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import PinInput from '$lib/ui/primitives/PinInput.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
 
 interface Props {
 	open: boolean;
@@ -45,11 +45,13 @@ async function handleComplete(details: { valueAsString: string }) {
 			headers: { 'content-type': 'application/json' },
 			body: JSON.stringify({ pin: details.valueAsString }),
 		});
+
 		const body = (await res.json().catch(() => ({}))) as {
 			ok?: boolean;
 			error?: string;
 			lockedUntil?: string;
 		};
+
 		if (res.ok && body.ok) {
 			// **保存はやり直しが要る**。ここで自動再送しないのは、保護者が何を保存しようと
 			// していたかをこの component は知らないため (勝手に送ると意図しない保存になる)。
@@ -104,7 +106,7 @@ async function handleComplete(details: { valueAsString: string }) {
 	     出口が無いほうが致命的なので必ず出す (#2993/#2994 と同じ導線)。 -->
 	<div class="mt-4 text-center">
 		<a
-			href={resolve('/auth/reset-pin')}
+			href={resolve('auth/reset-pin')}
 			class="text-sm text-[var(--color-text-link)] no-underline hover:underline"
 			data-testid="parent-gate-reauth-forgot-pin-link"
 		>

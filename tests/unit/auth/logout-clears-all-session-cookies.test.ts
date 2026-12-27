@@ -10,11 +10,11 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 	isCognitoDevMode: () => true,
 }));
-vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-oauth.ts', () => ({
 	buildLogoutUrl: () => 'http://localhost/logout',
 	revokeCognitoRefreshToken: vi.fn(),
 }));

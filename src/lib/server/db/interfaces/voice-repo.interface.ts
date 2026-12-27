@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import type { ChildCustomVoice } from '../types';
 
 export interface IVoiceRepo {

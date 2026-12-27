@@ -41,7 +41,7 @@
 
 import { AuroraDSQLPool } from '@aws/aurora-dsql-node-postgres-connector';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { getEnv } from '$lib/runtime/env';
+import { getEnv } from '#lib/runtime/env.ts';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import { createDsqlTransactionRunner } from './run-in-transaction';
 import * as schema from './schema';

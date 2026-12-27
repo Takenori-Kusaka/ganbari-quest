@@ -17,7 +17,7 @@
 // 関連 Issue: #2767 (Round 18 Cluster H)
 
 import { describe, expect, it } from 'vitest';
-import { parseImportIndexes } from '$lib/domain/validation/marketplace-import-params';
+import { parseImportIndexes } from '#lib/domain/validation/marketplace-import-params.ts';
 
 describe('parseImportIndexes (#2767 Round 1 B3 — Zod input validation)', () => {
 	describe('AC-B3-1: NaN / 非数値 token を silent drop', () => {

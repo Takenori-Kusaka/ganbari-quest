@@ -1,9 +1,9 @@
 <script lang="ts">
 import { cubicOut } from 'svelte/easing';
 import { tweened } from 'svelte/motion';
-import type { CategoryId } from '$lib/domain/ids';
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import { getScreenshotMode } from '$lib/features/demo/screenshot-mode';
+import type { CategoryId } from '#lib/domain/ids.ts';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import { getScreenshotMode } from '#lib/features/demo/screenshot-mode.ts';
 
 // #2200: ?screenshot=* mode で tweened animation を skip し最終値を即時表示する。
 //   LP `feature-monthly-report` SS で animation 開始直後 (値 0) のスナップショットが

@@ -1,6 +1,6 @@
 <script lang="ts">
-import { getChildStampLabels } from '$lib/domain/labels';
-import { getStampImagePathSafe } from '$lib/domain/stamp-image';
+import { getChildStampLabels } from '#lib/domain/labels.ts';
+import { getStampImagePathSafe } from '#lib/domain/stamp-image.ts';
 
 interface StampEntry {
 	slot: number;

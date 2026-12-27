@@ -1,6 +1,6 @@
 import { and, eq } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { assertTenantScopedStorageKey } from '$lib/server/storage-keys';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { assertTenantScopedStorageKey } from '#lib/server/storage-keys.ts';
 import { db } from '../client';
 import { childCustomVoices } from '../schema';
 import type { ChildCustomVoice } from '../types';

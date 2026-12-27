@@ -4,11 +4,11 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 // AI provider factory をモック — AI 無効でフォールバック経由にする
-vi.mock('$lib/server/ai/factory', () => ({
+vi.mock('#lib/server/ai/factory.ts', () => ({
 	isAiAvailable: () => false,
 	getAiProvider: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

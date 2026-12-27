@@ -12,13 +12,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockGetChildById = vi.fn();
 const mockGetAllChildren = vi.fn();
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getChildById: (...args: unknown[]) => mockGetChildById(...args),
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
 
 const mockGetDefaultChildId = vi.fn();
-vi.mock('$lib/server/services/default-child-service', () => ({
+vi.mock('#lib/server/services/default-child-service.ts', () => ({
 	getDefaultChildId: (...args: unknown[]) => mockGetDefaultChildId(...args),
 }));
 

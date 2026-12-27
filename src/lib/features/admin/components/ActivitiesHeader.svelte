@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { ChildId } from '$lib/domain/ids';
-import { FEATURES_LABELS, PLAN_GATE_LABELS } from '$lib/domain/labels';
-import AdminResourceHeader from '$lib/features/admin/components/AdminResourceHeader.svelte';
-import type { MenuItem } from '$lib/ui/primitives/Menu.svelte';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { FEATURES_LABELS, PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import AdminResourceHeader from '#lib/features/admin/components/AdminResourceHeader.svelte';
+import type { MenuItem } from '#lib/ui/primitives/Menu.svelte';
 
 // #2558 段階2: 「追加」「一括追加」「別の子からコピー」を 1 つの + 追加メニューに統合。
 // `browse` は admin 内ブラウズ UI を撤去し /marketplace へ画面遷移する (PO 方針: マーケットプレイス一本化)。

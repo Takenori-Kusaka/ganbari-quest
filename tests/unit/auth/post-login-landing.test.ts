@@ -7,12 +7,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockResolveContext = vi.fn();
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthProvider: () => ({ resolveContext: mockResolveContext }),
 }));
 
 const mockGetChildById = vi.fn();
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getChildById: (...args: unknown[]) => mockGetChildById(...args),
 }));
 

@@ -138,7 +138,7 @@ function checkIndexImports(typeCodes) {
 	const errors = [];
 	for (const code of typeCodes) {
 		// match: import './types/<code>'; or import './types/<code>.js';
-		const pattern = new RegExp(`import\\s+['"]\\./types/${escapeRegex(code)}(\\.js)?['"]`);
+		const pattern = new RegExp(`import\\s+['"]\\./types/${escapeRegex(code)}(\\.[jt]s)?['"]`);
 		if (!pattern.test(srcNoComments)) {
 			errors.push({
 				typeCode: code,
@@ -201,27 +201,27 @@ function checkTypeModules(typeCodes) {
 
 		// 必須要素 3: Strategy import
 		const strategyImportPattern = new RegExp(
-			`from\\s+['"][^'"]*strategies/${escapeRegex(code)}-strategy(\\.js)?['"]`,
+			`from\\s+['"][^'"]*strategies/${escapeRegex(code)}-strategy(\\.[jt]s)?['"]`,
 		);
 		if (!strategyImportPattern.test(src)) {
 			errors.push({
 				typeCode: code,
 				kind: 'missing-strategy-import',
 				message: `${relPath} に Strategy import (\`../strategies/${code}-strategy\`) が無い`,
-				fix: `${relPath} に \`import { ${camelCase(code)}Strategy } from '$lib/marketplace/strategies/${code}-strategy.js';\` を追加`,
+				fix: `${relPath} に \`import { ${camelCase(code)}Strategy } from '#lib/marketplace/strategies/${code}-strategy.ts';\` を追加`,
 			});
 		}
 
 		// 必須要素 4: Schema import (challenge-set は description が必須でない箇所もあるため warn 相当だが、5 type 全 SSOT で schema を持つ運用)
 		const schemaImportPattern = new RegExp(
-			`from\\s+['"][^'"]*schemas/${escapeRegex(code)}-schema(\\.js)?['"]`,
+			`from\\s+['"][^'"]*schemas/${escapeRegex(code)}-schema(\\.[jt]s)?['"]`,
 		);
 		if (!schemaImportPattern.test(src)) {
 			errors.push({
 				typeCode: code,
 				kind: 'missing-schema-import',
 				message: `${relPath} に Schema import (\`../schemas/${code}-schema\`) が無い`,
-				fix: `${relPath} に \`import { ${pascalCase(code)}PayloadSchema } from '$lib/marketplace/schemas/${code}-schema.js';\` を追加`,
+				fix: `${relPath} に \`import { ${pascalCase(code)}PayloadSchema } from '#lib/marketplace/schemas/${code}-schema.ts';\` を追加`,
 			});
 		}
 

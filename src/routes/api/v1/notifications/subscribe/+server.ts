@@ -8,14 +8,14 @@
 // 許容: parent / owner ロール
 // 拒否: child ロール → 403 Forbidden
 import { json } from '@sveltejs/kit';
-import { PUSH_NOTIFICATION_LABELS } from '$lib/domain/labels';
-import { findByEndpoint, insert } from '$lib/server/db/push-subscription-repo';
-import { logger } from '$lib/server/logger';
+import { PUSH_NOTIFICATION_LABELS } from '#lib/domain/labels.ts';
+import { findByEndpoint, insert } from '#lib/server/db/push-subscription-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	isValidPushKey,
 	validatePushEndpoint,
-} from '$lib/server/services/push-endpoint-validation';
-import { reportPushValidationRejection } from '$lib/server/services/push-validation-alert';
+} from '#lib/server/services/push-endpoint-validation.ts';
+import { reportPushValidationRejection } from '#lib/server/services/push-validation-alert.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {

@@ -7,7 +7,7 @@
 // ログイン直後に所属とロールを解決し、最初から正しい画面へ送る。
 
 import type { RequestEvent } from '@sveltejs/kit';
-import { getChildById } from '$lib/server/services/child-service';
+import { getChildById } from '#lib/server/services/child-service.ts';
 import { getAuthProvider } from './factory';
 import { readSelectedChildId, setSelectedChildCookie } from './selected-child-cookie';
 import type { AuthContext, Identity } from './types';

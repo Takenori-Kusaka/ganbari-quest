@@ -7,9 +7,9 @@
 // Pre-PMF 判断: ADR-0010 Bucket B。詳細: docs/rationale/07-usage-log-dynamodb-deferred-rationale.md
 
 import { json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { requireChildAccess, requireChildScope } from '$lib/server/auth/factory';
-import { endUsageSession, startUsageSession } from '$lib/server/services/usage-log-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { requireChildAccess, requireChildScope } from '#lib/server/auth/factory.ts';
+import { endUsageSession, startUsageSession } from '#lib/server/services/usage-log-service.ts';
 import type { RequestHandler } from './$types';
 
 /** POST /api/v1/usage — セッション開始を記録 */

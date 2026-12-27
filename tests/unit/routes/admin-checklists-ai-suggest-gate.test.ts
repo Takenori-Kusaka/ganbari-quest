@@ -28,12 +28,12 @@
 // `tests/unit/components/ai-suggest-gate-display-matrix.test.ts` が担う。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { isAiSuggestUnlocked } from '$lib/domain/ai-suggest-gate';
-import type { PlanTier } from '$lib/domain/constants/plan-tier';
+import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
+import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
 
 const mockResolveFullPlanTier = vi.fn();
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findAssignmentsByChild: vi.fn().mockResolvedValue([]),
 	findAssignmentsByTemplate: vi.fn().mockResolvedValue([]),
 	findOverrides: vi.fn().mockResolvedValue([]),
@@ -42,18 +42,18 @@ vi.mock('$lib/server/db/checklist-repo', () => ({
 	findTodayLog: vi.fn().mockResolvedValue(null),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 	isPaidTier: (tier: string) => tier === 'standard' || tier === 'family',
 	getPlanLimits: (tier: string) => ({ maxChecklistTemplates: tier === 'free' ? 3 : null }),
 	checkChecklistTemplateLimit: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	addOverride: vi.fn(),
 	addTemplateItem: vi.fn(),
 	createTemplate: vi.fn(),
@@ -64,35 +64,37 @@ vi.mock('$lib/server/services/checklist-service', () => ({
 	VALID_TIME_SLOTS: ['morning', 'afternoon', 'evening', 'anytime'],
 }));
 
-vi.mock('$lib/server/services/checklist-distribution-service', () => ({
+vi.mock('#lib/server/services/checklist-distribution-service.ts', () => ({
 	distributeToChildren: vi.fn(),
 	syncDistribution: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/checklist-template-import-service', () => ({
+vi.mock('#lib/server/services/checklist-template-import-service.ts', () => ({
 	importChecklistTemplateFromPayload: vi.fn(),
 	previewChecklistImportFromPayload: vi.fn(),
 }));
 
-vi.mock('$lib/marketplace', () => ({ dispatchImport: vi.fn() }));
+vi.mock('#lib/marketplace/index.ts', () => ({ dispatchImport: vi.fn() }));
 
-vi.mock('$lib/marketplace/sources/file-source', () => ({
+vi.mock('#lib/marketplace/sources/file-source.ts', () => ({
 	FileSourceError: class FileSourceError extends Error {},
 	loadChecklistFromFile: vi.fn(),
 }));
 
-vi.mock('$lib/data/marketplace', () => ({ getMarketplaceItem: vi.fn().mockReturnValue(null) }));
+vi.mock('#lib/data/marketplace/index.ts', () => ({
+	getMarketplaceItem: vi.fn().mockReturnValue(null),
+}));
 
-vi.mock('$lib/server/auth/audit-actor', () => ({ resolveAuditActor: vi.fn() }));
+vi.mock('#lib/server/auth/audit-actor.ts', () => ({ resolveAuditActor: vi.fn() }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
 	},
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

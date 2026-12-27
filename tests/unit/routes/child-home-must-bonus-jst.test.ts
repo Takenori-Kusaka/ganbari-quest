@@ -20,7 +20,7 @@
 //
 // ## 検証の作り方 (規則に従うデータだけを並べない)
 //
-// - repo 層 (`$lib/server/db/activity-repo`) を**日付キーの fake** に差し替える。
+// - repo 層 (`#lib/server/db/activity-repo.ts`) を**日付キーの fake** に差し替える。
 //   fake は実 backend の述語をそのまま写す:
 //     - `findMustActivitiesWithToday` = `recorded_date = today AND cancelled = 0`
 //       (`sqlite/activity-repo.ts:294-303` / dsql 同義)
@@ -42,8 +42,8 @@
 // - シェルの `TZ=... npm test` prefix には依存しない (Git Bash / MSYS で env が落ちる)。
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { asActivityId, asChildId } from '$lib/domain/ids';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
 
 // ------------------------------------------------------------------
 // fixture: JST 2026-07-27 (月) の朝に must 活動 2 件を両方記録した子供
@@ -119,7 +119,7 @@ const insertPointLedger = vi.fn(
 	},
 );
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findMustActivitiesWithToday: (...args: [unknown, string, string]) =>
 		findMustActivitiesWithToday(args[0], args[1]),
 	sumPointLedgerByTypeAndDescriptionPrefix: (...args: [unknown, string, string, string]) =>
@@ -142,34 +142,34 @@ const getChecklistsForChild = vi.fn(
 );
 const selectRecommendations = vi.fn((_activities: unknown, _today: string) => []);
 
-vi.mock('$lib/server/auth/factory', () => ({ requireTenantId: () => 'test-tenant' }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({ requireTenantId: () => 'test-tenant' }));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
-vi.mock('$lib/server/services/activity-log-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({
 	getTodayRecordedActivityCounts: vi.fn(async () => []),
 	hasAnyActivityRecords: vi.fn(async () => true),
 	cancelActivityLog: vi.fn(),
 	recordActivity: vi.fn(),
 }));
-vi.mock('$lib/server/services/activity-pin-service', () => ({
+vi.mock('#lib/server/services/activity-pin-service.ts', () => ({
 	sortActivitiesWithPreferences: vi.fn(async () => []),
 	toggleActivityPin: vi.fn(),
 }));
 // activity-service は **部分 mock**。tryGrantMustCompletionBonus は実物を使い、
 // DB を引く getChildActivities だけ差し替える。
-vi.mock('$lib/server/services/activity-service', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/server/services/activity-service')>();
+vi.mock('#lib/server/services/activity-service.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/server/services/activity-service.ts')>();
 	return { ...actual, getChildActivities: vi.fn(async () => []) };
 });
-vi.mock('$lib/server/services/birthday-bonus-service', () => ({
+vi.mock('#lib/server/services/birthday-bonus-service.ts', () => ({
 	getBirthdayBonusStatus: vi.fn(async () => ({ eligible: false })),
 	claimBirthdayBonus: vi.fn(),
 }));
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	getChecklistsForChild: (...args: [unknown, string, string]) => getChecklistsForChild(...args),
 }));
-vi.mock('$lib/server/services/child-challenge-service', () => ({
+vi.mock('#lib/server/services/child-challenge-service.ts', () => ({
 	getOrCreateWeeklyChildChallenge: vi.fn(async () => undefined),
 	getActiveChildChallengesWithSiblings: vi.fn(async () => []),
 	claimChildChallengeReward: vi.fn(),
@@ -177,42 +177,42 @@ vi.mock('$lib/server/services/child-challenge-service', () => ({
 	resolveCelebrationChallenge: vi.fn(() => null),
 	markChallengeCelebrationShown: vi.fn(async () => true),
 }));
-vi.mock('$lib/server/services/daily-mission-service', () => ({
+vi.mock('#lib/server/services/daily-mission-service.ts', () => ({
 	getTodayMissions: vi.fn(async () => null),
 }));
-vi.mock('$lib/server/services/family-streak-service', () => ({
+vi.mock('#lib/server/services/family-streak-service.ts', () => ({
 	getFamilyStreak: vi.fn(async () => null),
 	getNextMilestone: vi.fn(() => null),
 }));
-vi.mock('$lib/server/services/login-bonus-service', () => ({
+vi.mock('#lib/server/services/login-bonus-service.ts', () => ({
 	getLoginBonusStatus: vi.fn(async () => ({ claimedToday: false })),
 	claimLoginBonus: vi.fn(),
 }));
-vi.mock('$lib/server/services/message-service', () => ({
+vi.mock('#lib/server/services/message-service.ts', () => ({
 	getUnshownMessage: vi.fn(async () => null),
 }));
-vi.mock('$lib/server/services/recommendation-service', () => ({
+vi.mock('#lib/server/services/recommendation-service.ts', () => ({
 	selectRecommendations: (...args: [unknown, string]) => selectRecommendations(...args),
 }));
-vi.mock('$lib/server/services/sibling-cheer-service', () => ({
+vi.mock('#lib/server/services/sibling-cheer-service', () => ({
 	getUnshownCheers: vi.fn(async () => []),
 	markCheersShown: vi.fn(),
 	sendCheer: vi.fn(),
 }));
-vi.mock('$lib/server/services/sibling-ranking-service', () => ({
+vi.mock('#lib/server/services/sibling-ranking-service.ts', () => ({
 	getWeeklyRanking: vi.fn(async () => null),
 	isRankingEnabled: vi.fn(async () => false),
 }));
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	getUnshownReward: vi.fn(async () => null),
 }));
-vi.mock('$lib/server/services/stamp-card-service', () => ({
+vi.mock('#lib/server/services/stamp-card-service.ts', () => ({
 	getStampCardStatus: vi.fn(async () => null),
 	autoRedeemPreviousWeek: vi.fn(),
 	redeemStampCard: vi.fn(),
 	stampToday: vi.fn(),
 }));
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getCategoryXpSummary: vi.fn(async () => null),
 }));
 

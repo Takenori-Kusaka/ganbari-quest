@@ -16,9 +16,9 @@
 //   500 Internal Error
 
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import { cleanupExpiredData } from '$lib/server/services/retention-cleanup-service';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import { cleanupExpiredData } from '#lib/server/services/retention-cleanup-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/default-child-service.test.ts
 // #576: default-child-service の getDefaultChildId / setDefaultChildId
 
@@ -8,18 +8,21 @@ import { closeDb, createTestDb, resetDb, type TestDb, type TestSqlite } from '..
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
 
-import { getDefaultChildId, setDefaultChildId } from '$lib/server/services/default-child-service';
+import {
+	getDefaultChildId,
+	setDefaultChildId,
+} from '#lib/server/services/default-child-service.ts';
 
 beforeAll(() => {
 	const result = createTestDb();
@@ -60,7 +63,7 @@ describe('#576 default-child-service', () => {
 	it('空値は null、非空値は opaque に返す (#3575 id opaque 化で数値検証は撤廃)', async () => {
 		// 旧仕様: 数値変換して 0/負数/NaN を null 扱い。#3575 で id は opaque string になり、
 		// 検証は「空か否か」だけになった (DSQL 移管後は uuid が入るため数値検証は成立しない)。
-		const { setSetting } = await import('$lib/server/db/settings-repo');
+		const { setSetting } = await import('#lib/server/db/settings-repo.ts');
 		await setSetting('default_child_id', '', tenantId);
 		expect(await getDefaultChildId(tenantId)).toBeNull();
 

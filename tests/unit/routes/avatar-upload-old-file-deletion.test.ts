@@ -17,28 +17,28 @@ const mockUpdateChildAvatarUrl = vi.fn();
 const mockSaveFile = vi.fn();
 const mockDeleteFile = vi.fn();
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findChildById: mockFindChildById,
 }));
 
-vi.mock('$lib/server/db/image-repo', () => ({
+vi.mock('#lib/server/db/image-repo.ts', () => ({
 	updateChildAvatarUrl: mockUpdateChildAvatarUrl,
 }));
 
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	saveFile: mockSaveFile,
 	deleteFile: mockDeleteFile,
 }));
 
-vi.mock('$lib/server/security/file-sanitizer', () => ({
+vi.mock('#lib/server/security/file-sanitizer.ts', () => ({
 	sanitizeImage: vi.fn(async (buffer: Buffer) => ({ buffer })),
 }));
 
-vi.mock('$lib/server/security/magic-bytes', () => ({
+vi.mock('#lib/server/security/magic-bytes.ts', () => ({
 	validateImageMagicBytes: () => ({ valid: true }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

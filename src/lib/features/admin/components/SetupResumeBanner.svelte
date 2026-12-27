@@ -15,9 +15,9 @@
 // このバナーは `/setup/questionnaire` への唯一のリンクなので、そこで戻り道が
 // 永久に閉じる。**バナー側だけで条件を足すと、admin の「完了しました」は残ったまま
 // 2 画面が正反対を言う。** 判定は 1 箇所に置く。
-import { SETUP_RESUME_LABELS } from '$lib/domain/labels';
-import type { OnboardingProgress } from '$lib/server/services/onboarding-service';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { SETUP_RESUME_LABELS } from '#lib/domain/labels.ts';
+import type { OnboardingProgress } from '#lib/server/services/onboarding-service.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 interface Props {
 	onboarding: OnboardingProgress;

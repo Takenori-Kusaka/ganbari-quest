@@ -9,7 +9,7 @@
 // 弱めて赤を消さない)。
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import * as schema from '../../../src/lib/server/db/schema';
 import { assertSuccess } from '../helpers/assert-result';
 import {
@@ -25,24 +25,24 @@ let sqlite: TestSqlite;
 let testDb: TestDb;
 
 const mockToday = '2026-02-20';
-vi.mock('$lib/domain/date-utils', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/domain/date-utils')>()),
+vi.mock('#lib/domain/date-utils.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/domain/date-utils.ts')>()),
 	todayDateJST: () => mockToday,
 }));
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
 
 const loggerError = vi.fn();
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		error: (...args: unknown[]) => loggerError(...args),
@@ -53,13 +53,13 @@ vi.mock('$lib/server/logger', () => ({
 
 // Discord 通知は本 test の対象外 (payload の privacy は optional-write-alert.test.ts が担う)。
 // 実 webhook fetch を張らないよう no-op に固定する。
-vi.mock('$lib/server/discord-alert', () => ({
+vi.mock('#lib/server/discord-alert.ts', () => ({
 	sendDiscordAlert: vi.fn(async () => {}),
 }));
 
 // 証明書発行を**必ず失敗させる**。通貨付与 (insertPointEntry) を含む経路の失敗を模す。
 const CERT_FAILURE_MESSAGE = 'certificate issue failed (test)';
-vi.mock('$lib/server/services/certificate-service', () => ({
+vi.mock('#lib/server/services/certificate-service.ts', () => ({
 	checkAndIssueStreakCertificates: vi.fn(async () => {
 		throw new Error(CERT_FAILURE_MESSAGE);
 	}),

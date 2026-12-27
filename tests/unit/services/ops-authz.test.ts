@@ -2,7 +2,7 @@
 // #820: /ops 認可ヘルパのユニットテスト
 
 import { describe, expect, it } from 'vitest';
-import { isOpsMember, OPS_GROUP, OPS_GROUPS } from '$lib/server/auth/ops-authz';
+import { isOpsMember, OPS_GROUP, OPS_GROUPS } from '#lib/server/auth/ops-authz.ts';
 
 describe('#820 ops-authz', () => {
 	describe('OPS_GROUP 定数', () => {

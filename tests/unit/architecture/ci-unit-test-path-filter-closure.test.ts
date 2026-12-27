@@ -151,7 +151,7 @@ function walk(dir: string, out: string[] = []): string[] {
 function isNonRepoLiteral(literal: string): boolean {
 	if (literal.length < 3 || literal.length > 200) return true;
 	if (/^[a-z][a-z0-9+.-]*:/i.test(literal)) return true; // URL / スキーム
-	return literal.startsWith('$lib') || literal.startsWith('@') || literal.startsWith('/');
+	return literal.startsWith('#lib') || literal.startsWith('@') || literal.startsWith('/');
 }
 
 /** literal が指す git 追跡ファイルを repo 相対で返す (無ければ null)。 */

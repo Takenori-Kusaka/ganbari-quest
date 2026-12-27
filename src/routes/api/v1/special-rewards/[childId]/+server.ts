@@ -1,21 +1,21 @@
 import { json } from '@sveltejs/kit';
 import * as v from 'valibot';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { isCustomRewardUnlocked } from '$lib/domain/custom-reward-gate';
-import { asChildId } from '$lib/domain/ids';
-import { PLAN_GATE_LABELS } from '$lib/domain/labels';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { isCustomRewardUnlocked } from '#lib/domain/custom-reward-gate.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
 import {
 	grantSpecialRewardSchema,
 	specialRewardQuerySchema,
-} from '$lib/domain/validation/special-reward';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { notFound, planLimitError, validationError } from '$lib/server/errors';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+} from '#lib/domain/validation/special-reward.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { notFound, planLimitError, validationError } from '#lib/server/errors.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import {
 	getChildSpecialRewards,
 	grantSpecialReward,
-} from '$lib/server/services/special-reward-service';
+} from '#lib/server/services/special-reward-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, locals }) => {

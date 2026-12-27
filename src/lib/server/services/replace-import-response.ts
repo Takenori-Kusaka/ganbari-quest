@@ -15,9 +15,9 @@
 // 二次故障を 500 にしてはならない: client (error-notify / ADR-0062 §2) は 500 の body を捨てて
 // 「時間をおいて再度お試しください」を出すため、半端な状態も復旧手段も顧客に届かない。
 
-import { redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { apiError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
+import { redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { apiError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	AtomicReplaceError,
 	ReplaceRestoreFailedError,

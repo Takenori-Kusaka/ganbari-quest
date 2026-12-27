@@ -1,7 +1,7 @@
 <script lang="ts">
-import { getChildParentMessageLabels } from '$lib/domain/labels';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { soundService } from '$lib/ui/sound';
+import { getChildParentMessageLabels } from '#lib/domain/labels.ts';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { soundService } from '#lib/ui/sound/index.ts';
 
 interface Props {
 	open: boolean;

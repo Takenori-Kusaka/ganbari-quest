@@ -49,7 +49,7 @@ const mockStampInsertCardForRestore = vi.fn();
 // (同一 child 逐次 guard テストが専用 tracker で in-flight を隔離計測するため)。
 let pointLedgerImpl: () => Promise<unknown> = () => pointLedgerTracker.tracked();
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: (...args: unknown[]) => mockFindActivities(...args),
 	findActivityLogs: (...args: unknown[]) => mockFindActivityLogs(...args),
 	insertActivity: vi.fn(),
@@ -57,7 +57,7 @@ vi.mock('$lib/server/db/activity-repo', () => ({
 	insertPointLedger: () => pointLedgerImpl(),
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childActivity: {
 			insertActivity: vi.fn(),
@@ -76,25 +76,25 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	insertChild: (...args: unknown[]) => mockInsertChild(...args),
 }));
 
-vi.mock('$lib/server/db/status-repo', () => ({
+vi.mock('#lib/server/db/status-repo.ts', () => ({
 	upsertStatus: vi.fn(),
 	insertStatusHistory: () => statusHistoryTracker.tracked(),
 }));
 
-vi.mock('$lib/server/db/achievement-repo', () => ({
+vi.mock('#lib/server/db/achievement-repo', () => ({
 	findAllAchievements: vi.fn().mockResolvedValue([]),
 	insertChildAchievement: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/login-bonus-repo', () => ({
+vi.mock('#lib/server/db/login-bonus-repo.ts', () => ({
 	upsertStreak: (...args: unknown[]) => mockUpsertStreak(...args),
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	insertTemplate: vi.fn(),
 	insertTemplateItem: vi.fn(),
 	findTemplatesByChild: vi.fn().mockResolvedValue([]),
@@ -104,33 +104,33 @@ vi.mock('$lib/server/db/checklist-repo', () => ({
 	upsertLog: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/evaluation-repo', () => ({
+vi.mock('#lib/server/db/evaluation-repo.ts', () => ({
 	insertEvaluation: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/reward-redemption-repo', () => ({
+vi.mock('#lib/server/db/reward-redemption-repo.ts', () => ({
 	insertRedemptionForRestore: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	setSetting: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/special-reward-repo', () => ({
+vi.mock('#lib/server/db/special-reward-repo.ts', () => ({
 	findSpecialRewards: vi.fn().mockResolvedValue([]),
 	insertSpecialReward: vi.fn(),
 }));
 
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	saveFile: vi.fn(),
 	fileExists: vi.fn().mockResolvedValue(false),
 }));
 
-vi.mock('$lib/server/db/image-repo', () => ({
+vi.mock('#lib/server/db/image-repo.ts', () => ({
 	updateChildAvatarUrl: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

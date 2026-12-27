@@ -18,11 +18,11 @@
 // ops 集計 (ops/pmf-survey/+page.server.ts) はテナント全件走査で取得。
 // Pre-PMF 規模 (~100 テナント) では DynamoDB Scan でも問題ない。
 
-import { jstYearMonth } from '$lib/domain/date-utils';
-import type { PmfSurveyQ1, PmfSurveyQ3 } from '$lib/domain/labels';
-import { getEnv } from '$lib/runtime/env';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { jstYearMonth } from '#lib/domain/date-utils.ts';
+import type { PmfSurveyQ1, PmfSurveyQ3 } from '#lib/domain/labels.ts';
+import { getEnv } from '#lib/runtime/env.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import { sendPmfSurveyEmail } from './email-service';
 import { canSendMarketingEmail, incrementMarketingEmailCount } from './marketing-email-counter';
 import { generateSurveyToken } from './survey-token';

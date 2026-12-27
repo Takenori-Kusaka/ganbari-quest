@@ -15,17 +15,17 @@ import {
 	getPresetChallengeById,
 	PRESET_CHALLENGES,
 	resolvePresetChallengeDates,
-} from '$lib/data/preset-challenges';
-import { SETUP_CHALLENGES_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
+} from '#lib/data/preset-challenges.ts';
+import { SETUP_CHALLENGES_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
 import {
 	buildPerChildTargets,
 	createChildChallengesBulk,
 	findAppliedSetupPresetChildIds,
 	SETUP_PRESET_SOURCE_PREFIX,
-} from '$lib/server/services/child-challenge-service';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
+} from '#lib/server/services/child-challenge-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

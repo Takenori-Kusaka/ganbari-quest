@@ -1,7 +1,7 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
-import { SETTINGS_LABELS, STORYBOOK_LABELS } from '$lib/domain/labels';
+import { SETTINGS_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import CloudExportStoredList from './CloudExportStoredList.svelte';
 
 // #4767 PO 回答 #3: 保管枠を占有している全行 (DL 可 / 使い切り / 失敗 / 生成待ち / 生成中) を

@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { asChildId } from '$lib/domain/ids';
-import { INVITE_JOIN_BLOCKED_MESSAGES } from '$lib/domain/labels';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { INVITE_JOIN_BLOCKED_MESSAGES } from '#lib/domain/labels.ts';
 import {
 	INVITE_ACCEPT_ERROR_REASONS,
 	type InviteAcceptErrorReason,
 	isInviteAcceptErrorReason,
-} from '$lib/domain/validation/auth';
+} from '#lib/domain/validation/auth.ts';
 import type { Invite, Membership, Tenant } from '../../../src/lib/server/auth/entities';
 import type { IAuthRepo } from '../../../src/lib/server/db/interfaces/auth-repo.interface';
 import { assertError, assertSuccess } from '../helpers/assert-result';
@@ -139,11 +139,11 @@ const mockCheckFamilyMemberLimit = vi.fn(async (..._args: unknown[]) => ({
 	current: 0,
 	max: null as number | null,
 }));
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	checkFamilyMemberLimit: (...args: unknown[]) => mockCheckFamilyMemberLimit(...args),
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ auth: mockAuthRepo }),
 }));
 

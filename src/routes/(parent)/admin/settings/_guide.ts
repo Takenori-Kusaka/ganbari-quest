@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #2927 (EPIC #2925 Sub-2): narrative を「①ページ概要 → ②画面の見方 → ③最頻操作」に統一。
 // #2319 / #3954 で設定はハブ + 7 サブグループ (アカウント / 活動・ポイント / 通知 / データ /

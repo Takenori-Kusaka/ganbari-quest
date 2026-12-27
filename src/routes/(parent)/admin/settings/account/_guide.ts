@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #3266 (EPIC #3260 C2): 設定 > アカウント（おやカギ変更）ページガイド。
 // 表示文言は labels.ts の PAGE_GUIDE_LABELS に SSOT 集約（#3264 / F3）。

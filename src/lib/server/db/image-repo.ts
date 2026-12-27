@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/image-repo.ts — Facade (delegates to factory)
 
 import { getRepos } from './factory';

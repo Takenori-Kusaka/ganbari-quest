@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import type { InsertSpecialRewardInput, SpecialReward } from '../types';
 
 /** #2832 / #3154: reward 編集 input (title / points / icon / category / shopCategory を編集可) */

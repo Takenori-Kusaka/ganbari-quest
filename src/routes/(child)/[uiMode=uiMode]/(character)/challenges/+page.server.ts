@@ -1,8 +1,8 @@
-import { requireTenantId } from '$lib/server/auth/factory';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
 import {
 	getChildChallengeHistory,
 	getOrCreateWeeklyChildChallengeView,
-} from '$lib/server/services/child-challenge-service';
+} from '#lib/server/services/child-challenge-service.ts';
 import type { PageServerLoad } from './$types';
 
 // #3195 (EPIC #3193): チャレンジ child_challenges 一本化。

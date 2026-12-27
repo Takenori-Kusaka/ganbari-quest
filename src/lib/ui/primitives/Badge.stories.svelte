@@ -1,6 +1,6 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
-import { STORYBOOK_LABELS } from '$lib/domain/labels';
+import { defineMeta } from '@storybook/sveltekit';
+import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import Badge from './Badge.svelte';
 
 const { Story } = defineMeta({

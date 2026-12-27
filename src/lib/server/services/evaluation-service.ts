@@ -1,21 +1,21 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/evaluation-service.ts
 // 週次評価・日次ステータス減少サービス
 
-import { addDaysJST, todayDateJST, weekStartJST } from '$lib/domain/date-utils';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
-import { calcDecay, type DecayIntensity } from '$lib/domain/validation/status';
+import { addDaysJST, todayDateJST, weekStartJST } from '#lib/domain/date-utils.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
+import { calcDecay, type DecayIntensity } from '#lib/domain/validation/status.ts';
 import {
 	countActivitiesByCategory,
 	findAllChildren,
 	findEvaluationsByChild,
 	findLastActivityDateByCategory,
 	insertEvaluation,
-} from '$lib/server/db/evaluation-repo';
-import { insertPointEntry } from '$lib/server/db/point-repo';
-import { getSetting } from '$lib/server/db/settings-repo';
-import { updateStatus } from '$lib/server/services/status-service';
+} from '#lib/server/db/evaluation-repo.ts';
+import { insertPointEntry } from '#lib/server/db/point-repo.ts';
+import { getSetting } from '#lib/server/db/settings-repo.ts';
+import { updateStatus } from '#lib/server/services/status-service.ts';
 
 /**
  * 週次評価ボーナスXPを活動回数から算出（整数XPスケール）

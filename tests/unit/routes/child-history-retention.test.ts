@@ -38,7 +38,7 @@
 //   区別することを直接 assert する (test が空振りでないこと)。
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 // ------------------------------------------------------------------
 // 固定値 (SUT を通さない)
@@ -191,7 +191,7 @@ const findRedemptionRequestsByChild = vi.fn(async (_childId: unknown, _tenantId:
 	PURCHASES.map((p) => ({ ...p })),
 );
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childChallenge: { findByChildId: (...a: [unknown, string]) => findByChildId(...a) },
 		rewardRedemption: {
@@ -201,13 +201,13 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({ requireTenantId: () => TENANT }));
+vi.mock('#lib/server/auth/factory.ts', () => ({ requireTenantId: () => TENANT }));
 
 // plan-limit-service は **部分 mock**。`applyRetentionFilter` / `getHistoryCutoffDate` は
 // 実物を使い (保持期間の算術こそ検証対象)、DB を引く `resolveFullPlanTier` だけ差し替える。
 const resolveFullPlanTier = vi.fn(async () => 'free');
-vi.mock('$lib/server/services/plan-limit-service', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/server/services/plan-limit-service')>()),
+vi.mock('#lib/server/services/plan-limit-service.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/server/services/plan-limit-service.ts')>()),
 	resolveFullPlanTier: () => resolveFullPlanTier(),
 }));
 
@@ -219,7 +219,7 @@ const getActivityLogs = vi.fn(
 		options,
 	}),
 );
-vi.mock('$lib/server/services/activity-log-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({
 	getActivityLogs: (...a: [unknown, string, { from?: string; to?: string }]) =>
 		getActivityLogs(...a),
 }));
@@ -238,7 +238,7 @@ const getTenantValuePreview = vi.fn(async () => ({
 		},
 	],
 }));
-vi.mock('$lib/server/services/value-preview-service', () => ({
+vi.mock('#lib/server/services/value-preview-service.ts', () => ({
 	getTenantValuePreview: () => getTenantValuePreview(),
 }));
 

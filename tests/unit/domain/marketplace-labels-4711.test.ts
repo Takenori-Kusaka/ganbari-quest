@@ -18,8 +18,8 @@ import {
 	ADMIN_RULES_PAGE_LABELS,
 	MARKETPLACE_FILTER_LABELS,
 	MARKETPLACE_LABELS,
-} from '$lib/domain/labels';
-import { CHILD_TERMS } from '$lib/domain/terms';
+} from '#lib/domain/labels.ts';
+import { CHILD_TERMS } from '#lib/domain/terms.ts';
 
 const DETAIL_PAGE = resolve(process.cwd(), 'src/routes/marketplace/[type]/[itemId]/+page.svelte');
 

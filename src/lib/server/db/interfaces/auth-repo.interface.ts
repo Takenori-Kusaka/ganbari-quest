@@ -16,8 +16,8 @@ import type {
 	Membership,
 	RecordConsentInput,
 	Tenant,
-} from '$lib/server/auth/entities';
-import type { Role } from '$lib/server/auth/types';
+} from '#lib/server/auth/entities.ts';
+import type { Role } from '#lib/server/auth/types.ts';
 
 /**
  * invite 受諾 txn の業務失敗 (#4039 / dsql-data-model.md §6.6)。

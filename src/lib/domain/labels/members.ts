@@ -242,7 +242,7 @@ export const INVITE_RELOCATION_LABELS = {
 
 /**
  * 受諾拒否理由 → `/auth/join` に出す説明文の対応表 (SSOT、#3555 ① / #4633 AC-A / #4636)。
- * 理由の一覧は `INVITE_ACCEPT_ERROR_REASONS` (`$lib/domain/validation/auth`) 側が持つ。
+ * 理由の一覧は `INVITE_ACCEPT_ERROR_REASONS` (`#lib/domain/validation/auth.ts`) 側が持つ。
  *
  * #4704: `Record<InviteAcceptErrorReason, string>` を満たすことを型で強制する。
  * 受諾の失敗理由を増やしたのに案内文を書かないと**コンパイルが通らない**。

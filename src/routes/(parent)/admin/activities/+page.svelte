@@ -1,10 +1,9 @@
 <script lang="ts">
-import { goto, invalidateAll } from '$app/navigation';
-import { isAiSuggestUnlocked } from '$lib/domain/ai-suggest-gate';
-import { CATEGORY_CODE_TO_ID } from '$lib/domain/categories';
-import { getActionErrorDisplay } from '$lib/domain/errors';
-import { splitIcon } from '$lib/domain/icon-utils';
-import { asCategoryId, asChildId, type CategoryId, type ChildId } from '$lib/domain/ids';
+import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
+import { CATEGORY_CODE_TO_ID } from '#lib/domain/categories.ts';
+import { getActionErrorDisplay } from '#lib/domain/errors.ts';
+import { splitIcon } from '#lib/domain/icon-utils.ts';
+import { asCategoryId, asChildId, type CategoryId, type ChildId } from '#lib/domain/ids.ts';
 import {
 	ADMIN_ACTIVITIES_PAGE_LABELS,
 	ADMIN_FORM_ERROR_LABELS,
@@ -14,33 +13,34 @@ import {
 	PAGE_TITLES,
 	PLAN_GATE_LABELS,
 	UI_LABELS,
-} from '$lib/domain/labels';
-import { CHILD_TERMS } from '$lib/domain/terms';
+} from '#lib/domain/labels.ts';
+import { CHILD_TERMS } from '#lib/domain/terms.ts';
 import {
 	ADMIN_ACTION_FETCH_HEADERS,
 	readAdminActionResult,
-} from '$lib/features/admin/action-result';
-import ActivitiesHeader from '$lib/features/admin/components/ActivitiesHeader.svelte';
-import ActivityClearAllConfirm from '$lib/features/admin/components/ActivityClearAllConfirm.svelte';
-import ActivityCreateForm from '$lib/features/admin/components/ActivityCreateForm.svelte';
-import ActivityEmptyState from '$lib/features/admin/components/ActivityEmptyState.svelte';
-import ActivityListItem from '$lib/features/admin/components/ActivityListItem.svelte';
-import AiSuggestPanel from '$lib/features/admin/components/AiSuggestPanel.svelte';
-import type { AiPreviewData } from '$lib/features/admin/components/activity-types';
-import HiddenActivitiesSection from '$lib/features/admin/components/HiddenActivitiesSection.svelte';
-import ImportNeedsChildNotice from '$lib/features/admin/components/ImportNeedsChildNotice.svelte';
-import { resolveImportFeedback } from '$lib/marketplace/ui/import-feedback';
-import Button from '$lib/ui/primitives/Button.svelte';
+} from '#lib/features/admin/action-result.ts';
+import ActivitiesHeader from '#lib/features/admin/components/ActivitiesHeader.svelte';
+import ActivityClearAllConfirm from '#lib/features/admin/components/ActivityClearAllConfirm.svelte';
+import ActivityCreateForm from '#lib/features/admin/components/ActivityCreateForm.svelte';
+import ActivityEmptyState from '#lib/features/admin/components/ActivityEmptyState.svelte';
+import ActivityListItem from '#lib/features/admin/components/ActivityListItem.svelte';
+import AiSuggestPanel from '#lib/features/admin/components/AiSuggestPanel.svelte';
+import type { AiPreviewData } from '#lib/features/admin/components/activity-types.ts';
+import HiddenActivitiesSection from '#lib/features/admin/components/HiddenActivitiesSection.svelte';
+import ImportNeedsChildNotice from '#lib/features/admin/components/ImportNeedsChildNotice.svelte';
+import { resolveImportFeedback } from '#lib/marketplace/ui/import-feedback.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 import ChildSelectionDialog, {
 	type ChildOption,
-} from '$lib/ui/primitives/ChildSelectionDialog.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+} from '#lib/ui/primitives/ChildSelectionDialog.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 // #2745 (CX bug-5, EPIC #2724): activity-pack 取込完了時の Toast success feedback。
 // DESIGN.md §5 Toast 使用パターン (「操作完了の成功フィードバック」) 整合。
 // 既存 actionMessage (in-page banner) は他 action (clear / copy / bulk / restore) で使用するため残置し、
 // import 系のみ Toast primitive 経由に切替 (Anti-engagement / 3 秒自動消滅、DESIGN.md §5)。
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { goto, invalidateAll } from '$app/navigation';
 
 // #2362 PR-3 Phase 7c: hardcoded text 排除 (ADR-0045) — CHILD_TERMS.honorific を template literal で参照
 const CHILD_HONORIFIC_LABEL = CHILD_TERMS.honorific;
@@ -300,7 +300,7 @@ async function handleChildSelectionConfirm(result: 'all' | ChildId[]) {
 			headers: ADMIN_ACTION_FETCH_HEADERS,
 			body: formData,
 		});
-		// #4693: 判定を ActionResult の type に統一 (fail() は HTTP status に現れない)。
+		// #4693: 判定を ActionResult の type に統一 (HTTP status は SvelteKit の版で振る舞いが変わる、#5096)。
 		const actionResult = await readAdminActionResult(resp);
 		if (actionResult.ok) {
 			const data = actionResult.data;

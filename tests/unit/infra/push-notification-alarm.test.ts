@@ -39,13 +39,13 @@ import {
 
 // [C] で `sendPushNotification` を実際に走らせるため、DB と push サービスだけを差し替える。
 // logger は本物を使う — 本番で CloudWatch に届くのは logger が console に書いた行そのものだから。
-vi.mock('$lib/server/db/push-subscription-repo', () => ({
+vi.mock('#lib/server/db/push-subscription-repo.ts', () => ({
 	findByTenant: vi.fn(),
 	deleteByEndpoint: vi.fn(),
 	insertLog: vi.fn(),
 	countLogsBetween: vi.fn(),
 }));
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSettings: vi.fn(),
 }));
 vi.mock('web-push', () => ({
@@ -54,8 +54,8 @@ vi.mock('web-push', () => ({
 }));
 
 import * as webpush from 'web-push';
-import { countLogsBetween, findByTenant } from '$lib/server/db/push-subscription-repo';
-import { getSettings } from '$lib/server/db/settings-repo';
+import { countLogsBetween, findByTenant } from '#lib/server/db/push-subscription-repo.ts';
+import { getSettings } from '#lib/server/db/settings-repo.ts';
 
 const env: cdk.Environment = { account: '000000000000', region: 'us-east-1' };
 

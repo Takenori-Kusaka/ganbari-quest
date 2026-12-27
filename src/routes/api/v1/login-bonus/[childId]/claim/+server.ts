@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { CHILD_ACTION_ERROR_LABELS } from '$lib/domain/labels';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { apiError, validationError } from '$lib/server/errors';
-import { claimLoginBonus } from '$lib/server/services/login-bonus-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { CHILD_ACTION_ERROR_LABELS } from '#lib/domain/labels.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { apiError, validationError } from '#lib/server/errors.ts';
+import { claimLoginBonus } from '#lib/server/services/login-bonus-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ params, locals }) => {

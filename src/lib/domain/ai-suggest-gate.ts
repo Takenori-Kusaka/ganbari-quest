@@ -3,7 +3,7 @@
 //
 // # なぜ 1 本にするか
 //
-// AI 提案は server 側 (`$lib/server/api/suggest-plan-gate.ts`) が premium 限定で enforce している。
+// AI 提案は server 側 (`#lib/server/api/suggest-plan-gate.ts`) が premium 限定で enforce している。
 // 一方 UI 側は各 admin 画面が `isFamily` prop を **画面ごとに別々の式で導出** していたため、
 // 「server は拒否するのに UI は解放表示」という表示の嘘 (activities) と、
 // 「式は正しいのに壊れていると 2 度誤読される」状態 (checklists) が併存していた
@@ -33,7 +33,7 @@
 // **load 連鎖 (page load + 祖先 layout load) のどこかが**返しているかを検査する
 // (mutation で検出を実測済)。layout を数えない検査は #2902 / #4506 の誤読の機械化になる。
 
-import type { PlanTier } from '$lib/domain/constants/plan-tier';
+import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
 
 /**
  * AI 提案機能が当該プランで利用可能か。
@@ -43,7 +43,7 @@ import type { PlanTier } from '$lib/domain/constants/plan-tier';
  *
  * # ⚠️ これは表示専用の述語ではない — 緩めると認可が緩む
  *
- * この関数は **UI のロック表示**と **server 側の認可 (`$lib/server/api/suggest-plan-gate.ts` の
+ * この関数は **UI のロック表示**と **server 側の認可 (`#lib/server/api/suggest-plan-gate.ts` の
  * `validateSuggestRequest`)** の**両方**から呼ばれている。domain 層に置かれ「利用可能か」という
  * 表示寄りの名前を持つため、**呼び出し元を見ずに書き換えると認可が黙って緩む**。
  *

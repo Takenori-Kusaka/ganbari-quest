@@ -6,7 +6,7 @@
 // - demo は DB 書き込みなし → granted は常に false。
 
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import { DEMO_CHILDREN } from '../../../src/lib/server/demo/demo-data';
 import { getDemoHomeData } from '../../../src/lib/server/demo/demo-service';
 

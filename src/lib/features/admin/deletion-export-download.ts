@@ -7,9 +7,9 @@
 //
 // 失敗は throw せずユーザ向け文言として返す (ADR-0062: 無言で失敗させない / 内部例外を露出しない)。
 
-import { todayDateJST } from '$lib/domain/date-utils';
-import { ERROR_NOTIFY_LABELS } from '$lib/domain/labels';
-import { resolveApiErrorMessage } from '$lib/ui/error-notify';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { ERROR_NOTIFY_LABELS } from '#lib/domain/labels.ts';
+import { resolveApiErrorMessage } from '#lib/ui/error-notify.ts';
 
 export const DELETION_EXPORT_ENDPOINT = '/api/v1/admin/account/export';
 

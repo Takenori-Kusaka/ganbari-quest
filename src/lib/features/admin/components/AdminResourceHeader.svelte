@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import Menu, { type MenuItem } from '$lib/ui/primitives/Menu.svelte';
+import Menu, { type MenuItem } from '#lib/ui/primitives/Menu.svelte';
 
 /**
  * AdminResourceHeader (#2998 / EPIC #2897) — admin リソース管理画面の共通ヘッダー。

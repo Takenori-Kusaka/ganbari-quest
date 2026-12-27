@@ -27,7 +27,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
-import { buildPlaceholderAvatarSvg } from '$lib/domain/placeholder-avatar';
+import { buildPlaceholderAvatarSvg } from '#lib/domain/placeholder-avatar.ts';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const GENERATOR = resolve(REPO_ROOT, 'src/lib/domain/placeholder-avatar.ts');

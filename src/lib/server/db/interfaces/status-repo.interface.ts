@@ -1,4 +1,4 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 import type {
 	Child,
 	InsertStatusHistoryInput,

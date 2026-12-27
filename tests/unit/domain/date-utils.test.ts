@@ -14,7 +14,7 @@ import {
 	utcMonthKey,
 	weekEndOfDateJST,
 	weekStartOfDateJST,
-} from '$lib/domain/date-utils';
+} from '#lib/domain/date-utils.ts';
 
 describe('date-utils', () => {
 	afterEach(() => {

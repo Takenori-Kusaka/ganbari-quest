@@ -11,18 +11,18 @@
 //   - 本サービス: age の日次同期 + uiModeManuallySet を考慮した uiMode 再計算
 //   詳細は docs/design/26-ゲーミフィケーション設計書.md §13.9 を参照
 
-import { todayDateJST } from '$lib/domain/date-utils';
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import { recalcUiMode } from '$lib/domain/validation/age-tier';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import { recalcUiMode } from '#lib/domain/validation/age-tier.ts';
 // #4682: 「今回の担当分」の決め方は cron 共有ロジック (tenants.slice(0, limit) 禁止)。
-import { selectTenantSlice } from '$lib/server/cron/tenant-slice';
-import { createTimeBudget, type TimeBudget } from '$lib/server/cron/time-budget';
-import { getRepos } from '$lib/server/db/factory';
-import type { IChildRepo } from '$lib/server/db/interfaces/child-repo.interface';
-import type { Child } from '$lib/server/db/types/index';
-import { logger } from '$lib/server/logger';
-import { calculateAge } from '$lib/server/services/birthday-bonus-service';
-import { recordUiModeChangeNotice } from '$lib/server/services/ui-mode-change-notice-service';
+import { selectTenantSlice } from '#lib/server/cron/tenant-slice.ts';
+import { createTimeBudget, type TimeBudget } from '#lib/server/cron/time-budget.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { IChildRepo } from '#lib/server/db/interfaces/child-repo.interface.ts';
+import type { Child } from '#lib/server/db/types/index.ts';
+import { logger } from '#lib/server/logger.ts';
+import { calculateAge } from '#lib/server/services/birthday-bonus-service.ts';
+import { recordUiModeChangeNotice } from '#lib/server/services/ui-mode-change-notice-service.ts';
 
 export interface AgeRecalcResult {
 	/** 走査した child 総数（birthDate がない child を含む） */

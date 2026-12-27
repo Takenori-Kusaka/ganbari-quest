@@ -15,8 +15,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
 	_resetDemoWebhookEvents,
 	demoWebhookEventRepo,
-} from '$lib/server/db/demo/webhook-event-repo';
-import type { WebhookEventRecord } from '$lib/server/db/interfaces/webhook-event-repo.interface';
+} from '#lib/server/db/demo/webhook-event-repo.ts';
+import type { WebhookEventRecord } from '#lib/server/db/interfaces/webhook-event-repo.interface.ts';
 
 /** stale 判定を確実に外す (= 死んだ claim を奪わせない) 基準時刻 */
 const NEVER_STALE = '2000-01-01T00:00:00.000Z';

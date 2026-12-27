@@ -19,15 +19,15 @@
 // #4720 以前は `currentBackend()` が demo 以外を全部 'sqlite' と判定し、pg でも better-sqlite3 の
 // `db` に BEGIN/ROLLBACK するだけ (実 DB は clear 済のまま) だった = 本番でだけ壊れる class (#4680)。
 //
-// 重要: `$lib/server/db/client` (SQLite) を module top で static import しない。cloud Lambda 環境で
+// 重要: `#lib/server/db/client.ts` (SQLite) を module top で static import しない。cloud Lambda 環境で
 // SQLite startup 副作用を避けるため、SQLite 戦略内でのみ dynamic import する (data-service.ts と同方針)。
 
-import type { ExportData } from '$lib/domain/export-format';
-import { IMPORT_LABELS } from '$lib/domain/labels';
-import { redactStorageKey, redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { resolveDbBackend } from '$lib/server/db/backend';
-import { logger } from '$lib/server/logger';
-import { recoveryPrefix } from '$lib/server/storage-keys';
+import type { ExportData } from '#lib/domain/export-format.ts';
+import { IMPORT_LABELS } from '#lib/domain/labels.ts';
+import { redactStorageKey, redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { resolveDbBackend } from '#lib/server/db/backend.ts';
+import { logger } from '#lib/server/logger.ts';
+import { recoveryPrefix } from '#lib/server/storage-keys.ts';
 import { clearAllFamilyData } from './data-service';
 import { type ImportResult, importFamilyData } from './import-service';
 
@@ -144,7 +144,7 @@ export async function replaceImportAtomic(
 // ── SQLite (local): 単一接続の BEGIN/ROLLBACK ラッパ ──────────────────────────
 async function runSqliteTransactional<T>(work: () => Promise<T>): Promise<T> {
 	const [{ db }, { sql }] = await Promise.all([
-		import('$lib/server/db/client'),
+		import('#lib/server/db/client.ts'),
 		import('drizzle-orm'),
 	]);
 	// BEGIN IMMEDIATE: import 中は write lock を握り他 writer を直列化する (busy_timeout=5000)。
@@ -207,7 +207,7 @@ async function takeRecoverySnapshot(tenantId: string): Promise<RecoverySnapshot>
 			await Promise.all([
 				import('./export-service'),
 				import('./backup-archive'),
-				import('$lib/server/storage'),
+				import('#lib/server/storage.ts'),
 			]);
 		const { exportData, dataJson } = await exportFamilyDataForZip({ tenantId });
 		const zip = await buildFullBackupZip(tenantId, exportData, true, dataJson);
@@ -230,7 +230,7 @@ async function takeRecoverySnapshot(tenantId: string): Promise<RecoverySnapshot>
 
 async function deleteRecoveryFile(key: string): Promise<void> {
 	try {
-		const { deleteFile } = await import('$lib/server/storage');
+		const { deleteFile } = await import('#lib/server/storage.ts');
 		await deleteFile(key);
 	} catch (err) {
 		logger.warn('[replace-import] 復旧用 snapshot の削除に失敗 (残置しても backup には含めない)', {
@@ -272,7 +272,7 @@ async function restoreFromSnapshot(
 		});
 		// #3520: 二次故障 (復元自体の失敗)。ログだけでは誰も気づかず家庭のデータが黙って失われうるため、
 		// この経路に限定してオペレータへ即時 Discord alert を送る (alert 失敗で本来の再送出を阻害しない)。
-		const { sendDiscordAlert } = await import('$lib/server/discord-alert');
+		const { sendDiscordAlert } = await import('#lib/server/discord-alert.ts');
 		await sendDiscordAlert({
 			level: 'critical',
 			message: '置換インポートの復元に失敗しました。永続化済 snapshot で手動復旧が必要です',

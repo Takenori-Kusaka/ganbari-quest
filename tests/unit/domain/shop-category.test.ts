@@ -5,8 +5,8 @@
 // preset-rewards.ts の SSOT と整合することを確認する。
 
 import { describe, expect, it } from 'vitest';
-import { getAllPresetRewards } from '$lib/data/preset-rewards';
-import { deriveShopCategory } from '$lib/domain/shop-category';
+import { getAllPresetRewards } from '#lib/data/preset-rewards.ts';
+import { deriveShopCategory } from '#lib/domain/shop-category.ts';
 
 describe('deriveShopCategory', () => {
 	describe('money (お小遣い系)', () => {

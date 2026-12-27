@@ -17,16 +17,16 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { CATEGORY_CODE_TO_ID } from '../../../src/lib/domain/categories';
 import { asCategoryId } from '../../../src/lib/domain/ids';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 
 // storage は S3 実装 (factory の pg 分岐) のため、in-memory に差し替える。
 // replace-import-service (snapshot 保存 / 削除) と backup-archive (静的ファイル収集) の両方が
-// `$lib/server/storage` を経由するので、この 1 箇所の mock で経路全体が閉じる。
+// `#lib/server/storage.ts` を経由するので、この 1 箇所の mock で経路全体が閉じる。
 const storageFiles = new Map<string, { data: Buffer; contentType: string }>();
 const storageFailOn = { save: false };
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	saveFile: vi.fn(async (key: string, data: Buffer, contentType: string) => {
 		if (storageFailOn.save) throw new Error('storage 障害注入');
 		storageFiles.set(key, { data, contentType });

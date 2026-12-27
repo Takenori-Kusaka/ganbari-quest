@@ -4,8 +4,8 @@
 
 import { error, json } from '@sveltejs/kit';
 import type Stripe from 'stripe';
-import { logger } from '$lib/server/logger';
-import { handleWebhookEvent, verifyWebhookSignature } from '$lib/server/services/stripe-service';
+import { logger } from '#lib/server/logger.ts';
+import { handleWebhookEvent, verifyWebhookSignature } from '#lib/server/services/stripe-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

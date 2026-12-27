@@ -2,15 +2,15 @@
 // #727: /api/v1/activities/suggest のプランゲート + 認証チェック
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId } from '$lib/domain/ids';
+import { asCategoryId } from '#lib/domain/ids.ts';
 
 // --- モック ---
 const mockResolveFullPlanTier = vi.fn();
 const mockSuggestActivity = vi.fn();
 
-vi.mock('$lib/server/services/plan-limit-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return {
 		...actual,
@@ -18,11 +18,11 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/services/activity-suggest-service', () => ({
+vi.mock('#lib/server/services/activity-suggest-service.ts', () => ({
 	suggestActivity: mockSuggestActivity,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

@@ -8,37 +8,37 @@
 import { fail } from '@sveltejs/kit';
 // #3669: 活動カウンタは quota (checkActivityLimit) と同一の SSOT 述語で集計する
 // (旧実装は 'parent' を数えており、producer/quota と三重乖離して常に 0 表示だった)
-import { countsTowardActivityQuota } from '$lib/domain/activity-source';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
+import { countsTowardActivityQuota } from '#lib/domain/activity-source.ts';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
 import {
 	isPortalFallbackContext,
 	isPortalFallbackReason,
 	PORTAL_FALLBACK_PARAM,
 	PORTAL_FALLBACK_REASON,
 	PORTAL_FALLBACK_REASON_PARAM,
-} from '$lib/domain/constants/stripe-portal';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { TRIAL_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { resolveTenantEntitlement } from '$lib/server/auth/tenant-entitlement';
-import { getActivities } from '$lib/server/services/activity-service';
-import { isPinConfigured } from '$lib/server/services/auth-service';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { getLicenseInfo } from '$lib/server/services/license-service';
-import { getLoyaltyInfo } from '$lib/server/services/loyalty-service';
-import { getPlanLimits, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+} from '#lib/domain/constants/stripe-portal.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { TRIAL_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { resolveTenantEntitlement } from '#lib/server/auth/tenant-entitlement.ts';
+import { getActivities } from '#lib/server/services/activity-service.ts';
+import { isPinConfigured } from '#lib/server/services/auth-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { getLicenseInfo } from '#lib/server/services/license-service.ts';
+import { getLoyaltyInfo } from '#lib/server/services/loyalty-service.ts';
+import { getPlanLimits, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import {
 	getCancellationState,
 	reconcileCheckoutSession,
-} from '$lib/server/services/stripe-service';
+} from '#lib/server/services/stripe-service.ts';
 import {
 	getTrialStatus,
 	startTrial,
 	TRIAL_TIER,
 	toTrialStatusView,
-} from '$lib/server/services/trial-service';
-import { isStripeEnabled } from '$lib/server/stripe/client';
+} from '#lib/server/services/trial-service.ts';
+import { isStripeEnabled } from '#lib/server/stripe/client.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

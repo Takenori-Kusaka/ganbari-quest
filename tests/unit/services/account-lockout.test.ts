@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // Facade mocks (replaces DynamoDB direct mocks)
 const mockGetLockout = vi.fn();
 const mockUpsertLockout = vi.fn();
-vi.mock('$lib/server/db/account-lockout-repo', () => ({
+vi.mock('#lib/server/db/account-lockout-repo.ts', () => ({
 	getLockout: (...args: unknown[]) => mockGetLockout(...args),
 	upsertLockout: (...args: unknown[]) => mockUpsertLockout(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: vi.fn(), info: vi.fn() },
 }));
 
@@ -16,7 +16,7 @@ import {
 	checkAccountLockout,
 	recordLoginFailure,
 	resetLoginFailures,
-} from '$lib/server/security/account-lockout';
+} from '#lib/server/security/account-lockout.ts';
 
 describe('account-lockout', () => {
 	beforeEach(() => {

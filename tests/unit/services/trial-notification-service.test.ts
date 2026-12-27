@@ -15,7 +15,7 @@ const mockGetSettings = vi.fn();
 const mockGetSetting = vi.fn();
 const mockSetSetting = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findTenantById: mockFindTenantById,
@@ -33,16 +33,16 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: (...args: unknown[]) => mockGetTrialStatus(...args),
 }));
 
 const mockSendEmail = vi.fn().mockResolvedValue(true);
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendEmail: (...args: unknown[]) => mockSendEmail(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -50,7 +50,7 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	getRequestContext: () => null,
 	invalidateRequestCaches: vi.fn(),
 }));
@@ -59,8 +59,8 @@ vi.mock('$lib/server/request-context', () => ({
 import {
 	formatRetentionPeriod,
 	PLAN_HISTORY_RETENTION_DAYS,
-} from '$lib/domain/constants/plan-retention';
-import { TRIAL_EMAIL_LABELS } from '$lib/domain/labels';
+} from '#lib/domain/constants/plan-retention.ts';
+import { TRIAL_EMAIL_LABELS } from '#lib/domain/labels.ts';
 import {
 	getNotificationSchedule,
 	getTrialExpirationInfo,
@@ -69,7 +69,7 @@ import {
 	sendTrialEndedTodayEmail,
 	sendTrialEnding1DayEmail,
 	sendTrialEnding3DaysEmail,
-} from '$lib/server/services/trial-notification-service';
+} from '#lib/server/services/trial-notification-service.ts';
 
 describe('trial-notification-service', () => {
 	beforeEach(() => {

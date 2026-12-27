@@ -30,8 +30,8 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { getEnv } from '$lib/runtime/env';
-import { logger } from '$lib/server/logger';
+import { getEnv } from '#lib/runtime/env.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** 記録先ディレクトリ (pglite backup の status file と同じ data/ 配下)。 */
 const CRON_STATUS_DIR = join(process.cwd(), 'data');

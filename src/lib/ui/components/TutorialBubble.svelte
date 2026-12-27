@@ -1,6 +1,6 @@
 <script lang="ts">
-import { getChildTutorialLabels, TUTORIAL_LABELS } from '$lib/domain/labels';
-import { budoux } from '$lib/ui/actions/budoux';
+import { getChildTutorialLabels, TUTORIAL_LABELS } from '#lib/domain/labels.ts';
+import { budoux } from '#lib/ui/actions/budoux.ts';
 import {
 	endTutorial,
 	getChapters,
@@ -9,8 +9,8 @@ import {
 	nextStep,
 	prevStep,
 	skipToChapter,
-} from '$lib/ui/tutorial/tutorial-store.svelte';
-import type { TutorialStep } from '$lib/ui/tutorial/tutorial-types';
+} from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import type { TutorialStep } from '#lib/ui/tutorial/tutorial-types.ts';
 
 interface Props {
 	step: TutorialStep;

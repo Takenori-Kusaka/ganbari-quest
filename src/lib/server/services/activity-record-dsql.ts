@@ -18,30 +18,33 @@
 // fitness#7: 本 module に runInTransaction callsite は無い (txn 内 await は core / optional
 // プリミティブの内部のみ)。fitness#16: DB アクセスは repo facade / dsql プリミティブ経由。
 
-import type { RecordActivityFailure } from '$lib/domain/activity-record-failure';
-import { monthKeyJST } from '$lib/domain/date-utils';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import type { RecordActivityFailure } from '#lib/domain/activity-record-failure.ts';
+import { monthKeyJST } from '#lib/domain/date-utils.ts';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 import {
 	CANCEL_WINDOW_MS,
 	calcMasteryLevel,
 	getActivityDisplayName,
 	getCategoryById,
 	MASTERY_MILESTONE_LEVELS,
-} from '$lib/domain/validation/activity';
-import { calcLevelFromXp } from '$lib/domain/validation/status';
-import { runOptionalWrite } from '$lib/server/db/dsql/optional-write-guard';
-import { recordActivityCore } from '$lib/server/db/dsql/record-activity-core';
-import { getPgTransactionRunner } from '$lib/server/db/factory';
-import type { RecordActivityResult, XpGainInfo } from '$lib/server/services/activity-log-service';
+} from '#lib/domain/validation/activity.ts';
+import { calcLevelFromXp } from '#lib/domain/validation/status.ts';
+import { runOptionalWrite } from '#lib/server/db/dsql/optional-write-guard.ts';
+import { recordActivityCore } from '#lib/server/db/dsql/record-activity-core.ts';
+import { getPgTransactionRunner } from '#lib/server/db/factory.ts';
+import type {
+	RecordActivityResult,
+	XpGainInfo,
+} from '#lib/server/services/activity-log-service.ts';
 import {
 	buildPointBreakdown,
 	type PreparedActivityRecord,
 	prepareActivityRecord,
-} from '$lib/server/services/activity-record-preparation';
-import { checkAndGrantCombo } from '$lib/server/services/combo-service';
-import { checkMissionCompletion } from '$lib/server/services/daily-mission-service';
-import { createOptionalWriteFailureHandler } from '$lib/server/services/optional-write-alert';
-import type { LevelUpInfo } from '$lib/server/services/status-service';
+} from '#lib/server/services/activity-record-preparation.ts';
+import { checkAndGrantCombo } from '#lib/server/services/combo-service.ts';
+import { checkMissionCompletion } from '#lib/server/services/daily-mission-service.ts';
+import { createOptionalWriteFailureHandler } from '#lib/server/services/optional-write-alert.ts';
+import type { LevelUpInfo } from '#lib/server/services/status-service.ts';
 
 /** status-service updateStatus の maxValue と同一値 (xpGain 契約、UI ゲージ上限)。 */
 const STATUS_MAX_VALUE = 100000;
@@ -55,7 +58,7 @@ export async function recordActivityDsql(
 	childId: ChildId,
 	activityId: ActivityId,
 	tenantId: string,
-	// 失敗契約は domain SSOT (`$lib/domain/activity-record-failure`)。sqlite 経路と同一の型を
+	// 失敗契約は domain SSOT (`#lib/domain/activity-record-failure.ts`)。sqlite 経路と同一の型を
 	// 共有することで、片側だけコードが増える二重実装を型で防ぐ。
 ): Promise<RecordActivityResult | RecordActivityFailure> {
 	// 1. 書込前計算 (sqlite 経路と共有。cheap guard: 明白な重複はここで弾く)
@@ -217,7 +220,7 @@ async function runOptionalPhase(input: OptionalPhaseInput): Promise<OptionalPhas
 			'challenge_progress',
 			async () => {
 				const { updateChildChallengeProgress } = await import(
-					'$lib/server/services/child-challenge-service'
+					'#lib/server/services/child-challenge-service.ts'
 				);
 				const perChildResults = await updateChildChallengeProgress(
 					childId,
@@ -241,9 +244,9 @@ async function runOptionalPhase(input: OptionalPhaseInput): Promise<OptionalPhas
 			'focus_bonus',
 			async () => {
 				const { checkAndGrantFocusBonus, selectRecommendations } = await import(
-					'$lib/server/services/recommendation-service'
+					'#lib/server/services/recommendation-service.ts'
 				);
-				const { getChildActivities } = await import('$lib/server/services/activity-service');
+				const { getChildActivities } = await import('#lib/server/services/activity-service.ts');
 				const childActs = await getChildActivities(childId, tenantId, {
 					childAge: prep.child.age,
 				});
@@ -263,7 +266,7 @@ async function runOptionalPhase(input: OptionalPhaseInput): Promise<OptionalPhas
 		'achievement_notification',
 		async () => {
 			const { sendAchievementNotification } = await import(
-				'$lib/server/services/notification-service'
+				'#lib/server/services/notification-service.ts'
 			);
 			await sendAchievementNotification(tenantId, {
 				childName: prep.child.nickname,
@@ -285,7 +288,7 @@ async function runOptionalPhase(input: OptionalPhaseInput): Promise<OptionalPhas
 				checkAndIssueLevelCertificates,
 				issueCategoryMasterCertificate,
 				issueMonthlyHabitCertificateIfEligible,
-			} = await import('$lib/server/services/certificate-service');
+			} = await import('#lib/server/services/certificate-service.ts');
 			if (prep.isFirstToday && prep.streakDays >= 7) {
 				await checkAndIssueStreakCertificates(childId, prep.streakDays, tenantId);
 			}

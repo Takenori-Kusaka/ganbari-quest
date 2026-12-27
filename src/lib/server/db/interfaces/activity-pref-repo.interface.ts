@@ -1,4 +1,4 @@
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 import type { ActivityUsageCount, ChildActivityPreference } from '../types';
 
 export interface IActivityPrefRepo {

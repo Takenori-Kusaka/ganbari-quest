@@ -42,7 +42,7 @@
 // (#4366 害 c) ため、理由ごとにプロセス内で 1 回だけに絞る。設定・権限を直す操作は
 // deploy / 再起動を伴うので、プロセス生存中 1 回で運営の判断材料としては足りる。
 
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 
 /**
  * 可用性クラスとみなす例外名。

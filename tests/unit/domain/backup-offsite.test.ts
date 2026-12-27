@@ -11,7 +11,7 @@ import {
 	judgeOffsiteReplication,
 	type OffsiteProbe,
 	shouldNotifyOffsite,
-} from '$lib/domain/backup-offsite';
+} from '#lib/domain/backup-offsite.ts';
 
 const probe = (over: Partial<OffsiteProbe> = {}): OffsiteProbe => ({
 	expected: true,

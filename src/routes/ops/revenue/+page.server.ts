@@ -1,9 +1,9 @@
 // src/routes/ops/revenue/+page.server.ts
 // 収益詳細ページ (#0176 Phase 2, #835 Stripe 収益指標追加)
 
-import { monthStartJST, shiftMonthKey } from '$lib/domain/date-utils';
-import { getRevenueData } from '$lib/server/services/ops-service';
-import { getStripeMetrics } from '$lib/server/services/stripe-metrics-service';
+import { monthStartJST, shiftMonthKey } from '#lib/domain/date-utils.ts';
+import { getRevenueData } from '#lib/server/services/ops-service.ts';
+import { getStripeMetrics } from '#lib/server/services/stripe-metrics-service.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

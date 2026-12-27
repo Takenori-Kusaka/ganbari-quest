@@ -117,13 +117,13 @@ graft (`@nanonets/graft`, MIT) はグラフを **clone ごとのローカルキ�
 | code-graph-rag | MIT | 対象外（対応言語の一覧に無い） | Memgraph へ Cypher。自然言語から Cypher への変換は LLM | **常駐**（`cgr daemon up` で Memgraph + Qdrant を Docker で起動） | Docker Desktop はあるが常時起動を前提にしていない | 常駐 DB と LLM が前提 |
 | ast-grep 0.45.3 | MIT | 組み込み言語ではない（カスタム言語 / language injection で拡張できるが未検証） | 索引も呼び出し関係も持たない。`ast-grep run -p 'fn($$$)'` で構文として一致する呼び出しを全件列挙する | なし | `npx --yes -p @ast-grep/cli@0.45.3 ast-grep --version` が通った（win32 の prebuilt） | grep の代替であって graft の代替ではない |
 
-`.svelte` からの呼び出しと `$lib` を型で解決できるのは serena だけだった。再評価するなら serena の常駐メモリを実測するところから始める。
+`.svelte` からの呼び出しと `#lib` を型で解決できるのは serena だけだった。再評価するなら serena の常駐メモリを実測するところから始める。
 
 一次情報: [trailhq/Graft](https://github.com/trailhq/Graft) / [sourcegraph/scip-typescript](https://github.com/sourcegraph/scip-typescript) / [scip CLI reference](https://github.com/scip-code/scip/blob/main/docs/CLI.md) / [universal-ctags/ctags](https://github.com/universal-ctags/ctags) ・ [ctags-win32](https://github.com/universal-ctags/ctags-win32) / [aider repo map](https://aider.chat/docs/repomap.html) ・ [aider languages](https://aider.chat/docs/languages.html) / [oraios/serena](https://github.com/oraios/serena) ・ [serena language support](https://oraios.github.io/serena/01-about/020_programming-languages.html) / [vitali87/code-graph-rag](https://github.com/vitali87/code-graph-rag) / [ast-grep languages](https://ast-grep.github.io/reference/languages.html)
 
 ### grep との当たりの比較（計測）
 
-**方法**: develop（3e231433b）の worktree で repo root を 1 回 build した索引（2,348 file / 10,797 node / 27,841 edge）に対し、`graft callers <symbol> --depth 1 .` と `git grep -n "<symbol>(" -- src` を比べた。正解は、grep の全ヒットと `git grep -n -w <symbol> -- src` の全出現を 1 行ずつ読み、呼び出し（メンバー呼び出しを含む）かどうかを手で分けたもの。graft は呼び出し元を関数単位で返すため、比較は `src/` 内の**呼び出し元ファイル**単位で行った（graft が返した `tests/` の呼び出し元は数えていない）。シンボルは `$lib` 経由で多くのファイルから import されるもの 5 件と、`.svelte` からだけ呼ばれるもの 1 件（`getAgeTierLabel`）。
+**方法**: develop（3e231433b）の worktree で repo root を 1 回 build した索引（2,348 file / 10,797 node / 27,841 edge）に対し、`graft callers <symbol> --depth 1 .` と `git grep -n "<symbol>(" -- src` を比べた。正解は、grep の全ヒットと `git grep -n -w <symbol> -- src` の全出現を 1 行ずつ読み、呼び出し（メンバー呼び出しを含む）かどうかを手で分けたもの。graft は呼び出し元を関数単位で返すため、比較は `src/` 内の**呼び出し元ファイル**単位で行った（graft が返した `tests/` の呼び出し元は数えていない）。シンボルは `#lib` 経由で多くのファイルから import されるもの 5 件と、`.svelte` からだけ呼ばれるもの 1 件（`getAgeTierLabel`）。
 
 | シンボル | 同名の定義 | 呼び出し元（file / 箇所） | graft が返した file | graft の見落とし | graft の誤検出 | grep のヒット行（呼び出し / それ以外） |
 |---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ graft (`@nanonets/graft`, MIT) はグラフを **clone ごとのローカルキ�
 
 **読み取れること**
 
-- 名前が一意で `.ts` から呼ばれる 4 件は、`$lib/...` 経由の import でも呼び出し元ファイルを全件返し、誤検出も無かった。graft は関数呼び出しを import 文で結ばず、「同じファイル → リポジトリ全体で一意な同名の定義」の順に名前で結ぶ（`dist/graph/resolve.js` の `resolveName`）。`$lib` alias を解決しないことが効くのは、関数を値として渡す参照（import 指定子から辿る `references` edge）の側である（コード読解。計測はしていない）
+- 名前が一意で `.ts` から呼ばれる 4 件は、`#lib/...` 経由の import でも呼び出し元ファイルを全件返し、誤検出も無かった。graft は関数呼び出しを import 文で結ばず、「同じファイル → リポジトリ全体で一意な同名の定義」の順に名前で結ぶ（`dist/graph/resolve.js` の `resolveName`）。`#lib` alias を解決しないことが効くのは、関数を値として渡す参照（import 指定子から辿る `references` edge）の側である（コード読解。計測はしていない）
 - **同名の定義が 2 つ以上ある名前は、呼び出し元を 1 件も返さない。** 曖昧な名前は推測せずに捨て、レシーバの型が取れないメンバー呼び出し（`getRepos().child.findChildById(...)`）も捨てる。出力には「ambiguous name is dropped … may undercount」と注意が出る。`src/` の `export function` 宣言 1,523 名のうち 250 名（定義 794）は 2 ファイル以上で定義され、そのうち 227 名は定義がすべて `src/lib/server/db/` にある（repo 層の facade / sqlite / demo が同じ関数名を持つ）。**repo 層は graft callers の死角**である
 - **`.svelte` からの呼び出しは返さず、注意も出ない。** `getAgeTierLabel` は `tests/` の呼び出し元 1 件だけが返り、利用箇所 5 file が無いことは出力から分からない
 - `graft grep "<symbol>(" --fixed` は索引に入るファイルについて grep と同じ出現を返した（`findChildById` の `src/` 内の呼び出し 30 箇所をすべて含む）。ただし `.svelte` は検索対象に入らない
@@ -156,5 +156,5 @@ graft (`@nanonets/graft`, MIT) はグラフを **clone ごとのローカルキ�
 
 - `.svelte` は索引外 (0.12.1 の対応言語は TS / JS 系)。`graft callers` / `graft grep` は `.svelte` 内の呼び出しを返さないため、rename・削除の影響範囲は `.svelte` への grep を併用する (skill に明記)。UI 層の探索は `docs/codebase-map.md` + grep を主経路のままとする
 - 同名の定義が 2 つ以上ある名前は `graft callers` が 0 件を返す (上の計測)。repo 層の関数の大半がこれに当たるため、呼び出し元の列挙は grep で行う
-- 再評価の起点: `.svelte` と `$lib` を型で解決できる候補は serena だけだった (上の比較)。常駐メモリを実測し、並走セッション数に耐えるかを先に確かめる
+- 再評価の起点: `.svelte` と `#lib` を型で解決できる候補は serena だけだった (上の比較)。常駐メモリを実測し、並走セッション数に耐えるかを先に確かめる
 - 版固定を外す条件: upstream が #323 を解消し、Windows で `npx -y @nanonets/graft@<新版> --version` が通ること

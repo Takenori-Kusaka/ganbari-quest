@@ -30,8 +30,8 @@ const TOOL = {
 
 async function load() {
 	vi.resetModules();
-	const { GeminiProvider } = await import('$lib/server/ai/gemini-provider');
-	const availability = await import('$lib/server/ai/availability');
+	const { GeminiProvider } = await import('#lib/server/ai/gemini-provider.ts');
+	const availability = await import('#lib/server/ai/availability.ts');
 	availability.resetAiAvailabilityLatch();
 	return { provider: new GeminiProvider(), availability };
 }

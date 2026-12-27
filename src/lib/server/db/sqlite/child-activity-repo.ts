@@ -14,15 +14,15 @@
 // Phase 6/7 で全 callsite 移行後に drop。
 
 import { and, count, eq, inArray, isNull, or } from 'drizzle-orm';
-import { ACTIVITY_SOURCES } from '$lib/domain/activity-source';
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import { ACTIVITY_SOURCES } from '#lib/domain/activity-source.ts';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import {
 	type ActivityId,
 	asActivityId,
 	asCategoryId,
 	asChildId,
 	type ChildId,
-} from '$lib/domain/ids';
+} from '#lib/domain/ids.ts';
 import { db } from '../client';
 import { childActivities, children } from '../schema';
 import type {

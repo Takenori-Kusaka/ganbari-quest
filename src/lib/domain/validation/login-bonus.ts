@@ -1,7 +1,7 @@
 // src/lib/domain/validation/login-bonus.ts
 // ログインボーナスのドメインロジック
 
-import { prevDateJST } from '$lib/domain/date-utils';
+import { prevDateJST } from '#lib/domain/date-utils.ts';
 
 /** おみくじランク定義 */
 export const OMIKUJI_RANKS = [

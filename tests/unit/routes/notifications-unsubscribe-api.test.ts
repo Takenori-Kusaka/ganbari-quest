@@ -10,11 +10,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockDeleteByEndpoint = vi.fn();
 const mockLoggerError = vi.fn();
 
-vi.mock('$lib/server/db/push-subscription-repo', () => ({
+vi.mock('#lib/server/db/push-subscription-repo.ts', () => ({
 	deleteByEndpoint: mockDeleteByEndpoint,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: mockLoggerError, info: vi.fn(), warn: vi.fn() },
 }));
 

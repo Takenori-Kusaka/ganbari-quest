@@ -1,6 +1,6 @@
 // Preset reward catalog — 新規ユーザー向けのプリセット報酬テンプレート (#581)
 
-import type { RewardCategory } from '$lib/domain/validation/special-reward';
+import type { RewardCategory } from '#lib/domain/validation/special-reward.ts';
 
 /**
  * ごほうびショップ陳列 3 系統（#1336）

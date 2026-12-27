@@ -2,7 +2,7 @@
  * Setup questionnaire checklist preset loader — build-time bundled JSON (#4907).
  *
  * `/setup/questionnaire` Q3 (「チェックリストを自動作成する？」) が選択したプリセットを
- * `applyChecklistPresets` (`$lib/server/services/questionnaire-service.ts`) で読み込むための
+ * `applyChecklistPresets` (`#lib/server/services/questionnaire-service.ts`) で読み込むための
  * データ SSOT。以前は `static/checklist-presets/*.json` を **実行時に**
  * `fetch('/checklist-presets/<id>.json')` → 失敗時 `fs.readFileSync(resolve('static', ...))`
  * で読んでいたが、両方とも `process.cwd()` に依存する経路で **packaged deploy

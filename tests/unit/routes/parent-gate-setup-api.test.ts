@@ -12,21 +12,21 @@ const mockIsPinConfigured = vi.fn();
 const mockSetupPin = vi.fn();
 const mockCheckRateLimit = vi.fn();
 
-vi.mock('$lib/server/services/auth-service', () => ({
+vi.mock('#lib/server/services/auth-service.ts', () => ({
 	isPinConfigured: mockIsPinConfigured,
 	setupPin: mockSetupPin,
 }));
 
-vi.mock('$lib/server/services/parent-gate-session', () => ({
+vi.mock('#lib/server/services/parent-gate-session.ts', () => ({
 	createParentSession: vi.fn(() => 'signed-session-value'),
 	PARENT_SESSION_COOKIE_NAME: 'gq_parent_session',
 }));
 
-vi.mock('$lib/server/security/rate-limiter', () => ({
+vi.mock('#lib/server/security/rate-limiter.ts', () => ({
 	checkRateLimit: mockCheckRateLimit,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

@@ -148,8 +148,8 @@ import {
   previewActivityImport,
   type ActivityImportPreview,
   type ActivityImportResult,
-} from '$lib/server/services/activity-import-service.js';
-import type { ActivityPackPayload } from '$lib/domain/marketplace-item.js';
+} from '#lib/server/services/activity-import-service.js';
+import type { ActivityPackPayload } from '#lib/domain/marketplace-item.js';
 
 const descriptor: MarketplaceTypeDescriptor<'activity-pack', ActivityPackPayload> = {
   typeCode: 'activity-pack',
@@ -402,7 +402,7 @@ import * as v from 'valibot';
 import {
   ActivityPackPayloadSchema,
   type ActivityPackPayload,
-} from '$lib/marketplace/schemas';
+} from '#lib/marketplace/schemas/index.ts';
 
 const result = v.safeParse(ActivityPackPayloadSchema, unknownInput);
 if (result.success) {

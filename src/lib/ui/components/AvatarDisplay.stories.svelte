@@ -1,6 +1,6 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
-import { STORYBOOK_LABELS } from '$lib/domain/labels';
+import { defineMeta } from '@storybook/sveltekit';
+import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import AvatarDisplay from './AvatarDisplay.svelte';
 
 // #4429: 「画像の取得に失敗したときに何が描画されるか」を目で確かめるための story。

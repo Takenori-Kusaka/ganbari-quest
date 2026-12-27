@@ -13,12 +13,12 @@ import {
 	MIN_CHILD_LEVEL,
 	resolveChildLevel,
 	resolveChildTotalXp,
-} from '$lib/domain/child-metrics';
+} from '#lib/domain/child-metrics.ts';
 import {
 	calcDeviationScore,
 	DEVIATION_SCORE_MAX,
 	DEVIATION_SCORE_MIN,
-} from '$lib/domain/validation/status';
+} from '#lib/domain/validation/status.ts';
 
 describe('resolveChildLevel — レベルは最大値 (合計ではない)', () => {
 	it('カテゴリ別レベルの最大値を返す', () => {

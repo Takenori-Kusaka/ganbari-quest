@@ -1,8 +1,8 @@
 <script lang="ts">
-import { getCategoryDisplayName, getChildAdventureStartLabels } from '$lib/domain/labels';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { soundService } from '$lib/ui/sound';
+import { getCategoryDisplayName, getChildAdventureStartLabels } from '#lib/domain/labels.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { soundService } from '#lib/ui/sound/index.ts';
 
 interface Props {
 	open: boolean;

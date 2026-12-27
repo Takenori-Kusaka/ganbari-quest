@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/certificate-service.ts
 // がんばり証明書サービス — 証明書の発行判定・一覧取得
 
@@ -7,16 +7,16 @@ import {
 	MONTHLY_HABIT_DAYS_THRESHOLD,
 	MONTHLY_HABIT_POINTS,
 	STREAK_MILESTONE_DAYS,
-} from '$lib/domain/constants/habit-milestones';
+} from '#lib/domain/constants/habit-milestones.ts';
 import {
 	findCertificateById,
 	findCertificates,
 	hasCertificate,
 	issueCertificate,
-} from '$lib/server/db/certificate-repo';
-import { insertPointEntry } from '$lib/server/db/point-repo';
-import type { Certificate } from '$lib/server/db/types';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/certificate-repo.ts';
+import { insertPointEntry } from '#lib/server/db/point-repo.ts';
+import type { Certificate } from '#lib/server/db/types/index.ts';
+import { logger } from '#lib/server/logger.ts';
 
 // ============================================================
 // Types
@@ -235,7 +235,7 @@ export async function issueMonthlyHabitCertificateIfEligible(
 	yearMonth: string,
 	tenantId: string,
 ): Promise<Certificate | null> {
-	const { getMonthlyReport } = await import('$lib/server/services/report-service');
+	const { getMonthlyReport } = await import('#lib/server/services/report-service.ts');
 	const report = await getMonthlyReport(tenantId, childId, yearMonth);
 	if (!report) return null;
 	if (report.daysWithActivity < MONTHLY_HABIT_DAYS_THRESHOLD) return null;
@@ -278,7 +278,7 @@ export async function issueMonthlyHabitCertificateIfEligible(
 	// 通知と同じく付帯物 — 失敗しても証明書と通貨は取り消さない。
 	try {
 		const { recordHabitCertificateNotice } = await import(
-			'$lib/server/services/habit-certificate-notice-service'
+			'#lib/server/services/habit-certificate-notice-service.ts'
 		);
 		await recordHabitCertificateNotice(
 			{ childId, yearMonth, points: MONTHLY_HABIT_POINTS },
@@ -300,7 +300,7 @@ export async function issueMonthlyHabitCertificateIfEligible(
 	// 設定を読めなかったときは送らない (オフにした保護者に届けてしまう側に倒さない)。
 	try {
 		const { getNotificationSettings, sendPushNotification } = await import(
-			'$lib/server/services/notification-service'
+			'#lib/server/services/notification-service.ts'
 		);
 		const settings = await getNotificationSettings(tenantId);
 		if (settings.achievementsEnabled) {

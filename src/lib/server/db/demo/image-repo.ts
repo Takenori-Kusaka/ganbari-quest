@@ -1,8 +1,8 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo IImageRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 
-import { DEMO_CHILDREN } from '$lib/server/demo/demo-data';
+import { DEMO_CHILDREN } from '#lib/server/demo/demo-data.ts';
 import type { CharacterImage, Child, InsertCharacterImageInput } from '../types';
 
 export async function findCachedImage(

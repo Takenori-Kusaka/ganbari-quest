@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #3268 (EPIC #3260 C4): 家族メンバー（招待・閲覧リンク）ページガイド。文言は labels.ts に集約（#3264）。
 // #4672 (EPIC #4650): step を画面の DOM 順（メンバー一覧 → 招待作成 → 保留中の招待 → 閲覧リンク）に

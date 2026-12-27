@@ -3,12 +3,15 @@
 // 実際の AWS Cognito なしでログイン/認可フローをテスト可能にする
 
 import type { RequestEvent } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_PLAN, type SubscriptionPlan } from '$lib/domain/constants/subscription-plan';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { CONTEXT_COOKIE_NAME, IDENTITY_COOKIE_NAME } from '$lib/domain/validation/auth';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { logger } from '$lib/server/logger';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import {
+	SUBSCRIPTION_PLAN,
+	type SubscriptionPlan,
+} from '#lib/domain/constants/subscription-plan.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { CONTEXT_COOKIE_NAME, IDENTITY_COOKIE_NAME } from '#lib/domain/validation/auth.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { logger } from '#lib/server/logger.ts';
 import { authorizeCognito } from '../authorization';
 import { getContextMaxAge, signContext, verifyContext } from '../context-token';
 import type { AuthContext, AuthProvider, AuthResult, Identity, Role } from '../types';

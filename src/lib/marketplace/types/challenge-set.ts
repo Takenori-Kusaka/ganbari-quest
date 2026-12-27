@@ -24,11 +24,11 @@
  *   - $lib/marketplace/schemas/challenge-set-schema
  */
 
-import { marketplaceRegistry } from '$lib/marketplace/registry.js';
-import type { ChallengeSetPayload } from '$lib/marketplace/schemas/challenge-set-schema.js';
-import { ChallengeSetPayloadSchema } from '$lib/marketplace/schemas/challenge-set-schema.js';
-import { challengeSetStrategy } from '$lib/marketplace/strategies/challenge-set-strategy.js';
-import type { MarketplaceTypeDescriptor } from '$lib/marketplace/types.js';
+import { marketplaceRegistry } from '#lib/marketplace/registry.js';
+import type { ChallengeSetPayload } from '#lib/marketplace/schemas/challenge-set-schema.js';
+import { ChallengeSetPayloadSchema } from '#lib/marketplace/schemas/challenge-set-schema.js';
+import { challengeSetStrategy } from '#lib/marketplace/strategies/challenge-set-strategy.js';
+import type { MarketplaceTypeDescriptor } from '#lib/marketplace/types.js';
 
 /** challenge-set Descriptor (Registry に登録される本体) */
 export const challengeSetDescriptor: MarketplaceTypeDescriptor<

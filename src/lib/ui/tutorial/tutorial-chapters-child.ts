@@ -1,4 +1,4 @@
-import { getChildPageGuideLabels, getChildTutorialLabels } from '$lib/domain/labels';
+import { getChildPageGuideLabels, getChildTutorialLabels } from '#lib/domain/labels.ts';
 import {
 	CHILD_HOME_GUIDE_PAGE,
 	type ChildChapterBuilder,

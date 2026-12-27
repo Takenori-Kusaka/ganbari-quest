@@ -6,8 +6,8 @@
 //   旧 per-child instance (`childId` 列) は migrate-local.ts で family master 化済み。
 
 import { and, desc, eq, inArray, isNull, or } from 'drizzle-orm';
-import type { ArchivedReason } from '$lib/domain/archive-types';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import {
 	checklistLogs,

@@ -3,15 +3,15 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// $app/environment.dev をモックで切り替えられるようにする
+// $app/env の dev をモックで切り替えられるようにする
 const devState = { dev: true };
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	get dev() {
 		return devState.dev;
 	},
 }));
 
-import type { AuthContext } from '$lib/server/auth/types';
+import type { AuthContext } from '#lib/server/auth/types.ts';
 import {
 	applyDebugPlanOverride,
 	getDebugPlanOverride,
@@ -19,7 +19,7 @@ import {
 	getDebugPlanTier,
 	getDebugTrialOverride,
 	isDebugPlanActive,
-} from '$lib/server/debug-plan';
+} from '#lib/server/debug-plan.ts';
 
 const ORIGINAL_ENV = { ...process.env };
 

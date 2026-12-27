@@ -62,7 +62,7 @@
 - 録音（MP3）は ID3v2 タグを取り除く（`sanitizeAudio`。呼び出し元は `src/lib/server/services/voice-service.ts`）
 - バックアップ ZIP から復元したファイルは再エンコードしない。次の配信時の検査で守る
 - 配信時は、許可リストに無い Content-Type を `application/octet-stream` に落とし（`safeContentType`）、ラスタ画像以外は `Content-Disposition: attachment` で返す（`safeContentDisposition`）。不変条件は [14-セキュリティ設計書.md](14-セキュリティ設計書.md) §7.2.1
-- CSP（`object-src 'none'` など）で、ブラウザ側でも防ぐ（`svelte.config.js` の `kit.csp`、[14-セキュリティ設計書.md](14-セキュリティ設計書.md) §7.1）
+- CSP（`object-src 'none'` など）で、ブラウザ側でも防ぐ（`vite.config.ts` の `sveltekit({ csp })`、[14-セキュリティ設計書.md](14-セキュリティ設計書.md) §7.1）
 
 ### 5.3 保存データと配信
 

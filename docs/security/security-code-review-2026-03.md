@@ -591,7 +591,7 @@ SAQ A は以下の条件を満たす加盟店に適用される:
 
 | チェック項目 | 結果 |
 |------------|------|
-| Stripe Secret Key はサーバーサイドのみで使用 | OK: `$lib/server/stripe/client.ts` で環境変数から取得 |
+| Stripe Secret Key はサーバーサイドのみで使用 | OK: `#lib/server/stripe/client.ts` で環境変数から取得 |
 | Secret Key がクライアントに露出しない | OK: `+server.ts` 内のみで使用 |
 | Webhook 署名検証の実装 | OK: `stripe.webhooks.constructEvent()` 使用 |
 | Checkout Session の tenantId はサーバー側で設定 | OK: `requireTenantId(locals)` から取得 |

@@ -23,7 +23,7 @@ let settings: Map<string, string> = new Map();
 /** この key の読み取りだけを失敗させる (印の読み取り失敗を単独で再現するため)。 */
 let throwOnKey: string | null = null;
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: vi.fn(async (key: string, tenantId: string) => {
 		if (throwOnKey === key) throw new Error('settings unavailable');
 		return settings.get(`${tenantId}:${key}`);
@@ -34,17 +34,21 @@ vi.mock('$lib/server/db/settings-repo', () => ({
 	getSettings: vi.fn(async () => ({})),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn(async () => [{ id: 'c-1', nickname: 'まさと', age: 7 }]),
 	getArchivedChildren: vi.fn(async () => []),
 }));
-vi.mock('$lib/server/services/activity-service', () => ({ getActivities: vi.fn(async () => []) }));
+vi.mock('#lib/server/services/activity-service.ts', () => ({
+	getActivities: vi.fn(async () => []),
+}));
 // #4910: rewards の完了判定は per-child reward (`getChildSpecialRewards`) を見る。
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	getChildSpecialRewards: vi.fn(async () => ({ rewards: [], totalPoints: 0 })),
 }));
-vi.mock('$lib/server/db/checklist-repo', () => ({ findTemplatesByChild: vi.fn(async () => []) }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
+	findTemplatesByChild: vi.fn(async () => []),
+}));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

@@ -1,13 +1,13 @@
 <script lang="ts">
-import type { ChildId } from '$lib/domain/ids';
-import { ADMIN_HOME_LABELS, DEMO_LABELS, USAGE_TIME_LABELS } from '$lib/domain/labels';
-import type { PointSettings } from '$lib/domain/point-display';
-import { formatPointValue, getUnitLabel } from '$lib/domain/point-display';
-import WeeklyUsageChart from '$lib/features/usage/WeeklyUsageChart.svelte';
-import MonthlyValuePreview from '$lib/features/value-preview/MonthlyValuePreview.svelte';
-import type { OnboardingProgress } from '$lib/server/services/onboarding-service';
-import type { TenantValuePreview } from '$lib/server/services/value-preview-service';
-import Card from '$lib/ui/primitives/Card.svelte';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { ADMIN_HOME_LABELS, DEMO_LABELS, USAGE_TIME_LABELS } from '#lib/domain/labels.ts';
+import type { PointSettings } from '#lib/domain/point-display.ts';
+import { formatPointValue, getUnitLabel } from '#lib/domain/point-display.ts';
+import WeeklyUsageChart from '#lib/features/usage/WeeklyUsageChart.svelte';
+import MonthlyValuePreview from '#lib/features/value-preview/MonthlyValuePreview.svelte';
+import type { OnboardingProgress } from '#lib/server/services/onboarding-service.ts';
+import type { TenantValuePreview } from '#lib/server/services/value-preview-service.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 import ChildListCard from './ChildListCard.svelte';
 import NotificationPermissionBanner from './NotificationPermissionBanner.svelte';
 import OnboardingChecklist from './OnboardingChecklist.svelte';

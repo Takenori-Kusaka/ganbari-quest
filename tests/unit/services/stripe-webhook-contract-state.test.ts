@@ -39,7 +39,7 @@ const mockFindTenantById = vi.fn();
 const mockUpdateTenantStripe = vi.fn();
 const mockFindTenantByStripeCustomerId = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findTenantById: mockFindTenantById,
@@ -60,12 +60,12 @@ vi.mock('$lib/server/db/factory', () => ({
 const mockIsStripeEnabled = vi.fn();
 const mockGetStripeClient = vi.fn();
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: (...args: unknown[]) => mockIsStripeEnabled(...args),
 	getStripeClient: (...args: unknown[]) => mockGetStripeClient(...args),
 }));
 
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({
 		monthly: { priceId: 'price_monthly_123', amount: 500, interval: 'month', label: '月額' },
 		'family-monthly': {
@@ -86,13 +86,13 @@ vi.mock('$lib/server/stripe/config', () => ({
 	CURRENCY: 'jpy',
 }));
 
-vi.mock('$lib/server/stripe/alert', () => ({ notifyStripeAlert: vi.fn() }));
+vi.mock('#lib/server/stripe/alert.ts', () => ({ notifyStripeAlert: vi.fn() }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyBillingEvent: vi.fn().mockResolvedValue(undefined),
 }));
 

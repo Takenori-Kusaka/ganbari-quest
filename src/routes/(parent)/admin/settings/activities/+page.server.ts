@@ -2,19 +2,22 @@
 // 旧 /admin/settings/+page.server.ts から decay / point / defaultChild / sibling 関連を移行。
 
 import { fail } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { createPlanLimitError } from '$lib/domain/errors';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { PLAN_GATE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
-import type { CurrencyCode, PointUnitMode } from '$lib/domain/point-display';
-import { CURRENCY_CODES } from '$lib/domain/point-display';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { getDefaultChildId, setDefaultChildId } from '$lib/server/services/default-child-service';
-import { getPlanLimits, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { createPlanLimitError } from '#lib/domain/errors.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { PLAN_GATE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import type { CurrencyCode, PointUnitMode } from '#lib/domain/point-display.ts';
+import { CURRENCY_CODES } from '#lib/domain/point-display.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import {
+	getDefaultChildId,
+	setDefaultChildId,
+} from '#lib/server/services/default-child-service.ts';
+import { getPlanLimits, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

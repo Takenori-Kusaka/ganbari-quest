@@ -14,7 +14,7 @@
 //     前提の防御。DSQL uuid は全域一意だが IDOR 形状排除のため両述語を維持、sqlite と同 shape)。
 
 import { sql } from 'drizzle-orm';
-import { todayDateJST } from '$lib/domain/date-utils';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
 import type {
 	ITrialHistoryRepo,
 	TrialHistoryRow,

@@ -3,11 +3,11 @@
 // accountDelete / logout は client-side fetch + a href 遷移なので server action 不要。
 
 import { fail } from '@sveltejs/kit';
-import { isValidPinFormat } from '$lib/domain/constants/oyakagi';
-import { OYAKAGI_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { changePin } from '$lib/server/services/auth-service';
+import { isValidPinFormat } from '#lib/domain/constants/oyakagi.ts';
+import { OYAKAGI_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { changePin } from '#lib/server/services/auth-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

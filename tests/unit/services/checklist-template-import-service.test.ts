@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/checklist-template-import-service.test.ts
 // #2137 (MP-2) checklist-template-import-service unit tests
 //
@@ -15,22 +15,22 @@ const mockFindTemplatesByTenant = vi.fn();
 const mockCreateTemplate = vi.fn();
 const mockAddTemplateItem = vi.fn();
 
-vi.mock('$lib/data/marketplace', () => ({
+vi.mock('#lib/data/marketplace/index.ts', () => ({
 	getMarketplaceItem: (...args: unknown[]) => mockGetMarketplaceItem(...args),
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...args),
 	// #2362 PR-5 (ADR-0055): family master 化に伴い tenant scope 重複判定で使用
 	findTemplatesByTenant: (...args: unknown[]) => mockFindTemplatesByTenant(...args),
 }));
 
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	createTemplate: (...args: unknown[]) => mockCreateTemplate(...args),
 	addTemplateItem: (...args: unknown[]) => mockAddTemplateItem(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

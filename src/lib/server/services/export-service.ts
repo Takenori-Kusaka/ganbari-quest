@@ -1,6 +1,6 @@
-import { jstDateOfIso } from '$lib/domain/date-utils';
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
-import { asCategoryId } from '$lib/domain/ids';
+import { jstDateOfIso } from '#lib/domain/date-utils.ts';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
+import { asCategoryId } from '#lib/domain/ids.ts';
 
 // src/lib/server/services/export-service.ts
 // 家族データエクスポートサービス（Phase 1: エクスポートのみ）
@@ -10,7 +10,7 @@ import {
 	CATEGORY_CODES,
 	type CategoryCode,
 	toCategoryCode,
-} from '$lib/domain/categories';
+} from '#lib/domain/categories.ts';
 import {
 	EXPORT_FORMAT,
 	EXPORT_VERSION,
@@ -42,25 +42,25 @@ import {
 	type ExportStatusHistory,
 	type ExportTitle,
 	type ExportTransactionData,
-} from '$lib/domain/export-format';
-import { findActivities, findActivityLogs } from '$lib/server/db/activity-repo';
+} from '#lib/domain/export-format.ts';
+import { findActivities, findActivityLogs } from '#lib/server/db/activity-repo.ts';
 import {
 	findLogsByChild,
 	findOverridesByChild,
 	findTemplateItems,
 	findTemplatesByChild,
-} from '$lib/server/db/checklist-repo';
-import { findAllChildren } from '$lib/server/db/child-repo';
-import { findEvaluationsByChild } from '$lib/server/db/evaluation-repo';
-import { getRepos } from '$lib/server/db/factory';
-import { findStreak } from '$lib/server/db/login-bonus-repo';
-import { findPointHistory } from '$lib/server/db/point-repo';
-import { findRedemptionRequestsByTenant } from '$lib/server/db/reward-redemption-repo';
-import { getSettings } from '$lib/server/db/settings-repo';
-import { findSpecialRewards } from '$lib/server/db/special-reward-repo';
-import { findRecentStatusHistory, findStatuses } from '$lib/server/db/status-repo';
-import { logger } from '$lib/server/logger';
-import { tenantPrefix } from '$lib/server/storage-keys';
+} from '#lib/server/db/checklist-repo.ts';
+import { findAllChildren } from '#lib/server/db/child-repo.ts';
+import { findEvaluationsByChild } from '#lib/server/db/evaluation-repo.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { findStreak } from '#lib/server/db/login-bonus-repo.ts';
+import { findPointHistory } from '#lib/server/db/point-repo.ts';
+import { findRedemptionRequestsByTenant } from '#lib/server/db/reward-redemption-repo.ts';
+import { getSettings } from '#lib/server/db/settings-repo.ts';
+import { findSpecialRewards } from '#lib/server/db/special-reward-repo.ts';
+import { findRecentStatusHistory, findStatuses } from '#lib/server/db/status-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { tenantPrefix } from '#lib/server/storage-keys.ts';
 
 // エクスポートファイルに埋める hex color は表示層の関心事 (歴史的にカテゴリ SSOT の master
 // palette と別値で出力されてきた) のため、SSOT ($lib/domain/categories.ts) に統合せず

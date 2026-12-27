@@ -15,7 +15,7 @@
 // - childId は内部 ID だが、**顧客に見せる出力ではなく運用ログ**なので載せる (これが無いと
 //   「どのレコードが壊れているか」を追えず、調査のために結局 DB を舐めることになる)
 
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 
 export interface OrphanChildReferenceParams {
 	/** テナント (集計・調査の起点) */

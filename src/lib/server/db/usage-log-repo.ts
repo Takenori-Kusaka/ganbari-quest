@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/usage-log-repo.ts — Facade (delegates to factory、#4719)
 // 以前は sqlite 固定 import で、本番 pg-core (DSQL / PGlite) では表未作成 throw → WARN + 0 分に
 // 化けていた (#4680 class)。backend 選択は factory (getRepos().usageLog) に一本化する。

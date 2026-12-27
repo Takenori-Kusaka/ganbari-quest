@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/server/db/demo/reward-marketplace.test.ts
 // #2097 Phase B-7: demo Lambda の reward 経路 marketplace integration 検証。
 // settings-repo の `reward_templates` キー + special-reward-repo の child shop 用 pre-granted rewards。

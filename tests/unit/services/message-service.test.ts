@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/message-service.test.ts
 // おうえんメッセージサービスのユニットテスト
 
@@ -16,12 +16,12 @@ import {
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -34,7 +34,7 @@ const mockFindUnshownMessage = vi.fn();
 const mockCountUnshownMessages = vi.fn();
 const mockMarkMessageShown = vi.fn();
 
-vi.mock('$lib/server/db/message-repo', () => ({
+vi.mock('#lib/server/db/message-repo.ts', () => ({
 	insertMessage: (...args: unknown[]) => mockInsertMessage(...args),
 	findMessages: (...args: unknown[]) => mockFindMessages(...args),
 	findUnshownMessage: (...args: unknown[]) => mockFindUnshownMessage(...args),

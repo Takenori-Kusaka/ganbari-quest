@@ -25,7 +25,7 @@
 //     (sqlite backend と同一 shape)。
 
 import { sql } from 'drizzle-orm';
-import { type ActivityId, asActivityId, asCategoryId, type ChildId } from '$lib/domain/ids';
+import { type ActivityId, asActivityId, asCategoryId, type ChildId } from '#lib/domain/ids.ts';
 import type { IDailyMissionRepo } from '../interfaces/daily-mission-repo.interface';
 import { ACTIVITY_COLUMNS, type ChildActivityRow, toChildActivity } from './child-activity-repo';
 import { CHILD_COLUMNS, type ChildRow, toChild } from './child-repo';

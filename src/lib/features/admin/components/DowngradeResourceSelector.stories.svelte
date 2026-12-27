@@ -19,13 +19,13 @@
  *     `canvasElement` には届かない。`screen` (document.body 起点) で query する。
  *   - 表示テキストの mock は `STORYBOOK_LABELS` 経由 (docs/DESIGN.md §6 Storybook ラベル方針)。
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, fn, screen, waitFor } from 'storybook/test';
-import { PLAN_HISTORY_RETENTION_DAYS } from '$lib/domain/constants/plan-retention';
-import type { DowngradePreview } from '$lib/domain/downgrade-types';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
-import { DOWNGRADE_RESOURCE_SELECTOR_LABELS, STORYBOOK_LABELS } from '$lib/domain/labels';
-import { assertPrecedes } from '$lib/ui/primitives/story-play-helpers';
+import { PLAN_HISTORY_RETENTION_DAYS } from '#lib/domain/constants/plan-retention.ts';
+import type { DowngradePreview } from '#lib/domain/downgrade-types.ts';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
+import { DOWNGRADE_RESOURCE_SELECTOR_LABELS, STORYBOOK_LABELS } from '#lib/domain/labels.ts';
+import { assertPrecedes } from '#lib/ui/primitives/story-play-helpers.ts';
 import DowngradeResourceSelector from './DowngradeResourceSelector.svelte';
 
 const L = STORYBOOK_LABELS.downgradeResourceSelector;

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
 
 type Severity = 'info' | 'warning' | 'error';
 type Action = 'retry' | 'fix_input' | 'contact_admin' | 'none';

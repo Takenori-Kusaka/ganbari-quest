@@ -12,7 +12,7 @@
 //     バックアップ復元は insertChild を直接呼ぶ) に対する防御線として残す
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getDefaultUiMode } from '$lib/domain/validation/age-tier';
+import { getDefaultUiMode } from '#lib/domain/validation/age-tier.ts';
 
 const insertChildSpy = vi.fn(async (input: Record<string, unknown>, _tenantId: string) => ({
 	id: 1,
@@ -20,7 +20,7 @@ const insertChildSpy = vi.fn(async (input: Record<string, unknown>, _tenantId: s
 	uiModeManuallySet: 0,
 }));
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	// fake repo: 既定値を一切持たない (渡された値をそのまま返す)
 	insertChild: (input: Record<string, unknown>, tenantId: string) =>
 		insertChildSpy(input, tenantId),
@@ -31,16 +31,16 @@ vi.mock('$lib/server/db/child-repo', () => ({
 	updateChild: vi.fn(),
 	deleteChild: vi.fn(),
 }));
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	deleteByPrefix: vi.fn(),
 	deleteFile: vi.fn(),
 	listFiles: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-const { addChild } = await import('$lib/server/services/child-service');
+const { addChild } = await import('#lib/server/services/child-service.ts');
 
 describe('#4419 addChild は uiMode を repo に渡す前に解決する', () => {
 	beforeEach(() => insertChildSpy.mockClear());

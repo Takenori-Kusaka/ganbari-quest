@@ -15,14 +15,14 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { error, json } from '@sveltejs/kit';
-import { OWNER_GATE_LABELS } from '$lib/domain/labels';
-import { ownerGateResponse } from '$lib/server/auth/owner-gate';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { OWNER_GATE_LABELS } from '#lib/domain/labels.ts';
+import { ownerGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	type ResumeSubscriptionResult,
 	resumeSubscription,
-} from '$lib/server/services/stripe-service';
+} from '#lib/server/services/stripe-service.ts';
 
 export const POST: RequestHandler = async ({ locals }) => {
 	const context = locals.context;

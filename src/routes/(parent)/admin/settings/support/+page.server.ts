@@ -7,17 +7,17 @@ import {
 	type BackupHealthVerdict,
 	evaluateBackupHealth,
 	isBackupNotificationConfigured,
-} from '$lib/domain/backup-health';
+} from '#lib/domain/backup-health.ts';
 // #4512: validation / 通知本文の文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { SETTINGS_LABELS } from '$lib/domain/labels';
-import { getEnv } from '$lib/runtime/env';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { generateInquiryId, saveInquiry } from '$lib/server/db/inquiry-repo';
-import { logger } from '$lib/server/logger';
-import { notifyInquiry } from '$lib/server/services/discord-notify-service';
-import { sendInquiryConfirmationEmail } from '$lib/server/services/email-service';
-import { getPgliteBackupStatus } from '$lib/server/services/pglite-backup-service';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { getEnv } from '#lib/runtime/env.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { generateInquiryId, saveInquiry } from '#lib/server/db/inquiry-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { notifyInquiry } from '#lib/server/services/discord-notify-service.ts';
+import { sendInquiryConfirmationEmail } from '#lib/server/services/email-service.ts';
+import { getPgliteBackupStatus } from '#lib/server/services/pglite-backup-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

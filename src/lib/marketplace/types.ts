@@ -17,9 +17,9 @@
  *   - ADR-0010 (Pre-PMF Bucket A: 浪費防止)
  *   - ADR-0014 / #1350 (OSS 先調査)
  */
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 
-import type { MarketplaceItemType } from '$lib/domain/marketplace-item';
+import type { MarketplaceItemType } from '#lib/domain/marketplace-item.ts';
 
 // ── 5 type 拡張: challenge-set を含む ────────────────────────────
 // domain/marketplace-item.ts の `MarketplaceItemType` は 4 値だが、

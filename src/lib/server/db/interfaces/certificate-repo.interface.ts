@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/interfaces/certificate-repo.interface.ts
 // ICertificateRepo — Certificate (がんばり証明書) repository contract.
 //

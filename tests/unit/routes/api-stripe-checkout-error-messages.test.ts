@@ -15,7 +15,7 @@ import { SUBSCRIPTION_PAGE_LABELS } from '../../../src/lib/domain/labels';
 
 const mockCreateCheckoutSession = vi.fn();
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	createCheckoutSession: (...args: unknown[]) => mockCreateCheckoutSession(...args),
 }));
 

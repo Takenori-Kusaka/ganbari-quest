@@ -3,10 +3,10 @@
 // `/auth/join` の表示部を切り出したもの (membership 未確定の状態は local backend で
 // 再現できない #3732 ため、見た目の検証は Storybook が担う)。
 
-import { AUTH_JOIN_LABELS } from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { AUTH_JOIN_LABELS } from '#lib/domain/labels.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 interface Props {
 	/** 受諾拒否の説明文。招待を持っていない場合は null。 */

@@ -3,9 +3,9 @@
 //        admin UI は一覧の inviteId を渡す。revokeInvite が tenant 束縛で検証する。
 
 import { json } from '@sveltejs/kit';
-import { OWNER_GATE_LABELS } from '$lib/domain/labels';
-import { ownerGateResponse } from '$lib/server/auth/owner-gate';
-import { revokeInvite } from '$lib/server/services/invite-service';
+import { OWNER_GATE_LABELS } from '#lib/domain/labels.ts';
+import { ownerGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { revokeInvite } from '#lib/server/services/invite-service.ts';
 import type { RequestHandler } from './$types';
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {

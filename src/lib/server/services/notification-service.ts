@@ -3,33 +3,33 @@
 // ローカルモード (AUTH_MODE=local) ではログ出力のみ
 
 import * as webpush from 'web-push';
-import { formatChildName } from '$lib/domain/child-display';
+import { formatChildName } from '#lib/domain/child-display.ts';
 import {
 	ACHIEVEMENT_NOTIFICATION_TYPES,
 	DEFAULT_QUIET_END,
 	DEFAULT_QUIET_START,
 	MAX_DAILY_ACHIEVEMENT_NOTIFICATIONS,
 	MAX_DAILY_NOTIFICATIONS,
-} from '$lib/domain/constants/notification';
+} from '#lib/domain/constants/notification.ts';
 import {
 	addDaysJST,
 	jstDayStartUtcIso,
 	jstMinuteOfDay,
 	todayDateJST,
-} from '$lib/domain/date-utils';
-import { POINT_TERMS } from '$lib/domain/terms';
+} from '#lib/domain/date-utils.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
 import {
 	countLogsBetween,
 	deleteByEndpoint,
 	findByTenant,
 	insertLog,
-} from '$lib/server/db/push-subscription-repo';
-import { getSettings } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/push-subscription-repo.ts';
+import { getSettings } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	isDefinitelyMaliciousEndpoint,
 	validatePushEndpoint,
-} from '$lib/server/services/push-endpoint-validation';
+} from '#lib/server/services/push-endpoint-validation.ts';
 
 // ============================================================
 // 型定義

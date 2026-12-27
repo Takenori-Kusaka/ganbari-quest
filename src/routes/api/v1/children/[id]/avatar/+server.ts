@@ -1,19 +1,19 @@
 import { error, json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { findChildById } from '$lib/server/db/activity-repo';
-import { updateChildAvatarUrl } from '$lib/server/db/image-repo';
-import { logger } from '$lib/server/logger';
-import { sanitizeImage } from '$lib/server/security/file-sanitizer';
-import { validateImageMagicBytes } from '$lib/server/security/magic-bytes';
-import { deleteFile, saveFile } from '$lib/server/storage';
+import { asChildId } from '#lib/domain/ids.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { findChildById } from '#lib/server/db/activity-repo.ts';
+import { updateChildAvatarUrl } from '#lib/server/db/image-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { sanitizeImage } from '#lib/server/security/file-sanitizer.ts';
+import { validateImageMagicBytes } from '#lib/server/security/magic-bytes.ts';
+import { deleteFile, saveFile } from '#lib/server/storage.ts';
 import {
 	assertTenantScopedStorageKey,
 	avatarKey,
 	publicUrlToStorageKey,
 	storageKeyToPublicUrl,
-} from '$lib/server/storage-keys';
+} from '#lib/server/storage-keys.ts';
 import type { RequestHandler } from './$types';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB

@@ -17,11 +17,11 @@ vi.mock('$app/forms', () => ({
 	enhance: () => ({ destroy: () => {} }),
 }));
 vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn(async () => {}) }));
-vi.mock('$lib/features/reward-celebration', () => ({
+vi.mock('#lib/features/reward-celebration/index.ts', () => ({
 	playRewardCelebration: vi.fn(async () => {}),
 }));
-vi.mock('$lib/ui/primitives/Toast.svelte', () => ({ showToast: vi.fn(), default: () => {} }));
-vi.mock('$lib/features/point-flight/point-flight.svelte', () => ({
+vi.mock('#lib/ui/primitives/Toast.svelte', () => ({ showToast: vi.fn(), default: () => {} }));
+vi.mock('#lib/features/point-flight/point-flight.svelte.ts', () => ({
 	animateBalanceChange: vi.fn(async () => {}),
 	captureFlightOrigin: vi.fn(() => null),
 }));

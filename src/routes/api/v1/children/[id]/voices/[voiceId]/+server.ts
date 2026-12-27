@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { activateVoice, deleteVoice } from '$lib/server/services/voice-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { activateVoice, deleteVoice } from '#lib/server/services/voice-service.ts';
 import type { RequestHandler } from './$types';
 
 /** PATCH /api/v1/children/:id/voices/:voiceId — アクティブ切替 */

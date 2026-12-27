@@ -1,18 +1,18 @@
 import {
 	getSetupChecklistPreset,
 	type SetupChecklistPreset,
-} from '$lib/data/setup-checklist-presets';
-import type { CategoryCode } from '$lib/domain/categories';
-import type { ChildId } from '$lib/domain/ids';
+} from '#lib/data/setup-checklist-presets/index.ts';
+import type { CategoryCode } from '#lib/domain/categories.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	assignTemplateToChildren,
 	findAssignmentsByTemplate,
 	findTemplateItems,
 	findTemplatesByChild,
 	findTemplatesByTenant,
-} from '$lib/server/db/checklist-repo';
-import { logger } from '$lib/server/logger';
-import { addTemplateItem, createTemplate } from '$lib/server/services/checklist-service';
+} from '#lib/server/db/checklist-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { addTemplateItem, createTemplate } from '#lib/server/services/checklist-service.ts';
 
 /** アンケートの回答 */
 export interface QuestionnaireAnswers {
@@ -302,8 +302,8 @@ async function findPristineOrphanForPreset(
  * #4907: 以前は `fetch('/checklist-presets/...')` → 失敗時 `fs.readFileSync` の
  * cwd 依存フォールバックで、packaged deploy (Lambda / NUC Docker) では両方失敗して
  * 無言で `null` を返していた (本番だけ 0 件作成・エラーなし)。build-time bundled JSON
- * (`$lib/data/setup-checklist-presets`) からの同期読み込みに統一し、実行時 I/O と
- * cwd 依存を排除する (`$lib/data/marketplace` と同じパターン)。
+ * (`#lib/data/setup-checklist-presets/index.ts`) からの同期読み込みに統一し、実行時 I/O と
+ * cwd 依存を排除する (`#lib/data/marketplace/index.ts` と同じパターン)。
  */
 function loadPreset(presetId: string): ChecklistPreset | null {
 	const preset = getSetupChecklistPreset(presetId);

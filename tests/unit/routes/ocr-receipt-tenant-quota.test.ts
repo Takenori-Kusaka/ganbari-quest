@@ -17,11 +17,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockOcrReceipt = vi.fn();
-vi.mock('$lib/server/services/receipt-ocr-service', () => ({
+vi.mock('#lib/server/services/receipt-ocr-service.ts', () => ({
 	ocrReceipt: (...args: unknown[]) => mockOcrReceipt(...args),
 	RECEIPT_MAX_IMAGE_BYTES: 5 * 1024 * 1024,
 }));
-vi.mock('$lib/server/security/magic-bytes', () => ({
+vi.mock('#lib/server/security/magic-bytes.ts', () => ({
 	validateBase64ImageMagicBytes: () => ({ valid: true }),
 }));
 

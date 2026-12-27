@@ -6,19 +6,19 @@
 // ユーザ向けステータスは ON/OFF + 異常系 (ブロック/非対応) に集約 (内部状態ジャーゴン排除)。
 
 import { onMount } from 'svelte';
-import { enhance } from '$app/forms';
-import { APP_LABELS, PAGE_TITLES, SETTINGS_LABELS } from '$lib/domain/labels';
+import { APP_LABELS, PAGE_TITLES, SETTINGS_LABELS } from '#lib/domain/labels.ts';
 import {
 	getPushStatus,
 	getPushStatusSync,
 	type PushStatus,
 	subscribeToPush,
 	unsubscribeFromPush,
-} from '$lib/features/admin/push-subscription';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+} from '#lib/features/admin/push-subscription.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 
 let { data, form } = $props();
 

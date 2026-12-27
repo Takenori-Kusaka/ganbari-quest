@@ -12,18 +12,18 @@ import { OWNER_GATE_LABELS } from '../../../src/lib/domain/labels';
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
 const mockToggle = vi.fn();
-vi.mock('$lib/server/services/activity-pin-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/activity-pin-service')>(
-		'$lib/server/services/activity-pin-service',
-	);
+vi.mock('#lib/server/services/activity-pin-service.ts', async () => {
+	const actual = await vi.importActual<
+		typeof import('#lib/server/services/activity-pin-service.ts')
+	>('#lib/server/services/activity-pin-service.ts');
 	return { ...actual, toggleActivityPin: mockToggle };
 });
 const mockLoggerError = vi.fn();
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: mockLoggerError, info: vi.fn(), warn: vi.fn() },
 }));
 
-const { ActivityPinError } = await import('$lib/server/services/activity-pin-service');
+const { ActivityPinError } = await import('#lib/server/services/activity-pin-service.ts');
 const { DELETE, POST } = await import(
 	'../../../src/routes/api/v1/children/[id]/activities/[activityId]/pin/+server'
 );

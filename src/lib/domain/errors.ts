@@ -6,7 +6,7 @@
 
 // PlanTier はドメインの概念だが、現状は plan-limit-service.ts に定義されているため
 // type-only import で利用する（実行時に server コードを読み込まない）。
-import type { PlanTier } from '$lib/server/services/plan-limit-service';
+import type { PlanTier } from '#lib/server/services/plan-limit-service.ts';
 
 /**
  * プラン制限で API / フォームアクションが拒否された際のエラー body。
@@ -16,7 +16,7 @@ import type { PlanTier } from '$lib/server/services/plan-limit-service';
  * ## レスポンス例
  *
  * `message` は `PLAN_GATE_LABELS.standardOrAboveFor('AI 活動提案')` 等で組み立てる
- * （プラン名直書き禁止、SSOT は labels 層の `PLAN_GATE_LABELS` (`$lib/domain/labels`) / #1925 / #1926）。
+ * （プラン名直書き禁止、SSOT は labels 層の `PLAN_GATE_LABELS` (`#lib/domain/labels.ts`) / #1925 / #1926）。
  *
  * ```json
  * {
@@ -59,7 +59,7 @@ export const PLAN_UPGRADE_URL = '/admin/subscription' as const;
  * つまりサーバ側が長い文を作ると、末尾に置いた情報 (例: クラウド保管上限 403 の「削除の候補」) は
  * 途中で切れて顧客に届かない (切れたこと自体は `…` で分かるが、消えた中身は戻らない)。**文を組み立てる側が同じ定数を見て予算内に収める**ため、
  * client 専用だった定数を domain に置き、server / client の双方から参照できるようにした
- * (server から `$lib/ui/error-notify` を import すると Svelte component まで引き込むため不可)。
+ * (server から `#lib/ui/error-notify.ts` を import すると Svelte component まで引き込むため不可)。
  */
 export const MAX_SERVER_MESSAGE_LENGTH = 200;
 
@@ -83,11 +83,11 @@ export type PlanLimitErrorBody = PlanLimitError;
  * PlanLimitError を組み立てるヘルパー。
  *
  * `message` は `PLAN_GATE_LABELS` のテンプレートメソッド経由で組み立てること
- * （プラン名直書き禁止、SSOT は labels 層の `PLAN_GATE_LABELS` (`$lib/domain/labels`) / #1925 / #1926）。
+ * （プラン名直書き禁止、SSOT は labels 層の `PLAN_GATE_LABELS` (`#lib/domain/labels.ts`) / #1925 / #1926）。
  *
  * @example
  * ```ts
- * import { PLAN_GATE_LABELS } from '$lib/domain/labels';
+ * import { PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
  *
  * return json(
  *   {

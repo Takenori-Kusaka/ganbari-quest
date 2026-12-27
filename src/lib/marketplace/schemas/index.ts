@@ -11,7 +11,7 @@
  * 使用例:
  * ```ts
  * import * as v from 'valibot';
- * import { ActivityPackPayloadSchema, type ActivityPackPayload } from '$lib/marketplace/schemas';
+ * import { ActivityPackPayloadSchema, type ActivityPackPayload } from '#lib/marketplace/schemas/index.ts';
  *
  * const result = v.safeParse(ActivityPackPayloadSchema, unknownInput);
  * if (result.success) {

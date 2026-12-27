@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/demo/demo-checklist.test.ts
 // #704: getDemoTodayChecklistsForChild のユニットテスト
 // - 持ち物純化（#1755 / #1709-A）以降、テンプレートを持つ年齢の childId でテンプレートが返る

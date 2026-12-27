@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	loading?: boolean;

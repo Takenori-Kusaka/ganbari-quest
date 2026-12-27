@@ -1,6 +1,6 @@
 <!--
   SiblingCelebration.svelte
-  - #2107: Ark UI Dialog primitive (`$lib/ui/primitives/Dialog.svelte`) ベースに refactor。
+  - #2107: Ark UI Dialog primitive (`#lib/ui/primitives/Dialog.svelte`) ベースに refactor。
     backdrop click / ESC / focus trap / aria-modal は primitive 側に委譲。
   - #2106: z-index は DESIGN §10 `--z-celebration` 階層を `zLayer="celebration"` で適用 (旧生数値 200)。
   - 紙吹雪エフェクトのみ component で保持 (Anti-engagement ADR-0012 整合: 1 件のみ、自動再生なし)。
@@ -14,9 +14,9 @@
     案内する (AC4、claim ボタンは戻さない = #3333 の二重導線排除を維持)。
 -->
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { FEATURES_LABELS } from '$lib/domain/labels';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
 
 interface Props {
 	/** #4410: 「見せた」記録の対象 instance id (form action へ渡す) */

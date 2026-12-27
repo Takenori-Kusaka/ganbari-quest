@@ -9,7 +9,7 @@
  * `tests/fixtures/marketplace/challenge-sets/japan-annual-events.json` (15 件、年間行事 challenge セット)。
  *
  * **値域 SSOT (#3151 slice4 / ADR-0066)**: 値域 literal の直書きを禁止し、domain 層の値域 SSOT 定数
- * (`$lib/domain/validation/challenge-set.ts`) を参照する。
+ * (`#lib/domain/validation/challenge-set.ts`) を参照する。
  * **Issue #3852 Phase B-2 (EPIC #3151 選択肢 B)**: 値域「定数」だけでなく field「schema 構造」も domain
  * 層の field pipe を import して組み立てる。これにより旧来 domain / wire で 2 回宣言していた
  * title/description/monthDay/durationDays/baseTarget/rewardPoints/icon の shape が単一定義になり、境界値
@@ -24,7 +24,7 @@
  */
 
 import * as v from 'valibot';
-import { CATEGORIES, CATEGORY_CODES, CATEGORY_NUMERIC_IDS } from '$lib/domain/categories.js';
+import { CATEGORIES, CATEGORY_CODES, CATEGORY_NUMERIC_IDS } from '#lib/domain/categories.js';
 import {
 	challengeBaseTargetSchema,
 	challengeDescriptionSchema,
@@ -33,7 +33,7 @@ import {
 	challengeMonthDaySchema,
 	challengeRewardPointsSchema,
 	challengeTitleSchema,
-} from '$lib/domain/validation/challenge-set.js';
+} from '#lib/domain/validation/challenge-set.js';
 
 /** picklist エラーメッセージ用の "1 (うんどう) / 2 (べんきょう) / ..." 列挙 (SSOT 派生、#3607) */
 const CATEGORY_ID_CHOICES = CATEGORY_CODES.map(

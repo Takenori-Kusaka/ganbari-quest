@@ -30,12 +30,12 @@ import {
 	INVALID_CONTRACT_STATES,
 	UNCLASSIFIED_CONTRACT_STATE,
 	VALID_CONTRACT_STATES,
-} from '$lib/domain/contract-state';
-import { getRepos } from '$lib/server/db/factory';
+} from '#lib/domain/contract-state.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
 import {
 	JST_MONTH_KEY_PREFIX,
 	LOYALTY_LAST_INCREMENT_MONTH_KEY,
-} from '$lib/server/services/loyalty-service';
+} from '#lib/server/services/loyalty-service.ts';
 
 /** 分類できなかった / 不正だった 1 行。復旧に要る最小限だけ持つ。 */
 export interface ContractStateAuditRow {

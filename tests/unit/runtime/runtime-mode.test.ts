@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import type { TypedEnv } from '$lib/runtime/env';
+import type { TypedEnv } from '#lib/runtime/env.ts';
 import {
 	RUNTIME_MODE_PROFILES,
 	RUNTIME_MODES,
 	type RuntimeMode,
 	resolveRuntimeMode,
-} from '$lib/runtime/runtime-mode';
+} from '#lib/runtime/runtime-mode.ts';
 
 type ModeEnv = Pick<
 	TypedEnv,

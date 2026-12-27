@@ -2,10 +2,10 @@
 // セキュリティ: 認証必須 + owner/parent ロールのみ + tenantId はサーバー側から取得（改ざん不可）
 
 import { error, json } from '@sveltejs/kit';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { SUBSCRIPTION_PAGE_LABELS } from '$lib/domain/labels';
-import { logger } from '$lib/server/logger';
-import { createCheckoutSession } from '$lib/server/services/stripe-service';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { SUBSCRIPTION_PAGE_LABELS } from '#lib/domain/labels.ts';
+import { logger } from '#lib/server/logger.ts';
+import { createCheckoutSession } from '#lib/server/services/stripe-service.ts';
 import type { RequestHandler } from './$types';
 
 /** オープンリダイレクト防止: returnPath は相対パス（/ 始まり）のみ許可 */

@@ -28,9 +28,9 @@ import {
 	DEFAULT_QUIET_END,
 	DEFAULT_QUIET_START,
 	MAX_DAILY_NOTIFICATIONS,
-} from '$lib/domain/constants/notification';
-import { PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
-import { scheduleRegistry } from '$lib/server/cron/schedule-registry';
+} from '#lib/domain/constants/notification.ts';
+import { PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { scheduleRegistry } from '#lib/server/cron/schedule-registry.ts';
 import { SETTINGS_NOTIFICATIONS_GUIDE } from '../../../src/routes/(parent)/admin/settings/notifications/_guide';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');

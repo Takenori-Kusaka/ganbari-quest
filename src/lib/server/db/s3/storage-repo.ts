@@ -3,8 +3,8 @@
 // 旧配置は dynamodb/ だが DynamoDB 依存はゼロ (@aws-sdk/client-s3 のみ)。dsql/pglite/dynamodb
 // いずれの backend でも本 S3 実装を共有する (factory.ts が注入)。
 
-import { redactStorageKey } from '$lib/domain/storage-key-redaction';
-import { logger } from '$lib/server/logger';
+import { redactStorageKey } from '#lib/domain/storage-key-redaction.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { FileData, IStorageRepo } from '../interfaces/storage.interface';
 
 const ASSETS_BUCKET = process.env.ASSETS_BUCKET ?? '';

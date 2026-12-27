@@ -20,12 +20,12 @@ vi.mock('../../../../src/lib/server/stripe/client', () => ({
 	getStripeClient: vi.fn(),
 }));
 
-import { getStripeClient } from '$lib/server/stripe/client';
+import { getStripeClient } from '#lib/server/stripe/client.ts';
 import {
 	clearPriceCacheForTesting,
 	getPriceByLookupKey,
 	getPriceCacheSizeForTesting,
-} from '$lib/server/stripe/price-cache';
+} from '#lib/server/stripe/price-cache.ts';
 
 type StripeMock = {
 	prices: {

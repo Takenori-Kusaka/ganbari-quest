@@ -436,7 +436,7 @@ Route 53 hosted zone に CNAME / Alias 追加。
 
 ### 4.3 既存 PR #2118 (`/demo/**` 削除) との関係
 
-- 現状 ganbari-quest は `src/routes/demo/**` を持ち、demo data は `$lib/server/demo/demo-data.ts` 経由で同一 Lambda 内で返している (案 D の pure form)
+- 現状 ganbari-quest は `src/routes/demo/**` を持ち、demo data は `#lib/server/demo/demo-data.ts` 経由で同一 Lambda 内で返している (案 D の pure form)
 - PR #2118 が `/demo/**` を削除済 = **demo route が一旦消える**。Multi-Lambda 移行ではこの route を **demo Lambda の root に復活** (path prefix なし、`demo.ganbari-quest.com` の `/` 等)
 - → **PR #2118 はキープでよい** (production Lambda から demo data 経路を除去)。demo Lambda 側で `DATA_SOURCE=demo` 環境変数で同じ codebase を「demo モード」で起動する
 

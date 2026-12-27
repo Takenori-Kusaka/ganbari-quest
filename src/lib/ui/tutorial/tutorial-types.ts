@@ -1,6 +1,6 @@
 // #3963: 型の SSOT は $lib/domain/constants/plan-tier.ts に集約した。
 // ここで同じ union を再宣言すると 2 つ目の定義になり、プラン追加時に片方だけ更新される。
-import type { PlanTier } from '$lib/domain/constants/plan-tier';
+import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
 
 export type { PlanTier };
 

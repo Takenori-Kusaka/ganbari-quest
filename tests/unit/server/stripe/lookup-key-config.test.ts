@@ -24,9 +24,9 @@ vi.mock('../../../../src/lib/server/stripe/alert', () => ({
 	notifyStripeAlert: vi.fn(),
 }));
 
-import { notifyStripeAlert } from '$lib/server/stripe/alert';
-import { getPriceId, isLookupKeyEnabled, planIdFromLookupKey } from '$lib/server/stripe/config';
-import { getPriceByLookupKey } from '$lib/server/stripe/price-cache';
+import { notifyStripeAlert } from '#lib/server/stripe/alert.ts';
+import { getPriceId, isLookupKeyEnabled, planIdFromLookupKey } from '#lib/server/stripe/config.ts';
+import { getPriceByLookupKey } from '#lib/server/stripe/price-cache.ts';
 
 const ENV_KEYS = ['USE_LOOKUP_KEY', 'STRIPE_PRICE_STANDARD_MONTHLY', 'STRIPE_PRICE_FAMILY_MONTHLY'];
 

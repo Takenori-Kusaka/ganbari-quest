@@ -6,7 +6,7 @@
  * 使われる。片方だけ直して実画面に届かない事故 (#4176 と同型) を避けるため描画は本
  * component 1 箇所に集約しており、その出し分け (platform prop) を story で固定する。
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect } from 'storybook/test';
 import PwaInstallGuide from './PwaInstallGuide.svelte';
 

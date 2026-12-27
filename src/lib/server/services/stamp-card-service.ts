@@ -1,11 +1,11 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/stamp-card-service.ts
 // スタンプカードサービス層 — ビジネスロジックのみ。DB操作はリポジトリfacade経由
 
-import { todayDateJST, weekEndOfDateJST, weekStartOfDateJST } from '$lib/domain/date-utils';
-import { pickOmikujiRank } from '$lib/domain/stamp-image';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { insertPointEntry } from '$lib/server/db/point-repo';
+import { todayDateJST, weekEndOfDateJST, weekStartOfDateJST } from '#lib/domain/date-utils.ts';
+import { pickOmikujiRank } from '#lib/domain/stamp-image.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { insertPointEntry } from '#lib/server/db/point-repo.ts';
 import {
 	findCardByChildAndWeek,
 	findEnabledStampMasters,
@@ -14,8 +14,8 @@ import {
 	insertCard,
 	insertEntry,
 	updateCardStatusIfCollecting,
-} from '$lib/server/db/stamp-card-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/stamp-card-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 // レア度別排出確率
 const RARITY_WEIGHTS: Record<string, number> = {
@@ -72,7 +72,7 @@ export interface StampCardData {
 	redeemedPoints: number | null;
 }
 
-/** 今週の月曜日と日曜日を取得 (JST 基準、`$lib/domain/date-utils` の週 SSOT 経由) */
+/** 今週の月曜日と日曜日を取得 (JST 基準、`#lib/domain/date-utils.ts` の週 SSOT 経由) */
 function getWeekRange(dateStr: string): { weekStart: string; weekEnd: string } {
 	return { weekStart: weekStartOfDateJST(dateStr), weekEnd: weekEndOfDateJST(dateStr) };
 }

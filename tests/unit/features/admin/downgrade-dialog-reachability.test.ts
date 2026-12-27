@@ -184,7 +184,7 @@ describe('ダイアログ内の分岐は caller から到達可能である (#45
 
 	it('caller は開く判定を policy 関数に委ねている (hasExcess 直接分岐への差し戻しを止める)', () => {
 		expect(callerSource).toContain(
-			"import { shouldOpenDowngradeSelector } from '$lib/features/admin/downgrade-dialog-policy'",
+			"import { shouldOpenDowngradeSelector } from '#lib/features/admin/downgrade-dialog-policy.ts'",
 		);
 		// `showDowngradeSelector = true` の直前の guard が policy 関数であること
 		const openSite =

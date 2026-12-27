@@ -12,8 +12,8 @@ import {
 	BENCHMARK_DEFAULTS,
 	clampBenchmarkAge,
 	getBenchmarkGuideRange,
-} from '$lib/domain/benchmark-defaults';
-import { CATEGORY_NUMERIC_IDS } from '$lib/domain/categories';
+} from '#lib/domain/benchmark-defaults.ts';
+import { CATEGORY_NUMERIC_IDS } from '#lib/domain/categories.ts';
 
 describe('BENCHMARK_DEFAULTS — 3〜12 歳 × 5 カテゴリを欠けなく持つ', () => {
 	it('年齢 × カテゴリの全組み合わせが 1 件ずつある', () => {

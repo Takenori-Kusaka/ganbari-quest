@@ -4,13 +4,13 @@
 // GET: 親が申請一覧取得
 
 import { json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { CHILD_SHOP_LABELS } from '$lib/domain/labels';
-import { requireChildAccess, requireTenantId } from '$lib/server/auth/factory';
+import { asChildId } from '#lib/domain/ids.ts';
+import { CHILD_SHOP_LABELS } from '#lib/domain/labels.ts';
+import { requireChildAccess, requireTenantId } from '#lib/server/auth/factory.ts';
 import {
 	getRedemptionRequestsForParent,
 	requestRedemption,
-} from '$lib/server/services/reward-redemption-service';
+} from '#lib/server/services/reward-redemption-service.ts';
 import type { RequestHandler } from './$types';
 
 /** 子供が交換申請を作成 */

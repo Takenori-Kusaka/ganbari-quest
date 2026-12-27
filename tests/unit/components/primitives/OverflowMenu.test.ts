@@ -1,6 +1,6 @@
 import { fireEvent, render } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
-import OverflowMenu, { type OverflowMenuItem } from '$lib/ui/primitives/OverflowMenu.svelte';
+import OverflowMenu, { type OverflowMenuItem } from '#lib/ui/primitives/OverflowMenu.svelte';
 
 describe('OverflowMenu', () => {
 	const baseItems: OverflowMenuItem[] = [

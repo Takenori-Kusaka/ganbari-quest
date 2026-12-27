@@ -3,11 +3,11 @@
  *
  * Issue #2364 (EPIC #2362 P1): MarketplacePayloadMap 5 type schema SSOT.
  * Issue #3151 (ADR-0066): 値域 literal の直書きを禁止し、domain 層の値域 SSOT 定数
- * (`$lib/domain/validation/activity.ts`) を参照する。domain Valibot (createActivitySchema) と
+ * (`#lib/domain/validation/activity.ts`) を参照する。domain Valibot (createActivitySchema) と
  * 本 wire schema の値域一致 (domain⊆wire) は tests/unit/architecture/schema-range-ssot.test.ts
  * が機械表明する。
  * Issue #3852 Phase B-1 (EPIC #3151 選択肢 B): 値域「定数」だけでなく field「schema 構造」も domain 層
- * (`$lib/domain/validation/activity.ts`) の field pipe を import して組み立てる。これにより
+ * (`#lib/domain/validation/activity.ts`) の field pipe を import して組み立てる。これにより
  * 旧来 domain / wire で 2 回宣言していた name/icon/basePoints/age/gradeLevel/triggerHint/description の
  * shape が単一定義になり、境界値の再ドリフト (#3132 class) が構造的に不可能になる (special-reward Phase
  * B-0 / #3853 と同型)。categoryCode / mustDefault は wire 固有 (domain は categoryId 軸) のため本 schema に残す。
@@ -26,7 +26,7 @@ import {
 	activityNameSchema,
 	activityTriggerHintSchema,
 	CATEGORY_CODES,
-} from '$lib/domain/validation/activity.js';
+} from '#lib/domain/validation/activity.js';
 
 /** activity-pack item: 単一の活動 (`ActivityPackPayload['activities'][number]` の rebuild)。
  * name/icon/basePoints/age/gradeLevel/triggerHint/description は domain 層 field schema (activity.ts) の再利用。 */

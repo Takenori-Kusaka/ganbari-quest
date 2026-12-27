@@ -8,13 +8,13 @@
 // 「repo が該当なし (undefined) を返したら 2 回目の更新を行わないこと」の 2 点。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const updateUsageLogEnd = vi.fn();
 const closeOpenSessions = vi.fn();
 const insertUsageLog = vi.fn();
 
-vi.mock('$lib/server/db/usage-log-repo', () => ({
+vi.mock('#lib/server/db/usage-log-repo.ts', () => ({
 	updateUsageLogEnd: (...args: unknown[]) => updateUsageLogEnd(...args),
 	closeOpenSessions: (...args: unknown[]) => closeOpenSessions(...args),
 	insertUsageLog: (...args: unknown[]) => insertUsageLog(...args),
@@ -40,7 +40,7 @@ describe('endUsageSession の child scope', () => {
 			endedAt: null,
 			durationSec: null,
 		});
-		const { endUsageSession } = await import('$lib/server/services/usage-log-service');
+		const { endUsageSession } = await import('#lib/server/services/usage-log-service.ts');
 
 		const result = await endUsageSession('u-1', TENANT, SELF);
 
@@ -56,7 +56,7 @@ describe('endUsageSession の child scope', () => {
 	it('兄弟の行は WHERE で外れる → 該当なしで null を返し、2 回目の更新を行わない', async () => {
 		// repo が (log_id, child_id) で絞った結果 0 行 = undefined
 		updateUsageLogEnd.mockResolvedValueOnce(undefined);
-		const { endUsageSession } = await import('$lib/server/services/usage-log-service');
+		const { endUsageSession } = await import('#lib/server/services/usage-log-service.ts');
 
 		const result = await endUsageSession('u-sibling', TENANT, SELF);
 
@@ -75,7 +75,7 @@ describe('endUsageSession の child scope', () => {
 			endedAt: null,
 			durationSec: null,
 		});
-		const { endUsageSession } = await import('$lib/server/services/usage-log-service');
+		const { endUsageSession } = await import('#lib/server/services/usage-log-service.ts');
 
 		await endUsageSession('u-1', TENANT);
 

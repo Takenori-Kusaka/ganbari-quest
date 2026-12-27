@@ -25,9 +25,9 @@
 // 毎日発生しうる設計どおりの値、後者だけが warn の対象（実装は age-recalc-service.ts 参照）。
 
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import { recalcAllChildrenAges } from '$lib/server/services/age-recalc-service';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import { recalcAllChildrenAges } from '#lib/server/services/age-recalc-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

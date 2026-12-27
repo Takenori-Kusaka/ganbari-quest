@@ -105,13 +105,12 @@ describe('#4699 (3) 猶予中でも子供を選べる / 転送理由が出る', 
 describe('#4699 (4) 支払い失敗 (dunning) 中でも退会セクションが出る', () => {
 	it('Danger Zone の条件が tenantStatus ではなく退会申請中かどうかで決まる', () => {
 		const accountPage = read('src/routes/(parent)/admin/settings/account/+page.svelte');
-		const dangerZoneCondition = accountPage
-			.split('\n')
-			.find(
-				(line) =>
-					line.includes('data-testid="account-danger-zone"') === false &&
-					line.includes("$page.data.authMode === 'cognito' &&"),
-			);
+		const dangerZoneCondition = accountPage.split('\n').find(
+			(line) =>
+				line.includes('data-testid="account-danger-zone"') === false &&
+				// SvelteKit 3 で `$page` (store) は `page` ($app/state) に置き換わった (#5096)
+				line.includes("page.data.authMode === 'cognito' &&"),
+		);
 		expect(dangerZoneCondition, 'Danger Zone の {#if} 行が見つからない').toBeDefined();
 		expect(dangerZoneCondition).toContain('gracePeriodStatus?.isSoftDeleted');
 		// #3993 で dunning の意味に確定した grace_period を表示条件に使わない

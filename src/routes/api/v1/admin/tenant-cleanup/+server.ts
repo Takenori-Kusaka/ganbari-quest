@@ -21,9 +21,9 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import { purgeExpiredSoftDeletedTenants } from '$lib/server/services/grace-period-service';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import { purgeExpiredSoftDeletedTenants } from '#lib/server/services/grace-period-service.ts';
 
 export const POST: RequestHandler = async ({ request }) => {
 	const authError = verifyCronAuth(request);

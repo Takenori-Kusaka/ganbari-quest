@@ -9,7 +9,7 @@
 
 import { type SQL, sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
-import { ACTIVITY_PRIORITY_LABELS, THEME_LABELS } from '$lib/domain/labels';
+import { ACTIVITY_PRIORITY_LABELS, THEME_LABELS } from '#lib/domain/labels.ts';
 
 // theme の SSOT = THEME_LABELS のキー (§2 カラートークン / labels.ts)。
 export const THEME_KEYS = Object.keys(THEME_LABELS) as (keyof typeof THEME_LABELS)[];

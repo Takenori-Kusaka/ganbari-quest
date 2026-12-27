@@ -67,7 +67,7 @@ function walkSourceFiles(dir: string, acc: string[]): string[] {
  * まで拾ってしまうため、実際に値を取り込んでいる import 文だけを見る。
  */
 const OPT_OUT_IMPORT =
-	/import\s*\{[^}]*\bNO_RETENTION_FILTER\b[^}]*\}\s*from\s*['"][^'"]*plan-limit-service['"]/;
+	/import\s*\{[^}]*\bNO_RETENTION_FILTER\b[^}]*\}\s*from\s*['"][^'"]*plan-limit-service(?:\.ts)?['"]/;
 
 /** `src` 配下で opt-out を import している file (定義元を除く) を repo 相対パスで返す。 */
 function findOptOutFiles(): string[] {

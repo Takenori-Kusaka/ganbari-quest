@@ -11,8 +11,8 @@
 // 本 guard で弾いて undefined を返す。demo / dynamodb backend の数値 id ('901' 等) は
 // pg backend を通らないため影響しない (guard は dsql/ 層に閉じる)。
 
-import { logger } from '$lib/server/logger';
-import { checkRateLimit } from '$lib/server/security/rate-limiter';
+import { logger } from '#lib/server/logger.ts';
+import { checkRateLimit } from '#lib/server/security/rate-limiter.ts';
 
 const UUID_FORMAT = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 

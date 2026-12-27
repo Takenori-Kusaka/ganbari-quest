@@ -10,7 +10,7 @@
 // 修正は 2 点: repo row が snapshot 3 列を返すこと / 秒→JST 暦日 の変換を専用関数に閉じること。
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	closeDb,
 	createTestDb,
@@ -22,12 +22,12 @@ import {
 let sqlite: TestSqlite;
 let testDb: TestDb;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},

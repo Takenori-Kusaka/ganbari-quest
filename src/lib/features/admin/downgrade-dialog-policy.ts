@@ -15,7 +15,7 @@
 // ここに置き、4 通りの組み合わせと「component 側の分岐が到達可能であること」を
 // `tests/unit/features/admin/downgrade-dialog-reachability.test.ts` が機械検証する。
 
-import type { DowngradePreview } from '$lib/domain/downgrade-types';
+import type { DowngradePreview } from '#lib/domain/downgrade-types.ts';
 
 /**
  * ダウングレード確認ダイアログを開くべきか。

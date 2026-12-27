@@ -3,7 +3,7 @@
 // `enhance` / `invalidateAll` / `NativeSelect` は本ファイルで未使用となったため import 撤去。
 // 5 type 全てが `<a href="/admin/<page>?import=">` に統一され server action 経由 form 取込は消滅。
 
-import { APP_LABELS, formatAgeRange, MARKETPLACE_LABELS } from '$lib/domain/labels';
+import { APP_LABELS, formatAgeRange, MARKETPLACE_LABELS } from '#lib/domain/labels.ts';
 import type {
 	ActivityPackPayload,
 	ChecklistPayload,
@@ -11,18 +11,18 @@ import type {
 	PersonaTag,
 	RewardSetPayload,
 	RulePresetPayload,
-} from '$lib/domain/marketplace-item';
+} from '#lib/domain/marketplace-item.ts';
 import {
 	MARKETPLACE_TYPE_ICONS,
 	MARKETPLACE_TYPE_LABELS,
 	PERSONA_LABELS,
-} from '$lib/domain/marketplace-item';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { buildLoginHrefWithNext } from '$lib/domain/validation/login-redirect';
-import { isBrowseableMarketplaceType } from '$lib/marketplace/types';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+} from '#lib/domain/marketplace-item.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { buildLoginHrefWithNext } from '#lib/domain/validation/login-redirect.ts';
+import { isBrowseableMarketplaceType } from '#lib/marketplace/types.ts';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 // #2775: rule-preset exchange を `<a href>` 統一形式に移行したため form prop は撤去
 // (5 type 完全統一 — server action 経由の form result を marketplace 詳細で扱う経路は消滅)

@@ -29,7 +29,7 @@ vi.mock('$app/navigation', () => ({
 	invalidateAll: vi.fn(async () => {}),
 }));
 // jsdom に AudioContext が無いため sound service を no-op stub にする
-vi.mock('$lib/ui/sound/sound-service', () => ({
+vi.mock('#lib/ui/sound/sound-service.ts', () => ({
 	soundService: { ensureContext: () => {}, play: () => {} },
 }));
 

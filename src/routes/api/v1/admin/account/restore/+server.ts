@@ -4,9 +4,9 @@
 // 復元専用メールリンクから呼び出される想定。
 
 import { json } from '@sveltejs/kit';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { requireRole } from '$lib/server/auth/guards';
-import { restoreSoftDeletedTenant } from '$lib/server/services/grace-period-service';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { requireRole } from '#lib/server/auth/guards.ts';
+import { restoreSoftDeletedTenant } from '#lib/server/services/grace-period-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ locals }) => {

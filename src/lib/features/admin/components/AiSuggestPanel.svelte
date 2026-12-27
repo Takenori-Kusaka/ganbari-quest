@@ -1,11 +1,11 @@
 <script lang="ts">
-import { splitIcon } from '$lib/domain/icon-utils';
-import { FEATURES_LABELS } from '$lib/domain/labels';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { getCategoryById } from '$lib/domain/validation/activity';
-import CompoundIcon from '$lib/ui/components/CompoundIcon.svelte';
-import ProgressMessage from '$lib/ui/components/ProgressMessage.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { splitIcon } from '#lib/domain/icon-utils.ts';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
+import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
+import ProgressMessage from '#lib/ui/components/ProgressMessage.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
 import AiInputNotice from './AiInputNotice.svelte';
 import type { AiPreviewData } from './activity-types';
 

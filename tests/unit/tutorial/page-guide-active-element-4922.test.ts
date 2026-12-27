@@ -15,7 +15,7 @@
 
 import { driver } from 'driver.js';
 import { afterEach, describe, expect, it } from 'vitest';
-import { clearStaleActiveElementClasses } from '$lib/ui/tutorial/page-guide-active-element';
+import { clearStaleActiveElementClasses } from '#lib/ui/tutorial/page-guide-active-element.ts';
 
 /** テスト対象要素に非 0 の bounding box を持たせる (jsdom は既定で全要素 0×0 を返すため)。 */
 function stubVisibleRect(el: HTMLElement): void {

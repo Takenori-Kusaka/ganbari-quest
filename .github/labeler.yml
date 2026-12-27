@@ -43,7 +43,6 @@
           - "package.json"
           - "biome.json"
           - "tsconfig.json"
-          - "svelte.config.js"
           - "vite.config.ts"
 
 # --- PO 決裁 triage (#3862) ---

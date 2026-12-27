@@ -3,61 +3,61 @@
 // ↑ `@zag-js/dismissable` は実在の package 名。英語としては dismissible が正しいが、
 //   参照している実装の名前なので綴りは変えない (global words には足さない = file scope)。
 import { tick } from 'svelte';
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
-import { parseDisplayConfig } from '$lib/domain/display-config';
-import { type ActivityId, asChildId, type CategoryId, type ChildId } from '$lib/domain/ids';
+import { parseDisplayConfig } from '#lib/domain/display-config.ts';
+import { type ActivityId, asChildId, type CategoryId, type ChildId } from '#lib/domain/ids.ts';
 import {
 	APP_LABELS,
 	FEATURES_LABELS,
 	getChildHomeLabels,
 	getErrorNotifyLabels,
 	PAGE_TITLES,
-} from '$lib/domain/labels';
-import { formatPointValue, formatPointValueWithSign } from '$lib/domain/point-display';
-import { CONCEPT_ICONS } from '$lib/domain/terms';
-import { getCategoryById } from '$lib/domain/validation/activity';
-import type { UiMode } from '$lib/domain/validation/age-tier';
+} from '#lib/domain/labels.ts';
+import { formatPointValue, formatPointValueWithSign } from '#lib/domain/point-display.ts';
+import { CONCEPT_ICONS } from '#lib/domain/terms.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
 import {
 	ADMIN_ACTION_FETCH_HEADERS,
 	readAdminActionResult,
-} from '$lib/features/admin/action-result';
-import BirthdayBanner from '$lib/features/birthday/BirthdayBanner.svelte';
-import SiblingCelebration from '$lib/features/challenge/SiblingCelebration.svelte';
-import HabitCertificateNoticeBanner from '$lib/features/child/HabitCertificateNoticeBanner.svelte';
-import TutorialHintBanner from '$lib/features/child/TutorialHintBanner.svelte';
-import BabyHomePage from '$lib/features/child-home/BabyHomePage.svelte';
-import OverlaysSection from '$lib/features/child-home/components/OverlaysSection.svelte';
+} from '#lib/features/admin/action-result.ts';
+import BirthdayBanner from '#lib/features/birthday/BirthdayBanner.svelte';
+import SiblingCelebration from '#lib/features/challenge/SiblingCelebration.svelte';
+import HabitCertificateNoticeBanner from '#lib/features/child/HabitCertificateNoticeBanner.svelte';
+import TutorialHintBanner from '#lib/features/child/TutorialHintBanner.svelte';
+import BabyHomePage from '#lib/features/child-home/BabyHomePage.svelte';
+import OverlaysSection from '#lib/features/child-home/components/OverlaysSection.svelte';
 // Issue #2084 (ADR-0046 follow-up): 本番 child home の共通 UI を派生コンポーネントに集約
-import ProdDashboardSections from '$lib/features/child-home/components/ProdDashboardSections.svelte';
-import XpGainRow from '$lib/features/child-home/components/XpGainRow.svelte';
-import { DialogFSM, type DialogType } from '$lib/features/child-home/dialog-state-machine';
-import { shouldShowHabitCertificateNotice } from '$lib/features/child-home/habit-certificate-notice';
-import { resolveSiblingDisplayName } from '$lib/features/child-home/sibling-display-name';
-import { shouldShowUiModeChangeNotice } from '$lib/features/child-home/ui-mode-change-notice';
-import { getModeVariant } from '$lib/features/child-home/variants';
-import { getScreenshotMode } from '$lib/features/demo/screenshot-mode';
+import ProdDashboardSections from '#lib/features/child-home/components/ProdDashboardSections.svelte';
+import XpGainRow from '#lib/features/child-home/components/XpGainRow.svelte';
+import { DialogFSM, type DialogType } from '#lib/features/child-home/dialog-state-machine.ts';
+import { shouldShowHabitCertificateNotice } from '#lib/features/child-home/habit-certificate-notice.ts';
+import { resolveSiblingDisplayName } from '#lib/features/child-home/sibling-display-name.ts';
+import { shouldShowUiModeChangeNotice } from '#lib/features/child-home/ui-mode-change-notice.ts';
+import { getModeVariant } from '#lib/features/child-home/variants/index.ts';
+import { getScreenshotMode } from '#lib/features/demo/screenshot-mode.ts';
 import {
 	animateBalanceChange,
 	captureFlightOrigin,
-} from '$lib/features/point-flight/point-flight.svelte';
+} from '#lib/features/point-flight/point-flight.svelte.ts';
 // #4448: 獲得ぶんを結果ダイアログの数字からヘッダー残高へ飛ばし、残高をカウントアップする
-import type { FlightRect } from '$lib/features/point-flight/point-flight-plan';
+import type { FlightRect } from '#lib/features/point-flight/point-flight-plan.ts';
 // Issue #2084: 本番 ProductionDashboardService を Context に再注入 (todayRecorded を含む正しい snapshot)
-import { setDashboardService } from '$lib/services/context';
-import { createProductionDashboardService } from '$lib/services/production/DashboardService';
-import AdventureStartOverlay from '$lib/ui/components/AdventureStartOverlay.svelte';
-import type { CelebrationType } from '$lib/ui/components/CelebrationEffect.svelte';
-import CelebrationEffect from '$lib/ui/components/CelebrationEffect.svelte';
-import CompoundIcon from '$lib/ui/components/CompoundIcon.svelte';
+import { setDashboardService } from '#lib/services/context.ts';
+import { createProductionDashboardService } from '#lib/services/production/DashboardService.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import AdventureStartOverlay from '#lib/ui/components/AdventureStartOverlay.svelte';
+import type { CelebrationType } from '#lib/ui/components/CelebrationEffect.svelte';
+import CelebrationEffect from '#lib/ui/components/CelebrationEffect.svelte';
+import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
 // #2295 (EPIC #2294 ①): EventBanner / MonthlyRewardDialog 削除済 (2026-05-19)
-import ParentMessageOverlay from '$lib/ui/components/ParentMessageOverlay.svelte';
-import { notifyActionFailure, notifyNetworkError } from '$lib/ui/error-notify';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
-import { soundService } from '$lib/ui/sound';
-import { setChildActivityPresence } from '$lib/ui/tutorial/tutorial-store.svelte';
+import ParentMessageOverlay from '#lib/ui/components/ParentMessageOverlay.svelte';
+import { notifyActionFailure, notifyNetworkError } from '#lib/ui/error-notify.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { soundService } from '#lib/ui/sound/index.ts';
+import { setChildActivityPresence } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
+import { invalidateAll } from '$app/navigation';
 
 let { data } = $props();
 
@@ -257,7 +257,7 @@ async function syncBalanceWithFlight(originRect: FlightRect | null) {
 }
 
 /**
- * #4916: 記録結果の内訳 1 行分。サーバ側 SSOT (`$lib/server/services/activity-record-preparation.ts`
+ * #4916: 記録結果の内訳 1 行分。サーバ側 SSOT (`#lib/server/services/activity-record-preparation.ts`
  * の `PointBreakdownItem`) と構造互換 (routes は $lib/server を import しないため型は独立宣言、
  * 他 field と同じ既存パターン)。
  */
@@ -373,7 +373,7 @@ let xpAnimatingCategoryId = $state<CategoryId | null>(null);
 /** categoryXp にアニメーション用の上書き値を適用 */
 function getCategoryXpWithAnim(
 	categoryId: CategoryId,
-): import('$lib/server/services/status-service').CategoryXpInfo | null {
+): import('#lib/server/services/status-service.ts').CategoryXpInfo | null {
 	const base = data.categoryXp?.[categoryId] ?? null;
 	if (!base) return null;
 	if (xpGainData && xpGainData.categoryId === categoryId && xpAnimatingCategoryId === categoryId) {
@@ -471,8 +471,8 @@ async function handlePinToggle() {
 	//   error 文言を使う (DESIGN.md §8)。form action の raw fetch でも !res.ok で汎用文言にフォールバック。
 	const errorLabels = getErrorNotifyLabels(data.uiMode ?? 'preschool');
 	try {
-		// #4693: form action の失敗 (fail()) は HTTP status に現れないため、ActionResult の
-		// type で判定する。旧実装は `!res.ok` で分岐しており、サーバーが拒否しても
+		// #4693: form action の失敗 (fail()) は ActionResult の type で判定する (HTTP status は
+		// SvelteKit の版で振る舞いが変わる、#5096)。旧実装は `!res.ok` で分岐しており、サーバーが拒否しても
 		// 子供には何も出ない (無音の失敗) 経路だった。
 		const res = await fetch('?/togglePin', {
 			method: 'POST',

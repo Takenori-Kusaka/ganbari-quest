@@ -19,10 +19,10 @@
 
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { MS_PER_DAY } from '$lib/domain/constants/time';
-import { asChildId } from '$lib/domain/ids';
-import { INVITE_EXPIRY_DAYS } from '$lib/domain/validation/auth';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { MS_PER_DAY } from '#lib/domain/constants/time.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { INVITE_EXPIRY_DAYS } from '#lib/domain/validation/auth.ts';
 import {
 	type AuthUser,
 	CONSENT_TYPES,
@@ -30,9 +30,9 @@ import {
 	type Invite,
 	type Membership,
 	type Tenant,
-} from '$lib/server/auth/entities';
-import { hashInviteCode } from '$lib/server/auth/invite-code-hash';
-import type { Role } from '$lib/server/auth/types';
+} from '#lib/server/auth/entities.ts';
+import { hashInviteCode } from '#lib/server/auth/invite-code-hash.ts';
+import type { Role } from '#lib/server/auth/types.ts';
 import type { IAuthRepo } from '../interfaces/auth-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import { acceptInvite } from './invite-accept';

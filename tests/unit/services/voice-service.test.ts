@@ -2,7 +2,7 @@
 // voice-service ユニットテスト — 親の声・カスタム音声管理
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const mockVoiceRepo = {
 	findByChild: vi.fn(),
@@ -13,41 +13,41 @@ const mockVoiceRepo = {
 	findActiveVoice: vi.fn(),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ voice: mockVoiceRepo }),
 }));
 
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	saveFile: vi.fn(),
 	deleteFile: vi.fn(),
 }));
 
-vi.mock('$lib/server/storage-keys', () => ({
+vi.mock('#lib/server/storage-keys.ts', () => ({
 	voiceKey: vi.fn().mockReturnValue('voices/test-key.mp3'),
 	storageKeyToPublicUrl: vi.fn().mockReturnValue('/public/voices/test-key.mp3'),
 }));
 
-vi.mock('$lib/server/security/file-sanitizer', () => ({
+vi.mock('#lib/server/security/file-sanitizer.ts', () => ({
 	sanitizeAudio: vi.fn().mockImplementation((buf: Buffer) => buf),
 }));
 
-vi.mock('$lib/server/security/magic-bytes', () => ({
+vi.mock('#lib/server/security/magic-bytes.ts', () => ({
 	validateAudioMagicBytes: vi.fn().mockReturnValue({ valid: true }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn() },
 }));
 
-import { validateAudioMagicBytes } from '$lib/server/security/magic-bytes';
+import { validateAudioMagicBytes } from '#lib/server/security/magic-bytes.ts';
 import {
 	activateVoice,
 	deleteVoice,
 	getActiveVoicePath,
 	listVoices,
 	uploadVoice,
-} from '$lib/server/services/voice-service';
-import { deleteFile } from '$lib/server/storage';
+} from '#lib/server/services/voice-service.ts';
+import { deleteFile } from '#lib/server/storage.ts';
 
 function makeFile(size: number, type: string): File {
 	const bytes = new Uint8Array(size);

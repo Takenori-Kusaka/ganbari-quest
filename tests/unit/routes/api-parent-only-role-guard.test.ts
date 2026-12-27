@@ -29,12 +29,12 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 
 // route が触る service / repo は最小限だけ返す (403 に到達する前に落ちないため)
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getActivities: vi.fn(async () => []),
 	createActivity: vi.fn(async () => ({ id: 'a-1' })),
 	getActivityById: vi.fn(async () => ({ id: 'a-1', name: 'はみがき' })),
@@ -42,11 +42,11 @@ vi.mock('$lib/server/services/activity-service', () => ({
 	deleteActivity: vi.fn(async () => undefined),
 	setActivityVisibility: vi.fn(async () => undefined),
 }));
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	checkActivityLimit: vi.fn(async () => ({ ok: true })),
 	resolveFullPlanTier: vi.fn(async () => 'family'),
 }));
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	getRewardTemplates: vi.fn(async () => []),
 	saveRewardTemplates: vi.fn(async () => undefined),
 	getChildSpecialRewards: vi.fn(async () => []),
@@ -54,39 +54,39 @@ vi.mock('$lib/server/services/special-reward-service', () => ({
 }));
 // #4866 系 2 周目: AI 提案 3 経路 + OCR + 特別なごほうび
 // (応援メッセージの AI 提案は本 PR で機能ごと撤去。PO 決裁 2026-09-10 決定 9)
-vi.mock('$lib/server/services/activity-suggest-service', () => ({
+vi.mock('#lib/server/services/activity-suggest-service.ts', () => ({
 	suggestActivity: vi.fn(async () => ({})),
 }));
-vi.mock('$lib/server/services/checklist-suggest-service', () => ({
+vi.mock('#lib/server/services/checklist-suggest-service.ts', () => ({
 	suggestChecklist: vi.fn(async () => ({})),
 }));
-vi.mock('$lib/server/services/reward-suggest-service', () => ({
+vi.mock('#lib/server/services/reward-suggest-service.ts', () => ({
 	suggestReward: vi.fn(async () => ({})),
 }));
-vi.mock('$lib/server/services/receipt-ocr-service', () => ({
+vi.mock('#lib/server/services/receipt-ocr-service.ts', () => ({
 	ocrReceipt: vi.fn(async () => ({ items: [] })),
 	RECEIPT_MAX_IMAGE_BYTES: 5_000_000,
 }));
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findChildById: vi.fn(async () => ({ id: 'c-1', nickname: 'まさと' })),
 }));
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: vi.fn(async () => 'normal'),
 	setSetting: vi.fn(async () => undefined),
 }));
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireChildAccess: vi.fn(),
 	requireTenantId: () => 't-1',
 	requireRole: vi.fn(),
 }));
 // PO 決裁 2026-09-10 決定 6 で親限定にした 5 経路が触るもの
-vi.mock('$lib/server/db/image-repo', () => ({
+vi.mock('#lib/server/db/image-repo.ts', () => ({
 	updateChildAvatarUrl: vi.fn(async () => undefined),
 }));
-vi.mock('$lib/server/services/point-service', () => ({
+vi.mock('#lib/server/services/point-service.ts', () => ({
 	convertPoints: vi.fn(async () => ({ converted: true, message: 'ok' })),
 }));
-vi.mock('$lib/server/services/voice-service', () => ({
+vi.mock('#lib/server/services/voice-service.ts', () => ({
 	listVoices: vi.fn(async () => []),
 	uploadVoice: vi.fn(async () => ({ id: 'v-1' })),
 	activateVoice: vi.fn(async () => true),

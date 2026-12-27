@@ -23,35 +23,38 @@ import {
 	uniqueIndex,
 	uuid,
 } from 'drizzle-orm/pg-core';
-import { ARCHIVED_REASONS } from '$lib/domain/archive-types';
-import { BATTLE_OUTCOMES, DAILY_BATTLE_STATUSES } from '$lib/domain/battle-types';
-import { CHECKLIST_OVERRIDE_ACTIONS } from '$lib/domain/constants/checklist-override-action';
-import { type TimeSlot, VALID_TIME_SLOTS } from '$lib/domain/constants/checklist-time-slot';
+import { ARCHIVED_REASONS } from '#lib/domain/archive-types.ts';
+import { BATTLE_OUTCOMES, DAILY_BATTLE_STATUSES } from '#lib/domain/battle-types.ts';
+import { CHECKLIST_OVERRIDE_ACTIONS } from '#lib/domain/constants/checklist-override-action.ts';
+import { type TimeSlot, VALID_TIME_SLOTS } from '#lib/domain/constants/checklist-time-slot.ts';
 import {
 	CHALLENGE_PERIOD_TYPES,
 	CHILD_CHALLENGE_STATUSES,
-} from '$lib/domain/constants/child-challenge';
+} from '#lib/domain/constants/child-challenge.ts';
 import {
 	CLOUD_EXPORT_STATUSES,
 	type CloudExportStatus,
-} from '$lib/domain/constants/cloud-export-status';
-import { INQUIRY_STATUSES } from '$lib/domain/constants/inquiry';
-import { REDEMPTION_STATUSES } from '$lib/domain/constants/redemption-status';
-import { STAMP_CARD_STATUSES, type StampCardStatus } from '$lib/domain/constants/stamp-card-status';
+} from '#lib/domain/constants/cloud-export-status.ts';
+import { INQUIRY_STATUSES } from '#lib/domain/constants/inquiry.ts';
+import { REDEMPTION_STATUSES } from '#lib/domain/constants/redemption-status.ts';
+import {
+	STAMP_CARD_STATUSES,
+	type StampCardStatus,
+} from '#lib/domain/constants/stamp-card-status.ts';
 import {
 	ALL_SUBSCRIPTION_STATUSES,
 	type SubscriptionStatus,
-} from '$lib/domain/constants/subscription-status';
-import { UI_MODES } from '$lib/domain/validation/age-tier-types';
-import { MESSAGE_TYPES } from '$lib/domain/validation/message';
+} from '#lib/domain/constants/subscription-status.ts';
+import { UI_MODES } from '#lib/domain/validation/age-tier-types.ts';
+import { MESSAGE_TYPES } from '#lib/domain/validation/message.ts';
 import {
 	AUTH_PROVIDERS,
 	type AuthProviderKind,
 	type ConsentType,
 	INVITE_STATUSES,
 	type InviteStatus,
-} from '$lib/server/auth/entities';
-import { ROLES, type Role } from '$lib/server/auth/types';
+} from '#lib/server/auth/entities.ts';
+import { ROLES, type Role } from '#lib/server/auth/types.ts';
 import { ACTIVITY_PRIORITY_KEYS, enumCheck, THEME_KEYS } from './check-constraints';
 
 // children — Child 集約の linchpin (§11.1)。

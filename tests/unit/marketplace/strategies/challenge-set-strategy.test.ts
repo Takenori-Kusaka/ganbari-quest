@@ -13,7 +13,7 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 // ---------- Top-level mocks ----------
 
@@ -25,7 +25,7 @@ const mockCreateChildChallengesBulk = vi.fn();
 const mockBuildPerChildTargets = vi.fn();
 const mockFindAllChildren = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childChallenge: {
 			findAllByTenant: (...args: unknown[]) => mockFindAllByTenant(...args),
@@ -33,11 +33,11 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 }));
 
-vi.mock('$lib/server/services/child-challenge-service', async () => {
+vi.mock('#lib/server/services/child-challenge-service.ts', async () => {
 	// buildPerChildTargets は実装中で呼ばれるため mock + spy
 	return {
 		createChildChallengesBulk: (...args: unknown[]) => mockCreateChildChallengesBulk(...args),
@@ -45,7 +45,7 @@ vi.mock('$lib/server/services/child-challenge-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

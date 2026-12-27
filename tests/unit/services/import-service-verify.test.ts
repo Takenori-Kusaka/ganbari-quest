@@ -20,7 +20,7 @@ const mockFindTemplatesByChild = vi.fn();
 const mockFindSpecialRewards = vi.fn();
 const mockInsertSpecialReward = vi.fn();
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: (...args: unknown[]) => mockFindActivities(...args),
 	findActivityLogs: (...args: unknown[]) => mockFindActivityLogs(...args),
 	insertActivity: (...args: unknown[]) => mockInsertActivity(...args),
@@ -31,7 +31,7 @@ vi.mock('$lib/server/db/activity-repo', () => ({
 // #3327: 活動ログ remap lookup / per-child 活動復元は getRepos().childActivity 経由。
 const mockChildActivityInsert = vi.fn();
 const mockChildActivityFindByChild = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childActivity: {
 			insertActivity: (...args: unknown[]) => mockChildActivityInsert(...args),
@@ -40,20 +40,20 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	insertChild: (...args: unknown[]) => mockInsertChild(...args),
 }));
 
-vi.mock('$lib/server/db/status-repo', () => ({
+vi.mock('#lib/server/db/status-repo.ts', () => ({
 	upsertStatus: (...args: unknown[]) => mockUpsertStatus(...args),
 	insertStatusHistory: (...args: unknown[]) => mockInsertStatusHistory(...args),
 }));
 
-vi.mock('$lib/server/db/login-bonus-repo', () => ({
+vi.mock('#lib/server/db/login-bonus-repo.ts', () => ({
 	upsertStreak: (...args: unknown[]) => mockUpsertStreak(...args),
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	insertTemplate: (...args: unknown[]) => mockInsertTemplate(...args),
 	insertTemplateItem: (...args: unknown[]) => mockInsertTemplateItem(...args),
 	// #2362 PR-5 (ADR-0055): family master 化に伴い import 時 assignment 自動付与が必要
@@ -61,16 +61,16 @@ vi.mock('$lib/server/db/checklist-repo', () => ({
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...args),
 }));
 
-vi.mock('$lib/server/db/special-reward-repo', () => ({
+vi.mock('#lib/server/db/special-reward-repo.ts', () => ({
 	findSpecialRewards: (...args: unknown[]) => mockFindSpecialRewards(...args),
 	insertSpecialReward: (...args: unknown[]) => mockInsertSpecialReward(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/domain/validation/activity', () => ({
+vi.mock('#lib/domain/validation/activity.ts', () => ({
 	CATEGORY_CODES: ['undou', 'benkyou', 'seikatsu', 'kouryuu', 'souzou'],
 }));
 

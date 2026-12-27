@@ -1,4 +1,4 @@
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 import type { ActivityMastery } from '../types';
 
 export interface IActivityMasteryRepo {

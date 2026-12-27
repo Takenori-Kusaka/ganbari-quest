@@ -1,7 +1,7 @@
 /**
  * Marketplace source adapter — ADR-0052 (Issue #2365)
  *
- * `$lib/data/marketplace` SSOT から型 ID 経由で raw payload を取り出す source adapter。
+ * `#lib/data/marketplace/index.ts` SSOT から型 ID 経由で raw payload を取り出す source adapter。
  * Strategy の `parse()` に渡す `unknown` を生成する責務のみ持ち、validation や
  * tenant 解決は呼出側 ( `dispatchImport()` ) が担当する。
  *
@@ -16,8 +16,8 @@
  *   - $lib/data/marketplace (公式 marketplace SSOT)
  */
 
-import { getMarketplaceItem } from '$lib/data/marketplace';
-import type { MarketplaceItemType } from '$lib/domain/marketplace-item';
+import { getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import type { MarketplaceItemType } from '#lib/domain/marketplace-item.ts';
 
 /**
  * Source 取得結果。`payload` は Strategy.parse() に渡す raw データ。

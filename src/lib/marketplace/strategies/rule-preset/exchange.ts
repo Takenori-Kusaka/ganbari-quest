@@ -13,9 +13,9 @@
  *   - ADR-0023 archive (tenant isolation 強制)
  */
 
-import type { ChildId } from '$lib/domain/ids';
-import type { RulePresetPayload } from '$lib/marketplace/schemas/rule-preset-schema.js';
-import { findSpecialRewards, insertSpecialReward } from '$lib/server/db/special-reward-repo';
+import type { ChildId } from '#lib/domain/ids.ts';
+import type { RulePresetPayload } from '#lib/marketplace/schemas/rule-preset-schema.js';
+import { findSpecialRewards, insertSpecialReward } from '#lib/server/db/special-reward-repo.ts';
 
 export interface ExchangePreviewResult {
 	/** 既に同 sourcePresetId が special_rewards に存在するか */

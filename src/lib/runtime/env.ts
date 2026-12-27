@@ -262,7 +262,7 @@ export function resetEnvForTesting(): void {
 }
 
 /**
- * Top-level export for ergonomics: `import { env } from '$lib/runtime/env'`.
+ * Top-level export for ergonomics: `import { env } from '#lib/runtime/env.ts'`.
  *
  * 注意: module load 時に getEnv() が走るため、env が不正な状態でこのモジュールが
  * import されるとアプリ起動が止まる（狙った挙動）。テストで env をモックしたい

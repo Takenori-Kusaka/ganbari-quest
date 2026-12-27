@@ -9,12 +9,12 @@
 //   standard: 7日間
 //   family:   30日間
 
-import { DELETION_GRACE_PERIOD_DAYS } from '$lib/domain/constants/deletion-grace';
-import { formatJSTDate, toJSTDateString } from '$lib/domain/date-utils';
-import { env } from '$lib/runtime/env';
-import { createTimeBudget, type TimeBudget } from '$lib/server/cron/time-budget';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { DELETION_GRACE_PERIOD_DAYS } from '#lib/domain/constants/deletion-grace.ts';
+import { formatJSTDate, toJSTDateString } from '#lib/domain/date-utils.ts';
+import { env } from '#lib/runtime/env.ts';
+import { createTimeBudget, type TimeBudget } from '#lib/server/cron/time-budget.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { DeletionRoute } from './account-deletion-service';
 import type { PlanTier } from './plan-limit-service';
 import { resolveFullPlanTier } from './plan-limit-service';
@@ -57,7 +57,7 @@ export const GRACE_PERIOD_PARTIAL_FAILURE_LOG_TERM = '[grace-period-deletion] pa
  * - `GRACE_PERIOD_JUDGMENT_KEYS` (#4338): soft-delete 判定キーの SSOT。実体は
  *   `soft-delete-keys.ts` (削除側 tenant-cleanup-service との import cycle を避けるため)。
  * - `DELETION_GRACE_PERIOD_DAYS` (#4496): 猶予日数の値 SSOT。実体は domain leaf
- *   `$lib/domain/constants/deletion-grace`。顧客に見える文言側 (terms.ts → labels.ts → LP) は
+ *   `#lib/domain/constants/deletion-grace.ts`。顧客に見える文言側 (terms.ts → labels.ts → LP) は
  *   server module を import できないため、値を domain に置かないと数値が複製される
  *   (複製された「7 日 / 30 日」が**解約**の説明に転用されたのが #4496 の根本原因)。
  */

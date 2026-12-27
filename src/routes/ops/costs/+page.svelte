@@ -1,6 +1,6 @@
 <script lang="ts">
-import { OPS_COSTS_LABELS } from '$lib/domain/labels';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { OPS_COSTS_LABELS } from '#lib/domain/labels.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { data } = $props();
 const costs = $derived(data.costs);

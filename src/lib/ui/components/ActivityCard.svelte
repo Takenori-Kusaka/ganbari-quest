@@ -1,10 +1,10 @@
 <script lang="ts">
-import { CARD_SIZE_CSS, type CardSize } from '$lib/domain/display-config';
-import type { ActivityId, CategoryId } from '$lib/domain/ids';
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import { getCategoryById } from '$lib/domain/validation/activity';
-import { normalizeUiMode } from '$lib/domain/validation/age-tier-types';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+import { CARD_SIZE_CSS, type CardSize } from '#lib/domain/display-config.ts';
+import type { ActivityId, CategoryId } from '#lib/domain/ids.ts';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
+import { normalizeUiMode } from '#lib/domain/validation/age-tier-types.ts';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 import CompoundIcon from './CompoundIcon.svelte';
 
 const ICON_SIZE_MAP: Record<CardSize, 'md' | 'lg' | 'xl'> = {

@@ -1,17 +1,17 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { childAgeFromBirthDate } from '$lib/domain/child-age';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { SETUP_CHILDREN_LABELS } from '$lib/domain/labels';
+import { childAgeFromBirthDate } from '#lib/domain/child-age.ts';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { SETUP_CHILDREN_LABELS } from '#lib/domain/labels.ts';
 import {
 	resolveTrialStartedNoticeEndDate,
 	TRIAL_STARTED_QUERY_KEY,
-} from '$lib/domain/trial-started-notice';
-import { getAuthMode, requireTenantId } from '$lib/server/auth/factory';
-import { resolveSetupGateTenantId } from '$lib/server/routing/setup-gate';
-import { addChild, getAllChildren } from '$lib/server/services/child-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
-import { isSetupRequired, markSetupWizardStarted } from '$lib/server/services/setup-service';
-import { getTrialStatus } from '$lib/server/services/trial-service';
+} from '#lib/domain/trial-started-notice.ts';
+import { getAuthMode, requireTenantId } from '#lib/server/auth/factory.ts';
+import { resolveSetupGateTenantId } from '#lib/server/routing/setup-gate.ts';
+import { addChild, getAllChildren } from '#lib/server/services/child-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
+import { isSetupRequired, markSetupWizardStarted } from '#lib/server/services/setup-service.ts';
+import { getTrialStatus } from '#lib/server/services/trial-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

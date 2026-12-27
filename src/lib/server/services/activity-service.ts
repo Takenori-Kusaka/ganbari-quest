@@ -1,12 +1,12 @@
-import { normalizeParentCreatedSource } from '$lib/domain/activity-source';
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import { normalizeParentCreatedSource } from '#lib/domain/activity-source.ts';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 import {
 	type GradeLevel,
 	type Source,
 	sanitizeActivityNameField,
 	sanitizeDailyLimit,
-} from '$lib/domain/validation/activity';
-import type { UiMode } from '$lib/domain/validation/age-tier-types';
+} from '#lib/domain/validation/activity.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier-types.ts';
 import {
 	deleteDailyMissionsByActivity,
 	findMustActivitiesWithToday,
@@ -14,16 +14,16 @@ import {
 	hasActivityLogs as hasActivityLogsRepo,
 	insertPointLedger,
 	sumPointLedgerByTypeAndDescriptionPrefix,
-} from '$lib/server/db/activity-repo';
-import { findAllChildren } from '$lib/server/db/child-repo';
-import { getRepos } from '$lib/server/db/factory';
+} from '#lib/server/db/activity-repo.ts';
+import { findAllChildren } from '#lib/server/db/child-repo.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
 import type {
 	ActivityPriority,
 	Child,
 	ChildActivity,
 	InsertChildActivityInput,
 	UpdateChildActivityInput,
-} from '$lib/server/db/types';
+} from '#lib/server/db/types/index.ts';
 
 // ============================================================
 // #2362 PR-3 Phase 7b-2b — per-child instance への内部移行 (signature 不変 wrapper)

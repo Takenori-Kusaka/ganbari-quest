@@ -8,7 +8,11 @@
 // - ADR-0049 (retention 30 日、free plan 90 日整合)
 
 import { describe, expect, it } from 'vitest';
-import { ARCHIVED_REASONS, type ArchivedReason, getRetentionDays } from '$lib/domain/archive-types';
+import {
+	ARCHIVED_REASONS,
+	type ArchivedReason,
+	getRetentionDays,
+} from '#lib/domain/archive-types.ts';
 
 describe('ARCHIVED_REASONS enum SSOT (Phase 7 PR-1)', () => {
 	it('3 reason を宣言順 (trial / downgrade / dunning) で保持する', () => {

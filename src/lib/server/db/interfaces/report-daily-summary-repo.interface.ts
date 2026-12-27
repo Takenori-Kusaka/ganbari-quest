@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import type { InsertReportDailySummaryInput, ReportDailySummary } from '../types/index.js';
 
 export interface IReportDailySummaryRepo {

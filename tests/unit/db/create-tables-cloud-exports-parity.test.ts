@@ -15,8 +15,8 @@
 import Database from 'better-sqlite3';
 import { getTableColumns } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { SQL_CREATE_TABLES } from '$lib/server/db/create-tables';
-import { cloudExports } from '$lib/server/db/schema';
+import { SQL_CREATE_TABLES } from '#lib/server/db/create-tables.ts';
+import { cloudExports } from '#lib/server/db/schema.ts';
 
 describe('cloud_exports DDL parity (create-tables.ts ⇔ schema.ts)', () => {
 	it('SQL_CREATE_TABLES の fresh DB が schema.ts 宣言列を全て含む (build_started_at 欠落回帰 #3572 tech-01)', () => {

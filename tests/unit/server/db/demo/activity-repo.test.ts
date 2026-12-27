@@ -2,7 +2,7 @@
 // ADR-0048 §決定 §2: demo Activity Repo の Fake (read) + Stub (write) hybrid 検証。
 
 import { describe, expect, it } from 'vitest';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import * as activityRepo from '../../../../../src/lib/server/db/demo/activity-repo';
 import { DEMO_ACTIVITIES, DEMO_ACTIVITY_LOGS } from '../../../../../src/lib/server/demo/demo-data';
 

@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/child-reward-copy-service.ts
 // 兄弟共通化 UX (#2362 PR-4、ADR-0055、User §3 reward use case R6)
 //
@@ -19,8 +19,8 @@ import type { ChildId } from '$lib/domain/ids';
 //   - docs/design/data-model-resource-scope.md §4.3 (reward exchange = per-child instance)
 //   - src/lib/server/db/special-reward-repo.ts (findSpecialRewards / insertSpecialReward)
 
-import { findSpecialRewards, insertSpecialReward } from '$lib/server/db/special-reward-repo';
-import { logger } from '$lib/server/logger';
+import { findSpecialRewards, insertSpecialReward } from '#lib/server/db/special-reward-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export interface CopyChildRewardsContext {
 	/** テナント ID (必須、tenant isolation 強制) */

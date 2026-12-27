@@ -1,9 +1,9 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo IEvaluationRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 // #2097 Phase B-5b: 週次評価 fixture を返すことで「週次レポート / グラフ用集計が空」のバグを解消。
 
-import { DEMO_CHILDREN, DEMO_EVALUATIONS } from '$lib/server/demo/demo-data';
+import { DEMO_CHILDREN, DEMO_EVALUATIONS } from '#lib/server/demo/demo-data.ts';
 import type {
 	CategoryActivityCount,
 	CategoryLastDate,

@@ -20,9 +20,9 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { getMarketplaceIndex, getMarketplaceItem } from '$lib/data/marketplace';
-import type { ActivityPackPayload } from '$lib/domain/marketplace-item';
-import { AGE_TIER_CONFIG } from '$lib/domain/validation/age-tier';
+import { getMarketplaceIndex, getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import type { ActivityPackPayload } from '#lib/domain/marketplace-item.ts';
+import { AGE_TIER_CONFIG } from '#lib/domain/validation/age-tier.ts';
 
 /** name に含まれる年齢帯語 → UiMode (SSOT の band に写像する) */
 const AGE_WORD_TO_TIER: Array<{ words: string[]; tier: keyof typeof AGE_TIER_CONFIG }> = [

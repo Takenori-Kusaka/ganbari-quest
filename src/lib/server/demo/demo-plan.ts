@@ -9,9 +9,9 @@
 //
 // デフォルトは free（サインアップ後の体験との乖離を防ぐ — #956）。
 
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import type { AuthContext } from '$lib/server/auth/types';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import type { AuthContext } from '#lib/server/auth/types.ts';
 
 export type DemoPlan = 'free' | 'standard' | 'family';
 

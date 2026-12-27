@@ -3,19 +3,19 @@
 // 貼り替え、欠落時は null 化して dangling reference を作らないことを検証する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 // storage.fileExists / image-repo.updateChildAvatarUrl を mock（remap の分岐を制御）
-vi.mock('$lib/server/storage', () => ({ fileExists: vi.fn(), saveFile: vi.fn() }));
-vi.mock('$lib/server/db/image-repo', () => ({ updateChildAvatarUrl: vi.fn() }));
+vi.mock('#lib/server/storage.ts', () => ({ fileExists: vi.fn(), saveFile: vi.fn() }));
+vi.mock('#lib/server/db/image-repo.ts', () => ({ updateChildAvatarUrl: vi.fn() }));
 
-import { updateChildAvatarUrl } from '$lib/server/db/image-repo';
+import { updateChildAvatarUrl } from '#lib/server/db/image-repo.ts';
 import {
 	type AvatarRemapState,
 	type ImportResult,
 	remapChildAvatarUrls,
-} from '$lib/server/services/import-service';
-import { fileExists } from '$lib/server/storage';
+} from '#lib/server/services/import-service.ts';
+import { fileExists } from '#lib/server/storage.ts';
 
 const fileExistsMock = vi.mocked(fileExists);
 const updateMock = vi.mocked(updateChildAvatarUrl);

@@ -2,7 +2,7 @@
 // #3695: cron 30 秒 self-limiting 規約の時間予算ヘルパ (13-AWS設計書 §3.3)
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CRON_TIME_BUDGET_MS, createTimeBudget } from '$lib/server/cron/time-budget';
+import { CRON_TIME_BUDGET_MS, createTimeBudget } from '#lib/server/cron/time-budget.ts';
 
 describe('time-budget (#3695)', () => {
 	beforeEach(() => {

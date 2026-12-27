@@ -16,8 +16,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { ADMIN_RULES_PAGE_LABELS, PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import { isBrowseableMarketplaceType } from '$lib/marketplace/types';
+import { ADMIN_RULES_PAGE_LABELS, PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import { isBrowseableMarketplaceType } from '#lib/marketplace/types.ts';
 import { SETTINGS_RULES_GUIDE } from '../../../src/routes/(parent)/admin/settings/rules/_guide';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');

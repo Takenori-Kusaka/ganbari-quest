@@ -16,13 +16,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { closeDb, createTestDb, resetDb, type TestSqlite } from '../helpers/test-db';
 
-// vitest が `$lib/server/db/client` を共有する設計のため、テスト DB を inject する
+// vitest が `#lib/server/db/client.ts` を共有する設計のため、テスト DB を inject する
 const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>['db'] | null } = {
 	sqlite: null,
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
@@ -31,10 +31,10 @@ vi.mock('$lib/server/db/client', () => ({
 
 const TENANT = 't-2458-write-zero';
 
-import { asCategoryId } from '$lib/domain/ids';
+import { asCategoryId } from '#lib/domain/ids.ts';
 // import after mock
-import { children as childrenTable } from '$lib/server/db/schema';
-import * as activityRepo from '$lib/server/db/sqlite/activity-repo';
+import { children as childrenTable } from '#lib/server/db/schema.ts';
+import * as activityRepo from '#lib/server/db/sqlite/activity-repo.ts';
 
 function countActivitiesTable(sqlite: TestSqlite): number {
 	const row = sqlite.prepare('SELECT COUNT(*) as cnt FROM activities').get() as { cnt: number };

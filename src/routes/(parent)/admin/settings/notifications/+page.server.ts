@@ -3,13 +3,13 @@
 // 1 section だけのため軽量サブページ。
 
 import { fail } from '@sveltejs/kit';
-import { isHhMmTimeSetting } from '$lib/domain/export-format';
+import { isHhMmTimeSetting } from '#lib/domain/export-format.ts';
 // #4512: form action のエラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { SETTINGS_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { getSettings, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { getSettings, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -65,7 +65,7 @@ export const actions = withParentGate({
 
 		// #4706: 値域まで検査する。旧実装は `/^\d{2}:\d{2}$/` だったため `25:99` が保存でき、
 		// 配信 cron 側が解釈できない値が DB に入りうる状態だった。
-		// 述語は `$lib/domain/export-format` の `isHhMmTimeSetting` (取込 allowlist と同一)
+		// 述語は `#lib/domain/export-format.ts` の `isHhMmTimeSetting` (取込 allowlist と同一)
 		// を共有し、保存 / 取込 / 配信の 3 経路が同じ値域を見る (ADR-0066 と同じ向き)。
 		if (
 			!isHhMmTimeSetting(reminderTime) ||

@@ -1,64 +1,59 @@
 import { randomUUID } from 'node:crypto';
-import {
-	type Handle,
-	type HandleServerError,
-	json,
-	type RequestEvent,
-	redirect,
-} from '@sveltejs/kit';
-import { building } from '$app/environment';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { carryTrialStartedQuery } from '$lib/domain/trial-started-notice';
-import { can } from '$lib/policy/capabilities';
-import { env } from '$lib/runtime/env';
-import { buildEvaluationContext, setEvaluationContext } from '$lib/runtime/evaluation-context';
-import { type RuntimeMode, resolveRuntimeMode } from '$lib/runtime/runtime-mode';
-import { isCognitoDevMode } from '$lib/server/auth/auth-mode';
-import { getAuthMode, getAuthProvider } from '$lib/server/auth/factory';
-import { enforceParentGate } from '$lib/server/auth/parent-gate';
-import { TenantEntitlementUnavailableError } from '$lib/server/auth/tenant-entitlement';
-import type { AuthContext } from '$lib/server/auth/types';
-import { cronJobNameFromPath, recordCronRun } from '$lib/server/cron/cron-heartbeat';
-import { getOrInitDb } from '$lib/server/db/client';
+import { json, type RequestEvent, redirect } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { carryTrialStartedQuery } from '#lib/domain/trial-started-notice.ts';
+import { can } from '#lib/policy/capabilities.ts';
+import { env } from '#lib/runtime/env.ts';
+import { buildEvaluationContext, setEvaluationContext } from '#lib/runtime/evaluation-context.ts';
+import { type RuntimeMode, resolveRuntimeMode } from '#lib/runtime/runtime-mode.ts';
+import { isCognitoDevMode } from '#lib/server/auth/auth-mode.ts';
+import { getAuthMode, getAuthProvider } from '#lib/server/auth/factory.ts';
+import { enforceParentGate } from '#lib/server/auth/parent-gate.ts';
+import { TenantEntitlementUnavailableError } from '#lib/server/auth/tenant-entitlement.ts';
+import type { AuthContext } from '#lib/server/auth/types.ts';
+import { cronJobNameFromPath, recordCronRun } from '#lib/server/cron/cron-heartbeat.ts';
+import { getOrInitDb } from '#lib/server/db/client.ts';
 // #3620 AC-C2: DATA_SOURCE=pglite の非同期 init guard 用 (import は side-effect free、
 // PGlite instance は initPgliteConnection() 呼び出し時のみ生成)。
-import { initPgliteConnection } from '$lib/server/db/pglite/connection';
-import { applyDebugPlanOverride } from '$lib/server/debug-plan';
+import { initPgliteConnection } from '#lib/server/db/pglite/connection.ts';
+import { applyDebugPlanOverride } from '#lib/server/debug-plan.ts';
 import {
 	buildDemoNoopResponseBody,
 	DEMO_WRITE_ALLOWLIST,
 	DEMO_WRITE_METHODS,
 	resolveDemoActive,
-} from '$lib/server/demo/demo-mode';
+} from '#lib/server/demo/demo-mode.ts';
 import {
 	applyDemoPlanToContext,
 	DEMO_PLAN_COOKIE,
 	isDemoPlan,
 	resolveDemoPlan,
-} from '$lib/server/demo/demo-plan';
-import { sendDiscordAlert } from '$lib/server/discord-alert';
-import { logger } from '$lib/server/logger';
-import { runWithRequestContext } from '$lib/server/request-context';
-import { findLegacyRedirect, rewriteLegacyPath } from '$lib/server/routing/legacy-url-map';
+} from '#lib/server/demo/demo-plan.ts';
+import { sendDiscordAlert } from '#lib/server/discord-alert.ts';
+import { logger } from '#lib/server/logger.ts';
+import { runWithRequestContext } from '#lib/server/request-context.ts';
+import { findLegacyRedirect, rewriteLegacyPath } from '#lib/server/routing/legacy-url-map.ts';
 import {
 	CHECKOUT_SESSION_QUERY_KEY,
 	isSetupRedirectExempt,
 	resolveSetupGateTenantId,
-} from '$lib/server/routing/setup-gate';
-import { evaluateFrontDoor, ORIGIN_VERIFY_HEADER } from '$lib/server/security/origin-verify';
-import { checkApiRateLimit, checkAuthRateLimit } from '$lib/server/security/rate-limiter';
-import { checkConsent } from '$lib/server/services/consent-service';
-import { notifyIncident } from '$lib/server/services/discord-notify-service';
-import { getGracePeriodStatus } from '$lib/server/services/grace-period-service';
-import { touchTenantLastActive } from '$lib/server/services/last-active-touch';
-import { PARENT_SESSION_COOKIE_NAME } from '$lib/server/services/parent-gate-session';
-import { applyOperatorPinResetIfRequested } from '$lib/server/services/pin-operator-reset';
+} from '#lib/server/routing/setup-gate.ts';
+import { evaluateFrontDoor, ORIGIN_VERIFY_HEADER } from '#lib/server/security/origin-verify.ts';
+import { checkApiRateLimit, checkAuthRateLimit } from '#lib/server/security/rate-limiter.ts';
+import { checkConsent } from '#lib/server/services/consent-service.ts';
+import { notifyIncident } from '#lib/server/services/discord-notify-service.ts';
+import { getGracePeriodStatus } from '#lib/server/services/grace-period-service.ts';
+import { touchTenantLastActive } from '#lib/server/services/last-active-touch.ts';
+import { PARENT_SESSION_COOKIE_NAME } from '#lib/server/services/parent-gate-session.ts';
+import { applyOperatorPinResetIfRequested } from '#lib/server/services/pin-operator-reset.ts';
 import {
 	isSetupRequired,
 	isSetupWizardInProgress,
 	shouldBlockSetupAccess,
-} from '$lib/server/services/setup-service';
+} from '#lib/server/services/setup-service.ts';
+import { building } from '$app/env';
 
 // Epic #2525 Phase 7 Step 0 PR-L0 (#2806): license key 完全全廃 (#2788) の expand 起点。
 // 旧来の `assertLicenseKeyConfigured()` 起動時呼び出し (AWS_LICENSE_SECRET 未設定時に
@@ -197,10 +192,14 @@ function respondEntitlementUnavailable(
 			),
 			{
 				status: 503,
-				headers: { 'Content-Type': 'text/html; charset=utf-8', 'Retry-After': '30' },
+				headers: {
+					'Content-Type': 'text/html; charset=utf-8',
+					'Retry-After': '30',
+				},
 			},
 		);
 	}
+
 	return new Response(
 		JSON.stringify({
 			error: 'システムが一時的に混み合っています。しばらくしてから再度お試しください。',
@@ -316,6 +315,7 @@ function shouldReturnDemoNoop(method: string, path: string, mode: RuntimeMode): 
 	if (!DEMO_WRITE_METHODS.has(method)) return false;
 	const writeResult = can(buildEvaluationContext({ mode }), 'write.db');
 	if (writeResult.allowed || writeResult.reason !== 'demo-readonly') return false;
+
 	return (
 		!DEMO_WRITE_ALLOWLIST.some((prefix) => path.startsWith(prefix)) && !path.startsWith('/_app/')
 	);
@@ -341,12 +341,12 @@ async function isTenantSoftDeleted(tenantId: string): Promise<boolean> {
 	}
 }
 
-// #3829 (EPIC #3408 slice C): アプリ側 CSP は SvelteKit 標準 CSP (svelte.config.js kit.csp、
+// #3829 (EPIC #3408 slice C): アプリ側 CSP は SvelteKit 標準 CSP (vite.config.ts の sveltekit({ csp })、
 // hash mode) に一本化した。SvelteKit が hydration bootstrap の inline script を sha256 hash 化して
 // `script-src` に自動注入するため `script-src 'unsafe-inline'` を撤廃できる (stored-XSS の script
 // ベクタ最終防壁化、#3112 構造リスク 1)。旧 `buildCspHeader()` / `CSP_HEADER` / 下記
 // `response.headers.set('Content-Security-Policy', ...)` は clobber (二重付与) を避けるため撤去済。
-// directive 値の SSOT は svelte.config.js kit.csp。「外部送信ゼロ」の connect-src 'self' 固定も
+// directive 値の SSOT は vite.config.ts の sveltekit({ csp })。「外部送信ゼロ」の connect-src 'self' 固定も
 // 同 config に引き継いでいる (ADR-0067 / ADR-0023 §3.4)。
 // clickjacking 防御 (下記 `X-Frame-Options: DENY`) は resolve(event) を通る SSR / 動的レスポンス
 // 全てに付与される。対話 HTML ページは全て SSR のため確実に効く。prerender ページ (唯一 sitemap.xml、
@@ -401,7 +401,10 @@ export const handle: Handle = ({ event, resolve }) =>
 					),
 					{
 						status: 503,
-						headers: { 'Content-Type': 'text/html; charset=utf-8', 'Retry-After': '600' },
+						headers: {
+							'Content-Type': 'text/html; charset=utf-8',
+							'Retry-After': '600',
+						},
 					},
 				);
 			}
@@ -455,6 +458,7 @@ export const handle: Handle = ({ event, resolve }) =>
 						},
 					);
 				}
+
 				return new Response(JSON.stringify({ error: 'Too Many Requests' }), {
 					status: 429,
 					headers: {
@@ -851,7 +855,7 @@ export const handle: Handle = ({ event, resolve }) =>
 		}
 
 		// 3) セキュリティヘッダ付与
-		// Content-Security-Policy は SvelteKit 標準 CSP (svelte.config.js kit.csp) が
+		// Content-Security-Policy は SvelteKit 標準 CSP (vite.config.ts の sveltekit({ csp })) が
 		// ページレスポンスに付与するため、ここでは set しない (#3829、clobber 除去)。
 		// X-Frame-Options は SSR / 動的レスポンス全てに付与し、対話 HTML の clickjacking を防ぐ。
 		// prerender ページ (sitemap.xml、非対話 XML) は静的化され本 hooks を経由しないため
@@ -905,7 +909,18 @@ export const handle: Handle = ({ event, resolve }) =>
 	});
 
 // サーバーエラーハンドラ: 500エラーの詳細をログに記録 + Discord 障害通知
-export const handleError: HandleServerError = ({ error, event, status, message }) => {
+//
+// SvelteKit 3 (#5096) から、`error(status, ...)` で投げた想定内のエラー (kind: 'app') も handleError を通る。
+// SvelteKit 2 ではここに来なかったため、ログ・通知の対象にせず、何も返さずに既定 (error() に渡した status /
+// message) のまま返す。ここで拾うと、認可で弾いた 403 や存在しない id の 404 が全件 error ログになる。
+export const handleError: HandleServerError = (input) => {
+	if (input.kind === 'app') return;
+	const { event } = input;
+	const error: unknown = input.error;
+	// 想定外の例外 (kind: 'unknown') は SvelteKit 2 と同じく 500 / 'Internal Error' として扱う。
+	// 'framework' (ルート無しの 404 等) と 'validation' は SvelteKit が決めた status / message を使う。
+	const status = input.kind === 'unknown' ? 500 : input.error.status;
+	const message = input.kind === 'unknown' ? 'Internal Error' : input.error.message;
 	const method = event.request.method;
 	const path = event.url.pathname;
 	const requestId = event.locals.requestId ?? 'unknown';

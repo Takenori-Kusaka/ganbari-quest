@@ -5,8 +5,8 @@
 // - elementary-boy/girl の非対称是正（双方に プログラミング + 表現系）が維持されていること
 
 import { describe, expect, it } from 'vitest';
-import { getMarketplaceIndex, getMarketplaceItem } from '$lib/data/marketplace';
-import type { ActivityPackPayload } from '$lib/domain/marketplace-item';
+import { getMarketplaceIndex, getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import type { ActivityPackPayload } from '#lib/domain/marketplace-item.ts';
 
 const activityPackMetas = getMarketplaceIndex().filter((m) => m.type === 'activity-pack');
 

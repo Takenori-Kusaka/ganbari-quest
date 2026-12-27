@@ -46,7 +46,7 @@ const mockFindTenantById = vi.fn();
 const mockUpdateTenantStripe = vi.fn();
 const mockFindTenantByStripeCustomerId = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findTenantById: mockFindTenantById,
@@ -65,12 +65,12 @@ vi.mock('$lib/server/db/factory', () => ({
 }));
 
 const mockSubscriptionsRetrieve = vi.fn();
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 	getStripeClient: () => ({ subscriptions: { retrieve: mockSubscriptionsRetrieve } }),
 }));
 
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({
 		monthly: { priceId: 'price_monthly_123', amount: 500, interval: 'month', label: '月額' },
 	}),
@@ -81,11 +81,11 @@ vi.mock('$lib/server/stripe/config', () => ({
 	CURRENCY: 'jpy',
 }));
 
-vi.mock('$lib/server/stripe/alert', () => ({ notifyStripeAlert: vi.fn() }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({ notifyStripeAlert: vi.fn() }));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyDiscord: vi.fn(),
 	notifyIncident: vi.fn(),
 }));
@@ -96,7 +96,7 @@ import {
 	type ContractStateColumns,
 	classifyContractState,
 	VALID_CONTRACT_STATES,
-} from '$lib/domain/contract-state';
+} from '#lib/domain/contract-state.ts';
 import { handleWebhookEvent } from '../../../src/lib/server/services/stripe-service';
 
 const MATRIX = 'docs/design/billing-redesign/contract-state-matrix.md';

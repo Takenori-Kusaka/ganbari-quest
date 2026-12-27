@@ -1,13 +1,13 @@
 <script lang="ts">
-import { page } from '$app/stores';
 import {
 	getChildStatusIcon,
 	ICON_ACHIEVEMENTS,
 	ICON_BATTLE,
 	ICON_HISTORY,
-} from '$lib/domain/icons';
+} from '#lib/domain/icons.ts';
 // #4715: 年齢モード別ラベルの SSOT は icons.ts から labels.ts へ移設済 (旧 getModeLabels)。
-import { FEATURES_LABELS, getChildNavModeLabels } from '$lib/domain/labels';
+import { FEATURES_LABELS, getChildNavModeLabels } from '#lib/domain/labels.ts';
+import { page } from '$app/state';
 
 interface Props {
 	uiMode: string;
@@ -71,10 +71,10 @@ const tabs = $derived(tabsByMode[uiMode] ?? tabsByMode.preschool);
 	data-testid="character-tabs"
 >
 	{#each tabs as tab (tab.path)}
-		{@const active = $page.url.pathname.endsWith(`/${tab.path}`)}
+		{@const active = page.url.pathname.endsWith(`/${tab.path}`)}
 		<a
 			href="/{uiMode}/{tab.path}"
-			data-sveltekit-noscroll
+			data-sveltekit-reset="false"
 			class="character-tab"
 			class:active
 			aria-current={active ? 'page' : undefined}
@@ -131,13 +131,13 @@ const tabs = $derived(tabsByMode[uiMode] ?? tabsByMode.preschool);
 	}
 
 	/* baby/preschool: enlarge icons */
-	:global([data-age-tier='baby']) .character-tab__icon,
-	:global([data-age-tier='preschool']) .character-tab__icon {
+	:global([data-age-tier="baby"]) .character-tab__icon,
+	:global([data-age-tier="preschool"]) .character-tab__icon {
 		font-size: 1.5rem;
 	}
 
-	:global([data-age-tier='baby']) .character-tab,
-	:global([data-age-tier='preschool']) .character-tab {
+	:global([data-age-tier="baby"]) .character-tab,
+	:global([data-age-tier="preschool"]) .character-tab {
 		min-height: 60px;
 		padding: 10px 4px;
 	}

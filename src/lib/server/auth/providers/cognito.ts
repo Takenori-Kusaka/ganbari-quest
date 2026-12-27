@@ -6,10 +6,10 @@ import {
 	CONTEXT_COOKIE_NAME,
 	IDENTITY_COOKIE_NAME,
 	INVITE_COOKIE_NAME,
-} from '$lib/domain/validation/auth';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { acceptInvite } from '$lib/server/services/invite-service';
+} from '#lib/domain/validation/auth.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { acceptInvite } from '#lib/server/services/invite-service.ts';
 import { authorizeCognito } from '../authorization';
 import { getContextMaxAge, signContext, verifyContext } from '../context-token';
 import { ensureAuthUser, provisionOwnTenant } from '../provisioning';
@@ -194,7 +194,7 @@ export class CognitoAuthProvider implements AuthProvider {
 	private async resolveMembership(
 		event: RequestEvent,
 		identity: Extract<Identity, { type: 'cognito' }>,
-	): Promise<import('$lib/server/auth/entities').Membership | null> {
+	): Promise<import('#lib/server/auth/entities.ts').Membership | null> {
 		const repos = getRepos();
 
 		// #4643: IdP の sub (identity.userId) は users.user_id ではない。email が両者の唯一の橋で、
@@ -235,7 +235,7 @@ export class CognitoAuthProvider implements AuthProvider {
 		event: RequestEvent,
 		identity: Extract<Identity, { type: 'cognito' }>,
 		inviteCode: string,
-	): Promise<import('$lib/server/auth/entities').Membership | null> {
+	): Promise<import('#lib/server/auth/entities.ts').Membership | null> {
 		try {
 			// AuthUser を確保（Email で既存ユーザーを検索、なければ作成）
 			const effectiveUserId = await ensureAuthUser(identity.email);

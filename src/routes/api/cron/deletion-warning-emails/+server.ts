@@ -16,9 +16,9 @@
 // 設計 SSOT: docs/runbooks/account-deletion-email-automation.md
 
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import { runDeletionWarningEmails } from '$lib/server/services/deletion-warning-service';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import { runDeletionWarningEmails } from '#lib/server/services/deletion-warning-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

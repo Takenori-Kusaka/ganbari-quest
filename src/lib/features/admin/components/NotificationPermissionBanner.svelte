@@ -1,11 +1,11 @@
 <script lang="ts">
-import { FEATURES_LABELS } from '$lib/domain/labels';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
 import {
 	getNotificationPermission,
 	isPushSupported,
 	subscribeToPush,
-} from '$lib/features/admin/push-subscription';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+} from '#lib/features/admin/push-subscription.ts';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
 
 // #2115 (Bug fix: loading / try-catch / Toast / fallback)
 // #2116 (透明性 UX: 2 段階開示 informed consent)

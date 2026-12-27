@@ -25,7 +25,7 @@ let repo: IChildRepo;
 
 // ---------- mocks: 本経路 (route → service → child-repo) 以外は最小 stub ----------
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
@@ -33,7 +33,7 @@ vi.mock('$lib/server/auth/factory', () => ({
 }));
 
 // child-repo だけは「本番 backend の実物」を差す (PGlite 上の dsql repo に委譲)。
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	insertChild: (input: Parameters<IChildRepo['insertChild']>[0], tenantId: string) =>
 		repo.insertChild(input, tenantId),
 	findAllChildren: (tenantId: string) => repo.findAllChildren(tenantId),
@@ -47,7 +47,7 @@ vi.mock('$lib/server/db/child-repo', () => ({
 	restoreChild: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	checkChildLimit: vi.fn().mockResolvedValue({ allowed: true, max: 10 }),
 	getPlanLimits: vi.fn().mockReturnValue({ historyRetentionDays: null }),
 	hasArchivedData: vi.fn().mockResolvedValue(false),
@@ -55,25 +55,25 @@ vi.mock('$lib/server/services/plan-limit-service', () => ({
 	resolveFullPlanTier: vi.fn().mockResolvedValue('free'),
 }));
 
-vi.mock('$lib/server/services/activity-log-service', () => ({ getActivityLogs: vi.fn() }));
-vi.mock('$lib/server/services/point-service', () => ({ getPointBalance: vi.fn() }));
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({ getActivityLogs: vi.fn() }));
+vi.mock('#lib/server/services/point-service.ts', () => ({ getPointBalance: vi.fn() }));
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getChildStatus: vi.fn(),
 	updateStatus: vi.fn(),
 }));
-vi.mock('$lib/server/services/voice-service', () => ({
+vi.mock('#lib/server/services/voice-service.ts', () => ({
 	activateVoice: vi.fn(),
 	deleteVoice: vi.fn(),
 	listVoices: vi.fn(),
 	uploadVoice: vi.fn(),
 }));
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	deleteByPrefix: vi.fn(),
 	deleteFile: vi.fn(),
 	listFiles: vi.fn().mockResolvedValue([]),
 	saveFile: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

@@ -2,7 +2,7 @@
 // データインポートサービスのユニットテスト
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 
 // ---------- Top-level mocks ----------
 
@@ -42,11 +42,11 @@ const mockArchiveActivityQuotaOverflow = vi.fn(async () => ({
 	message: '',
 	upgradeUrl: null,
 }));
-vi.mock('$lib/server/services/activity-quota', () => ({
+vi.mock('#lib/server/services/activity-quota.ts', () => ({
 	archiveActivityQuotaOverflow: mockArchiveActivityQuotaOverflow,
 }));
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: (...args: unknown[]) => mockFindActivities(...args),
 	findActivityLogs: (...args: unknown[]) => mockFindActivityLogs(...args),
 	insertActivity: (...args: unknown[]) => mockInsertActivity(...args),
@@ -60,7 +60,7 @@ const mockChildActivityInsert = vi.fn();
 const mockChildActivityFindByChild = vi.fn();
 // #3329: childVoices DB 行復元は getRepos().voice.insertForRestore 経由。
 const mockVoiceInsertForRestore = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childActivity: {
 			insertActivity: (...args: unknown[]) => mockChildActivityInsert(...args),
@@ -72,32 +72,32 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	insertChild: (...args: unknown[]) => mockInsertChild(...args),
 }));
 
 // #3382: 各種設定 (settings) の書き戻しは setSetting 経由。値バリデーションで skip される値は
 // setSetting が呼ばれないことを検証するため spy 化する。
 const mockSetSetting = vi.fn();
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	setSetting: (...args: unknown[]) => mockSetSetting(...args),
 }));
 
-vi.mock('$lib/server/db/status-repo', () => ({
+vi.mock('#lib/server/db/status-repo.ts', () => ({
 	upsertStatus: (...args: unknown[]) => mockUpsertStatus(...args),
 	insertStatusHistory: (...args: unknown[]) => mockInsertStatusHistory(...args),
 }));
 
-vi.mock('$lib/server/db/achievement-repo', () => ({
+vi.mock('#lib/server/db/achievement-repo', () => ({
 	findAllAchievements: (...args: unknown[]) => mockFindAllAchievements(...args),
 	insertChildAchievement: (...args: unknown[]) => mockInsertChildAchievement(...args),
 }));
 
-vi.mock('$lib/server/db/login-bonus-repo', () => ({
+vi.mock('#lib/server/db/login-bonus-repo.ts', () => ({
 	upsertStreak: (...args: unknown[]) => mockUpsertStreak(...args),
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	insertTemplate: (...args: unknown[]) => mockInsertTemplate(...args),
 	insertTemplateItem: (...args: unknown[]) => mockInsertTemplateItem(...args),
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...args),
@@ -108,7 +108,7 @@ vi.mock('$lib/server/db/checklist-repo', () => ({
 	upsertLog: (...args: unknown[]) => mockUpsertLog(...args),
 }));
 
-vi.mock('$lib/server/db/special-reward-repo', () => ({
+vi.mock('#lib/server/db/special-reward-repo.ts', () => ({
 	findSpecialRewards: (...args: unknown[]) => mockFindSpecialRewards(...args),
 	insertSpecialReward: (...args: unknown[]) => mockInsertSpecialReward(...args),
 }));
@@ -117,7 +117,7 @@ vi.mock('$lib/server/db/special-reward-repo', () => ({
 // #3136: fileExists は「実際に saveFile された key」のみ true を返す (savedKeys 追跡) ことで、
 // 復元済ファイルが実在する場合のみ avatarUrl を貼り替える remap の挙動を忠実に再現する。
 const savedKeys = new Set<string>();
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	saveFile: (...args: unknown[]) => {
 		savedKeys.add(String(args[0]));
 		return mockSaveFile(...args);
@@ -125,18 +125,18 @@ vi.mock('$lib/server/storage', () => ({
 	fileExists: (key: string) => Promise.resolve(savedKeys.has(key)),
 }));
 
-vi.mock('$lib/server/db/image-repo', () => ({
+vi.mock('#lib/server/db/image-repo.ts', () => ({
 	updateChildAvatarUrl: (...args: unknown[]) => mockUpdateChildAvatarUrl(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/domain/validation/activity', async (importActual) => ({
+vi.mock('#lib/domain/validation/activity.ts', async (importActual) => ({
 	// #3463: sanitizeDailyLimit / sanitizeActivityNameField は実装をそのまま使う
 	// (mock が CATEGORY_CODES のみだと import-service の sanitize 呼び出しが undefined→throw する)。
-	...(await importActual<typeof import('$lib/domain/validation/activity')>()),
+	...(await importActual<typeof import('#lib/domain/validation/activity.ts')>()),
 	CATEGORY_CODES: ['undou', 'benkyou', 'seikatsu', 'kouryuu', 'souzou'],
 }));
 

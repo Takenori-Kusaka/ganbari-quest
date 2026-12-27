@@ -1,4 +1,4 @@
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/stamp-card-service.test.ts
 // スタンプカードサービスのユニットテスト
 
@@ -12,28 +12,29 @@ let testDb: TestDb;
 
 // todayDateJST をモックして日付を制御（toJSTDateString は実装をそのまま使用）
 let mockToday = '2026-03-30'; // 月曜日
-vi.mock('$lib/domain/date-utils', async () => {
-	const actual =
-		await vi.importActual<typeof import('$lib/domain/date-utils')>('$lib/domain/date-utils');
+vi.mock('#lib/domain/date-utils.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/domain/date-utils.ts')>(
+		'#lib/domain/date-utils.ts',
+	);
 	return {
 		...actual,
 		todayDateJST: () => mockToday,
 	};
 });
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
 
 // insertPointEntry をモックしてDBに直接挿入
-vi.mock('$lib/server/db/point-repo', () => ({
+vi.mock('#lib/server/db/point-repo.ts', () => ({
 	insertPointEntry: async (input: {
 		childId: ChildId;
 		amount: number;

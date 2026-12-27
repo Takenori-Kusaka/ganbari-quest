@@ -1,5 +1,5 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import OpsMfaSetupNotice from './OpsMfaSetupNotice.svelte';
 
 const { Story } = defineMeta({

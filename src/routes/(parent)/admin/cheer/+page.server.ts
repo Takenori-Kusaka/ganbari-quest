@@ -6,16 +6,16 @@
 // 旧 /admin/messages はスタンプ/テキストのみ (P 付与なし) で存在意義なし → 本機能に統合。
 
 import { fail } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { getErrorMessage } from '$lib/domain/errors';
-import { formIdString } from '$lib/domain/form-value';
-import { isFreeTextMessageUnlocked } from '$lib/domain/free-text-message-gate';
-import { asChildId } from '$lib/domain/ids';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { getErrorMessage } from '#lib/domain/errors.ts';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { isFreeTextMessageUnlocked } from '#lib/domain/free-text-message-gate.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 // #4512: エラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)。
 // 上限値そのものは cheer-service.ts が SSOT で、labels 側は引数で受ける。
-import { ADMIN_FORM_ERROR_LABELS, CHEER_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
+import { ADMIN_FORM_ERROR_LABELS, CHEER_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
 import {
 	CHEER_CATEGORIES,
 	CHEER_POINTS_MAX,
@@ -23,10 +23,10 @@ import {
 	CHEER_REASON_MAX_LENGTH,
 	type CheerCategory,
 	grantCheer,
-} from '$lib/server/services/cheer-service';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { getMessageHistory, STAMP_PRESETS } from '$lib/server/services/message-service';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/cheer-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { getMessageHistory, STAMP_PRESETS } from '#lib/server/services/message-service.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

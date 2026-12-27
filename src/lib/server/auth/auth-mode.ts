@@ -8,9 +8,9 @@
 // これがないと `auth/factory → providers/cognito → services/… → plan-limit-service →
 // auth/factory` の循環が生まれる (dependency-cruiser `no-circular` が検出する)。
 
-import { getEnv, type TypedEnv } from '$lib/runtime/env';
-import { resolveRuntimeMode } from '$lib/runtime/runtime-mode';
-import { logger } from '$lib/server/logger';
+import { getEnv, type TypedEnv } from '#lib/runtime/env.ts';
+import { resolveRuntimeMode } from '#lib/runtime/runtime-mode.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { AuthMode } from './types';
 
 /** 現在の認証モードを取得 */

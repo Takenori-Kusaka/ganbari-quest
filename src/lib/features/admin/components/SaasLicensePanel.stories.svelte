@@ -1,12 +1,12 @@
 <script module lang="ts">
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, within } from 'storybook/test';
 import {
 	PORTAL_FALLBACK_CONTEXT,
 	PORTAL_FALLBACK_REASON,
-} from '$lib/domain/constants/stripe-portal';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { STORYBOOK_LABELS, SUBSCRIPTION_PAGE_LABELS } from '$lib/domain/labels';
+} from '#lib/domain/constants/stripe-portal.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { STORYBOOK_LABELS, SUBSCRIPTION_PAGE_LABELS } from '#lib/domain/labels.ts';
 import SaasLicensePanel from './SaasLicensePanel.svelte';
 
 // #4302 follow-up (QM 指摘): `portal-fallback-notice` は Stripe が実際に flow を拒否したときだけ

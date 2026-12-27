@@ -9,11 +9,11 @@
 // importChecklistTemplateFromPayload) で受ける。
 
 import { json } from '@sveltejs/kit';
-import { buildAttachmentContentDisposition } from '$lib/domain/export-format';
-import { dispatchExportToJson } from '$lib/marketplace/export-dispatcher';
-import type { ChecklistPayload } from '$lib/marketplace/schemas/checklist-schema';
-import { requireRole } from '$lib/server/auth/factory';
-import { findTemplateById, findTemplateItems } from '$lib/server/db/checklist-repo';
+import { buildAttachmentContentDisposition } from '#lib/domain/export-format.ts';
+import { dispatchExportToJson } from '#lib/marketplace/export-dispatcher.ts';
+import type { ChecklistPayload } from '#lib/marketplace/schemas/checklist-schema.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { findTemplateById, findTemplateItems } from '#lib/server/db/checklist-repo.ts';
 import type { RequestHandler } from './$types';
 
 /**

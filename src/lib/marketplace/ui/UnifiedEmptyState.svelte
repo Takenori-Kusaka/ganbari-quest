@@ -23,8 +23,8 @@
  *   - EPIC #2253 / Issue #2256 (admin-activities add UX bridge)
  */
 
-import { UNIFIED_EMPTY_STATE_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { UNIFIED_EMPTY_STATE_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 type Mode = 'manual' | 'import';
 

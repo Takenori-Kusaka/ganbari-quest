@@ -14,7 +14,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		debug: vi.fn(),
 		info: vi.fn(),
@@ -25,12 +25,12 @@ vi.mock('$lib/server/logger', () => ({
 }));
 
 const checkWebhookDeliveryMock = vi.fn();
-vi.mock('$lib/server/services/stripe-webhook-delivery-monitor', () => ({
+vi.mock('#lib/server/services/stripe-webhook-delivery-monitor.ts', () => ({
 	checkWebhookDelivery: (...args: unknown[]) => checkWebhookDeliveryMock(...args),
 }));
 
 const notifyStripeAlertAsyncMock = vi.fn();
-vi.mock('$lib/server/stripe/alert', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({
 	notifyStripeAlertAsync: (...args: unknown[]) => notifyStripeAlertAsyncMock(...args),
 }));
 

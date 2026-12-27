@@ -2,7 +2,7 @@
 // #3152 Phase 2 (ADR-0061 決定④ / item 5): 構造不変条件の fitness function 化。
 //
 // CLAUDE.md の散文構造ルール「`+server.ts` から ORM 直呼び禁止 / routes に DB 直接アクセス禁止
-// (必ず `$lib/server/db` facade or `$lib/server/services` 経由)」を、人手 review でなく
+// (必ず `#lib/server/db` facade or `#lib/server/services` 経由)」を、人手 review でなく
 // 単体 fitness function (実 route FS 走査) で stage-1 PR gate 化する。
 // admin 正準契約 (#3134/#3164) と同型の Architecture Fitness Function (Building Evolutionary
 // Architecture / Neal Ford 他)。新規ツール導入ゼロ (既存 vitest + node fs)。
@@ -32,30 +32,30 @@ const ROUTES_DIR = resolve(REPO_ROOT, 'src/routes');
 const SERVER_ROUTE_FILES = new Set(['+server.ts', '+page.server.ts', '+layout.server.ts']);
 
 // 禁止 import specifier (raw ORM / table 定義 / 生 client / backend 固有 repo 実装)。
-// routes は `$lib/server/db/<facade>` (例 point-repo) か `$lib/server/services/*` 経由で DB に触れる。
+// routes は `#lib/server/db/<facade>` (例 point-repo) か `#lib/server/services/*` 経由で DB に触れる。
 const FORBIDDEN_IMPORT_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
 	{ pattern: /['"]drizzle-orm['"]/, reason: 'raw ORM (drizzle-orm) を route で直接使用' },
 	{
 		// `db/schema` module 本体のみ (table 定義)。`db/schema-validator` 等の
 		// 別 module を巻き込まないよう module 末尾 (quote / slash) を anchor する。
-		pattern: /\$lib\/server\/db\/schema(?=['"/])/,
+		pattern: /[$#]lib\/server\/db\/schema(?=\.ts['"]|['"/])/,
 		reason: 'テーブル定義 (db/schema) を route で直接 import',
 	},
 	{
-		pattern: /\$lib\/server\/db\/client/,
+		pattern: /[$#]lib\/server\/db\/client/,
 		reason: '生 DB client (db/client) を route で直接 import',
 	},
 	{
-		pattern: /\$lib\/server\/db\/sqlite\//,
+		pattern: /[$#]lib\/server\/db\/sqlite\//,
 		reason:
-			'backend 固有実装 (db/sqlite/*) を route で直接 import (facade `$lib/server/db/*` 経由にする)',
+			'backend 固有実装 (db/sqlite/*) を route で直接 import (facade `#lib/server/db/*` 経由にする)',
 	},
 	{
-		pattern: /\$lib\/server\/db\/dsql\//,
+		pattern: /[$#]lib\/server\/db\/dsql\//,
 		reason: 'backend 固有実装 (db/dsql/*) を route で直接 import (facade 経由にする)',
 	},
 	{
-		pattern: /\$lib\/server\/db\/demo\//,
+		pattern: /[$#]lib\/server\/db\/demo\//,
 		reason: 'backend 固有実装 (db/demo/*) を route で直接 import (facade 経由にする)',
 	},
 ];
@@ -145,7 +145,7 @@ describe('#3152 Phase 2: route ↔ DB 境界の fitness function (ADR-0061 / CLA
 				.map((v) => `  - ${v.file}: ${v.reason}`)
 				.join(
 					'\n',
-				)}\n→ DB アクセスは \`$lib/server/db/<facade>\` か \`$lib/server/services/*\` 経由にする (CLAUDE.md / ADR-0061)。baseline には足さず service へ移譲すること`,
+				)}\n→ DB アクセスは \`#lib/server/db/<facade>\` か \`#lib/server/services/*\` 経由にする (CLAUDE.md / ADR-0061)。baseline には足さず service へ移譲すること`,
 		).toEqual([]);
 	});
 
@@ -163,7 +163,7 @@ describe('#3152 Phase 2: route ↔ DB 境界の fitness function (ADR-0061 / CLA
 	});
 
 	it('禁止パターンが静的 import の違反文字列を検出する (guard 自体の動作確認)', () => {
-		const sample = "import { db } from '$lib/server/db/client';";
+		const sample = "import { db } from '#lib/server/db/client.ts';";
 		expect(isImportLike(sample)).toBe(true);
 		const hit = FORBIDDEN_IMPORT_PATTERNS.some((p) => p.pattern.test(sample));
 		expect(hit).toBe(true);
@@ -172,10 +172,10 @@ describe('#3152 Phase 2: route ↔ DB 境界の fitness function (ADR-0061 / CLA
 	it('動的 import / require 経由の raw ORM 直呼びも検出する (#3152 QM BLOCK 非トートロジー証明)', () => {
 		// switch/+page.server.ts が以前すり抜けていた dynamic import 形を検証対象に含めることを保証する。
 		const dynamicSamples = [
-			"const { db } = await import('$lib/server/db/client');",
+			"const { db } = await import('#lib/server/db/client.ts');",
 			"const { eq } = await import('drizzle-orm');",
-			"const schema = await import('$lib/server/db/schema');",
-			"const { db } = require('$lib/server/db/client');",
+			"const schema = await import('#lib/server/db/schema.ts');",
+			"const { db } = require('#lib/server/db/client.ts');",
 		];
 		for (const sample of dynamicSamples) {
 			// (1) import-like 行として走査対象に含まれる (旧 detector はここで漏らしていた)
@@ -186,25 +186,25 @@ describe('#3152 Phase 2: route ↔ DB 境界の fitness function (ADR-0061 / CLA
 		}
 
 		// 旧 detector (静的 from のみ) では dynamic import 行が走査対象外だったことを明示。
-		expect(STATIC_IMPORT_LINE.test("const { db } = await import('$lib/server/db/client');")).toBe(
-			false,
-		);
-		expect(DYNAMIC_IMPORT_LINE.test("const { db } = await import('$lib/server/db/client');")).toBe(
-			true,
-		);
+		expect(
+			STATIC_IMPORT_LINE.test("const { db } = await import('#lib/server/db/client.ts');"),
+		).toBe(false);
+		expect(
+			DYNAMIC_IMPORT_LINE.test("const { db } = await import('#lib/server/db/client.ts');"),
+		).toBe(true);
 	});
 
 	it('#3184 item3: テンプレートリテラル / 連結形の dynamic import も走査対象に含める (難読化 import 検出強化)', () => {
 		const obfuscatedSamples = [
-			'const m = await import(`$lib/server/db/client`);', // backtick (full path)
-			"const m = await import('$lib/server/db/' + 'client');", // 連結 (開始引数あり)
+			'const m = await import(`#lib/server/db/client.ts`);', // backtick (full path)
+			"const m = await import('#lib/server/db/' + 'client');", // 連結 (開始引数あり)
 			'const m = await import(modPath);', // computed (path は別変数)
 		];
 		for (const sample of obfuscatedSamples) {
 			expect(isImportLike(sample), `走査対象から漏れている: ${sample}`).toBe(true);
 		}
 		// backtick で full DB パスを書いた難読化は禁止パターンにもマッチする (検出される)
-		const backtickFullPath = 'const m = await import(`$lib/server/db/client`);';
+		const backtickFullPath = 'const m = await import(`#lib/server/db/client.ts`);';
 		expect(FORBIDDEN_IMPORT_PATTERNS.some((p) => p.pattern.test(backtickFullPath))).toBe(true);
 	});
 

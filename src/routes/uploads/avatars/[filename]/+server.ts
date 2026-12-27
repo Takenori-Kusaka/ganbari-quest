@@ -2,16 +2,16 @@
 // Serves from local filesystem (NUC) or S3 (Lambda)
 
 import { error } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { logger } from '$lib/server/logger';
+import { asChildId } from '#lib/domain/ids.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	safeCacheControl,
 	safeContentDisposition,
 	safeContentType,
-} from '$lib/server/security/file-sanitizer';
-import { getChildById } from '$lib/server/services/child-service';
-import { readFile } from '$lib/server/storage';
-import { storageKeyToPublicUrl } from '$lib/server/storage-keys';
+} from '#lib/server/security/file-sanitizer.ts';
+import { getChildById } from '#lib/server/services/child-service.ts';
+import { readFile } from '#lib/server/storage.ts';
+import { storageKeyToPublicUrl } from '#lib/server/storage-keys.ts';
 import type { RequestHandler } from './$types';
 
 // #3139: deny path は全て 404 で存在秘匿する (cross-tenant / unauth / avatarUrl=null / mismatch /

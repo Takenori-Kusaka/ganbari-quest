@@ -30,7 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
-import { NON_RESOURCE_ADMIN_PAGE_ROUTES } from '$lib/features/admin/admin-resource-model-registry';
+import { NON_RESOURCE_ADMIN_PAGE_ROUTES } from '#lib/features/admin/admin-resource-model-registry.ts';
 import { LOW_RISK_THIRD_PARTY_ALLOWLIST } from '../../../scripts/check-action-sha-pin.mjs';
 import {
 	findBaselineReasonDefects,

@@ -18,8 +18,8 @@ SvelteKit 2 + Svelte 5 (Runes) + Ark UI Svelte + SQLite + Drizzle ORM。TypeScri
 - TypeScript strict 必須。新規コードは全て型付き
 - データ取得は `+page.ts` / `+layout.ts` の `load`。コンポーネント内 fetch 禁止
 - 状態管理は `$state` / `$derived` / `$effect` 基本。stores は最小限。Svelte 4 / SvelteKit 1 構文 (`$:` 等) 禁止
-- UI は `$lib/ui/primitives` (Ark UI ラッパ) と `$lib/ui/components` のみ
-- `+server.ts` から ORM 直呼び禁止。`$lib/server/services` 経由（**機械強制**: `tests/unit/architecture/route-db-boundary.test.ts` が全 server route の禁止 import を fitness function で検出、#3152 Phase 2 / ADR-0061）
+- UI は `#lib/ui/primitives` (Ark UI ラッパ) と `#lib/ui/components/index.ts` のみ
+- `+server.ts` から ORM 直呼び禁止。`#lib/server/services` 経由（**機械強制**: `tests/unit/architecture/route-db-boundary.test.ts` が全 server route の禁止 import を fitness function で検出、#3152 Phase 2 / ADR-0061）
 - API エラーは `@sveltejs/kit` の `error`, `json` で一貫レスポンス
 
 ## Build & Test
@@ -122,7 +122,7 @@ CI 自動拒否される違反は該当 ADR / script に集約: hex 直書き / 
 **UI 文言の SSOT 逸脱 (`terms.ts` / labels 層を経由しない日本語直書き、@docs/DESIGN.md §6 / ADR-0045) の検出範囲**: プラン文字列は `check-no-plan-literals.mjs` が拾う。加えて `.svelte` の **template ブロック**の日本語直書きは `local/no-hardcoded-jp-text` が `error` で検出する (`npm run lint:svelte` = CI `lint-and-test` の hard-fail step)。**`<script>` ブロックと `.ts` は対象外**なのでレビューで担保する。**対象外の範囲では CI が緑でもレビューで見る。**
 
 その他禁忌:
-- `src/routes` ページにビジネスロジック直書き / DB 直接アクセス（必ず `$lib/server/db` 経由）
+- `src/routes` ページにビジネスロジック直書き / DB 直接アクセス（必ず `#lib/server/db` 経由）
 - `.env` / `node_modules/` / `*.db` コミット / 成果物のない `[x]` Done / `docs/tickets/` 新規ファイル
 - `+page.server.ts` の旧 URL `redirect()` 直書き → @src/routes/CLAUDE.md
 - E2E で `clearDialogGhosts` 新規使用（ダイアログバグ隠蔽）

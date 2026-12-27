@@ -26,7 +26,7 @@
 | カテゴリ | 該当例 |
 |---------|-------|
 | 新テーブル / 新スキーマ | `license_events`, `ops_audit_log`, 新 DynamoDB テーブル |
-| 新 interface 追加 | `$lib/server/db/interfaces/*.interface.ts` の新ファイル |
+| 新 interface 追加 | `#lib/server/db/interfaces/*.interface.ts` の新ファイル |
 | セキュリティ機能 | レート制限、ブルート検知、WAF |
 | 課金・ライフサイクル変更 | Stripe 連携の新イベント、retention 変更 |
 | AWS リソース追加 | S3 bucket、SNS topic、Cognito group など |

@@ -18,25 +18,25 @@ const mockAuthenticateDevUser = vi.fn();
 const mockAuthenticateWithCognito = vi.fn();
 const mockVerifyPinResetOtp = vi.fn();
 
-vi.mock('$lib/server/services/auth-service', () => ({
+vi.mock('#lib/server/services/auth-service.ts', () => ({
 	setupPin: mockSetupPin,
 }));
 
-vi.mock('$lib/server/services/parent-gate-session', () => ({
+vi.mock('#lib/server/services/parent-gate-session.ts', () => ({
 	createParentSession: vi.fn(() => 'signed-session-value'),
 	PARENT_SESSION_COOKIE_NAME: 'gq_parent_session',
 }));
 
-vi.mock('$lib/server/services/pin-reset-otp', () => ({
+vi.mock('#lib/server/services/pin-reset-otp.ts', () => ({
 	PIN_RESET_OTP_COOKIE_NAME: 'pin_reset_otp',
 	verifyPinResetOtp: mockVerifyPinResetOtp,
 }));
 
-vi.mock('$lib/server/security/rate-limiter', () => ({
+vi.mock('#lib/server/security/rate-limiter.ts', () => ({
 	checkRateLimit: mockCheckRateLimit,
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	isCognitoDevMode: mockIsCognitoDevMode,
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		const tenantId = locals.context?.tenantId;
@@ -45,15 +45,15 @@ vi.mock('$lib/server/auth/factory', () => ({
 	},
 }));
 
-vi.mock('$lib/server/auth/providers/cognito-dev', () => ({
+vi.mock('#lib/server/auth/providers/cognito-dev.ts', () => ({
 	authenticateDevUser: mockAuthenticateDevUser,
 }));
 
-vi.mock('$lib/server/auth/providers/cognito-direct-auth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-direct-auth.ts', () => ({
 	authenticateWithCognito: mockAuthenticateWithCognito,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

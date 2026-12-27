@@ -21,18 +21,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockFindSpecialRewards = vi.fn();
 const mockInsertSpecialReward = vi.fn();
 
-vi.mock('$lib/server/db/special-reward-repo', () => ({
+vi.mock('#lib/server/db/special-reward-repo.ts', () => ({
 	findSpecialRewards: (...args: unknown[]) => mockFindSpecialRewards(...args),
 	insertSpecialReward: (...args: unknown[]) => mockInsertSpecialReward(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
 // ---------- Import after mocks ----------
 
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { rewardSetStrategy } from '../../../../src/lib/marketplace/strategies/reward-set-strategy';
 
 const TENANT = 'test-tenant-001';

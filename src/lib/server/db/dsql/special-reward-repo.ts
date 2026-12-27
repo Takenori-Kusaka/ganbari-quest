@@ -17,7 +17,7 @@
 //   - entity 境界: reward_id (uuid) を id 文字列に、family_id 由来の値は entity 非公開。
 
 import { sql } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import type {
 	ISpecialRewardRepo,
 	UpdateSpecialRewardInput,

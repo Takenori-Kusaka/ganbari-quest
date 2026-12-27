@@ -1,5 +1,5 @@
 import { error, json } from '@sveltejs/kit';
-import { setSetting } from '$lib/server/db/settings-repo';
+import { setSetting } from '#lib/server/db/settings-repo.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {

@@ -6,10 +6,10 @@
 // `src/lib/server/services/stripe-webhook-delivery-monitor.ts` 冒頭が SSOT。
 
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import { checkWebhookDelivery } from '$lib/server/services/stripe-webhook-delivery-monitor';
-import { notifyStripeAlertAsync } from '$lib/server/stripe/alert';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import { checkWebhookDelivery } from '#lib/server/services/stripe-webhook-delivery-monitor.ts';
+import { notifyStripeAlertAsync } from '#lib/server/stripe/alert.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

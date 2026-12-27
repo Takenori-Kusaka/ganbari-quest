@@ -24,9 +24,9 @@
 // 実行モードから安く分岐する形は `src/lib/server/services/function-url-limit.ts` と同じ
 // (`resolveRuntimeMode({ env })`)。
 
-import { POINTS_LABELS } from '$lib/domain/labels';
-import { getEnv, type TypedEnv } from '$lib/runtime/env';
-import { resolveRuntimeMode } from '$lib/runtime/runtime-mode';
+import { POINTS_LABELS } from '#lib/domain/labels.ts';
+import { getEnv, type TypedEnv } from '#lib/runtime/env.ts';
+import { resolveRuntimeMode } from '#lib/runtime/runtime-mode.ts';
 
 /** 運営 (がんばりクエスト運営) が運用している配備の実行モード。ここだけが「検知済み」と言える。 */
 const OPERATED_BY_VENDOR_MODES = new Set(['aws-prod', 'demo']);

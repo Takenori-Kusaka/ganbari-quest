@@ -17,7 +17,7 @@
 ## 検討した選択肢（OSS / 確立パターン）
 
 ### 選択肢 A: 統一 helper + primitive 改修 + ADR（採用）
-- 概要: `$lib/ui/error-notify.ts` に `notifyApiError` / `notifyActionError` / `notifyNetworkError` を集約し、既存 `Toast` / `Alert` primitive を WCAG 準拠の role/aria に整える。文言は `labels.ts`（`ERROR_NOTIFY_LABELS`）に SSOT 化。
+- 概要: `#lib/ui/error-notify.ts` に `notifyApiError` / `notifyActionError` / `notifyNetworkError` を集約し、既存 `Toast` / `Alert` primitive を WCAG 準拠の role/aria に整える。文言は `labels.ts`（`ERROR_NOTIFY_LABELS`）に SSOT 化。
 - メリット: 既存資産（DESIGN.md §5 Toast 2 層 / Button loading / Alert primitive）の延長。ツール費ゼロ。
 - 根拠規格: WCAG 2.2 / JIS X 8341-3:2016 / デジタル庁導入ガイドブック / Material M3（snackbar/dialog 使い分け）/ Apple HIG（alerts）/ NN/g（error message guidelines）。
 

@@ -10,16 +10,16 @@
 // **layout が実際にその判定で archive を呼ぶ / 呼ばない**という配線を固定する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 
 const mockResolveFullPlanTier = vi.fn();
 const mockArchiveExcessResources = vi.fn();
 const mockGetArchivedResourceSummary = vi.fn();
 const mockGetTrialStatus = vi.fn();
 
-vi.mock('$lib/server/services/plan-limit-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return {
 		...actual,
@@ -27,7 +27,7 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/services/resource-archive-service', () => ({
+vi.mock('#lib/server/services/resource-archive-service.ts', () => ({
 	archiveExcessResources: (...args: unknown[]) => mockArchiveExcessResources(...args),
 	getArchivedResourceSummary: (...args: unknown[]) => mockGetArchivedResourceSummary(...args),
 	// #4708: 非発火時に layout が配る空サマリ (実装と同じ形)
@@ -40,11 +40,11 @@ vi.mock('$lib/server/services/resource-archive-service', () => ({
 	},
 }));
 
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: (...args: unknown[]) => mockGetTrialStatus(...args),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
@@ -54,23 +54,23 @@ vi.mock('$lib/server/auth/factory', () => ({
 	isCognitoDevMode: vi.fn(() => true),
 }));
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSettings: vi.fn().mockResolvedValue({}),
 }));
 
-vi.mock('$lib/server/services/grace-period-service', () => ({
+vi.mock('#lib/server/services/grace-period-service.ts', () => ({
 	getGracePeriodStatus: vi.fn().mockResolvedValue(null),
 }));
 
-vi.mock('$lib/server/services/onboarding-service', () => ({
+vi.mock('#lib/server/services/onboarding-service.ts', () => ({
 	getOnboardingProgress: vi.fn().mockResolvedValue(null),
 }));
 
-vi.mock('$lib/server/debug-plan', () => ({
+vi.mock('#lib/server/debug-plan.ts', () => ({
 	getDebugPlanSummary: vi.fn(() => null),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: vi.fn(() => true),
 }));
 

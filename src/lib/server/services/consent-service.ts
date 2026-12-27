@@ -1,9 +1,9 @@
 // src/lib/server/services/consent-service.ts
 // 利用規約・プライバシーポリシー・越境移転同意の管理サービス (#0192 / #4497)
 
-import { CONSENT_TYPES, type ConsentRecord, type ConsentType } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { CONSENT_TYPES, type ConsentRecord, type ConsentType } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /**
  * 規約バージョン（改訂日ベース）。

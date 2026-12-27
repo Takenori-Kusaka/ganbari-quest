@@ -15,7 +15,7 @@
 //
 // OPS_SECRET_KEY env の完全除去・設計書更新は PR-D で対応（Issue #820）。
 
-import { requireOpsAccess } from '$lib/server/auth/ops-authz';
+import { requireOpsAccess } from '#lib/server/auth/ops-authz.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals }) => {

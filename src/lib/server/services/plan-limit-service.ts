@@ -1,20 +1,20 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/plan-limit-service.ts
 // プラン別機能制限サービス (#0196, #0269, #0270)
 
-import { countsTowardActivityQuota } from '$lib/domain/activity-source';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import type { PlanTier } from '$lib/domain/constants/plan-tier';
-import { addDaysJST, prevDateJST, todayDateJST } from '$lib/domain/date-utils';
-import { getPlanLimits, type PlanLimits, resolvePaidPlanTier } from '$lib/domain/plan-limits';
-import { isTrialEndDateActiveJST } from '$lib/domain/trial-period';
+import { countsTowardActivityQuota } from '#lib/domain/activity-source.ts';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
+import { addDaysJST, prevDateJST, todayDateJST } from '#lib/domain/date-utils.ts';
+import { getPlanLimits, type PlanLimits, resolvePaidPlanTier } from '#lib/domain/plan-limits.ts';
+import { isTrialEndDateActiveJST } from '#lib/domain/trial-period.ts';
 // #4723: factory 経由だと provider 側と循環するため、実体の auth-mode から直接引く。
-import { getAuthMode } from '$lib/server/auth/auth-mode';
-import { getRepos } from '$lib/server/db/factory';
-import { getDebugPlanTier } from '$lib/server/debug-plan';
-import { buildPlanTierCacheKey, getRequestContext } from '$lib/server/request-context';
-import type { TrialTier } from '$lib/server/services/trial-service';
-import { getTrialStatus } from '$lib/server/services/trial-service';
+import { getAuthMode } from '#lib/server/auth/auth-mode.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { getDebugPlanTier } from '#lib/server/debug-plan.ts';
+import { buildPlanTierCacheKey, getRequestContext } from '#lib/server/request-context.ts';
+import type { TrialTier } from '#lib/server/services/trial-service.ts';
+import { getTrialStatus } from '#lib/server/services/trial-service.ts';
 
 // #3963: 型宣言の SSOT は domain leaf に移した (request-context との循環回避)。
 // #4704: 上限値の表 (PLAN_LIMITS / PlanLimits / getPlanLimits) も domain leaf に移した

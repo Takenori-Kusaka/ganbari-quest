@@ -2,8 +2,8 @@
 // LocalAuthProvider — 認証なし（LAN内限定、#0123 要件: PIN廃止）
 
 import type { RequestEvent } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { getEnv } from '$lib/runtime/env';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { getEnv } from '#lib/runtime/env.ts';
 import { resolveLocalTenantId } from '../local-tenant';
 import type { AuthContext, AuthProvider, AuthResult, Identity } from '../types';
 

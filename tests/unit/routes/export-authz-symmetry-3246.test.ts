@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { glob } from 'glob';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 

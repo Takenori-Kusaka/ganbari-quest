@@ -16,7 +16,7 @@ const mockBuildAuthorizeUrl = vi.fn(() => 'https://cognito.example.com/authorize
 const mockExchangeCodeForTokens = vi.fn();
 const mockVerifyOAuthState = vi.fn();
 
-vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-oauth.ts', () => ({
 	buildAuthorizeUrl: mockBuildAuthorizeUrl,
 	exchangeCodeForTokens: mockExchangeCodeForTokens,
 	setIdentityCookie: vi.fn(),
@@ -24,7 +24,7 @@ vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
 	verifyOAuthState: mockVerifyOAuthState,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

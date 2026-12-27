@@ -9,9 +9,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockResolveFullPlanTier = vi.fn();
-vi.mock('$lib/server/services/plan-limit-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return {
 		...actual,
@@ -23,14 +23,14 @@ const mockGrantSpecialReward = vi.fn();
 const mockGetChildSpecialRewards = vi.fn();
 const mockSaveRewardTemplates = vi.fn();
 const mockGetRewardTemplates = vi.fn();
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	grantSpecialReward: (...args: unknown[]) => mockGrantSpecialReward(...args),
 	getChildSpecialRewards: (...args: unknown[]) => mockGetChildSpecialRewards(...args),
 	saveRewardTemplates: (...args: unknown[]) => mockSaveRewardTemplates(...args),
 	getRewardTemplates: (...args: unknown[]) => mockGetRewardTemplates(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

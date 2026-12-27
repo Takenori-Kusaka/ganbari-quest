@@ -116,12 +116,12 @@ const SQL_TABLES = `
 	);
 `;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
@@ -129,11 +129,11 @@ vi.mock('$lib/server/db/client', () => ({
 
 // Stripe SDK だけを差し替える (契約状態の書き込み / 復元は実装と実 DB のまま)
 const mockGetStripeClient = vi.fn();
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 	getStripeClient: (...args: unknown[]) => mockGetStripeClient(...args),
 }));
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({
 		monthly: { priceId: 'price_monthly_123', amount: 500, interval: 'month', label: '月額' },
 	}),
@@ -143,11 +143,11 @@ vi.mock('$lib/server/stripe/config', () => ({
 	GRACE_PERIOD_DAYS: 7,
 	CURRENCY: 'jpy',
 }));
-vi.mock('$lib/server/stripe/alert', () => ({ notifyStripeAlert: vi.fn() }));
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({ notifyStripeAlert: vi.fn() }));
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyBillingEvent: vi.fn().mockResolvedValue(undefined),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

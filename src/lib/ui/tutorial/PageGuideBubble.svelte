@@ -1,8 +1,8 @@
 <script lang="ts">
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import { budoux } from '$lib/ui/actions/budoux';
-import PageGuideTabs from '$lib/ui/tutorial/PageGuideTabs.svelte';
-import type { GuideStep, PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import { budoux } from '#lib/ui/actions/budoux.ts';
+import PageGuideTabs from '#lib/ui/tutorial/PageGuideTabs.svelte';
+import type { GuideStep, PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 interface Props {
 	step: GuideStep;

@@ -1,7 +1,7 @@
 /**
  * Activity import row shape — used by CSV / JSON ファイルインポート時のパース中間型。
  *
- * プリセット配布は `$lib/data/marketplace` の SSOT に一本化されたため、
+ * プリセット配布は `#lib/data/marketplace/index.ts` の SSOT に一本化されたため、
  * かつての `ActivityPack` / `ActivityPackMeta` / `ActivityPackIndex` は削除した。
  * ユーザがアップロードする CSV・JSON の 1 行を表現する型のみ残す。
  */

@@ -2,7 +2,7 @@
 // SQLite implementation of IStampCardRepo
 
 import { and, eq, lt } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import * as schema from '../schema';
 import type {

@@ -1,11 +1,11 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { page } from '$app/stores';
-import { APP_LABELS, FOUNDER_INQUIRY_LABELS, LP_COMMON_LABELS } from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+import { APP_LABELS, FOUNDER_INQUIRY_LABELS, LP_COMMON_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import { page } from '$app/state';
 
 let { form } = $props();
 
@@ -29,8 +29,7 @@ const failValues = $derived<FailValues | null>(
 		? (form.values as FailValues)
 		: null,
 );
-
-const sourcePath = $derived($page.url.pathname);
+const sourcePath = $derived(page.url.pathname);
 
 // メールアドレスは LP_COMMON_LABELS と同じ SSOT を参照
 const mailtoSubject = encodeURIComponent(`【${APP_LABELS.name}】${L.pageHeading}`);
@@ -124,9 +123,13 @@ const mailtoHref = `mailto:${LP_COMMON_LABELS.contactEmail}?subject=${mailtoSubj
 				</p>
 
 				<div class="mt-2 flex justify-end gap-2">
-					<Button href="/" variant="ghost" size="md" disabled={submitting}>
-						{L.formCancelButton}
-					</Button>
+					<Button
+						href="/"
+						variant="ghost"
+						size="md"
+						disabled={submitting}
+					>{L.formCancelButton}</Button>
+
 					<Button
 						type="submit"
 						variant="primary"

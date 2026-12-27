@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/auth/guards.ts
 // 認証ガード関数（純粋関数 — DB 依存なし）
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 import { PinInput as ArkPinInput } from '@ark-ui/svelte/pin-input';
-import { UI_PRIMITIVES_LABELS } from '$lib/domain/labels';
+import { UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	length?: number;

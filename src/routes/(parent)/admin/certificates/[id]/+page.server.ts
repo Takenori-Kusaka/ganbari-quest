@@ -1,11 +1,11 @@
 import { error } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
 // #4512: エラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { ADMIN_FORM_ERROR_LABELS, CERTIFICATE_DETAIL_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { buildRenderData, getCertificateDetail } from '$lib/server/services/certificate-service';
-import { getChildById } from '$lib/server/services/child-service';
-import { isPaidTier, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { ADMIN_FORM_ERROR_LABELS, CERTIFICATE_DETAIL_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { buildRenderData, getCertificateDetail } from '#lib/server/services/certificate-service.ts';
+import { getChildById } from '#lib/server/services/child-service.ts';
+import { isPaidTier, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params, locals }) => {

@@ -3,14 +3,14 @@
 // (#0129, #1111)
 
 import { error, json } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { MEMBERS_LABELS, OWNER_GATE_LABELS, PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { createInviteSchema } from '$lib/domain/validation/auth';
-import { requireAppUserId } from '$lib/server/auth/guards';
-import { ownerGateResponse } from '$lib/server/auth/owner-gate';
-import { validationError } from '$lib/server/errors';
-import { createInvite, listInvites } from '$lib/server/services/invite-service';
-import { checkFamilyMemberLimit } from '$lib/server/services/plan-limit-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { MEMBERS_LABELS, OWNER_GATE_LABELS, PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { createInviteSchema } from '#lib/domain/validation/auth.ts';
+import { requireAppUserId } from '#lib/server/auth/guards.ts';
+import { ownerGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { validationError } from '#lib/server/errors.ts';
+import { createInvite, listInvites } from '#lib/server/services/invite-service.ts';
+import { checkFamilyMemberLimit } from '#lib/server/services/plan-limit-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals }) => {

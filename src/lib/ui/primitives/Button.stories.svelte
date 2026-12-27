@@ -1,7 +1,7 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, within } from 'storybook/test';
-import { STORYBOOK_LABELS } from '$lib/domain/labels';
+import { STORYBOOK_LABELS } from '#lib/domain/labels.ts';
 import Button from './Button.svelte';
 
 const { Story } = defineMeta({

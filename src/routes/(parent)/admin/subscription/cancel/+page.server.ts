@@ -6,30 +6,30 @@
 // 自由記述を保存し、PO の解約原因可視化と検証に供する。
 
 import { fail, redirect } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
 import {
 	buildPortalFallbackLocation,
 	PORTAL_FALLBACK_CONTEXT,
 	PORTAL_UNAVAILABLE_PARAM,
-} from '$lib/domain/constants/stripe-portal';
+} from '#lib/domain/constants/stripe-portal.ts';
 import {
 	CANCELLATION_CATEGORIES,
 	CANCELLATION_CATEGORY,
 	CANCELLATION_LABELS,
-} from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { logger } from '$lib/server/logger';
-import { submitCancellationReason } from '$lib/server/services/cancellation-service';
-import { getLicenseInfo } from '$lib/server/services/license-service';
+} from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { logger } from '#lib/server/logger.ts';
+import { submitCancellationReason } from '#lib/server/services/cancellation-service.ts';
+import { getLicenseInfo } from '#lib/server/services/license-service.ts';
 import {
 	getPlanLimits,
 	isPaidTier,
 	resolveFullPlanTier,
-} from '$lib/server/services/plan-limit-service';
-import { createPortalSession } from '$lib/server/services/stripe-service';
-import { getTrialStatus } from '$lib/server/services/trial-service';
-import { isStripeEnabled } from '$lib/server/stripe/client';
+} from '#lib/server/services/plan-limit-service.ts';
+import { createPortalSession } from '#lib/server/services/stripe-service.ts';
+import { getTrialStatus } from '#lib/server/services/trial-service.ts';
+import { isStripeEnabled } from '#lib/server/stripe/client.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -166,7 +166,8 @@ export const actions: Actions = withParentGate({
 						buildPortalFallbackLocation(PORTAL_FALLBACK_CONTEXT.CANCEL, portalResult.flowFallback),
 					);
 				}
-				throw redirect(303, portalResult.url);
+				// SvelteKit 3 は外部 URL への redirect を既定で拒否する (#5096)。Stripe カスタマーポータルだけを許可する
+				throw redirect(303, portalResult.url, { external: ['https://billing.stripe.com'] });
 			}
 			// #4329: ここは portal を **1 度も開けていない**経路。旧実装は無言で thanks へ落とし、
 			// 顧客は「ありがとうございました」だけを見て解約できたと思い込んだまま課金が続いた

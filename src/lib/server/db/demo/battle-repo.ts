@@ -1,12 +1,12 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo IBattleRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 // #2097 Phase B-5b + battle fixture: 日次バトル fixture を返すことで
 // /demo/lower/battle 等の RPG バトル画面が demo 環境でも稼働する。
 
-import type { BattleOutcome, BattleStats } from '$lib/domain/battle-types';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { DEMO_BATTLES, TODAY } from '$lib/server/demo/demo-data';
+import type { BattleOutcome, BattleStats } from '#lib/domain/battle-types.ts';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { DEMO_BATTLES, TODAY } from '#lib/server/demo/demo-data.ts';
 import type { DailyBattleRow, EnemyCollectionRow } from '../interfaces/battle-repo.interface';
 
 export async function findTodayBattle(

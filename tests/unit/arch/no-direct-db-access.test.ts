@@ -13,8 +13,8 @@ vi.setConfig({ testTimeout: 60_000 });
 const SERVICES_DIR = join(process.cwd(), 'src', 'lib', 'server', 'services');
 
 const FORBIDDEN_IMPORTS = [
-	{ pattern: /from\s+['"].*\/db\/client['"]/, description: 'db/client の直接 import' },
-	{ pattern: /from\s+['"].*\/db\/schema['"]/, description: 'db/schema の直接 import' },
+	{ pattern: /from\s+['"].*\/db\/client(?:\.ts)?['"]/, description: 'db/client の直接 import' },
+	{ pattern: /from\s+['"].*\/db\/schema(?:\.ts)?['"]/, description: 'db/schema の直接 import' },
 	{ pattern: /from\s+['"]drizzle-orm['"]/, description: 'drizzle-orm の直接 import' },
 	{
 		pattern: /from\s+['"].*\/db\/sqlite\/.*['"]/,

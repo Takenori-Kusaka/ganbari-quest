@@ -2,11 +2,9 @@
 // #2323 (EPIC #2319 ④): data グループ — data / cloud / clear (Danger Zone)
 // 旧 /admin/settings/+page.svelte 行 1188 (data) / 1473 (cloud) / 1695 (clear) を移行。
 
-import { enhance } from '$app/forms';
-import { page } from '$app/stores';
-import type { CloudExportStoredRow } from '$lib/domain/cloud-export-quota';
-import { todayDateJST } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
+import type { CloudExportStoredRow } from '#lib/domain/cloud-export-quota.ts';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	APP_LABELS,
 	ERROR_NOTIFY_LABELS,
@@ -16,23 +14,25 @@ import {
 	PAGE_TITLES,
 	PAID_PLAN_LABEL,
 	SETTINGS_LABELS,
-} from '$lib/domain/labels';
-import CloudExportStoredList from '$lib/features/admin/components/CloudExportStoredList.svelte';
-import ImportQuotaArchivedNotice from '$lib/features/admin/components/ImportQuotaArchivedNotice.svelte';
-import { ErrorAlert, SuccessAlert } from '$lib/ui/components';
-import PremiumBadge from '$lib/ui/components/PremiumBadge.svelte';
+} from '#lib/domain/labels.ts';
+import CloudExportStoredList from '#lib/features/admin/components/CloudExportStoredList.svelte';
+import ImportQuotaArchivedNotice from '#lib/features/admin/components/ImportQuotaArchivedNotice.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import { ErrorAlert, SuccessAlert } from '#lib/ui/components/index.ts';
+import PremiumBadge from '#lib/ui/components/PremiumBadge.svelte';
 // #3285 uiux-1: 生 err.message 露出を撤去し error-notify SSOT (500=汎用 / 4xx=sanitize) 経由に統一
 import {
 	type ApiErrorDisplayFallback,
 	resolveApiErrorDisplay,
 	resolveApiErrorMessage,
-} from '$lib/ui/error-notify';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import ChildSelectionDialog from '$lib/ui/primitives/ChildSelectionDialog.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+} from '#lib/ui/error-notify.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import ChildSelectionDialog from '#lib/ui/primitives/ChildSelectionDialog.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 // #4767 QM should: 削除完了の 2 層フィードバック (Toast + 画面内 banner) の Toast 側。
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { page } from '$app/state';
 
 type DuplicateEntry = { label: string; reason: ImportSkipReason };
 
@@ -577,7 +577,7 @@ function resetCloudImport() {
 // #3867: クラウドエクスポート (クラウドバックアップ) セクションは SaaS モード (authMode==='cognito') 専用。
 // hint 文言とセクション本体を同一条件でガードし、NUC (self-host) で「下のクラウドバックアップ」が
 // dangling する（誘導先セクションが描画されないのに推奨文言だけ出る）状態を防ぐ (AC1)。
-const cloudExportAvailable = $derived($page.data.authMode === 'cognito');
+const cloudExportAvailable = $derived(page.data.authMode === 'cognito');
 
 $effect(() => {
 	if (cloudExportAvailable && data.maxCloudExports > 0) {
@@ -865,24 +865,33 @@ const canConfirmClear = $derived(
 						class="bg-[var(--color-feedback-warning-bg)] rounded-lg p-4 mb-3"
 						data-testid="import-preview-summary"
 					>
-						<p class="text-sm font-bold text-[var(--color-feedback-warning-text)] mb-2">
-							{IMPORT_LABELS.previewDialogTitle}
-						</p>
+						<p
+							class="text-sm font-bold text-[var(--color-feedback-warning-text)] mb-2"
+						>{IMPORT_LABELS.previewDialogTitle}</p>
+
 						<p
 							class="text-xs text-[var(--color-feedback-success-text)] mb-2"
 							data-testid="import-preview-checksum-ok"
+						>{SETTINGS_LABELS.dataImportChecksumOk}</p>
+
+						<ul
+							class="text-xs text-[var(--color-feedback-warning-text)] space-y-1"
 						>
-							{SETTINGS_LABELS.dataImportChecksumOk}
-						</p>
-						<ul class="text-xs text-[var(--color-feedback-warning-text)] space-y-1">
-							<li>{SETTINGS_LABELS.dataImportPreviewChildren(importPreview.children)}</li>
+							<li>
+								{SETTINGS_LABELS.dataImportPreviewChildren(importPreview.children)}
+							</li>
+
 							<li>
 								{SETTINGS_LABELS.dataImportPreviewActivityLogs(importPreview.activityLogs)}
 							</li>
 							<li>
 								{SETTINGS_LABELS.dataImportPreviewPointLedger(importPreview.pointLedger)}
 							</li>
-							<li>{SETTINGS_LABELS.dataImportPreviewStatuses(importPreview.statuses)}</li>
+
+							<li>
+								{SETTINGS_LABELS.dataImportPreviewStatuses(importPreview.statuses)}
+							</li>
+
 							<li>
 								{SETTINGS_LABELS.dataImportPreviewAchievements(importPreview.achievements)}
 							</li>
@@ -1329,10 +1338,11 @@ const canConfirmClear = $derived(
 							<div class="bg-[var(--color-feedback-success-bg)] rounded-lg p-4 mb-3">
 								<p
 									class="text-sm font-bold text-[var(--color-feedback-success-text)] mb-2"
+								>{SETTINGS_LABELS.cloudImportComplete}</p>
+
+								<ul
+									class="text-xs text-[var(--color-feedback-success-text)] space-y-1"
 								>
-									{SETTINGS_LABELS.cloudImportComplete}
-								</p>
-								<ul class="text-xs text-[var(--color-feedback-success-text)] space-y-1">
 									{#if cloudImportResult.activitiesCreated}
 										<li>
 											{SETTINGS_LABELS.cloudImportResultActivities(
@@ -1424,27 +1434,41 @@ const canConfirmClear = $derived(
 			<p class="text-sm text-[var(--color-text)] mb-3">{SETTINGS_LABELS.clearDesc}</p>
 
 			{#if data.dataSummary}
-				<div class="bg-[var(--color-feedback-error-bg)] rounded-lg p-4 mb-4">
-					<p class="text-sm font-bold text-[var(--color-feedback-error-text)] mb-2">
-						{SETTINGS_LABELS.clearCurrentDataTitle}
-					</p>
-					<ul class="text-xs text-[var(--color-feedback-error-text)] space-y-1 columns-2">
-						<li>{SETTINGS_LABELS.dataImportPreviewChildren(data.dataSummary.children)}</li>
+				<div
+					class="bg-[var(--color-feedback-error-bg)] rounded-lg p-4 mb-4"
+				>
+					<p
+						class="text-sm font-bold text-[var(--color-feedback-error-text)] mb-2"
+					>{SETTINGS_LABELS.clearCurrentDataTitle}</p>
+
+					<ul
+						class="text-xs text-[var(--color-feedback-error-text)] space-y-1 columns-2"
+					>
+						<li>
+							{SETTINGS_LABELS.dataImportPreviewChildren(data.dataSummary.children)}
+						</li>
+
 						<li>
 							{SETTINGS_LABELS.dataImportPreviewActivityLogs(data.dataSummary.activityLogs)}
 						</li>
 						<li>
 							{SETTINGS_LABELS.dataImportPreviewPointLedger(data.dataSummary.pointLedger)}
 						</li>
-						<li>{SETTINGS_LABELS.dataImportPreviewStatuses(data.dataSummary.statuses)}</li>
+
+						<li>
+							{SETTINGS_LABELS.dataImportPreviewStatuses(data.dataSummary.statuses)}
+						</li>
+
 						<li>
 							{SETTINGS_LABELS.dataImportPreviewLoginBonuses(data.dataSummary.loginStreaks)}
 						</li>
-						<li>{SETTINGS_LABELS.dataImportPreviewVoices(data.dataSummary.voices)}</li>
+
 						<li>
-							{SETTINGS_LABELS.dataImportPreviewChecklists(
-								data.dataSummary.checklistTemplates,
-							)}
+							{SETTINGS_LABELS.dataImportPreviewVoices(data.dataSummary.voices)}
+						</li>
+
+						<li>
+							{SETTINGS_LABELS.dataImportPreviewChecklists(data.dataSummary.checklistTemplates)}
 						</li>
 					</ul>
 				</div>

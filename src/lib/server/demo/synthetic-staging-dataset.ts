@@ -26,13 +26,13 @@
 // ロール軸 (owner/parent/child/ops/federated、research D8) は auth 層 (Cognito user) の関心で
 // DB seed では表現しない。cognito staging のアカウント整備は DEV_USERS 同型で #2873 lane が担う。
 
-import { CATEGORY_CODE_TO_ID, toCategoryCode } from '$lib/domain/categories';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
+import { CATEGORY_CODE_TO_ID, toCategoryCode } from '#lib/domain/categories.ts';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
 import {
 	SUBSCRIPTION_STATUS,
 	type SubscriptionStatus,
-} from '$lib/domain/constants/subscription-status';
-import { addDaysJST } from '$lib/domain/date-utils';
+} from '#lib/domain/constants/subscription-status.ts';
+import { addDaysJST } from '#lib/domain/date-utils.ts';
 import {
 	EXPORT_FORMAT,
 	EXPORT_VERSION,
@@ -43,12 +43,12 @@ import {
 	type ExportData,
 	type ExportSpecialReward,
 	type ExportTransactionData,
-} from '$lib/domain/export-format';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { PLAN_FULL_TERMS } from '$lib/domain/terms';
-import { LOCAL_TENANT_UUID } from '$lib/server/auth/local-tenant';
-import type { ChildActivity } from '$lib/server/db/types/index.js';
-import { finalizeExport } from '$lib/server/services/export-service';
+} from '#lib/domain/export-format.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { PLAN_FULL_TERMS } from '#lib/domain/terms.ts';
+import { LOCAL_TENANT_UUID } from '#lib/server/auth/local-tenant.ts';
+import type { ChildActivity } from '#lib/server/db/types/index.js';
+import { finalizeExport } from '#lib/server/services/export-service.ts';
 import {
 	DEMO_ACTIVITIES,
 	DEMO_ACTIVITY_LOGS,

@@ -17,7 +17,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockFindTenantByStripeCustomerId = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { findTenantByStripeCustomerId: mockFindTenantByStripeCustomerId },
 	}),
@@ -26,18 +26,18 @@ vi.mock('$lib/server/db/factory', () => ({
 const mockIsStripeEnabled = vi.fn();
 const mockSubscriptionsList = vi.fn();
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => mockIsStripeEnabled(),
 	getStripeClient: () => ({ subscriptions: { list: mockSubscriptionsList } }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
 // plan 解決は webhook 経路と同一の実体を使う (ops 専用の別判定を作らない)。
 // ここでは既知 price だけが解決できる状態を作る。
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({
 		monthly: { priceId: 'price_known', lookupKey: 'standard_monthly' },
 	}),
@@ -49,8 +49,8 @@ vi.mock('$lib/server/stripe/config', () => ({
 	CURRENCY: 'jpy',
 }));
 
-vi.mock('$lib/server/stripe/alert', () => ({ notifyStripeAlert: vi.fn() }));
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({ notifyStripeAlert: vi.fn() }));
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyBillingEvent: vi.fn().mockResolvedValue(undefined),
 }));
 

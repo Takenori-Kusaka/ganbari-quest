@@ -7,10 +7,10 @@
 // (a) どの子が上限なのか分からず (b) 空きのある子にも取り込まれない、の 2 重の詰まりだった。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ChildId } from '$lib/domain/ids';
-import { asChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
@@ -19,7 +19,7 @@ const mockGetAllChildren = vi.fn();
 const mockDispatchImport = vi.fn();
 const mockRepoFindTemplatesByChild = vi.fn();
 
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	createTemplate: vi.fn(),
 	editTemplate: vi.fn(),
 	removeTemplate: vi.fn(),
@@ -30,7 +30,7 @@ vi.mock('$lib/server/services/checklist-service', () => ({
 	VALID_TIME_SLOTS: ['morning', 'afternoon', 'evening', 'anytime'],
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: vi.fn(),
 	findTemplateItems: vi.fn(),
 	findOverrides: vi.fn(),
@@ -40,23 +40,23 @@ vi.mock('$lib/server/db/checklist-repo', () => ({
 	findTemplatesByTenant: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/checklist-distribution-service', () => ({
+vi.mock('#lib/server/services/checklist-distribution-service.ts', () => ({
 	distributeToChildren: vi.fn(),
 	syncDistribution: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		checklist: { findTemplatesByChild: mockRepoFindTemplatesByChild },
 	}),
 }));
 
 const FREE_MAX = 3;
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 	isPaidTier: (tier: string) => tier === 'standard' || tier === 'family',
 	getPlanLimits: (tier: string) =>
@@ -74,18 +74,18 @@ vi.mock('$lib/server/services/plan-limit-service', () => ({
 	},
 }));
 
-vi.mock('$lib/marketplace', () => ({
+vi.mock('#lib/marketplace/index.ts', () => ({
 	dispatchImport: (...args: unknown[]) => mockDispatchImport(...args),
 }));
 
-vi.mock('$lib/data/marketplace', () => ({
+vi.mock('#lib/data/marketplace/index.ts', () => ({
 	getMarketplaceItem: (type: string, id: string) =>
 		type === 'checklist' && id === 'event-pool'
 			? { itemId: id, name: 'プール', payload: { items: [] } }
 			: null,
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;

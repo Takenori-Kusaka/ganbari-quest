@@ -1,4 +1,4 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 /**
  * value-preview-service — ADR-0023 I9 (#1600) 初月価値プレビュー体験
  *
@@ -17,15 +17,15 @@ import {
 	NOTIFIED_STREAK_MILESTONE_DAYS,
 	PRAISE_START_MILESTONE_ID,
 	type PraiseMilestoneId,
-} from '$lib/domain/constants/habit-milestones';
-import { daysBetweenJST, jstDateOfIso, todayDateJST } from '$lib/domain/date-utils';
-import { findActivityLogs } from '$lib/server/db/activity-repo';
-import { findAllChildren } from '$lib/server/db/child-repo';
+} from '#lib/domain/constants/habit-milestones.ts';
+import { daysBetweenJST, jstDateOfIso, todayDateJST } from '#lib/domain/date-utils.ts';
+import { findActivityLogs } from '#lib/server/db/activity-repo.ts';
+import { findAllChildren } from '#lib/server/db/child-repo.ts';
 
 /**
  * 初月マイルストーン定義 (#1600 AC マイルストーン設計)。
  *
- * ID 集合の SSOT は `$lib/domain/constants/habit-milestones` の `PRAISE_MILESTONE_IDS`
+ * ID 集合の SSOT は `#lib/domain/constants/habit-milestones.ts` の `PRAISE_MILESTONE_IDS`
  * (褒める軸 = 日数ベース + 開始の 1 件、#4268)。ここで独自 union を再定義しない。
  */
 export type MilestoneId = PraiseMilestoneId;

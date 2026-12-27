@@ -10,17 +10,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockIsDsqlBackend = vi.fn();
-vi.mock('$lib/server/db/backend', () => ({
+vi.mock('#lib/server/db/backend.ts', () => ({
 	isPgBackend: () => mockIsDsqlBackend(),
 }));
 
 const mockRequireTenantId = vi.fn(() => 't-1');
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => mockRequireTenantId(),
 }));
 
 const mockToggleCheckItem = vi.fn();
-vi.mock('$lib/server/services/checklist-service', () => ({
+vi.mock('#lib/server/services/checklist-service.ts', () => ({
 	toggleCheckItem: (...args: unknown[]) => mockToggleCheckItem(...args),
 	getChecklistsForChild: vi.fn(),
 	getCurrentTimeSlot: vi.fn(() => 'morning'),

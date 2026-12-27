@@ -26,7 +26,7 @@
 
 import { error } from '@sveltejs/kit';
 
-import type { EvaluationContext } from '$lib/runtime/evaluation-context';
+import type { EvaluationContext } from '#lib/runtime/evaluation-context.ts';
 
 /**
  * capability 一覧。ADR-0040 Epic (#1202) §P4 に従う。

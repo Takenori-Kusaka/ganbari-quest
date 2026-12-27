@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { OYAKAGI_LABELS, PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
+import { OYAKAGI_LABELS, PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
 import { SETTINGS_ACCOUNT_GUIDE } from '../../../src/routes/(parent)/admin/settings/account/_guide';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');

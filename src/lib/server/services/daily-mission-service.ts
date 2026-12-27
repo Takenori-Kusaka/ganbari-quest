@@ -1,14 +1,14 @@
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/daily-mission-service.ts
 // デイリーミッション — 毎日3つのミッションを自動生成し、達成でボーナス付与
 
-import { addDaysJST, prevDateJST, todayDateJST } from '$lib/domain/date-utils';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
+import { addDaysJST, prevDateJST, todayDateJST } from '#lib/domain/date-utils.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
 import {
 	countTodayActiveRecords,
 	insertPointLedger,
 	sumPointLedgerByTypeAndDescriptionPrefix,
-} from '$lib/server/db/activity-repo';
+} from '#lib/server/db/activity-repo.ts';
 import {
 	findAllMissionStatuses,
 	findAllRecordedActivityIds,
@@ -21,7 +21,7 @@ import {
 	insertDailyMission,
 	markMissionCompleted,
 	markMissionUncompleted,
-} from '$lib/server/db/daily-mission-repo';
+} from '#lib/server/db/daily-mission-repo.ts';
 
 const MISSION_COUNT = 3;
 

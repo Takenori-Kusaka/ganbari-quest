@@ -129,7 +129,7 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 | `deploy-aws-staging`（#2873） | AWS staging stack（`STAGING_STACKS`）deploy + post-deploy health / smoke（Phase 1 advisory → Phase 2 required 化、[runbooks/staging-gate-required-checks.md](../runbooks/staging-gate-required-checks.md)） | 約 15min |
 | `integration-evidence`（#2874） | audit-team.md §3.5 #3/#4 エビデンス自動生成（`integration-pr-evidence-*` artifact、gate ではない） | 約 1-2min |
 
-> `storybook-test` は `deps` / `stories` filter でも発火する。発火条件は `base_ref != 'develop'` かつ `deps || stories` なので、main 向け PR (hotfix) / push に加え `release/*` や feature branch を base にする PR でも走る。#4859 で `svelte.config.js` / `vite.config.ts` / `tsconfig.json` / `src/app.html` が `stories` に入ったため、これらの変更でも発火するようになった (約 106s)。ただし発火するのは `develop` 以外を base にする PR と push に限られ、直近 200 PR の base は develop 193 / main 7 (うち統合 3 は元から無条件発火) だったため、**実際に新規発火するのは hotfix がこれらの path を触った場合と push のみ**で、現状ほぼ 0 件。統合 PR は filter に依らず無条件発火する (#2874)。
+> `storybook-test` は `deps` / `stories` filter でも発火する。発火条件は `base_ref != 'develop'` かつ `deps || stories` なので、main 向け PR (hotfix) / push に加え `release/*` や feature branch を base にする PR でも走る。#4859 で `vite.config.ts` / `tsconfig.json` / `src/app.html` が `stories` に入ったため、これらの変更でも発火するようになった (約 106s)。ただし発火するのは `develop` 以外を base にする PR と push に限られ、直近 200 PR の base は develop 193 / main 7 (うち統合 3 は元から無条件発火) だったため、**実際に新規発火するのは hotfix がこれらの path を触った場合と push のみ**で、現状ほぼ 0 件。統合 PR は filter に依らず無条件発火する (#2874)。
 
 ### 全 workflow の gate × lane 対応表（SSOT、#2948 / EPIC #2861 AC6）
 
@@ -169,7 +169,8 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 | `pr-author-guard.yml` | 全 PR lane（`pull_request_target`） | `enforce-pr-author` | なし（dependabot/renovate exempt） | 軽量 |
 | `labeler.yml` | 全 PR lane（`pull_request_target`） | — | なし | 軽量 |
 | `pr-lane-smoke.yml` | feature+integration（`branches:[main,develop]`）+ dispatch | —（comment-only、block しない） | あり（`uses: ./actions/pr-lane` の動作実証専用、#2943 AC4） | 軽量 |
-| `dependabot-auto-merge.yml` | dependabot（`pull_request`、actor=`dependabot[bot]`、**base=`develop` のみ auto-merge 武装**、#4544） | — | なし（`BOT_ACTORS` SSOT を参照し inline 判定。composite action は overhead 回避で不採用、#2947） | 軽量 |
+| `dependabot-auto-merge.yml` | dependabot（`pull_request`、actor=`dependabot[bot]`、**base=`develop` のみ auto-merge 武装**、#4544。base が develop 以外なら武装済みの auto-merge を解除、#5097） | — | なし（`BOT_ACTORS` SSOT を参照し inline 判定。composite action は overhead 回避で不採用、#2947） | 軽量 |
+| `pr-base-change-guard.yml` | 全 PR lane（`pull_request` の `edited` のうち `changes.base` があり base=`main` に変わったもの） | —（block しない。auto-merge 解除 + CI 再評価を求めるコメント） | なし | 軽量 |
 | `lp-visual-regression.yml` | integration+hotfix（`branches:[main]`）+ push[main] | — | なし（develop PR で skip＝重量レーン、VR hard-fail） | 重量 |
 | `child-home-visual-regression.yml` | integration+hotfix（`branches:[main]`）+ push[main] | — | なし（develop PR で skip、VR warn） | 重量 |
 | `app-visual-regression.yml` | integration+hotfix（`branches:[main]`）+ push[main] | — | なし（develop PR で skip、VR warn） | 重量 |

@@ -24,11 +24,11 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { INVITE_JOIN_BLOCKED_MESSAGES } from '$lib/domain/labels';
+import { INVITE_JOIN_BLOCKED_MESSAGES } from '#lib/domain/labels.ts';
 import {
 	INVITE_ACCEPT_ERROR_REASONS,
 	isInviteAcceptErrorReason,
-} from '$lib/domain/validation/auth';
+} from '#lib/domain/validation/auth.ts';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const readSrc = (rel: string) => readFileSync(join(REPO_ROOT, rel), 'utf-8');

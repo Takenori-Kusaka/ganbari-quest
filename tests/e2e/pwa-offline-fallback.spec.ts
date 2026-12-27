@@ -4,8 +4,8 @@ import { expect, test } from './fixtures';
 
 // #4644: オフライン時のページ遷移が `/offline` (ひらがなの説明ページ) に着地することを実機で検証する。
 //
-// **production build (preview) が前提**。SvelteKit の `$service-worker` は dev では
-// `build` / `prerendered` が空配列になり (`node_modules/@sveltejs/kit/src/exports/vite/index.js`)、
+// **production build (preview) が前提**。SvelteKit の `$app/manifest` は dev では
+// `immutable` / `prerendered` が空配列になり (`node_modules/@sveltejs/kit/src/exports/vite/index.js`)、
 // precache が成立しないため、`npm run dev` 起動ではこの spec は成立しない。
 // CI の e2e job は `npm run build` → `npm run preview` で起動するため実行される
 // (`.github/workflows/ci.yml` §「Build for E2E (preview mode)」/ `playwright.config.ts` webServer)。

@@ -1,42 +1,42 @@
 // /admin/rewards — ごほうび管理 (#336, #501, #581 プリセット追加, #728 プランゲート, #787 PlanLimitError 統一, #1337 申請タブ追加, #2136 MP-1 マーケットプレイス一括追加, #2268 CRUD 整備 + 命名訂正 + 検索 + grant→add リネーム + 申請タブ削除)
 
 import { fail } from '@sveltejs/kit';
-import { getMarketplaceItem } from '$lib/data/marketplace';
+import { getMarketplaceItem } from '#lib/data/marketplace/index.ts';
 // #2558 段階2 横展開: admin 内 marketplace 風 in-page browse UI を撤去し
 // `/marketplace?type=reward-set` への画面遷移に統一 (DESIGN.md §10 構造的ルール
 // 「marketplace 取込はマーケットプレイス画面に一本化、admin 内ブラウズ UI 二重管理禁止」)。
 // 旧 `PRESET_REWARD_GROUPS` の in-page render は撤去済 (本 file の load 出力からも削除)。
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { isCustomRewardUnlocked } from '$lib/domain/custom-reward-gate';
-import { createPlanLimitError } from '$lib/domain/errors';
-import { formIdString } from '$lib/domain/form-value';
-import { asChildId, type ChildId } from '$lib/domain/ids';
-import { ADMIN_REWARDS_PAGE_LABELS, PLAN_GATE_LABELS } from '$lib/domain/labels';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { isCustomRewardUnlocked } from '#lib/domain/custom-reward-gate.ts';
+import { createPlanLimitError } from '#lib/domain/errors.ts';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
+import { ADMIN_REWARDS_PAGE_LABELS, PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
 // #3147: ショップ陳列系統 (physical/money/privilege) の SSOT
-import { SHOP_CATEGORIES } from '$lib/domain/shop-category';
+import { SHOP_CATEGORIES } from '#lib/domain/shop-category.ts';
 // #2366 (ADR-0052): reward-set を新 Strategy + dispatchImport 経由に移行。
-// `$lib/marketplace` の eager-load (`./types/reward-set`) で Registry 登録される。
-import { dispatchImport } from '$lib/marketplace';
+// `#lib/marketplace/index.ts` の eager-load (`./types/reward-set`) で Registry 登録される。
+import { dispatchImport } from '#lib/marketplace/index.ts';
 // #3079: ごほうび個別 backup/restore — v2 envelope file source adapter
-import { FileSourceError, loadRewardSetFromFile } from '$lib/marketplace/sources/file-source';
+import { FileSourceError, loadRewardSetFromFile } from '#lib/marketplace/sources/file-source.ts';
 // #2775 (Issue #2774 Phase 2): rule-preset exchange を本画面 ?import= 受領フローに統合するため
 // Strategy + identity を直接 import (rule-preset 固有 warnings / ruleType を扱うため Registry
 // 経由 generic dispatch ではなく拡張 method `applyRulePreset` を呼ぶ)。
-import { rulePresetStrategy } from '$lib/marketplace/strategies/rule-preset-strategy';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { logger } from '$lib/server/logger';
+import { rulePresetStrategy } from '#lib/marketplace/strategies/rule-preset-strategy.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { logger } from '#lib/server/logger.ts';
 // #2362 PR-4 (ADR-0055): per-child reward 兄弟共通化 copy
 import {
 	copyChildRewardsToSibling,
 	copyChildRewardsToSiblings,
-} from '$lib/server/services/child-reward-copy-service';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { type PlanTier, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/child-reward-copy-service.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { type PlanTier, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import {
 	countPendingRedemptionsForParent,
 	getPendingRewardIdsForParent,
-} from '$lib/server/services/reward-redemption-service';
+} from '#lib/server/services/reward-redemption-service.ts';
 import {
 	addReward,
 	deleteReward,
@@ -45,7 +45,7 @@ import {
 	type RewardTemplate,
 	saveRewardTemplates,
 	updateReward,
-} from '$lib/server/services/special-reward-service';
+} from '#lib/server/services/special-reward-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // #4928: プリセット取込は全プラン可のため「ごほうび管理」全体ではなく、有料の操作だけを名指す

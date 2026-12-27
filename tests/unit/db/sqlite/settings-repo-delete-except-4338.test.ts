@@ -17,7 +17,7 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
@@ -32,7 +32,7 @@ import {
 	deleteByTenantIdExcept,
 	getSetting,
 	setSetting,
-} from '$lib/server/db/sqlite/settings-repo';
+} from '#lib/server/db/sqlite/settings-repo.ts';
 
 /** 現在残っている key を昇順で返す。 */
 function remainingKeys(sqlite: TestSqlite): string[] {

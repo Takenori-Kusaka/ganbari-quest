@@ -1,13 +1,13 @@
 import { redirect } from '@sveltejs/kit';
-import { getMarketplaceIndex, getMarketplaceItem } from '$lib/data/marketplace';
-import { SETUP_PACKS_LABELS } from '$lib/domain/labels';
-import type { ActivityPackPayload } from '$lib/domain/marketplace-item';
+import { getMarketplaceIndex, getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import { SETUP_PACKS_LABELS } from '#lib/domain/labels.ts';
+import type { ActivityPackPayload } from '#lib/domain/marketplace-item.ts';
 // #2365 (ADR-0052): 新 Strategy + dispatchImport 経由
-import { dispatchImport, marketplaceRegistry } from '$lib/marketplace';
-import { loadFromMarketplace } from '$lib/marketplace/sources/marketplace-source';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
+import { dispatchImport, marketplaceRegistry } from '#lib/marketplace/index.ts';
+import { loadFromMarketplace } from '#lib/marketplace/sources/marketplace-source.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

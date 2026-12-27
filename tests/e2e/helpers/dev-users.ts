@@ -1,7 +1,7 @@
 // tests/e2e/helpers/dev-users.ts
 //
 // cognito-dev E2E が使う DEV_USERS の資格情報を SSOT (`src/lib/server/auth/providers/cognito-dev.ts`)
-// から引く。Playwright の test は SvelteKit の `$lib` alias / server module を import できないため、
+// から引く。Playwright の test は SvelteKit の `#lib` alias / server module を import できないため、
 // scripts/capture-specs/lib/dev-users.mjs と同じ方法で SSOT のソースを読んで取り出す。
 // 取り出しが SSOT と一致することは tests/unit/scripts/capture-dev-users-ssot.test.ts が固定する。
 import { existsSync, readFileSync } from 'node:fs';

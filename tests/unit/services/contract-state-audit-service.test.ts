@@ -12,7 +12,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockListAllTenants = vi.fn();
 const mockCountValuesByPrefix = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { listAllTenants: mockListAllTenants },
 		settings: { countValuesByPrefix: mockCountValuesByPrefix },

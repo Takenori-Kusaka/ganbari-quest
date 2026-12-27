@@ -24,26 +24,24 @@
  * 親コンポーネント: /admin/subscription/+page.svelte (薄ラッパー、子#2331)
  */
 
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
-import { PIN_PATTERN } from '$lib/domain/constants/oyakagi';
+import { PIN_PATTERN } from '#lib/domain/constants/oyakagi.ts';
 import {
 	PORTAL_FALLBACK_CONTEXT,
 	PORTAL_FALLBACK_REASON,
 	type PortalFallbackReason,
-} from '$lib/domain/constants/stripe-portal';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
+} from '#lib/domain/constants/stripe-portal.ts';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
 import {
 	CONTRACT_STATE,
 	CONTRACT_STATE_VIEW,
 	canOpenBillingHistory,
 	hasActiveContract,
 	resolveContractState,
-} from '$lib/domain/contract-state-view';
-import type { DowngradePreview } from '$lib/domain/downgrade-types';
-import { getActionErrorDisplay } from '$lib/domain/errors';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+} from '#lib/domain/contract-state-view.ts';
+import type { DowngradePreview } from '#lib/domain/downgrade-types.ts';
+import { getActionErrorDisplay } from '#lib/domain/errors.ts';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 import {
 	ACTION_LABELS,
 	APP_LABELS,
@@ -52,25 +50,27 @@ import {
 	PAGE_TITLES,
 	SUBSCRIPTION_PAGE_LABELS,
 	TRIAL_LABELS,
-} from '$lib/domain/labels';
-import { getLicenseHighlights } from '$lib/domain/plan-features';
-import { PLAN_TERMS } from '$lib/domain/terms';
-import DowngradeResourceSelector from '$lib/features/admin/components/DowngradeResourceSelector.svelte';
-import PlanStatusCard from '$lib/features/admin/components/PlanStatusCard.svelte';
+} from '#lib/domain/labels.ts';
+import { getLicenseHighlights } from '#lib/domain/plan-features.ts';
+import { PLAN_TERMS } from '#lib/domain/terms.ts';
+import DowngradeResourceSelector from '#lib/features/admin/components/DowngradeResourceSelector.svelte';
+import PlanStatusCard from '#lib/features/admin/components/PlanStatusCard.svelte';
 import {
 	archiveDowngradeSelection,
 	type DowngradeSelection,
 	fetchDowngradePreview,
-} from '$lib/features/admin/downgrade-client';
-import { shouldOpenDowngradeSelector } from '$lib/features/admin/downgrade-dialog-policy';
-import ChurnPreventionModal from '$lib/features/loyalty/ChurnPreventionModal.svelte';
-import LoyaltyBadge from '$lib/features/loyalty/LoyaltyBadge.svelte';
-import type { TrialStatusView } from '$lib/server/services/trial-service';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+} from '#lib/features/admin/downgrade-client.ts';
+import { shouldOpenDowngradeSelector } from '#lib/features/admin/downgrade-dialog-policy.ts';
+import ChurnPreventionModal from '#lib/features/loyalty/ChurnPreventionModal.svelte';
+import LoyaltyBadge from '#lib/features/loyalty/LoyaltyBadge.svelte';
+import type { TrialStatusView } from '#lib/server/services/trial-service.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import { invalidateAll } from '$app/navigation';
 
 let { data } = $props();
 

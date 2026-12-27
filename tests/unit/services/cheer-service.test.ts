@@ -2,23 +2,23 @@
 // 応援機能 (cheer-service) のユニットテスト — EPIC #2266 / #2267
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 // ---------- mocks ----------
 
 const mockInsertPointEntry = vi.fn();
 const mockFindChildById = vi.fn();
-vi.mock('$lib/server/db/point-repo', () => ({
+vi.mock('#lib/server/db/point-repo.ts', () => ({
 	insertPointEntry: (...args: unknown[]) => mockInsertPointEntry(...args),
 	findChildById: (...args: unknown[]) => mockFindChildById(...args),
 }));
 
 const mockInsertMessage = vi.fn();
-vi.mock('$lib/server/db/message-repo', () => ({
+vi.mock('#lib/server/db/message-repo.ts', () => ({
 	insertMessage: (...args: unknown[]) => mockInsertMessage(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

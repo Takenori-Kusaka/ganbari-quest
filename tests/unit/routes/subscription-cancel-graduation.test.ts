@@ -24,8 +24,8 @@ import {
 	PORTAL_FALLBACK_REASON,
 	PORTAL_FALLBACK_REASON_PARAM,
 	PORTAL_UNAVAILABLE_PARAM,
-} from '$lib/domain/constants/stripe-portal';
-import type { ChildId } from '$lib/domain/ids';
+} from '#lib/domain/constants/stripe-portal.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 
 const mockFindAllChildren = vi.fn();
 const mockGetBalance = vi.fn();
@@ -35,34 +35,34 @@ const mockCreatePortalSession = vi.fn();
 const mockIsStripeEnabled = vi.fn();
 const mockLoggerError = vi.fn();
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	createPortalSession: (...args: unknown[]) => mockCreatePortalSession(...args),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: (...args: unknown[]) => mockIsStripeEnabled(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: (...args: unknown[]) => mockLoggerError(...args) },
 }));
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		child: { findAllChildren: mockFindAllChildren },
 	}),
 }));
 
-vi.mock('$lib/server/db/point-repo', () => ({
+vi.mock('#lib/server/db/point-repo.ts', () => ({
 	getBalance: (...args: unknown[]) => mockGetBalance(...args),
 }));
 
-vi.mock('$lib/server/services/license-service', () => ({
+vi.mock('#lib/server/services/license-service.ts', () => ({
 	getLicenseInfo: (...args: unknown[]) => mockGetLicenseInfo(...args),
 }));
 
-vi.mock('$lib/server/services/graduation-service', async () => {
-	const actual = (await vi.importActual('$lib/server/services/graduation-service')) as Record<
+vi.mock('#lib/server/services/graduation-service.ts', async () => {
+	const actual = (await vi.importActual('#lib/server/services/graduation-service.ts')) as Record<
 		string,
 		unknown
 	>;
@@ -72,7 +72,7 @@ vi.mock('$lib/server/services/graduation-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;

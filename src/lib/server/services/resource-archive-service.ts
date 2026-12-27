@@ -1,28 +1,28 @@
-import { countsTowardActivityQuota } from '$lib/domain/activity-source';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import { countsTowardActivityQuota } from '#lib/domain/activity-source.ts';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/resource-archive-service.ts
 // #783: トライアル終了時の超過リソース archive / アップグレード時の restore
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
-import { jstDateOfIso } from '$lib/domain/date-utils';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
+import { jstDateOfIso } from '#lib/domain/date-utils.ts';
 import {
 	archiveActivities,
 	findActivities,
 	findActivityLogs,
 	restoreArchivedActivities,
-} from '$lib/server/db/activity-repo';
+} from '#lib/server/db/activity-repo.ts';
 import {
 	archiveChecklistTemplates,
 	findTemplatesByChild,
 	restoreArchivedChecklistTemplates,
-} from '$lib/server/db/checklist-repo';
+} from '#lib/server/db/checklist-repo.ts';
 import {
 	archiveChildren,
 	findAllChildren,
 	findArchivedChildren,
 	restoreArchivedChildren,
-} from '$lib/server/db/child-repo';
-import { getRepos } from '$lib/server/db/factory';
+} from '#lib/server/db/child-repo.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
 import { clearActivityQuotaArchiveMarker } from './activity-quota';
 import { getPlanLimits } from './plan-limit-service';
 

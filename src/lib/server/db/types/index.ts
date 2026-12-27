@@ -1,6 +1,6 @@
 // src/lib/server/db/types/index.ts
 // Drizzle-independent entity / input / projection types for dual-backend support
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
 
 // ============================================================
 // Entity Types (DB read — full row)
@@ -1007,7 +1007,7 @@ export type CloudExportType = 'template' | 'full';
  * 本機構導入前に作成された既存レコードは lazy migration で 'ready' に backfill される。
  */
 // #3424: runtime SSOT は $lib/domain/constants/cloud-export-status (DSQL CHECK 生成と共有、型同値)
-import type { CloudExportStatus } from '$lib/domain/constants/cloud-export-status';
+import type { CloudExportStatus } from '#lib/domain/constants/cloud-export-status.ts';
 
 export type { CloudExportStatus };
 

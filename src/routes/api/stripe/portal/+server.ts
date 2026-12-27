@@ -5,12 +5,12 @@
 //       PIN 未設定テナントは確認フレーズ (`プランを変更します`) でフォールバックする。
 
 import { error, json } from '@sveltejs/kit';
-import { isValidPinFormat } from '$lib/domain/constants/oyakagi';
-import { SUBSCRIPTION_PAGE_LABELS } from '$lib/domain/labels';
-import { PLAN_TERMS } from '$lib/domain/terms';
-import { logger } from '$lib/server/logger';
-import { isPinConfigured, verifyPin } from '$lib/server/services/auth-service';
-import { createPortalSession, type PortalFlow } from '$lib/server/services/stripe-service';
+import { isValidPinFormat } from '#lib/domain/constants/oyakagi.ts';
+import { SUBSCRIPTION_PAGE_LABELS } from '#lib/domain/labels.ts';
+import { PLAN_TERMS } from '#lib/domain/terms.ts';
+import { logger } from '#lib/server/logger.ts';
+import { isPinConfigured, verifyPin } from '#lib/server/services/auth-service.ts';
+import { createPortalSession, type PortalFlow } from '#lib/server/services/stripe-service.ts';
 import type { RequestHandler } from './$types';
 
 // #4866 系 QM 監査 / PO 差し戻し 2026-09-09: client / server / test の 3 重直書きを atom に集約。

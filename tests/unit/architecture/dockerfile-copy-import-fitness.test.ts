@@ -121,8 +121,8 @@ function resolveSpecifier(fromFileAbs: string, specifier: string): ResolveOutcom
 	let baseAbs: string;
 	if (specifier.startsWith('./') || specifier.startsWith('../')) {
 		baseAbs = resolve(dirname(fromFileAbs), specifier);
-	} else if (specifier.startsWith('$lib/')) {
-		baseAbs = resolve(REPO_ROOT, 'src/lib', specifier.slice('$lib/'.length));
+	} else if (specifier.startsWith('#lib/')) {
+		baseAbs = resolve(REPO_ROOT, 'src/lib', specifier.slice('#lib/'.length));
 	} else {
 		return { kind: 'external' }; // node_modules / builtin — 対象外 (ヘッダー「近似限界」参照)
 	}
@@ -236,7 +236,7 @@ describe('Dockerfile COPY ↔ CLI import 一致 fitness (#3652、ADR-0061)', () 
 		const entry = join(REPO_ROOT, 'scripts/scheduler.ts');
 		// 実体が存在しない relative specifier → unresolved (silent skip しない)
 		expect(resolveSpecifier(entry, './does-not-exist-3684').kind).toBe('unresolved');
-		expect(resolveSpecifier(entry, '$lib/does-not-exist-3684').kind).toBe('unresolved');
+		expect(resolveSpecifier(entry, '#lib/does-not-exist-3684').kind).toBe('unresolved');
 		// node_modules / builtin は意図的対象外 (external) のまま — 近似 scope の境界を固定する
 		expect(resolveSpecifier(entry, 'node:fs').kind).toBe('external');
 		expect(resolveSpecifier(entry, 'vitest').kind).toBe('external');

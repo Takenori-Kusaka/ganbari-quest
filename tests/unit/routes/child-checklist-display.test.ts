@@ -24,11 +24,17 @@ globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObse
 
 // use:enhance の submit ハンドラを掴み、サーバ応答を注入して完了ダイアログを実際に開く。
 // (ダイアログの数値は「記録後にしか見えない」ため、ここを通さないと ③ の回帰を固定できない)
-type EnhanceCallback = (arg: { result: unknown }) => Promise<void> | void;
-let capturedEnhance: (() => EnhanceCallback) | null = null;
+// component は `#lib/ui/actions/enhance.ts` (navigate: false 既定の wrapper、#5096) を経由するので、
+// 掴むのは wrapper が `$app/forms` に渡す submit (input を受けて callback を返す非同期関数)。
+type EnhanceCallback = (arg: {
+	result: unknown;
+	update: () => Promise<void>;
+}) => Promise<void> | void;
+type SubmitFn = (input: { cancel: () => void }) => Promise<EnhanceCallback>;
+let capturedEnhance: SubmitFn | null = null;
 
 vi.mock('$app/forms', () => ({
-	enhance: (_form: HTMLFormElement, cb: () => EnhanceCallback) => {
+	enhance: (_form: HTMLFormElement, cb: SubmitFn) => {
 		capturedEnhance = cb;
 		return { destroy() {} };
 	},
@@ -84,12 +90,13 @@ function renderChecklist(opts: { uiMode: string; pointSettings?: PointSettings }
 /** 完了ダイアログを「サーバが完了を返した」状態で開く */
 async function completeChecklist(pointsAwarded: number) {
 	expect(capturedEnhance, 'use:enhance が張られていること').not.toBeNull();
-	const inner = (capturedEnhance as unknown as () => EnhanceCallback)();
+	const inner = await (capturedEnhance as unknown as SubmitFn)({ cancel: () => {} });
 	await inner({
 		result: {
 			type: 'success',
 			data: { completedAll: true, pointsAwarded, newlyCompleted: true },
 		},
+		update: async () => {},
 	});
 }
 

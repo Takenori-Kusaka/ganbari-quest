@@ -10,11 +10,11 @@
 // 削除 API が settings repo に無いため、既読化は空文字 upsert で表現する
 // (auth-service のセッション破棄 / grace-period-service の復元と同じ扱い)。
 
-import type { ChildId } from '$lib/domain/ids';
-import type { UiMode } from '$lib/domain/validation/age-tier-types';
-import { UI_MODES } from '$lib/domain/validation/age-tier-types';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
+import type { ChildId } from '#lib/domain/ids.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier-types.ts';
+import { UI_MODES } from '#lib/domain/validation/age-tier-types.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 const KEY_PREFIX = 'ui_mode_change_notice:';
 

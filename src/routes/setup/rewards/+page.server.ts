@@ -8,17 +8,17 @@
 // - 次の遷移先は /setup/rules
 
 import { fail, redirect } from '@sveltejs/kit';
-import { getMarketplaceIndex, getMarketplaceItem } from '$lib/data/marketplace';
-import { asChildId } from '$lib/domain/ids';
-import { SETUP_REWARDS_LABELS } from '$lib/domain/labels';
-import type { RewardSetPayload } from '$lib/domain/marketplace-item';
+import { getMarketplaceIndex, getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { SETUP_REWARDS_LABELS } from '#lib/domain/labels.ts';
+import type { RewardSetPayload } from '#lib/domain/marketplace-item.ts';
 // #2366 (ADR-0052): reward-set を新 Strategy + dispatchImport 経由に移行。
-// `$lib/marketplace` の eager-load (`./types/reward-set`) で Registry 登録される。
-import { dispatchImport } from '$lib/marketplace';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { logger } from '$lib/server/logger';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
+// `#lib/marketplace/index.ts` の eager-load (`./types/reward-set`) で Registry 登録される。
+import { dispatchImport } from '#lib/marketplace/index.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

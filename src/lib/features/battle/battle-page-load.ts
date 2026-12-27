@@ -2,10 +2,10 @@
  * バトルページ共通の load ロジック。
  * 各年齢モードの +page.server.ts から呼び出す。
  */
-import type { ChildId } from '$lib/domain/ids';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { getTodayBattle } from '$lib/server/services/battle-service';
-import { getChildStatus } from '$lib/server/services/status-service';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { getTodayBattle } from '#lib/server/services/battle-service.ts';
+import { getChildStatus } from '#lib/server/services/status-service.ts';
 
 export async function loadBattlePage(
 	parent: () => Promise<{ child: { id: ChildId; uiMode: string } | null }>,

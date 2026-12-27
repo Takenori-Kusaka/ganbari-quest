@@ -4,7 +4,7 @@
 // 「items の合計 === totalPoints」不変条件を固定する。
 
 import { describe, expect, it } from 'vitest';
-import { asCategoryId } from '$lib/domain/ids';
+import { asCategoryId } from '#lib/domain/ids.ts';
 import { buildPointBreakdown } from '../../../src/lib/server/services/activity-record-preparation';
 
 /** buildPointBreakdown が必要とする PreparedActivityRecord の部分集合を組み立てる helper。 */

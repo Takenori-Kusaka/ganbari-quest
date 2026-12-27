@@ -2,7 +2,7 @@
 // ADR-0048 §決定 §2: demo Status Repo の Fake (read) + Stub (write) hybrid 検証。
 
 import { describe, expect, it } from 'vitest';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import * as statusRepo from '../../../../../src/lib/server/db/demo/status-repo';
 import { DEMO_STATUSES } from '../../../../../src/lib/server/demo/demo-data';
 

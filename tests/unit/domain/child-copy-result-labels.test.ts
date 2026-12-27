@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHILD_COPY_RESULT_LABELS } from '$lib/domain/labels';
+import { CHILD_COPY_RESULT_LABELS } from '#lib/domain/labels.ts';
 
 /**
  * #4694: 「別のお子さまからコピー」の結果表示 SSOT。

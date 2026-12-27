@@ -28,7 +28,7 @@ const mockFindTenantByStripeCustomerId = vi.fn();
 // ('reconcile が先に反映した後に webhook が届いても状態は変わらない') は意図的に `handleWebhookEvent`
 // (webhook の正規入口) も呼ぶため、その呼び出しが動くよう `webhookEvent` repo の stub を用意する
 // (常に未処理を返す stub、`tests/unit/services/stripe-service.test.ts` と同じ形)。
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findTenantById: mockFindTenantById,
@@ -50,12 +50,12 @@ vi.mock('$lib/server/db/factory', () => ({
 const mockIsStripeEnabled = vi.fn();
 const mockGetStripeClient = vi.fn();
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: (...args: unknown[]) => mockIsStripeEnabled(...args),
 	getStripeClient: (...args: unknown[]) => mockGetStripeClient(...args),
 }));
 
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({
 		monthly: { priceId: 'price_monthly_123', amount: 500, interval: 'month', label: '月額' },
 		'family-monthly': {
@@ -76,7 +76,7 @@ vi.mock('$lib/server/stripe/config', () => ({
 	CURRENCY: 'jpy',
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

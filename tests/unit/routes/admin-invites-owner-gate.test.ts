@@ -17,15 +17,15 @@ import { OWNER_GATE_LABELS } from '../../../src/lib/domain/labels';
 const mockCreateInvite = vi.fn();
 const mockListInvites = vi.fn();
 const mockRevokeInvite = vi.fn();
-vi.mock('$lib/server/services/invite-service', () => ({
+vi.mock('#lib/server/services/invite-service.ts', () => ({
 	createInvite: (...args: unknown[]) => mockCreateInvite(...args),
 	listInvites: (...args: unknown[]) => mockListInvites(...args),
 	revokeInvite: (...args: unknown[]) => mockRevokeInvite(...args),
 }));
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	checkFamilyMemberLimit: vi.fn().mockResolvedValue({ allowed: true }),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 

@@ -8,7 +8,7 @@
 //   - updateChildChallengeProgress (count 増分 + completed 判定)
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 
 const mockInsert = vi.fn();
 const mockGetOrCreateWeeklyAuto = vi.fn();
@@ -24,7 +24,7 @@ const mockClaimRewardAndGrantPoints = vi.fn();
 const mockMarkCelebrationShown = vi.fn();
 const mockFindAllChildren = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childChallenge: {
 			insert: (...a: unknown[]) => mockInsert(...a),
@@ -60,11 +60,11 @@ function mockCategoryCounts(counts: Record<number, number>): void {
 		summary: { totalCount: 0, totalPoints: 0, byCategory },
 	});
 }
-vi.mock('$lib/server/services/activity-log-aggregation', () => ({
+vi.mock('#lib/server/services/activity-log-aggregation.ts', () => ({
 	aggregateActivityLogsByCategory: (...a: unknown[]) => mockAggregateActivityLogsByCategory(...a),
 }));
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...a: unknown[]) => mockFindAllChildren(...a),
 }));
 
@@ -73,8 +73,8 @@ vi.mock('$lib/server/db/child-repo', () => ({
 // 「No "xxx" export is defined on the mock」で**この test file 全体が落ちる**
 // (weekStartJST 追加時に実際に 10 件落ちた)。テストが固定したいのは「今日」だけなので、
 // 曜日計算 (weekStartJST) は実物を使う — mock で置き換えると検証対象が消える。
-vi.mock('$lib/domain/date-utils', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/domain/date-utils')>()),
+vi.mock('#lib/domain/date-utils.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/domain/date-utils.ts')>()),
 	todayDateJST: () => '2026-05-25',
 }));
 

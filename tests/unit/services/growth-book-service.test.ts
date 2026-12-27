@@ -3,23 +3,23 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getChildById: vi.fn(),
 }));
-vi.mock('$lib/server/services/report-service', () => ({
+vi.mock('#lib/server/services/report-service.ts', () => ({
 	computeDetailedMonthlyReport: vi.fn(),
 }));
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getChildStatus: vi.fn(),
 }));
-vi.mock('$lib/server/services/certificate-service', () => ({
+vi.mock('#lib/server/services/certificate-service.ts', () => ({
 	getCertificatesForChild: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import { getCertificatesForChild } from '../../../src/lib/server/services/certificate-service';
 import { getChildById } from '../../../src/lib/server/services/child-service';
 import type {

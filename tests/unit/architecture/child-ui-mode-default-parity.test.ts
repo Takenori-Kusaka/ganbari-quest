@@ -30,19 +30,19 @@ const AGES = [0, 2, 3, 5, 6, 12, 13, 15, 16, 18];
 
 // sqlite repo は module-level の db を握るのでテスト DB を差す。
 let testDb: TestDb;
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},
 }));
 
-const sqliteRepo = await import('$lib/server/db/sqlite/child-repo');
-const demoRepo = await import('$lib/server/db/demo/child-repo');
+const sqliteRepo = await import('#lib/server/db/sqlite/child-repo.ts');
+const demoRepo = await import('#lib/server/db/demo/child-repo.ts');
 
 describe('#4419 child insertChild の uiMode 既定値は 3 backend で一致する (fitness)', () => {
 	let sqlite: TestSqlite;

@@ -1,15 +1,15 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { isInJstMonth, monthKeyJST, shiftMonthKey } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
-import { APP_LABELS, PAGE_TITLES, POINTS_LABELS } from '$lib/domain/labels';
-import { formatPointValue, getUnitLabel } from '$lib/domain/point-display';
-import { POINT_TERMS } from '$lib/domain/terms';
-import AiInputNotice from '$lib/features/admin/components/AiInputNotice.svelte';
-import { notifyActionError } from '$lib/ui/error-notify';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
+import { isInJstMonth, monthKeyJST, shiftMonthKey } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { APP_LABELS, PAGE_TITLES, POINTS_LABELS } from '#lib/domain/labels.ts';
+import { formatPointValue, getUnitLabel } from '#lib/domain/point-display.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import AiInputNotice from '#lib/features/admin/components/AiInputNotice.svelte';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import { notifyActionError } from '#lib/ui/error-notify.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
 
 let { data } = $props();
 

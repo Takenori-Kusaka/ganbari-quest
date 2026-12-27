@@ -1,16 +1,16 @@
 import { fail } from '@sveltejs/kit';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { formIdString } from '$lib/domain/form-value';
-import { asChildId } from '$lib/domain/ids';
-import { CHILD_ACTION_ERROR_LABELS } from '$lib/domain/labels';
-import { requireValidChildCookieFormat } from '$lib/server/auth/child-cookie-guard';
-import { isValidUuidFormField } from '$lib/server/auth/child-form-field-guard';
-import { requireTenantId } from '$lib/server/auth/factory';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { CHILD_ACTION_ERROR_LABELS } from '#lib/domain/labels.ts';
+import { requireValidChildCookieFormat } from '#lib/server/auth/child-cookie-guard.ts';
+import { isValidUuidFormField } from '#lib/server/auth/child-form-field-guard.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
 import {
 	getChecklistsForChild,
 	getCurrentTimeSlot,
 	toggleCheckItem,
-} from '$lib/server/services/checklist-service';
+} from '#lib/server/services/checklist-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent, locals }) => {

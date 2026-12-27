@@ -7,11 +7,11 @@ import {
 	monthStartJST,
 	todayDateJST,
 	weekStartJST,
-} from '$lib/domain/date-utils';
-import { activityLogsQuerySchema, recordActivitySchema } from '$lib/domain/validation/activity';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { apiError, validationError } from '$lib/server/errors';
-import { getActivityLogs, recordActivity } from '$lib/server/services/activity-log-service';
+} from '#lib/domain/date-utils.ts';
+import { activityLogsQuerySchema, recordActivitySchema } from '#lib/domain/validation/activity.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { apiError, validationError } from '#lib/server/errors.ts';
+import { getActivityLogs, recordActivity } from '#lib/server/services/activity-log-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {

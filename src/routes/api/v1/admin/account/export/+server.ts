@@ -7,10 +7,10 @@
 //   family:   フル + きょうだい比較
 
 import { json } from '@sveltejs/kit';
-import { todayDateJST } from '$lib/domain/date-utils';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { requireRole } from '$lib/server/auth/guards';
-import { generateDeletionExportForTenant } from '$lib/server/services/deletion-export-service';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { requireRole } from '#lib/server/auth/guards.ts';
+import { generateDeletionExportForTenant } from '#lib/server/services/deletion-export-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals }) => {

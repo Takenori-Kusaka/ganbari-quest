@@ -32,29 +32,29 @@ const mockGetLicenseInfo = vi.fn();
 const mockGetTrialStatus = vi.fn();
 const mockLoggerWarn = vi.fn();
 
-vi.mock('$lib/server/services/license-service', () => ({
+vi.mock('#lib/server/services/license-service.ts', () => ({
 	getLicenseInfo: (...args: unknown[]) => mockGetLicenseInfo(...args),
 }));
-vi.mock('$lib/server/services/cancellation-service', () => ({
+vi.mock('#lib/server/services/cancellation-service.ts', () => ({
 	submitCancellationReason: vi.fn(),
 }));
-vi.mock('$lib/server/services/stripe-service', () => ({ createPortalSession: vi.fn() }));
-vi.mock('$lib/server/stripe/client', () => ({ isStripeEnabled: () => true }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({ createPortalSession: vi.fn() }));
+vi.mock('#lib/server/stripe/client.ts', () => ({ isStripeEnabled: () => true }));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: (...a: unknown[]) => mockLoggerWarn(...a), error: vi.fn() },
 }));
 // trial は本 test の主題ではないので「trial 中でない」に固定する
 // (resolveFullPlanTier は実物を通す — plan → tier の解決そのものが検証対象のため)。
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: (...args: unknown[]) => mockGetTrialStatus(...args),
 }));
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/auth/factory', async (importOriginal) => ({
+vi.mock('#lib/server/auth/factory.ts', async (importOriginal) => ({
 	...((await importOriginal()) as Record<string, unknown>),
 	// cloud (cognito) を前提にする。local / anonymous mode の resolvePlanTier は
 	// 全機能解放のため常に family を返し、プラン差そのものが消えてしまう。
@@ -65,9 +65,9 @@ vi.mock('$lib/server/auth/factory', async (importOriginal) => ({
 	},
 }));
 
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { CANCELLATION_LABELS, SETTINGS_LABELS, SETTINGS_NAV_LABELS } from '$lib/domain/labels';
-import { isPaidTier, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { CANCELLATION_LABELS, SETTINGS_LABELS, SETTINGS_NAV_LABELS } from '#lib/domain/labels.ts';
+import { isPaidTier, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import { load as loadRaw } from '../../../src/routes/(parent)/admin/subscription/cancel/+page.server';
 
 const load = loadRaw as unknown as (ev: any) => Promise<any>;

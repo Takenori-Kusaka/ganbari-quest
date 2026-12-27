@@ -1,21 +1,21 @@
 import { fail } from '@sveltejs/kit';
-import { formIdString } from '$lib/domain/form-value';
-import { asChildId } from '$lib/domain/ids';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asChildId } from '#lib/domain/ids.ts';
 // #4512: form action のエラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { POINTS_LABELS } from '$lib/domain/labels';
-import { ConvertMode } from '$lib/domain/validation/point';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { logger } from '$lib/server/logger';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { resolveMaxBase64DecodedBytes } from '$lib/server/services/function-url-limit';
-import { toDisplayMb } from '$lib/server/services/import-limit';
+import { POINTS_LABELS } from '#lib/domain/labels.ts';
+import { ConvertMode } from '#lib/domain/validation/point.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { resolveMaxBase64DecodedBytes } from '#lib/server/services/function-url-limit.ts';
+import { toDisplayMb } from '#lib/server/services/import-limit.ts';
 import {
 	convertPoints,
 	getConvertSummary,
 	getPointBalance,
-} from '$lib/server/services/point-service';
-import { RECEIPT_MAX_IMAGE_BYTES } from '$lib/server/services/receipt-ocr-service';
+} from '#lib/server/services/point-service.ts';
+import { RECEIPT_MAX_IMAGE_BYTES } from '#lib/server/services/receipt-ocr-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

@@ -20,11 +20,11 @@
  *   - $lib/marketplace/schemas/rule-preset-schema
  */
 
-import { marketplaceRegistry } from '$lib/marketplace/registry.js';
-import type { RulePresetPayload } from '$lib/marketplace/schemas/rule-preset-schema.js';
-import { RulePresetPayloadSchema } from '$lib/marketplace/schemas/rule-preset-schema.js';
-import { rulePresetStrategy } from '$lib/marketplace/strategies/rule-preset-strategy.js';
-import type { MarketplaceTypeDescriptor } from '$lib/marketplace/types.js';
+import { marketplaceRegistry } from '#lib/marketplace/registry.js';
+import type { RulePresetPayload } from '#lib/marketplace/schemas/rule-preset-schema.js';
+import { RulePresetPayloadSchema } from '#lib/marketplace/schemas/rule-preset-schema.js';
+import { rulePresetStrategy } from '#lib/marketplace/strategies/rule-preset-strategy.js';
+import type { MarketplaceTypeDescriptor } from '#lib/marketplace/types.js';
 
 /** rule-preset Descriptor (Registry に登録される本体) */
 export const rulePresetDescriptor: MarketplaceTypeDescriptor<'rule-preset', RulePresetPayload> = {

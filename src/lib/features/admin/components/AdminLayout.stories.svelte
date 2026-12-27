@@ -1,7 +1,8 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, within } from 'storybook/test';
-import { TRIAL_LABELS } from '$lib/domain/labels';
+import { TRIAL_LABELS } from '#lib/domain/labels.ts';
+import { page } from '$app/state';
 import AdminLayout from './AdminLayout.svelte';
 
 // #3033: header のプラン情報表示 (trial 残日数 pill / upgrade-btn / plan-badge) を視覚確認 +
@@ -13,17 +14,11 @@ const { Story } = defineMeta({
 	tags: ['autodocs'],
 	parameters: {
 		layout: 'fullscreen',
-		// AdminLayout は $app/stores の $page (現在パスのナビ active 判定) に依存するため
-		// Storybook SvelteKit module mock で /admin を注入する
-		sveltekit_experimental: {
-			stores: {
-				page: {
-					url: new URL('http://localhost/admin'),
-					data: {},
-					params: {},
-				},
-			},
-		},
+	},
+	// AdminLayout は $app/state の page (現在パスのナビ active 判定) に依存するため、
+	// Storybook の SvelteKit mock (Storybook 11 は beforeEach で書き換える、#5096) で /admin を注入する
+	beforeEach: () => {
+		page.url = new URL('http://localhost/admin');
 	},
 });
 </script>

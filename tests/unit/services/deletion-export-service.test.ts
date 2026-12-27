@@ -2,7 +2,7 @@
 // #740: 削除前エクスポートサービスのユニットテスト
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId } from '$lib/domain/ids';
+import { asCategoryId } from '#lib/domain/ids.ts';
 
 // --- mocks ---
 
@@ -11,7 +11,7 @@ const mockFindActivities = vi.fn();
 const mockFindActivityLogs = vi.fn();
 const mockFindStatuses = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		child: { findAllChildren: mockFindAllChildren },
 		activity: { findActivities: mockFindActivities, findActivityLogs: mockFindActivityLogs },
@@ -21,11 +21,11 @@ vi.mock('$lib/server/db/factory', () => ({
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
@@ -35,8 +35,9 @@ vi.mock('$lib/server/auth/factory', () => ({
  */
 const retentionDaysOverride: { value: number | null | undefined } = { value: undefined };
 
-vi.mock('$lib/server/services/plan-limit-service', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/server/services/plan-limit-service')>();
+vi.mock('#lib/server/services/plan-limit-service.ts', async (importOriginal) => {
+	const actual =
+		await importOriginal<typeof import('#lib/server/services/plan-limit-service.ts')>();
 	return {
 		...actual,
 		getPlanLimits: (tier: Parameters<typeof actual.getPlanLimits>[0]) => {
@@ -48,7 +49,7 @@ vi.mock('$lib/server/services/plan-limit-service', async (importOriginal) => {
 	};
 });
 
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: vi.fn().mockResolvedValue({
 		isTrialActive: false,
 		trialUsed: false,
@@ -60,12 +61,12 @@ vi.mock('$lib/server/services/trial-service', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/request-context', () => ({
+vi.mock('#lib/server/request-context.ts', () => ({
 	getRequestContext: () => null,
 	buildPlanTierCacheKey: (...args: unknown[]) => args.join(':'),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -100,21 +101,21 @@ const mockExportFamilyData = vi.fn().mockResolvedValue({
 	},
 });
 
-vi.mock('$lib/server/services/export-service', () => ({
+vi.mock('#lib/server/services/export-service.ts', () => ({
 	exportFamilyData: (...args: unknown[]) => mockExportFamilyData(...args),
 }));
 
 // #4482: 保持日数の整形 SSOT
-import { formatRetentionPeriod } from '$lib/domain/constants/plan-retention';
-import { DELETION_EXPORT_NOTE_LABELS } from '$lib/domain/labels';
+import { formatRetentionPeriod } from '#lib/domain/constants/plan-retention.ts';
+import { DELETION_EXPORT_NOTE_LABELS } from '#lib/domain/labels.ts';
 import {
 	buildDeletionExportNotes,
 	generateDeletionExport,
 	generateMinimalExport,
 	generateSiblingComparison,
 	resolveExportScope,
-} from '$lib/server/services/deletion-export-service';
-import { getPlanLimits } from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/deletion-export-service.ts';
+import { getPlanLimits } from '#lib/server/services/plan-limit-service.ts';
 
 describe('deletion-export-service', () => {
 	beforeEach(() => {

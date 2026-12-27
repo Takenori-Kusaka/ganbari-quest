@@ -137,7 +137,7 @@ LP (`site/index.html`) の section padding / margin / heading / faq-item など 
 
 ## 5. コンポーネントプリミティブ（再実装禁止）
 
-`$lib/ui/primitives/` に定義済みのコンポーネントを routes で再実装することを禁止する。
+`#lib/ui/primitives/` に定義済みのコンポーネントを routes で再実装することを禁止する。
 
 > **primitive の一覧はこのファイルに掲載しない**（`src/lib/ui/primitives/` の実ディレクトリが SSOT）。
 
@@ -240,7 +240,7 @@ message を直書きしない (NN/G #4 consistency / `tests/CLAUDE.md` 条件 11
 
 ## 6. 用語辞書（SSOT）
 
-UI に表示されるラベル・用語は **`src/lib/domain/terms.ts` (atom) → labels 層 (compound、`src/lib/domain/labels/`)** の 2 階層 SSOT で管理する (#1916 / [ADR-0045](decisions/0045-terms-ssot-2-layer.md) / #4965)。利用側は **`$lib/domain/labels` だけを import する**。その実体 `src/lib/domain/labels.ts` は `export * from './labels/<file>';` を並べただけの入口で、宣言を持たない。
+UI に表示されるラベル・用語は **`src/lib/domain/terms.ts` (atom) → labels 層 (compound、`src/lib/domain/labels/`)** の 2 階層 SSOT で管理する (#1916 / [ADR-0045](decisions/0045-terms-ssot-2-layer.md) / #4965)。利用側は **`#lib/domain/labels.ts` だけを import する**。その実体 `src/lib/domain/labels.ts` は `export * from './labels/<file>';` を並べただけの入口で、宣言を持たない。
 
 **設計原則** (ADR-0045 §3.3):
 
@@ -291,13 +291,13 @@ UI に表示されるラベル・用語は **`src/lib/domain/terms.ts` (atom) �
 - **新しい namespace の名前は、置くファイルに対応した接頭辞で始める**: 画面のファイル (8〜10 行目) はファイル名に対応した接頭辞 (`admin-rewards.ts` → `ADMIN_REWARDS_…` / `child-shop.ts` → `CHILD_SHOP_…`・`getChildShop…`)。ほかは `lp.ts` → `LP_…` / `ops.ts` → `OPS_…` / `storybook.ts` → `STORYBOOK_LABELS` の key / `page-guide.ts` → `PAGE_GUIDE_LABELS` の key / `tutorial.ts` → 子供向けは `CHILD_TUTORIAL_…`・`CHILD_PAGE_GUIDE_…`・`getChildTutorial…`・`getChildPageGuide…`、親子共通は `TUTORIAL_…` / `outbound.ts` → `<用途>_EMAIL_LABELS`・`PUSH_…` / `features.ts` → `FEATURES_<部品>_…` / `ui.ts` → `UI_<部品>_…`。7 行目の機能ファイルと 11 行目の共有ファイルは接頭辞を決めず、中身を表す名前にする。既存の名前は変えない (import 元が 500 ファイルを超える)
 - **寄せ集めの namespace (`SETTINGS_LABELS` / `FEATURES_LABELS` / `UI_COMPONENTS_LABELS`) に新しい画面・機能の文言を足さない**。表で決まるファイルに新しい namespace を作る
 - **年齢帯 variant の組 (base / 型 / `*_KANJI_OVERRIDES` / getter) と、その namespace だけが使う const / 型は同じファイルに置く** (片方だけ更新されて割れるのを防ぐ、src/routes/CLAUDE.md #4690)。別のファイルから使うものだけ定義側で `export` する
-- **labels ファイル同士は `./<file>` で直接 import し、入口 (`$lib/domain/labels` / `../labels`) は import しない** (循環になり biome `noImportCycles` と dependency-cruiser `no-circular` が落とす)
+- **labels ファイル同士は `./<file>` で直接 import し、入口 (`#lib/domain/labels.ts` / `../labels`) は import しない** (循環になり biome `noImportCycles` と dependency-cruiser `no-circular` が落とす)
 - **import の向き**: 11 行目の共有ファイル (`common` / `format` / `nav` / `age-tier` / `plan` / `theme` / `admin-shared`) は、画面・機能のファイル (1〜10 行目・12〜14 行目で決まるファイル) を import しない (共有ファイル同士はよい)。画面・機能のファイル同士は `./<file>` で import してよい (他の画面の namespace が要るときに文言を複製しない。循環は biome と dependency-cruiser が落とす)。labels 層の外から import するのは `src/lib/domain/` 配下 (`terms.ts` / `constants/` / `validation/` / `admin-screens.ts` / `date-utils.ts` / `categories.ts` 等) に限る
 - **LP の namespace が値に使う共有文は、1 行の `(export )?const X = '…';` か `` `…`; `` で書く** (`generate-lp-labels` がテキストとして読むため)
 - **新しいファイルを作ったら、同じ PR で入口 `src/lib/domain/labels.ts` に `export * from './labels/<file>';` を 1 行足し (名前順)、本表を更新する**。入口には宣言を書かない (入口に置いた宣言は同名の `export *` を黙って上書きする)。入口が `export *` 行とコメントだけで、`labels/` 直下の全ファイルを名前順で 1 行ずつ `export *` していることは `tests/unit/domain/labels-entry-shape.test.ts` が検査する (TS から import されず script だけが読むファイルは、`export *` が抜けても型検査では気づけないため)
 - **同じ名前を 2 つのファイルが export すると、入口の `export *` が TS2308 になり svelte-check が落ちる**。namespace の重複は、置き場所の規則とコンパイラで防ぐ (重複を数える検査は置かない)
 - **`terms.ts` は分割しない** (atom はもともと画面をまたいで使うもの)
-- **設計書やコメントでは namespace 名で参照し、定義ファイルのパスは書かない** (import 入口 `$lib/domain/labels` を書くのはよい。LP 用の `LP_*` namespace は 1 行目で `lp.ts` に固定されるので、`src/lib/domain/labels/lp.ts` を書いてよい)。既存の設計書・コメントにある `src/lib/domain/labels.ts` は import 入口を指す (定義はそこに無い。namespace 名で定義ファイルを引く)
+- **設計書やコメントでは namespace 名で参照し、定義ファイルのパスは書かない** (import 入口 `#lib/domain/labels.ts` を書くのはよい。LP 用の `LP_*` namespace は 1 行目で `lp.ts` に固定されるので、`src/lib/domain/labels/lp.ts` を書いてよい)。既存の設計書・コメントにある `src/lib/domain/labels.ts` は import 入口を指す (定義はそこに無い。namespace 名で定義ファイルを引く)
 - **labels の本文をテキストとして読む script / test は `scripts/lib/parse-labels-ts.mjs` の `labelSourceFiles()` / `readLabelsSource()` を使う** (1 ファイルだけを読むと、他のファイルに置かれた namespace を黙って見落とす)
 
 **確認手順**: 表で決まったファイル・下層の共有ファイル・そのファイルが import している兄弟ファイルを開き、同じ意味の namespace や key がすでに無いかを確かめてから足す。分割前の labels.ts を触っていた branch の追従手順は [parallel-implementations.md §1](design/parallel-implementations.md) を参照。
@@ -418,7 +418,7 @@ labels 層全体で多重表記が検出された 5 ドメイン（子供 / 親 
 
 #### 強制ルール
 
-- 表示テキストは `STORYBOOK_LABELS` 定数（`$lib/domain/labels` から import）経由で参照すること
+- 表示テキストは `STORYBOOK_LABELS` 定数（`#lib/domain/labels.ts` から import）経由で参照すること
 - stories.svelte 内で表示テキストを文字列リテラル直書きしない（既存 Story の表示テキストを変更する場合は `STORYBOOK_LABELS` に値を追加してから差し替え。置き場所は §6 配置規則の 2 行目）
 - 内部 namespace (`STORYBOOK_LABELS.button.primary` 等) は他の `LABELS` namespace と完全独立。LP / アプリ側 SSOT (ADR-0009) と用語が偶然一致してもリレーションは持たない（Storybook 自体は本番ビルド非搭載）
 

@@ -2,8 +2,8 @@
 // アカウント単位のログインロックアウト（ファクトリ経由でバックエンド透過）
 // Stripe要件3: 10回以下のログイン失敗でアカウントをロック
 
-import { getLockout, upsertLockout } from '$lib/server/db/account-lockout-repo';
-import { logger } from '$lib/server/logger';
+import { getLockout, upsertLockout } from '#lib/server/db/account-lockout-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 const MAX_FAILED_ATTEMPTS = 10;
 const LOCKOUT_DURATION_MS = 30 * 60 * 1000; // 30分

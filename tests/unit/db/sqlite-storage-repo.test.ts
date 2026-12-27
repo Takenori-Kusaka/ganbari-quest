@@ -12,7 +12,7 @@ import {
 	getDownloadUrl,
 	readFile,
 	saveFile,
-} from '$lib/server/db/sqlite/storage-repo';
+} from '#lib/server/db/sqlite/storage-repo.ts';
 
 describe('sqlite storage-repo saveFile — zip-slip 防御 (#3078)', () => {
 	let workDir: string;

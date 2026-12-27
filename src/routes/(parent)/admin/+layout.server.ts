@@ -1,37 +1,37 @@
 import { redirect } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { hasRevertedToFreePlan } from '$lib/domain/free-plan-reversion';
-import type { CurrencyCode, PointSettings, PointUnitMode } from '$lib/domain/point-display';
-import { DEFAULT_POINT_SETTINGS } from '$lib/domain/point-display';
-import { resolveTrialStartedNoticeEndDate } from '$lib/domain/trial-started-notice';
-import { getAuthMode, requireTenantId } from '$lib/server/auth/factory';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { hasRevertedToFreePlan } from '#lib/domain/free-plan-reversion.ts';
+import type { CurrencyCode, PointSettings, PointUnitMode } from '#lib/domain/point-display.ts';
+import { DEFAULT_POINT_SETTINGS } from '#lib/domain/point-display.ts';
+import { resolveTrialStartedNoticeEndDate } from '#lib/domain/trial-started-notice.ts';
+import { getAuthMode, requireTenantId } from '#lib/server/auth/factory.ts';
 import {
 	isParentGateActive,
 	parentGateBlocked,
 	parentGateRedirectUrl,
-} from '$lib/server/auth/parent-gate';
-import { COOKIE_SECURE } from '$lib/server/cookie-config';
-import { getSettings } from '$lib/server/db/settings-repo';
-import { getDebugPlanSummary } from '$lib/server/debug-plan';
-import { logger } from '$lib/server/logger';
-import { getGracePeriodStatus } from '$lib/server/services/grace-period-service';
+} from '#lib/server/auth/parent-gate.ts';
+import { COOKIE_SECURE } from '#lib/server/cookie-config.ts';
+import { getSettings } from '#lib/server/db/settings-repo.ts';
+import { getDebugPlanSummary } from '#lib/server/debug-plan.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getGracePeriodStatus } from '#lib/server/services/grace-period-service.ts';
 import {
 	getOnboardingProgress,
 	type OnboardingProgress,
-} from '$lib/server/services/onboarding-service';
+} from '#lib/server/services/onboarding-service.ts';
 import {
 	PARENT_SESSION_COOKIE_NAME,
 	refreshParentSession,
-} from '$lib/server/services/parent-gate-session';
-import { isPaidTier, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/parent-gate-session.ts';
+import { isPaidTier, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import {
 	archiveExcessResources,
 	EMPTY_ARCHIVED_RESOURCE_SUMMARY,
 	getArchivedResourceSummary,
-} from '$lib/server/services/resource-archive-service';
-import { getTrialStatus } from '$lib/server/services/trial-service';
-import { isStripeEnabled } from '$lib/server/stripe/client';
+} from '#lib/server/services/resource-archive-service.ts';
+import { getTrialStatus } from '#lib/server/services/trial-service.ts';
+import { isStripeEnabled } from '#lib/server/stripe/client.ts';
 import type { LayoutServerLoad } from './$types';
 
 const TRIAL_WAS_ACTIVE_COOKIE = 'trial_was_active';
@@ -53,7 +53,7 @@ export const load: LayoutServerLoad = async ({ locals, cookies, url }) => {
 	//
 	// cognito-dev で手動動作確認したい場合は `PARENT_GATE_FORCE_ACTIVE=true` env で強制 ON。
 	// #4866 系 / PO 決裁 2026-09-10 決定 4: 判定の SSOT を
-	// `$lib/server/auth/parent-gate.ts` に寄せた。ここにインラインで書いていたため
+	// `#lib/server/auth/parent-gate.ts` に寄せた。ここにインラインで書いていたため
 	// **page の load しか通らず**、`/api/v1/admin/**` 25 本と form action 22 file が
 	// 素通りしていた (設計書は「アプリ層（全経路）」と書いていた = 守っているつもり)。
 	// API 側は `hooks.server.ts` が同じ SSOT で倒す。

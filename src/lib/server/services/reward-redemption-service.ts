@@ -1,20 +1,20 @@
-import { REWARD_REJECT_NOTE_MAX_LENGTH } from '$lib/domain/constants/redemption-status';
-import type { ChildId } from '$lib/domain/ids';
+import { REWARD_REJECT_NOTE_MAX_LENGTH } from '#lib/domain/constants/redemption-status.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 
 // src/lib/server/services/reward-redemption-service.ts
 // ごほうびショップ交換申請サービス (#1337)
 
-import { jstDateOfEpochSeconds, todayDateJST } from '$lib/domain/date-utils';
-import { formatRewardWithQuantity } from '$lib/domain/labels';
+import { jstDateOfEpochSeconds, todayDateJST } from '#lib/domain/date-utils.ts';
+import { formatRewardWithQuantity } from '#lib/domain/labels.ts';
 import {
 	isValidRedemptionQuantity,
 	REDEMPTION_QUANTITY_MIN,
-} from '$lib/domain/validation/special-reward';
-import { selectTenantSlice } from '$lib/server/cron/tenant-slice';
-import { createTimeBudget, type TimeBudget } from '$lib/server/cron/time-budget';
-import { getRepos } from '$lib/server/db/factory';
-import { REDEMPTION_EXPIRE_AFTER_SEC } from '$lib/server/db/interfaces/reward-redemption-repo.interface';
-import { findChildById, getBalance, spendPointsAtomic } from '$lib/server/db/point-repo';
+} from '#lib/domain/validation/special-reward.ts';
+import { selectTenantSlice } from '#lib/server/cron/tenant-slice.ts';
+import { createTimeBudget, type TimeBudget } from '#lib/server/cron/time-budget.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { REDEMPTION_EXPIRE_AFTER_SEC } from '#lib/server/db/interfaces/reward-redemption-repo.interface.ts';
+import { findChildById, getBalance, spendPointsAtomic } from '#lib/server/db/point-repo.ts';
 import {
 	countRedemptionRequestsByTenant,
 	expireOldRedemptions as expireOldRedemptionsRepo,
@@ -24,11 +24,11 @@ import {
 	findRedemptionRequestsByTenant,
 	insertRedemptionRequest,
 	updateRedemptionRequestStatus,
-} from '$lib/server/db/reward-redemption-repo';
-import { getSetting } from '$lib/server/db/settings-repo';
-import { findSpecialRewards } from '$lib/server/db/special-reward-repo';
-import { logger } from '$lib/server/logger';
-import type { RetentionRange } from '$lib/server/services/plan-limit-service';
+} from '#lib/server/db/reward-redemption-repo.ts';
+import { getSetting } from '#lib/server/db/settings-repo.ts';
+import { findSpecialRewards } from '#lib/server/db/special-reward-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import type { RetentionRange } from '#lib/server/services/plan-limit-service.ts';
 
 /**
  * #3339: ごほうび交換の「即時交換（親承認スキップ）」が家庭設定で有効か。

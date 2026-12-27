@@ -1,9 +1,10 @@
-/// <reference types="@sveltejs/kit" />
 /// <reference no-default-lib="true"/>
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
 
-import { build, files, prerendered, version } from '$service-worker';
+import { version } from '$app/env';
+import { assets, immutable, prerendered } from '$app/manifest';
+import { asset, resolve } from '$app/paths';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 
@@ -24,10 +25,19 @@ export const OFFLINE_FALLBACK_PATH = '/offline';
 // フォールバック先そのものがキャッシュに無く、AC の「オフラインで /offline が出る」が
 // 成立しない。prerender 済みページは静的 HTML で個人情報を含まないため、
 // `/tenants/` `/uploads/` (認証済 user-content、#3133) のような除外は不要。
+//
+// SvelteKit 3 (#5096): `$app/manifest` の path は base path からの相対で、先頭の `/` を持たない
+// (旧 `$service-worker` は `/` 始まり)。cache.addAll と fetch 時の比較は絶対パスで行うため、
+// `resolve()` / `asset()` で base を付けて絶対パスに戻す (本アプリは base 無し = `/` を付けるのと同じ)。
+// `resolve` の型は route ID / pathname のリテラル型を要求するが、manifest の path は実行時の値なので
+// pathname を受ける関数として呼ぶ (`/` 始まりでない引数は pathname として base を付けるだけ)。
+const resolvePathname = resolve as (pathname: string) => string;
 const PRECACHE_ASSETS = [
-	...build,
-	...files.filter((f) => !f.startsWith('/uploads/') && !f.startsWith('/sounds/')),
-	...prerendered,
+	...immutable.map((f) => resolvePathname(f.path)),
+	...assets
+		.filter((f) => !f.path.startsWith('uploads/') && !f.path.startsWith('sounds/'))
+		.map((f) => asset(f.path)),
+	...prerendered.map((f) => resolvePathname(f.path)),
 ];
 
 // インストール: 静的アセットをキャッシュ

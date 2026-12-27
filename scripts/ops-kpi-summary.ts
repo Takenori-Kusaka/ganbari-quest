@@ -4,7 +4,7 @@
 // 同ファイルの formatOpsKpiReportText()。本 CLI はそれらを呼んでファイルに書き出すだけの thin wrapper で、
 // 週次運営レポート (weekly-report.yml) が使う。手元でも同じ値を確認できる恒久運用ツール (#1442)。
 //
-// 実行 (tsx。`$lib` alias は tsconfig の paths で解決するため、先に `npx svelte-kit sync` が要る):
+// 実行 (tsx。`#lib` alias は tsconfig の paths で解決するため、先に `npx svelte-kit sync` が要る):
 //   DATA_SOURCE=dsql DSQL_ENDPOINT=<id>.dsql.<region>.on.aws \
 //     npx tsx scripts/ops-kpi-summary.ts --out kpi.json --text-out kpi.txt
 //   DATA_SOURCE=demo npx tsx scripts/ops-kpi-summary.ts            # 出力先省略時は JSON を stdout

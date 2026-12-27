@@ -8,9 +8,9 @@ import {
 	PRESET_CHALLENGES,
 	type PresetChallenge,
 	resolvePresetChallengeDates,
-} from '$lib/data/preset-challenges';
-import { SETUP_CHALLENGES_LABELS } from '$lib/domain/labels';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
+} from '#lib/data/preset-challenges.ts';
+import { SETUP_CHALLENGES_LABELS } from '#lib/domain/labels.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
 
 describe('PRESET_CHALLENGES — Issue #2298 AC1', () => {
 	it('5-7 件のプリセットが定義されている (AC1)', () => {

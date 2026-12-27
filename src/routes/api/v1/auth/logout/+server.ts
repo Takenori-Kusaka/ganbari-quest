@@ -1,6 +1,6 @@
 import { json, redirect } from '@sveltejs/kit';
-import { SESSION_COOKIE_NAME } from '$lib/domain/validation/auth';
-import { logout } from '$lib/server/services/auth-service';
+import { SESSION_COOKIE_NAME } from '#lib/domain/validation/auth.ts';
+import { logout } from '#lib/server/services/auth-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ cookies, locals }) => {

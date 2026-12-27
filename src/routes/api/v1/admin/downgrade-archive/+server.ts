@@ -1,12 +1,12 @@
 // POST /api/v1/admin/downgrade-archive — ダウングレード用リソースアーカイブ (#738)
 
 import { error, json } from '@sveltejs/kit';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { requireRole } from '$lib/server/auth/guards';
-import { logger } from '$lib/server/logger';
-import { archiveForDowngrade } from '$lib/server/services/downgrade-service';
-import type { PlanTier } from '$lib/server/services/plan-limit-service';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { requireRole } from '#lib/server/auth/guards.ts';
+import { logger } from '#lib/server/logger.ts';
+import { archiveForDowngrade } from '#lib/server/services/downgrade-service.ts';
+import type { PlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { RequestHandler } from './$types';
 
 const VALID_TIERS: PlanTier[] = ['free', 'standard', 'family'];

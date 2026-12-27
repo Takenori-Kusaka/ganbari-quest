@@ -2,8 +2,8 @@
 // テナントデータサマリー API (#0205)
 
 import { json } from '@sveltejs/kit';
-import { requireRole } from '$lib/server/auth/factory';
-import { getDataSummary } from '$lib/server/services/data-service';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { getDataSummary } from '#lib/server/services/data-service.ts';
 import type { RequestHandler } from './$types';
 
 /** GET /api/v1/data/summary */

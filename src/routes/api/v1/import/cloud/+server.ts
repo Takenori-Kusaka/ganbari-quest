@@ -2,31 +2,31 @@
 // PINコードによるクラウドインポートAPI
 
 import { json } from '@sveltejs/kit';
-import { asChildId, type CategoryId, type ChildId } from '$lib/domain/ids';
-import { redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { requireRole } from '$lib/server/auth/factory';
-import type { InsertChildActivityInput } from '$lib/server/db/types';
-import type { ErrorCode } from '$lib/server/errors';
-import { apiError, validationError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
+import { asChildId, type CategoryId, type ChildId } from '#lib/domain/ids.ts';
+import { redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import type { InsertChildActivityInput } from '#lib/server/db/types/index.ts';
+import type { ErrorCode } from '#lib/server/errors.ts';
+import { apiError, validationError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	archiveActivityQuotaOverflow,
 	recordActivityQuotaArchiveMarker,
-} from '$lib/server/services/activity-quota';
-import { isZipBytes, parseBackupZip } from '$lib/server/services/backup-archive';
-import type { CloudExportFetchFailure } from '$lib/server/services/cloud-export-service';
+} from '#lib/server/services/activity-quota.ts';
+import { isZipBytes, parseBackupZip } from '#lib/server/services/backup-archive.ts';
+import type { CloudExportFetchFailure } from '#lib/server/services/cloud-export-service.ts';
 import {
 	CloudExportFetchError,
 	consumeCloudExportDownload,
 	fetchCloudExportByPin,
-} from '$lib/server/services/cloud-export-service';
+} from '#lib/server/services/cloud-export-service.ts';
 import {
 	importFamilyData,
 	previewImport,
 	validateExportData,
-} from '$lib/server/services/import-service';
-import { replaceImportErrorResponse } from '$lib/server/services/replace-import-response';
-import { replaceImportAtomic } from '$lib/server/services/replace-import-service';
+} from '#lib/server/services/import-service.ts';
+import { replaceImportErrorResponse } from '#lib/server/services/replace-import-response.ts';
+import { replaceImportAtomic } from '#lib/server/services/replace-import-service.ts';
 import type { RequestHandler } from './$types';
 
 /**
@@ -340,7 +340,7 @@ async function handleTemplateImport(
 	}
 
 	try {
-		const { getRepos } = await import('$lib/server/db/factory');
+		const { getRepos } = await import('#lib/server/db/factory.ts');
 		const repos = getRepos();
 
 		// 復元先 child の所有権検証 (cross-tenant access 防止)

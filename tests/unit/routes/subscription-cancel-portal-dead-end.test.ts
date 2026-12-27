@@ -18,7 +18,7 @@
 // biome-ignore-all lint/suspicious/noExplicitAny: テスト用 load/action の型を最小化
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { PORTAL_FALLBACK_REASON } from '$lib/domain/constants/stripe-portal';
+import { PORTAL_FALLBACK_REASON } from '#lib/domain/constants/stripe-portal.ts';
 import { PORTAL_UNAVAILABLE_PARAM } from '../../../src/lib/domain/constants/stripe-portal';
 
 const mockGetLicenseInfo = vi.fn();
@@ -27,27 +27,27 @@ const mockCreatePortalSession = vi.fn();
 const mockIsStripeEnabled = vi.fn();
 const mockLoggerError = vi.fn();
 
-vi.mock('$lib/server/services/license-service', () => ({
+vi.mock('#lib/server/services/license-service.ts', () => ({
 	getLicenseInfo: (...args: unknown[]) => mockGetLicenseInfo(...args),
 }));
 
-vi.mock('$lib/server/services/cancellation-service', () => ({
+vi.mock('#lib/server/services/cancellation-service.ts', () => ({
 	submitCancellationReason: (...args: unknown[]) => mockSubmitCancellationReason(...args),
 }));
 
-vi.mock('$lib/server/services/stripe-service', () => ({
+vi.mock('#lib/server/services/stripe-service.ts', () => ({
 	createPortalSession: (...args: unknown[]) => mockCreatePortalSession(...args),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: (...args: unknown[]) => mockIsStripeEnabled(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: (...args: unknown[]) => mockLoggerError(...args) },
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;

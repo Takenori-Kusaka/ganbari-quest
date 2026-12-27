@@ -6,7 +6,7 @@ hotfix PR runbook checklist (#2343)
 - [ ] Step 1: Skill 雛形 (本 template) を使って起票している (手書き禁止、#2342 教訓)
 - [ ] Step 2: `src/routes/` 変更があり機能仕様変化なし (URL 振替 / fallback / no-op 化) なら `refactor:internal-no-doc-impact` ラベルを起票時に付与した (#2318 / #2340 教訓)
 - [ ] Step 3: 新規 env / secret 追加時は 4 経路 (GitHub Secrets / Lambda / NUC .env / .env.example) すべてに配布証跡を記載した (#2341 教訓)
-- [ ] Step 4: service 層 / route handler で `process.env.X` 直接参照していない、`$lib/runtime/env` 経由化している (ADR-0040 P1、#2342 教訓)
+- [ ] Step 4: service 層 / route handler で `process.env.X` 直接参照していない、`#lib/runtime/env.ts` 経由化している (ADR-0040 P1、#2342 教訓)
 - [ ] Step 5: `npm run pre-ready -- --pr <num>` 全 Step PASS をローカル確認した、または個別に 3 種 check (`check-pr-body.mjs` / `check-no-direct-env-access.mjs` / `check-new-required-env.mjs`) 全 PASS を確認した (設計書同期は目視。`check-design-doc-sync.mjs` は #4322 で削除済)
 ============================================================ -->
 

@@ -3,9 +3,9 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { getMigrationStats, runAllBatchMigrations } from '$lib/server/db/migration/batch';
-import { logger } from '$lib/server/logger';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { getMigrationStats, runAllBatchMigrations } from '#lib/server/db/migration/batch.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** GET: マイグレーション統計を返す */
 export const GET: RequestHandler = async ({ request }) => {

@@ -1,23 +1,26 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId, type ChildId } from '$lib/domain/ids';
+import { asCategoryId, type ChildId } from '#lib/domain/ids.ts';
 
 const mockFindAllChildren = vi.fn();
 const mockGetSetting = vi.fn();
 const mockFindActivityLogs = vi.fn();
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 }));
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: (...args: unknown[]) => mockGetSetting(...args),
 }));
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivityLogs: (...args: unknown[]) => mockFindActivityLogs(...args),
 }));
 
-import { getWeeklyRanking, isRankingEnabled } from '$lib/server/services/sibling-ranking-service';
+import {
+	getWeeklyRanking,
+	isRankingEnabled,
+} from '#lib/server/services/sibling-ranking-service.ts';
 
 const TENANT = 'test-tenant';
 

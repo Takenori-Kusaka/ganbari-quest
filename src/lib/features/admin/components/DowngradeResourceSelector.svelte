@@ -1,15 +1,15 @@
 <script lang="ts">
-import type { DowngradePreview } from '$lib/domain/downgrade-types';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import type { DowngradePreview } from '#lib/domain/downgrade-types.ts';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 import {
 	getAgeTierLabel,
 	getPlanLabel,
 	DOWNGRADE_RESOURCE_SELECTOR_LABELS as L,
-} from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
+} from '#lib/domain/labels.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
 
 let {
 	open = $bindable(false),

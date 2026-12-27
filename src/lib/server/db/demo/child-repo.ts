@@ -1,10 +1,10 @@
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 // Demo IChildRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
-import { getDefaultUiMode, isExplicitUiModeOverride } from '$lib/domain/validation/age-tier';
-import { DEMO_CHILDREN } from '$lib/server/demo/demo-data';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
+import { getDefaultUiMode, isExplicitUiModeOverride } from '#lib/domain/validation/age-tier.ts';
+import { DEMO_CHILDREN } from '#lib/server/demo/demo-data.ts';
 import type { ChildProgressResetCounts } from '../interfaces/child-repo.interface';
 import type { Child, InsertChildInput, UpdateChildInput } from '../types';
 

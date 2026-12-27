@@ -1,8 +1,8 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import type { ChildId } from '$lib/domain/ids';
-import { ADMIN_CHILD_SCOPE_LABELS, FEATURES_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { ADMIN_CHILD_SCOPE_LABELS, FEATURES_LABELS } from '#lib/domain/labels.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 interface Props {
 	loading: boolean;

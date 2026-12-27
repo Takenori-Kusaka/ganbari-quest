@@ -6,8 +6,8 @@ import {
 	safeCacheControl,
 	safeContentDisposition,
 	safeContentType,
-} from '$lib/server/security/file-sanitizer';
-import { readFile } from '$lib/server/storage';
+} from '#lib/server/security/file-sanitizer.ts';
+import { readFile } from '#lib/server/storage.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, locals }) => {

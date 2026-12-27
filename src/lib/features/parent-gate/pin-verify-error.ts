@@ -7,7 +7,7 @@
 // いいか**を決める文言が面ごとにずれる。ここを唯一の SSOT にする
 // (docs/DESIGN.md §6 / ADR-0045 の「同じ概念を複数箇所に書かない」と同じ話)。
 
-import { OYAKAGI_LABELS } from '$lib/domain/labels';
+import { OYAKAGI_LABELS } from '#lib/domain/labels.ts';
 
 /** verify API が失敗時に返す body の読み取る部分。 */
 export interface PinVerifyErrorBody {

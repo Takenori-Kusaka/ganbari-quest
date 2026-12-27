@@ -9,7 +9,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -17,7 +17,7 @@ vi.mock('$lib/server/logger', () => ({
 		debug: vi.fn(),
 	},
 }));
-vi.mock('$lib/server/discord-alert', () => ({
+vi.mock('#lib/server/discord-alert.ts', () => ({
 	sendDiscordAlert: vi.fn(async () => undefined),
 }));
 

@@ -13,11 +13,10 @@
 //   - error は role="alert"(assertive) の Toast (Toast.svelte 側で error は自動消滅させず
 //     手動閉じ)。重大・要決定は呼出側で Alert/Dialog を併用する。
 //   - 文言は labels.ts (ERROR_NOTIFY_LABELS) に SSOT 化。
-
-import type { ActionResult } from '@sveltejs/kit';
-import { MAX_SERVER_MESSAGE_LENGTH as MAX_SERVER_MESSAGE_LENGTH_SSOT } from '$lib/domain/errors';
-import { ERROR_NOTIFY_LABELS, type ErrorNotifyLabelSet } from '$lib/domain/labels';
-import { showToast } from '$lib/ui/primitives/Toast.svelte';
+import { MAX_SERVER_MESSAGE_LENGTH as MAX_SERVER_MESSAGE_LENGTH_SSOT } from '#lib/domain/errors.ts';
+import { ERROR_NOTIFY_LABELS, type ErrorNotifyLabelSet } from '#lib/domain/labels.ts';
+import { showToast } from '#lib/ui/primitives/Toast.svelte';
+import type { ActionResult } from '$app/forms';
 
 /**
  * notify 系 helper の共通オプション。
@@ -41,7 +40,7 @@ export interface ApiErrorResult {
 
 /**
  * 4xx serverMessage の最大表示長 (#3225: layout-break / info-disclosure 余地を抑える)。
- * 実体は `$lib/domain/errors` (#4767 QM): 文を組み立てる server 側も同じ予算を見る必要があるため、
+ * 実体は `#lib/domain/errors.ts` (#4767 QM): 文を組み立てる server 側も同じ予算を見る必要があるため、
  * client 専用だった定数を domain へ移し、ここは後方互換の re-export にした。
  */
 export const MAX_SERVER_MESSAGE_LENGTH = MAX_SERVER_MESSAGE_LENGTH_SSOT;
@@ -220,7 +219,8 @@ export async function notifyApiError(res: Response, opts?: NotifyOpts): Promise<
 /**
  * form action が失敗 (`fail()`) を返したことをユーザに通知する (#4693)。
  *
- * `fail()` の失敗は HTTP status に現れないため `notifyApiError(res)` では拾えない。
+ * `fail()` の失敗は ActionResult の type で判定する (`notifyApiError(res)` の HTTP status 判定には寄せない。
+ * SvelteKit 2 では HTTP 200 のまま返り、3 では fail() の status が HTTP status にも載る、#5096)。
  * 内部メッセージを露出せず、年齢帯に合った汎用文言だけを出す (ADR-0062)。
  */
 export function notifyActionFailure(

@@ -20,7 +20,7 @@
 //     deleteByTenantId の行削除だけを保持する (表は空のまま残置、schema 変更なし)。
 
 import { sql } from 'drizzle-orm';
-import { asCategoryId, asChildId } from '$lib/domain/ids';
+import { asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import type { IEvaluationRepo } from '../interfaces/evaluation-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type { Child, Evaluation } from '../types';

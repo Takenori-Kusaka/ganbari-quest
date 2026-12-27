@@ -18,7 +18,7 @@ import {
 	PII_REDACTION_MARKERS,
 	redactPii,
 	redactPiiInTags,
-} from '$lib/server/stripe/pii-redaction';
+} from '#lib/server/stripe/pii-redaction.ts';
 
 describe('redactPii — email redaction (#2738 false negative 検証)', () => {
 	it.each([

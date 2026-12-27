@@ -114,9 +114,9 @@ describe('check-license-key-leak (#2836)', () => {
 
 		// PR-L5 #2879: SUBSCRIPTION_PLAN rename 後の license-plan 系識別子の再導入防止
 		it.each([
-			"import { LICENSE_PLAN } from '$lib/domain/constants/license-plan';",
+			"import { LICENSE_PLAN } from '#lib/domain/constants/license-plan';",
 			'const plan: LicensePlan = ...;',
-			"import x from '$lib/domain/constants/license-plan';",
+			"import x from '#lib/domain/constants/license-plan';",
 		])('rename 後の license-plan 系識別子をコード行で検出する: %s', (line) => {
 			const content = ['const ok = true;', line, 'const done = false;'].join('\n');
 			const result = findViolationsInContent('src/lib/features/foo.svelte', content);

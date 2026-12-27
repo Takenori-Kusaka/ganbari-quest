@@ -1,21 +1,21 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { goto } from '$app/navigation';
-import { resolve } from '$app/paths';
-import { formatChildName } from '$lib/domain/child-display';
-import type { ActivityId } from '$lib/domain/ids';
+import { formatChildName } from '#lib/domain/child-display.ts';
+import type { ActivityId } from '#lib/domain/ids.ts';
 import {
 	APP_LABELS,
 	PAGE_TITLES,
 	SETUP_FIRST_ADVENTURE_LABELS,
 	SETUP_LABELS,
-} from '$lib/domain/labels';
-import { POINT_TERMS } from '$lib/domain/terms';
+} from '#lib/domain/labels.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
 // #4908: server が返す levelUp の実体は LevelUpInfo (oldLevel/newLevel)。型で結び、
 // フィールド名の無音の食い違い (levelBefore/levelAfter) を二度と作らない。
-import type { LevelUpInfo } from '$lib/server/services/status-service';
-import { ErrorAlert } from '$lib/ui/components';
-import Button from '$lib/ui/primitives/Button.svelte';
+import type { LevelUpInfo } from '#lib/server/services/status-service.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import { ErrorAlert } from '#lib/ui/components/index.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import { goto } from '$app/navigation';
+import { resolve } from '$app/paths';
 
 let { data, form } = $props();
 let submitting = $state(false);
@@ -45,6 +45,7 @@ $effect(() => {
 
 // 記録成功後の演出状態
 const recorded = $derived(form?.success === true);
+
 const resultName = $derived(
 	((form as Record<string, unknown> | null)?.activityName as string) ?? '',
 );
@@ -54,6 +55,7 @@ const resultPoints = $derived(
 const resultLevelUp = $derived(
 	((form as Record<string, unknown> | null)?.levelUp as LevelUpInfo | null) ?? null,
 );
+
 // #4908: カードは記録前に活動の基礎点 (倍率適用前) を表示しているため、記録後の合計点が
 // ストリーク / 習熟 / ボーナスルール等で膨らむと「10 と言ったのに 20」に見える。server が返す
 // `basePoints` (倍率適用後の基礎点、streak/mastery/ボーナスルール抜き) と `totalPoints` が
@@ -61,6 +63,7 @@ const resultLevelUp = $derived(
 const resultBasePoints = $derived(
 	((form as Record<string, unknown> | null)?.basePoints as number) ?? resultPoints,
 );
+
 const resultPointsBreakdown = $derived(
 	resultBasePoints !== resultPoints
 		? SETUP_FIRST_ADVENTURE_LABELS.pointsBreakdown(resultBasePoints, resultPoints)
@@ -235,10 +238,21 @@ function goToComplete() {
 				};
 			}}
 		>
-			<input type="hidden" name="childId" value={child?.id ?? ''} />
-			<input type="hidden" name="activityId" value={selectedActivityId ?? ''} />
+			<input
+				type="hidden"
+				name="childId"
+				value={child?.id ?? ''}
+			/>
 
-			<div class="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2">
+			<input
+				type="hidden"
+				name="activityId"
+				value={selectedActivityId ?? ''}
+			/>
+
+			<div
+				class="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2"
+			>
 				{#each data.activities as activity (activity.id)}
 					<Button
 						type="button"
@@ -278,7 +292,7 @@ function goToComplete() {
 		<div class="text-center mt-3">
 			<!-- #4863: 戻る導線が無かった step。戻り先は step 連鎖の 1 つ前 = challenges。 -->
 			<a
-				href={resolve('/setup/challenges')}
+				href={resolve('setup/challenges')}
 				class="block py-2 text-center text-xs font-bold text-[var(--color-text-muted)] underline hover:text-[var(--color-text-secondary)]"
 				data-testid="setup-back-link"
 			>

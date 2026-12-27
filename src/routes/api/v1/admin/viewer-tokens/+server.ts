@@ -3,10 +3,10 @@
 // (#371)
 
 import { error, json } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
-import { createViewerToken, listViewerTokens } from '$lib/server/services/viewer-token-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
+import { createViewerToken, listViewerTokens } from '#lib/server/services/viewer-token-service.ts';
 import type { RequestHandler } from './$types';
 
 async function requireFamily(locals: App.Locals): Promise<string> {

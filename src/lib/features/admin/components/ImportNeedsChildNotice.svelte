@@ -1,8 +1,8 @@
 <script lang="ts">
+import { ADMIN_CHILD_SCOPE_LABELS } from '#lib/domain/labels.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
 import { resolve } from '$app/paths';
-import { ADMIN_CHILD_SCOPE_LABELS } from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
 
 /**
  * #4692 F6: お子さま 0 人で marketplace 取込 URL (`?import=<presetId>`) を開いたときの案内。
@@ -27,7 +27,7 @@ let { testid = 'import-needs-child-notice' }: Props = $props();
 	<Button
 		variant="primary"
 		size="sm"
-		href={resolve('/setup/children')}
+		href={resolve('setup/children')}
 		data-testid="{testid}-cta"
 	>
 		{ADMIN_CHILD_SCOPE_LABELS.noChildrenCta}

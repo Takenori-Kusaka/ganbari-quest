@@ -2,23 +2,23 @@
 // Stripe 決済サービス (#0131)
 
 import type Stripe from 'stripe';
-import type { CheckoutReconciliationResult } from '$lib/domain/checkout-reconciliation';
+import type { CheckoutReconciliationResult } from '#lib/domain/checkout-reconciliation.ts';
 import {
 	PORTAL_FALLBACK_REASON,
 	type PortalFallbackReason,
-} from '$lib/domain/constants/stripe-portal';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { MS_PER_DAY } from '$lib/domain/constants/time';
-import { CHECKOUT_LABELS, PLAN_LABELS } from '$lib/domain/labels';
-import type { Tenant } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { getDebugCancelAtPeriodEnd } from '$lib/server/debug-plan';
-import { logger } from '$lib/server/logger';
-import { invalidateRequestCaches } from '$lib/server/request-context';
-import { endTrialOnConversion } from '$lib/server/services/trial-service';
-import { notifyStripeAlert } from '$lib/server/stripe/alert';
-import { getStripeClient, isStripeEnabled } from '$lib/server/stripe/client';
+} from '#lib/domain/constants/stripe-portal.ts';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { MS_PER_DAY } from '#lib/domain/constants/time.ts';
+import { CHECKOUT_LABELS, PLAN_LABELS } from '#lib/domain/labels.ts';
+import type { Tenant } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { getDebugCancelAtPeriodEnd } from '#lib/server/debug-plan.ts';
+import { logger } from '#lib/server/logger.ts';
+import { invalidateRequestCaches } from '#lib/server/request-context.ts';
+import { endTrialOnConversion } from '#lib/server/services/trial-service.ts';
+import { notifyStripeAlert } from '#lib/server/stripe/alert.ts';
+import { getStripeClient, isStripeEnabled } from '#lib/server/stripe/client.ts';
 import {
 	CURRENCY,
 	GRACE_PERIOD_DAYS,
@@ -29,8 +29,8 @@ import {
 	type PlanId,
 	planIdFromLookupKey,
 	planIdFromPriceId,
-} from '$lib/server/stripe/config';
-import { redactPii } from '$lib/server/stripe/pii-redaction';
+} from '#lib/server/stripe/config.ts';
+import { redactPii } from '#lib/server/stripe/pii-redaction.ts';
 import { archiveExcessResources, restoreArchivedResources } from './resource-archive-service';
 
 // ============================================================

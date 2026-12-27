@@ -9,8 +9,8 @@
  * ```svelte
  * // +layout.svelte (admin)
  * <script lang="ts">
- *   import { setMarketplaceRegistryContext } from '$lib/marketplace/context';
- *   import { marketplaceRegistry } from '$lib/marketplace/registry';
+ *   import { setMarketplaceRegistryContext } from '#lib/marketplace/context.ts';
+ *   import { marketplaceRegistry } from '#lib/marketplace/registry.ts';
  *   setMarketplaceRegistryContext(marketplaceRegistry);
  * </script>
  * ```
@@ -18,7 +18,7 @@
  * ```svelte
  * // 配下コンポーネント (UnifiedImportHub 等)
  * <script lang="ts">
- *   import { getMarketplaceRegistry } from '$lib/marketplace/context';
+ *   import { getMarketplaceRegistry } from '#lib/marketplace/context.ts';
  *   const registry = getMarketplaceRegistry();
  *   const types = registry.list();
  * </script>

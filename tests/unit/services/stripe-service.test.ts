@@ -22,7 +22,7 @@ const mockWebhookEventRelease = vi.fn();
 const mockTrialFindLatestByTenant = vi.fn();
 const mockTrialUpdateConversion = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findTenantById: mockFindTenantById,
@@ -55,13 +55,13 @@ vi.mock('$lib/server/db/factory', () => ({
 const mockIsStripeEnabled = vi.fn();
 const mockGetStripeClient = vi.fn();
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: (...args: unknown[]) => mockIsStripeEnabled(...args),
 	getStripeClient: (...args: unknown[]) => mockGetStripeClient(...args),
 }));
 
 // #2719 (Phase 7 PR-3b prerequisite): yearly 経路廃止に伴い `getPlans()` mock を monthly 2 種に絞る。
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({
 		monthly: { priceId: 'price_monthly_123', amount: 500, interval: 'month', label: '月額' },
 		'family-monthly': {
@@ -102,14 +102,14 @@ vi.mock('$lib/server/stripe/config', () => ({
 
 // #3960: plan 未解決時は silent fallback せず alert を上げる。発火を assert するため spy 化。
 const mockNotifyStripeAlert = vi.fn();
-vi.mock('$lib/server/stripe/alert', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({
 	notifyStripeAlert: (...args: unknown[]) => mockNotifyStripeAlert(...args),
 }));
 
 // #3981: 「Stripe API 障害」と「tenant 不在」がログ本文で区別できることを assert するため、
 // logger を spy 化して呼び出し引数を検査できるようにする。
 const mockLogger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() };
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: (...args: unknown[]) => mockLogger.info(...args),
 		warn: (...args: unknown[]) => mockLogger.warn(...args),
@@ -117,7 +117,7 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyBillingEvent: vi.fn().mockResolvedValue(undefined),
 }));
 
@@ -1475,7 +1475,7 @@ describe('paid contract closes the trial (#4707)', () => {
 
 	it('W1 checkout.session.completed: 進行中のトライアルを end_date=今日 (JST) + subscription 記録で閉じる', async () => {
 		mockTrialFindLatestByTenant.mockResolvedValue(makeActiveTrialRow());
-		const { toJSTDateString } = await import('$lib/domain/date-utils');
+		const { toJSTDateString } = await import('#lib/domain/date-utils.ts');
 
 		await handleWebhookEvent(checkoutEvent as never);
 

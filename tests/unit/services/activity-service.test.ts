@@ -1,5 +1,5 @@
-import { todayDateJST } from '$lib/domain/date-utils';
-import { type ActivityId, asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
+import { type ActivityId, asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/activity-service.test.ts
 // activity-service ユニットテスト (UT-ACT-01 〜 UT-ACT-10)
 
@@ -20,12 +20,12 @@ let sqlite: TestSqlite;
 let testDb: TestDb;
 
 // vi.mock で db モジュールを差し替え
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},

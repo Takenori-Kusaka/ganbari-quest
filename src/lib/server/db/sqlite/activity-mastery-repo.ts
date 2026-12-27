@@ -2,7 +2,7 @@
 // 活動習熟度リポジトリ（SQLite実装）
 
 import { and, eq } from 'drizzle-orm';
-import { type ActivityId, asActivityId, asChildId, type ChildId } from '$lib/domain/ids';
+import { type ActivityId, asActivityId, asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import { activityMastery } from '../schema';
 import type { ActivityMastery } from '../types';

@@ -1,7 +1,7 @@
 // src/routes/ops/cohort/+page.server.ts
 // コホート分析ページ (#838)
 
-import { getCohortAnalysis } from '$lib/server/services/cohort-analysis-service';
+import { getCohortAnalysis } from '#lib/server/services/cohort-analysis-service.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

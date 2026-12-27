@@ -1,10 +1,10 @@
 <script lang="ts">
-import { getChildStampLabels, STAMP_PRESS_N_MESSAGES } from '$lib/domain/labels';
-import { getStampImagePathSafe } from '$lib/domain/stamp-image';
-import { POINT_TERMS } from '$lib/domain/terms';
-import type { UiMode } from '$lib/domain/validation/age-tier-types';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { soundService } from '$lib/ui/sound';
+import { getChildStampLabels, STAMP_PRESS_N_MESSAGES } from '#lib/domain/labels.ts';
+import { getStampImagePathSafe } from '#lib/domain/stamp-image.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier-types.ts';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { soundService } from '#lib/ui/sound/index.ts';
 
 interface StampCardEntry {
 	slot: number;

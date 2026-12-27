@@ -1,4 +1,4 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/status-repo.ts — Facade (delegates to factory)
 
 import { getRepos } from './factory';

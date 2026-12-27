@@ -30,8 +30,8 @@ import { MARKETPLACE_TYPE_CODES } from './types.js';
  * 使用例:
  *
  * ```ts
- * import { MarketplaceTypeRegistry } from '$lib/marketplace/registry';
- * import { activityPackDescriptor } from '$lib/marketplace/types/activity-pack'; // #2365
+ * import { MarketplaceTypeRegistry } from '#lib/marketplace/registry.ts';
+ * import { activityPackDescriptor } from '#lib/marketplace/types/activity-pack.ts'; // #2365
  *
  * const registry = new MarketplaceTypeRegistry();
  * registry.register(activityPackDescriptor);

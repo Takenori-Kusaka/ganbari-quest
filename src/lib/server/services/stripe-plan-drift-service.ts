@@ -18,9 +18,9 @@
 // 「alert は出るが /ops には出ない」食い違いが生まれる。
 
 import type Stripe from 'stripe';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { getStripeClient, isStripeEnabled } from '$lib/server/stripe/client';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getStripeClient, isStripeEnabled } from '#lib/server/stripe/client.ts';
 import { resolvePlanFromSubscriptionItems } from './stripe-service';
 
 /**

@@ -2,13 +2,13 @@
 // トライアル管理サービス (#314 リファクタ)
 // trial_history テーブルベースに移行。settings の trial_* は後方互換用に読み取りのみ。
 
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { addDaysJST, toJSTDateString } from '$lib/domain/date-utils';
-import { isTrialEndDateActiveJST, trialDaysRemainingJST } from '$lib/domain/trial-period';
-import { getRepos } from '$lib/server/db/factory';
-import { getDebugTrialOverride } from '$lib/server/debug-plan';
-import { logger } from '$lib/server/logger';
-import { getRequestContext, invalidateRequestCaches } from '$lib/server/request-context';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { addDaysJST, toJSTDateString } from '#lib/domain/date-utils.ts';
+import { isTrialEndDateActiveJST, trialDaysRemainingJST } from '#lib/domain/trial-period.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { getDebugTrialOverride } from '#lib/server/debug-plan.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getRequestContext, invalidateRequestCaches } from '#lib/server/request-context.ts';
 
 const DEFAULT_TRIAL_DAYS = 7;
 

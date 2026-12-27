@@ -13,7 +13,7 @@ import {
 	setupResizeScrollTracking,
 	setupStepTracking,
 	setupTutorialActiveFlag,
-} from '$lib/ui/tutorial/tutorial-step-controller.svelte';
+} from '#lib/ui/tutorial/tutorial-step-controller.svelte.ts';
 import TutorialBubble from './TutorialBubble.svelte';
 import TutorialDialogs from './TutorialDialogs.svelte';
 

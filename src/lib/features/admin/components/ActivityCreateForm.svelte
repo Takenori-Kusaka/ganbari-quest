@@ -1,11 +1,11 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { joinIcon } from '$lib/domain/icon-utils';
-import { asCategoryId, type CategoryId, type ChildId } from '$lib/domain/ids';
-import { ACTIVITY_FORM_LABELS as L } from '$lib/domain/labels';
-import { POINT_TERMS } from '$lib/domain/terms';
-import { type CategoryDef, getCategoryById } from '$lib/domain/validation/activity';
-import CompoundIcon from '$lib/ui/components/CompoundIcon.svelte';
+import { joinIcon } from '#lib/domain/icon-utils.ts';
+import { asCategoryId, type CategoryId, type ChildId } from '#lib/domain/ids.ts';
+import { ACTIVITY_FORM_LABELS as L } from '#lib/domain/labels.ts';
+import { POINT_TERMS } from '#lib/domain/terms.ts';
+import { type CategoryDef, getCategoryById } from '#lib/domain/validation/activity.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import CompoundIcon from '#lib/ui/components/CompoundIcon.svelte';
 import {
 	CATEGORY_INFO,
 	DAILY_LIMIT_OPTIONS,

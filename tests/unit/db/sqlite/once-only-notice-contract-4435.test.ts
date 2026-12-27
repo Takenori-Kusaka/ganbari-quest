@@ -20,18 +20,18 @@ const dbHolder: { db: ReturnType<typeof createTestDb>['db'] | null; sqlite: Test
 	sqlite: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
 	},
 }));
 
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // import after mock
-import { children, parentMessages, specialRewards } from '$lib/server/db/schema';
-import { markMessageShown } from '$lib/server/db/sqlite/message-repo';
-import { markRewardShown } from '$lib/server/db/sqlite/special-reward-repo';
+import { children, parentMessages, specialRewards } from '#lib/server/db/schema.ts';
+import { markMessageShown } from '#lib/server/db/sqlite/message-repo.ts';
+import { markRewardShown } from '#lib/server/db/sqlite/special-reward-repo.ts';
 
 const TENANT = 't-4435';
 

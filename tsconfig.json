@@ -1,14 +1,7 @@
 {
 	// strict 系フラグの採用 / 見送り判断は docs/design/typescript-strictness-policy.md が SSOT (#3877)。
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"rewriteRelativeImportExtensions": true,
-		"allowJs": true,
-		"checkJs": true,
-		"esModuleInterop": true,
-		"forceConsistentCasingInFileNames": true,
-		"resolveJsonModule": true,
-		"skipLibCheck": true,
 		"sourceMap": true,
 		"strict": true,
 		"noUncheckedIndexedAccess": true,
@@ -16,7 +9,9 @@
 		"noImplicitReturns": true,
 		"noFallthroughCasesInSwitch": true,
 		"allowUnreachableCode": false,
-		"allowUnusedLabels": false,
-		"moduleResolution": "bundler"
-	}
+		"allowUnusedLabels": false
+	},
+	"include": ["src", "vite.config.ts", "drizzle.config.ts", "playwright.config.ts", "tests"],
+	// service worker は WebWorker lib で別 project として型検査する (src/service-worker/tsconfig.json、SvelteKit 3)
+	"exclude": ["src/service-worker"]
 }

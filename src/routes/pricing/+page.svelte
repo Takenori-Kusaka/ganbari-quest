@@ -1,7 +1,7 @@
 <script lang="ts">
-import { APP_LABELS, PAGE_TITLES, PRICING_PAGE_LABELS } from '$lib/domain/labels';
-import { getPricingFeatures, getPricingPagePlans } from '$lib/domain/plan-features';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { APP_LABELS, PAGE_TITLES, PRICING_PAGE_LABELS } from '#lib/domain/labels.ts';
+import { getPricingFeatures, getPricingPagePlans } from '#lib/domain/plan-features.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 // #765: プラン情報は $lib/domain/plan-features.ts の SSOT から取得する。
 // 個別フィールドのハードコード禁止（#749 ブランドガイドライン §7）。

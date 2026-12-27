@@ -1,7 +1,7 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/child-repo.ts — Facade (delegates to factory)
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import { getRepos } from './factory';
 import type { InsertChildInput, UpdateChildInput } from './types';
 

@@ -6,7 +6,7 @@
 // tenant 配下 child guard (CWE-598 IDOR 防御) を追加検証 (must-1)。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 // --- モック ---
 const mockRequireTenantId = vi.fn();
@@ -24,7 +24,7 @@ const mockUpdateReward = vi.fn();
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: vi.fn(() => 'cognito'),
 	// #4866 系: admin の form action は `withParentGate` を通るため、auth-mode が
 	// 親 PIN gate の有効化条件にも使われる。本 test が測るのは**プラン上限**であって
@@ -33,14 +33,14 @@ vi.mock('$lib/server/auth/auth-mode', () => ({
 	isCognitoDevMode: vi.fn(() => true),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: mockRequireTenantId,
 	getAuthMode: vi.fn(() => 'cognito'),
 }));
 
-vi.mock('$lib/server/services/plan-limit-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return {
 		...actual,
@@ -48,11 +48,11 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: mockGetAllChildren,
 }));
 
-vi.mock('$lib/server/services/special-reward-service', () => ({
+vi.mock('#lib/server/services/special-reward-service.ts', () => ({
 	getChildSpecialRewards: mockGetChildSpecialRewards,
 	getRewardTemplates: mockGetRewardTemplates,
 	addReward: mockGrantSpecialReward,
@@ -61,27 +61,27 @@ vi.mock('$lib/server/services/special-reward-service', () => ({
 	updateReward: mockUpdateReward,
 }));
 
-vi.mock('$lib/marketplace', () => ({
+vi.mock('#lib/marketplace/index.ts', () => ({
 	dispatchImport: mockDispatchImport,
 }));
 
-vi.mock('$lib/data/marketplace', () => ({
+vi.mock('#lib/data/marketplace/index.ts', () => ({
 	getMarketplaceIndex: vi.fn(() => []),
 	getMarketplaceItem: mockGetMarketplaceItem,
 }));
 
-vi.mock('$lib/server/services/child-reward-copy-service', () => ({
+vi.mock('#lib/server/services/child-reward-copy-service.ts', () => ({
 	copyChildRewardsToSibling: mockCopyChildRewardsToSibling,
 	copyChildRewardsToSiblings: mockCopyChildRewardsToSiblings,
 }));
 
 // #4682: load は一覧 API ではなく COUNT / DISTINCT を呼ぶ (limit を集計に流用しない)。
-vi.mock('$lib/server/services/reward-redemption-service', () => ({
+vi.mock('#lib/server/services/reward-redemption-service.ts', () => ({
 	countPendingRedemptionsForParent: vi.fn(async () => 0),
 	getPendingRewardIdsForParent: vi.fn(async () => []),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

@@ -11,12 +11,12 @@
 //   - 「もう一度始める」CTA は出さない (引き止め禁止)
 //   - 連続通知 / 自動再生 / サプライズ濫用しない
 
-import { getRepos } from '$lib/server/db/factory';
+import { getRepos } from '#lib/server/db/factory.ts';
 import type {
 	GraduationConsentRecord,
 	GraduationStats,
-} from '$lib/server/db/interfaces/graduation-consent-repo.interface';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/db/interfaces/graduation-consent-repo.interface.ts';
+import { logger } from '#lib/server/logger.ts';
 
 const NICKNAME_MAX_LENGTH = 30;
 const MESSAGE_MAX_LENGTH = 500;

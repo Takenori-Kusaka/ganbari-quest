@@ -7,9 +7,9 @@ import {
 	type EvaluationUser,
 	getEvaluationContext,
 	setEvaluationContext,
-} from '$lib/runtime/evaluation-context';
-import type { RuntimeMode } from '$lib/runtime/runtime-mode';
-import { runWithRequestContext } from '$lib/server/request-context';
+} from '#lib/runtime/evaluation-context.ts';
+import type { RuntimeMode } from '#lib/runtime/runtime-mode.ts';
+import { runWithRequestContext } from '#lib/server/request-context.ts';
 
 describe('runtime/evaluation-context buildEvaluationContext (ADR-0040 P3 / #1215)', () => {
 	it('builds a context with mode only and nullable others defaulted', () => {

@@ -15,7 +15,7 @@ import { ownerGateResponse } from '../../../src/lib/server/auth/owner-gate';
 
 // #3552 ②: 403 拒否の監査ログ検証のため logger を spy 化する
 const loggerWarn = vi.fn();
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		debug: vi.fn(),
 		info: vi.fn(),

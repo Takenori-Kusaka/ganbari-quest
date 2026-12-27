@@ -11,7 +11,7 @@
 // 終了日は **その日いっぱい使える最後の日**を出す
 // (有効判定は `isTrialEndDateActiveJST` の `trialEndDate >= 今日` = 当日を含む)。
 
-import { TRIAL_LABELS } from '$lib/domain/labels';
+import { TRIAL_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	/** 表示用に整形済みの終了日 (例: 2026年9月17日)。null なら何も描かない */

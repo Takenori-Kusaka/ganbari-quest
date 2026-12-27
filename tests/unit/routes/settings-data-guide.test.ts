@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
+import { PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
 import { readLabelsSource } from '../../../scripts/lib/parse-labels-ts.mjs';
 import { SETTINGS_DATA_GUIDE } from '../../../src/routes/(parent)/admin/settings/data/_guide';
 import { stripHtmlComments } from '../helpers/strip-html-comments';

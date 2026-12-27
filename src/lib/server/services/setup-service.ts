@@ -1,6 +1,6 @@
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
-import { getAllChildren, getArchivedChildren } from '$lib/server/services/child-service';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getAllChildren, getArchivedChildren } from '#lib/server/services/child-service.ts';
 
 /**
  * Returns true if the initial setup wizard has not been completed yet.

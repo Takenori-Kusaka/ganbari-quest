@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/child-activity-copy-service.ts
 // 兄弟共通化 UX (#2362 PR-3、ADR-0055、User §1)
 //
@@ -22,9 +22,9 @@ import type { ChildId } from '$lib/domain/ids';
 //   - docs/design/data-model-resource-scope.md §4.1 (per-child instance 設計)
 //   - src/lib/server/services/child-reward-copy-service.ts (同型の title 重複 skip)
 
-import { getRepos } from '$lib/server/db/factory';
-import type { ChildActivity, InsertChildActivityInput } from '$lib/server/db/types';
-import { logger } from '$lib/server/logger';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { ChildActivity, InsertChildActivityInput } from '#lib/server/db/types/index.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export interface CopyChildActivitiesContext {
 	/** テナント ID (必須、tenant isolation 強制) */

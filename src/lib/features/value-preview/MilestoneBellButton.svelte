@@ -1,18 +1,9 @@
-<!--
-  MilestoneBellButton.svelte — #2168
-  Header に配置する bell icon + dot badge。
-  - 旧 MilestoneBanner.svelte の横長 alert を撤去し、Material 3 / NN/g / ABCmouse HUD 型の
-    bell + dot badge に再構成 (画面占拠回避、Anti-engagement ADR-0012 整合)。
-  - 未閲覧かつ達成済みのマイルストーン件数を badge 表示。0 件時は badge 非表示。
-  - クリックで `/{uiMode}/challenges` に遷移し、その時点で全件「閲覧済み」を localStorage に記録。
-  - localStorage パターン: `gq:milestone-seen:<childId>:<milestoneId>` (#1600 既存パターン継承)。
--->
 <script lang="ts">
-import { browser } from '$app/environment';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { MILESTONE_LABELS } from '#lib/domain/labels.ts';
+import type { MilestoneId } from '#lib/server/services/value-preview-service.ts';
+import { browser } from '$app/env';
 import { goto } from '$app/navigation';
-import type { ChildId } from '$lib/domain/ids';
-import { MILESTONE_LABELS } from '$lib/domain/labels';
-import type { MilestoneId } from '$lib/server/services/value-preview-service';
 
 interface MilestoneAchievement {
 	id: MilestoneId;
@@ -96,6 +87,16 @@ async function handleClick() {
 	dismissedIds = next;
 }
 </script>
+
+<!--
+  MilestoneBellButton.svelte — #2168
+  Header に配置する bell icon + dot badge。
+  - 旧 MilestoneBanner.svelte の横長 alert を撤去し、Material 3 / NN/g / ABCmouse HUD 型の
+    bell + dot badge に再構成 (画面占拠回避、Anti-engagement ADR-0012 整合)。
+  - 未閲覧かつ達成済みのマイルストーン件数を badge 表示。0 件時は badge 非表示。
+  - クリックで `/{uiMode}/challenges` に遷移し、その時点で全件「閲覧済み」を localStorage に記録。
+  - localStorage パターン: `gq:milestone-seen:<childId>:<milestoneId>` (#1600 既存パターン継承)。
+-->
 
 {#if pendingCount > 0}
 	<button

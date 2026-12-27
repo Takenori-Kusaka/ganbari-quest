@@ -12,8 +12,8 @@
 // 子供に見せて「閉じられない dialog」を作らないための対 (どちらか一方だけ直すと壊れる)。
 
 import { json } from '@sveltejs/kit';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { setSetting } from '$lib/server/db/settings-repo';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { setSetting } from '#lib/server/db/settings-repo.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ locals }) => {

@@ -18,7 +18,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	getHabitCertificateNoticeText,
 	shouldShowHabitCertificateNotice,
-} from '$lib/features/child-home/habit-certificate-notice';
+} from '#lib/features/child-home/habit-certificate-notice.ts';
 
 const notice = { yearMonth: '2026-08', points: 50 };
 

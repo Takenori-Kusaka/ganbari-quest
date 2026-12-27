@@ -5,8 +5,8 @@
 // 次回ログインの初回描画で 1 回だけ伝えるための派生ロジック。Svelte 非依存なので unit test で
 // 直接固定できる。
 
-import { UI_MODE_CHANGE_LABELS } from '$lib/domain/labels';
-import type { UiMode } from '$lib/domain/validation/age-tier-types';
+import { UI_MODE_CHANGE_LABELS } from '#lib/domain/labels.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier-types.ts';
 
 /** server から渡される pending notice (settings KV に保存された 1 件)。 */
 export interface UiModeChangeNotice {

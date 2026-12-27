@@ -1,23 +1,23 @@
 import { fail } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { monthKeyJST } from '$lib/domain/date-utils';
-import { createPlanLimitError } from '$lib/domain/errors';
-import { PLAN_GATE_LABELS, REPORTS_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { getSettings, setSetting } from '$lib/server/db/settings-repo';
-import { DEMO_FIXTURE_MONTH_KEY } from '$lib/server/demo/demo-data';
-import { logger } from '$lib/server/logger';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
-import { computeAllChildrenDetailedReport } from '$lib/server/services/report-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { monthKeyJST } from '#lib/domain/date-utils.ts';
+import { createPlanLimitError } from '#lib/domain/errors.ts';
+import { PLAN_GATE_LABELS, REPORTS_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { getSettings, setSetting } from '#lib/server/db/settings-repo.ts';
+import { DEMO_FIXTURE_MONTH_KEY } from '#lib/server/demo/demo-data.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
+import { computeAllChildrenDetailedReport } from '#lib/server/services/report-service.ts';
 import {
 	getMonthlyRanking,
 	getRankingTrend,
 	getWeeklyRanking,
 	isRankingEnabled,
-} from '$lib/server/services/sibling-ranking-service';
-import { generateReportsForChildren } from '$lib/server/services/weekly-report-service';
+} from '#lib/server/services/sibling-ranking-service.ts';
+import { generateReportsForChildren } from '#lib/server/services/weekly-report-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url, parent }) => {

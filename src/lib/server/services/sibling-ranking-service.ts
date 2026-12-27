@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/sibling-ranking-service.ts
 // きょうだいランキング — 既存データからリアルタイム算出
 
@@ -9,12 +9,12 @@ import {
 	monthStartJST,
 	weekEndJST,
 	weekStartJST,
-} from '$lib/domain/date-utils';
+} from '#lib/domain/date-utils.ts';
 // #4685 (ADR-0011): 年齢帯ごとの機能可否は age-tier.ts の 1 箇所で判定する
-import { hasAgeTierCapability, normalizeUiMode } from '$lib/domain/validation/age-tier';
-import { findActivityLogs } from '$lib/server/db/activity-repo';
-import { findAllChildren } from '$lib/server/db/child-repo';
-import { getSetting } from '$lib/server/db/settings-repo';
+import { hasAgeTierCapability, normalizeUiMode } from '#lib/domain/validation/age-tier.ts';
+import { findActivityLogs } from '#lib/server/db/activity-repo.ts';
+import { findAllChildren } from '#lib/server/db/child-repo.ts';
+import { getSetting } from '#lib/server/db/settings-repo.ts';
 
 /**
  * #4685: ランキング (競争) の集計対象。準備モード (baby) の子は除外する。

@@ -9,27 +9,27 @@ import {
 	isDisposableCloudExportRow,
 	rankCloudExportDeleteCandidates,
 	resolveCloudExportRowState,
-} from '$lib/domain/cloud-export-quota';
-import { MAX_SERVER_MESSAGE_LENGTH } from '$lib/domain/errors';
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+} from '#lib/domain/cloud-export-quota.ts';
+import { MAX_SERVER_MESSAGE_LENGTH } from '#lib/domain/errors.ts';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 import {
 	FEATURE_LABELS,
 	formatJstDate,
 	PLAN_GATE_LABELS,
 	SETTINGS_LABELS,
-} from '$lib/domain/labels';
-import { redactStorageKey, redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { createTimeBudget, type TimeBudget } from '$lib/server/cron/time-budget';
-import { getRepos } from '$lib/server/db/factory';
-import type { CloudExportRecord, CloudExportType } from '$lib/server/db/types';
-import { logger } from '$lib/server/logger';
-import { BackupSizeLimitError, buildFullBackupZip } from '$lib/server/services/backup-archive';
-import { exportFamilyDataForZip } from '$lib/server/services/export-service';
+} from '#lib/domain/labels.ts';
+import { redactStorageKey, redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { createTimeBudget, type TimeBudget } from '#lib/server/cron/time-budget.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { CloudExportRecord, CloudExportType } from '#lib/server/db/types/index.ts';
+import { logger } from '#lib/server/logger.ts';
+import { BackupSizeLimitError, buildFullBackupZip } from '#lib/server/services/backup-archive.ts';
+import { exportFamilyDataForZip } from '#lib/server/services/export-service.ts';
 import {
 	getPlanLimits,
 	type PlanTier,
 	resolveFullPlanTier,
-} from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/plan-limit-service.ts';
 
 // PIN生成用の文字セット（O/0/I/1を除外して誤読防止）
 const PIN_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

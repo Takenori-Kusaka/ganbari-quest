@@ -2,10 +2,10 @@
 // テナントデータクリア API (#0205)
 
 import { json } from '@sveltejs/kit';
-import { requireRole } from '$lib/server/auth/factory';
-import { apiError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
-import { clearAllFamilyData } from '$lib/server/services/data-service';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { apiError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
+import { clearAllFamilyData } from '#lib/server/services/data-service.ts';
 import type { RequestHandler } from './$types';
 
 /** POST /api/v1/data/clear */

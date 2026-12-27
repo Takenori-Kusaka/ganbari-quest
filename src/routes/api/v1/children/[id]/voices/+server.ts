@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { listVoices, uploadVoice } from '$lib/server/services/voice-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { listVoices, uploadVoice } from '#lib/server/services/voice-service.ts';
 import type { RequestHandler } from './$types';
 
 /** GET /api/v1/children/:id/voices?scene=complete */

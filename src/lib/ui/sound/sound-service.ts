@@ -1,7 +1,7 @@
 // src/lib/ui/sound/sound-service.ts
 // Web Audio API ベースのサウンド再生サービス
 
-import type { UiMode } from '$lib/domain/validation/age-tier';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
 import { SOUND_DEFS, SOUND_TIER_CONFIG, type SoundId } from './sounds';
 
 export class SoundService {

@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/server/db/demo/checklist-marketplace.test.ts
 // #2097 Phase B-7: demo Lambda の checklist 経路 marketplace integration 検証。
 // 903 (event-pool) / 904 (event-school-start) の持ち物リストが取り込まれることを assert。

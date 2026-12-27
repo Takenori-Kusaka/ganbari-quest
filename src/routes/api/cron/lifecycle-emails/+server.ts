@@ -16,9 +16,9 @@
 //   - List-Unsubscribe ヘッダを必ず付与 (特定電子メール法 + RFC 8058)
 
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import { runLifecycleEmails } from '$lib/server/services/lifecycle-email-service';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import { runLifecycleEmails } from '#lib/server/services/lifecycle-email-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

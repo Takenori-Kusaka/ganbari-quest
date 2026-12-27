@@ -9,9 +9,9 @@
 // **不可逆操作**: 元の家族グループのデータ (子供 / 活動 / 履歴 / 設定 / ファイル) は復元できない。
 // したがって呼び出しは顧客の明示同意を得た経路 (`/auth/invite/[code]` の確認画面) からに限る。
 
-import type { Membership } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import type { Membership } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import { deleteVacatedTenant, getOwnerDeletionInfo } from './account-deletion-service';
 import { acceptInvite } from './invite-service';
 import { resolveFullPlanTier } from './plan-limit-service';

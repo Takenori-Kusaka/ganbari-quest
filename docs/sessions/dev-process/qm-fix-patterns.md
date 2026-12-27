@@ -57,7 +57,7 @@ gh api repos/Takenori-Kusaka/ganbari-quest/commits/<sha> --jq '.commit.message'
 | カテゴリ | 内容 |
 |---|---|
 | integration test の inline SQL_TABLES 更新忘れ | facade rewrite で SSOT table が flip した時、`tests/integration/*.test.ts` の `SQL_TABLES` inline CREATE TABLE 群に new table 追加 + reset/seed の table 名変更 |
-| mock setup mismatch | facade rewrite で内部呼出が変わると `$lib/server/db/*-repo` mock の expected method が変わる（per-row → bulk 等） |
+| mock setup mismatch | facade rewrite で内部呼出が変わると `#lib/server/db/*-repo` mock の expected method が変わる（per-row → bulk 等） |
 | action 名変更の test 同期忘れ | action 名変更時（`importChallengeSet` → `importMarketplaceChallengeSet` 等）関連 unit test を全件 grep + 同期 |
 | 旧 spec rewrite（削除でなく） | 旧前提の spec は削除ではなく新動線に rewrite |
 | Valibot maxLength で ZWJ emoji fail | `👨‍👩‍👧‍👦`（11 UTF-16 code units）が `maxLength(10)` で validation fail。emoji 受入時は maxLength を 20 程度に拡張 |

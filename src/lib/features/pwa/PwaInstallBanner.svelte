@@ -5,8 +5,8 @@
 // が担う。分離しているのは、判定がブラウザ環境依存 (installable な context でしか
 // `beforeinstallprompt` が発火しない) で、そのままだと Storybook / SS 撮影で一度も描画されず
 // 見た目のレビューができないため。
-import { PWA_INSTALL_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
+import { PWA_INSTALL_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
 
 interface Props {
 	/** ブラウザ標準のインストールダイアログを起動できるか (Chromium 系で true) */

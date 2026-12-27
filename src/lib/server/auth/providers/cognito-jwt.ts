@@ -2,7 +2,7 @@
 // Cognito JWT (ID Token) の検証
 
 import { createRemoteJWKSet, jwtVerify } from 'jose';
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 
 export interface CognitoClaims {
 	sub: string; // ユーザーID

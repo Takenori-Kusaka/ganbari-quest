@@ -25,41 +25,41 @@ const mockSetSetting = vi.fn();
 const mockCountPendingRedemptionsForParent = vi.fn();
 // #2295 (EPIC #2294 ①): mockFindActiveEvents / mockGetMemoryTicketStatus 削除済 (2026-05-19)
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: mockRequireTenantId,
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: mockGetAllChildren,
 }));
 
-vi.mock('$lib/server/services/onboarding-service', () => ({
+vi.mock('#lib/server/services/onboarding-service.ts', () => ({
 	getOnboardingProgress: mockGetOnboardingProgress,
 	dismissOnboarding: vi.fn(),
 }));
 
-vi.mock('$lib/server/services/point-service', () => ({
+vi.mock('#lib/server/services/point-service.ts', () => ({
 	getPointBalance: mockGetPointBalance,
 }));
 
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getChildStatus: mockGetChildStatus,
 }));
 
-vi.mock('$lib/server/services/report-service', () => ({
+vi.mock('#lib/server/services/report-service.ts', () => ({
 	getAllChildrenSimpleSummary: mockGetAllChildrenSimpleSummary,
 }));
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSettings: mockGetSettings,
 	setSetting: mockSetSetting,
 }));
 
 // #2295 (EPIC #2294 ①): season-event-repo / seasonal-content-service モック削除済 (2026-05-19)
 
-vi.mock('$lib/server/services/plan-limit-service', async () => {
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return {
 		...actual,
@@ -67,11 +67,11 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 
-vi.mock('$lib/server/services/reward-redemption-service', () => ({
+vi.mock('#lib/server/services/reward-redemption-service.ts', () => ({
 	countPendingRedemptionsForParent: mockCountPendingRedemptionsForParent,
 }));
 

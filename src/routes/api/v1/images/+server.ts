@@ -6,8 +6,8 @@
 // POST /api/v1/children/[id]/avatar (写真アップロード) が担う。
 
 import { json } from '@sveltejs/kit';
-import { validationError } from '$lib/server/errors';
-import { getFaviconPath } from '$lib/server/services/image-service';
+import { validationError } from '#lib/server/errors.ts';
+import { getFaviconPath } from '#lib/server/services/image-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, locals }) => {

@@ -13,13 +13,13 @@
 // 関連: #1937 Phase 2 C12 / ADR-0045 (terms.ts 2 階層 SSOT)
 
 import { json } from '@sveltejs/kit';
-import { PLAN_FULL_TERMS } from '$lib/domain/terms';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import type { WeeklyReportData } from '$lib/server/services/email-service';
-import { sendWeeklyReportEmail } from '$lib/server/services/email-service';
-import { getLicenseInfo } from '$lib/server/services/license-service';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { PLAN_FULL_TERMS } from '#lib/domain/terms.ts';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import type { WeeklyReportData } from '#lib/server/services/email-service.ts';
+import { sendWeeklyReportEmail } from '#lib/server/services/email-service.ts';
+import { getLicenseInfo } from '#lib/server/services/license-service.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

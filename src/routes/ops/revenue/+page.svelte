@@ -1,8 +1,8 @@
 <script lang="ts">
-import { jstDateOfIso } from '$lib/domain/date-utils';
-import { OPS_REVENUE_LABELS } from '$lib/domain/labels';
-import Badge from '$lib/ui/primitives/Badge.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { jstDateOfIso } from '#lib/domain/date-utils.ts';
+import { OPS_REVENUE_LABELS } from '#lib/domain/labels.ts';
+import Badge from '#lib/ui/primitives/Badge.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { data } = $props();
 const rev = $derived(data.revenue);

@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcrypt';
-import { DEFAULT_PIN } from '$lib/domain/constants/oyakagi';
+import { DEFAULT_PIN } from '#lib/domain/constants/oyakagi.ts';
 import {
 	LOCKOUT_DURATION_MS,
 	MAX_FAILED_ATTEMPTS,
 	SESSION_MAX_AGE_SECONDS,
 	SESSION_REFRESH_THRESHOLD_MS,
-} from '$lib/domain/validation/auth';
-import { getSetting, getSettings, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
+} from '#lib/domain/validation/auth.ts';
+import { getSetting, getSettings, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 // --- 型定義 ---
 export interface LoginSuccess {

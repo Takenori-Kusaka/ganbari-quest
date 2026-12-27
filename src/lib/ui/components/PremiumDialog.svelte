@@ -1,7 +1,7 @@
 <script lang="ts">
-import { PLAN_SHORT_LABELS, PREMIUM_MODAL_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
+import { PLAN_SHORT_LABELS, PREMIUM_MODAL_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
 
 interface Props {
 	onclose: () => void;

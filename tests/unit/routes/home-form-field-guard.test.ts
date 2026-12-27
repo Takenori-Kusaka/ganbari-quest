@@ -8,17 +8,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockIsDsqlBackend = vi.fn();
-vi.mock('$lib/server/db/backend', () => ({
+vi.mock('#lib/server/db/backend.ts', () => ({
 	isPgBackend: () => mockIsDsqlBackend(),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 't-1',
 }));
 
 const mockRecordActivity = vi.fn();
 const mockCancelActivityLog = vi.fn();
-vi.mock('$lib/server/services/activity-log-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({
 	recordActivity: (...args: unknown[]) => mockRecordActivity(...args),
 	cancelActivityLog: (...args: unknown[]) => mockCancelActivityLog(...args),
 	getTodayRecordedActivityCounts: vi.fn(),
@@ -26,14 +26,14 @@ vi.mock('$lib/server/services/activity-log-service', () => ({
 }));
 
 const mockToggleActivityPin = vi.fn();
-vi.mock('$lib/server/services/activity-pin-service', () => ({
+vi.mock('#lib/server/services/activity-pin-service.ts', () => ({
 	toggleActivityPin: (...args: unknown[]) => mockToggleActivityPin(...args),
 	sortActivitiesWithPreferences: vi.fn(),
 }));
 
 const mockClaimChildChallengeReward = vi.fn();
 const mockMarkChallengeCelebrationShown = vi.fn(async (..._args: unknown[]) => true);
-vi.mock('$lib/server/services/child-challenge-service', () => ({
+vi.mock('#lib/server/services/child-challenge-service.ts', () => ({
 	claimChildChallengeReward: (...args: unknown[]) => mockClaimChildChallengeReward(...args),
 	getActiveChildChallengesWithSiblings: vi.fn(),
 	getOrCreateWeeklyChildChallenge: vi.fn(),

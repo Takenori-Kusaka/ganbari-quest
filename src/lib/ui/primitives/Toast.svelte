@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import { reconcileToastStack, type ToastItem } from '$lib/ui/toast-stack';
+import { reconcileToastStack, type ToastItem } from '#lib/ui/toast-stack.ts';
 
 let toasts = $state<ToastItem[]>([]);
 let nextId = 0;
@@ -27,7 +27,7 @@ export function showToast(
 </script>
 
 <script lang="ts">
-	import { UI_PRIMITIVES_LABELS } from '$lib/domain/labels';
+	import { UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 
 	function dismiss(id: number) {
 		toasts = toasts.filter((t) => t.id !== id);

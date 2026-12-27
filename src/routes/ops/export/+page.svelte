@@ -1,10 +1,10 @@
 <script lang="ts">
-import { jstYearMonth } from '$lib/domain/date-utils';
-import { OPS_EXPORT_LABELS } from '$lib/domain/labels';
-import { notifyApiError, notifyNetworkError } from '$lib/ui/error-notify';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
+import { jstYearMonth } from '#lib/domain/date-utils.ts';
+import { OPS_EXPORT_LABELS } from '#lib/domain/labels.ts';
+import { notifyApiError, notifyNetworkError } from '#lib/ui/error-notify.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
 
 let { data } = $props();
 

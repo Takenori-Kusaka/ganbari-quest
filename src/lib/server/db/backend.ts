@@ -15,7 +15,7 @@
 //   (本番 backend でだけ壊れる class、#4680)。backend 判定は **「pg 系 (dsql | pglite)」と
 //   「sqlite」の 2 値** を `isPgBackend()` 1 関数に寄せ、dsql / pglite を個別に分岐しない。
 
-import { getEnv } from '$lib/runtime/env';
+import { getEnv } from '#lib/runtime/env.ts';
 
 /** 物理 backend の種別。repo 実装 (sqlite/ dsql/ demo/) の選択軸。pglite は dsql repos を共有する。 */
 export type DbBackend = 'sqlite' | 'dsql' | 'pglite' | 'demo';

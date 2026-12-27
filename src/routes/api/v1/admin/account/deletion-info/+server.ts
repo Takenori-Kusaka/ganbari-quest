@@ -3,11 +3,11 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
-import { ERROR_NOTIFY_LABELS, OWNER_GATE_LABELS } from '$lib/domain/labels';
-import { requireAppUserId } from '$lib/server/auth/guards';
-import { ownerGateResponse } from '$lib/server/auth/owner-gate';
-import { logger } from '$lib/server/logger';
-import { getOwnerDeletionInfo } from '$lib/server/services/account-deletion-service';
+import { ERROR_NOTIFY_LABELS, OWNER_GATE_LABELS } from '#lib/domain/labels.ts';
+import { requireAppUserId } from '#lib/server/auth/guards.ts';
+import { ownerGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getOwnerDeletionInfo } from '#lib/server/services/account-deletion-service.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	const context = locals.context;

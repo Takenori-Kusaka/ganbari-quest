@@ -1,8 +1,8 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // Demo ISpecialRewardRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 
-import { getDemoMarketplaceSpecialRewardsByChild } from '$lib/server/demo/demo-data';
+import { getDemoMarketplaceSpecialRewardsByChild } from '#lib/server/demo/demo-data.ts';
 import type { UpdateSpecialRewardInput } from '../interfaces/special-reward-repo.interface';
 import type { InsertSpecialRewardInput, SpecialReward } from '../types';
 

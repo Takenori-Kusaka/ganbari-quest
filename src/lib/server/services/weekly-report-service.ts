@@ -1,13 +1,13 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/weekly-report-service.ts
 // 親向け週次成長レポート生成サービス
 
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
-import { calcLevelFromXp } from '$lib/domain/validation/status';
-import { countActivitiesByCategory } from '$lib/server/db/evaluation-repo';
-import { findStatuses } from '$lib/server/db/status-repo';
-import { logger } from '$lib/server/logger';
-import { getWeekRange } from '$lib/server/services/evaluation-service';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
+import { calcLevelFromXp } from '#lib/domain/validation/status.ts';
+import { countActivitiesByCategory } from '#lib/server/db/evaluation-repo.ts';
+import { findStatuses } from '#lib/server/db/status-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getWeekRange } from '#lib/server/services/evaluation-service.ts';
 
 // ============================================================
 // Types

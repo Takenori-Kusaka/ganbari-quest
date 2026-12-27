@@ -16,9 +16,9 @@
  *   - ADR-0023 archive (tenant isolation 強制)
  */
 
-import { getMarketplaceItem } from '$lib/data/marketplace';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
+import { getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** settings KVS キー (SSOT) */
 export const BONUS_OVERRIDES_KEY = 'rule_preset_bonus_overrides';

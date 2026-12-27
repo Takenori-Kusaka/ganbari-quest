@@ -10,10 +10,10 @@ import {
 	AdminDeleteUserCommand,
 	CognitoIdentityProviderClient,
 } from '@aws-sdk/client-cognito-identity-provider';
-import type { Membership } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { purgeByPrefix } from '$lib/server/storage';
+import type { Membership } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { purgeByPrefix } from '#lib/server/storage.ts';
 import { sendDeletionCompleteEmail, sendMemberRemovedEmail } from './email-service';
 import type { PlanTier } from './plan-limit-service';
 import { cancelSubscription } from './stripe-service';

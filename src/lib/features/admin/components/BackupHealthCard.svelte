@@ -11,12 +11,12 @@
 // ## 表示方針 (ADR-0012 anti-engagement)
 //
 // 常時表示の煽りにはせず、設定画面内の静的表示に留める。**子供画面には一切出さない。**
-// 判定そのものは `$lib/domain/backup-health.ts` (純粋関数) が持ち、本 component は描画のみ。
+// 判定そのものは `#lib/domain/backup-health.ts` (純粋関数) が持ち、本 component は描画のみ。
 
-import type { BackupHealthVerdict } from '$lib/domain/backup-health';
-import { formatCount, SETTINGS_LABELS } from '$lib/domain/labels';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
+import type { BackupHealthVerdict } from '#lib/domain/backup-health.ts';
+import { formatCount, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 interface Props {
 	health: BackupHealthVerdict;

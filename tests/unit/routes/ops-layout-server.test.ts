@@ -11,7 +11,7 @@
 // tests/unit/routes/ops-mfa-guard.test.ts。
 
 import { describe, expect, it } from 'vitest';
-import type { Identity } from '$lib/server/auth/types';
+import type { Identity } from '#lib/server/auth/types.ts';
 import { load } from '../../../src/routes/ops/+layout.server';
 
 function makeEvent(identity: Identity | null) {

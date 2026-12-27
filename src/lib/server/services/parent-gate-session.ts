@@ -11,8 +11,8 @@
 // cookie name: 'gq_parent_session'
 
 import cookieSignature from 'cookie-signature';
-import { getEnv } from '$lib/runtime/env';
-import { logger } from '$lib/server/logger';
+import { getEnv } from '#lib/runtime/env.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** PIN 認証後 session の inactivity timeout (15 分、NIST SP 800-63B-4 AAL1 推奨) */
 export const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;

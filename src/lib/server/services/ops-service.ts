@@ -1,17 +1,20 @@
 // src/lib/server/services/ops-service.ts
 // 運営管理ダッシュボード: テナントKPI集計サービス (#0176)
 
-import { formatYen } from '$lib/domain/constants/plan-price';
-import { SUBSCRIPTION_PLAN, type SubscriptionPlan } from '$lib/domain/constants/subscription-plan';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { MS_PER_DAY } from '$lib/domain/constants/time';
-import { jstDateOfIso, monthStartJST, utcMonthKey } from '$lib/domain/date-utils';
-import { OPS_LABELS } from '$lib/domain/labels';
-import { buildOpsPlanRows, type OpsPlanRow, sumOpsPlanMrr } from '$lib/domain/ops-plan-rows';
-import type { Tenant } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { getStripeClient, isStripeEnabled } from '$lib/server/stripe/client';
+import { formatYen } from '#lib/domain/constants/plan-price.ts';
+import {
+	SUBSCRIPTION_PLAN,
+	type SubscriptionPlan,
+} from '#lib/domain/constants/subscription-plan.ts';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { MS_PER_DAY } from '#lib/domain/constants/time.ts';
+import { jstDateOfIso, monthStartJST, utcMonthKey } from '#lib/domain/date-utils.ts';
+import { OPS_LABELS } from '#lib/domain/labels.ts';
+import { buildOpsPlanRows, type OpsPlanRow, sumOpsPlanMrr } from '#lib/domain/ops-plan-rows.ts';
+import type { Tenant } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getStripeClient, isStripeEnabled } from '#lib/server/stripe/client.ts';
 
 // ============================================================
 // Types

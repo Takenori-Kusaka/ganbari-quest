@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { PIN_LENGTH } from '$lib/domain/constants/oyakagi';
-import { MS_PER_DAY, MS_PER_MINUTE, SECONDS_PER_DAY } from '$lib/domain/constants/time';
-import { OYAKAGI_TERMS } from '$lib/domain/terms';
+import { PIN_LENGTH } from '#lib/domain/constants/oyakagi.ts';
+import { MS_PER_DAY, MS_PER_MINUTE, SECONDS_PER_DAY } from '#lib/domain/constants/time.ts';
+import { OYAKAGI_TERMS } from '#lib/domain/terms.ts';
 import { childIdSchema } from './id-schema';
 
 // Cookie名

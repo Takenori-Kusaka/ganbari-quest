@@ -1,12 +1,12 @@
 <script lang="ts">
-import { getChildTutorialLabels, TUTORIAL_LABELS } from '$lib/domain/labels';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
+import { getChildTutorialLabels, TUTORIAL_LABELS } from '#lib/domain/labels.ts';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
 import {
 	dismissResumePrompt,
 	resumeTutorial,
 	startFromBeginning,
-} from '$lib/ui/tutorial/tutorial-store.svelte';
+} from '#lib/ui/tutorial/tutorial-store.svelte.ts';
 
 interface Props {
 	showResume: boolean;

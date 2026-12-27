@@ -1,5 +1,5 @@
-import { jstDateToInstant, jstDayOfWeek, jstHour } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
+import { jstDateToInstant, jstDayOfWeek, jstHour } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/checklist-service.ts
 // チェックリスト サービス層
 
@@ -19,8 +19,8 @@ import {
 	insertTemplateItem,
 	updateTemplate,
 	upsertLog,
-} from '$lib/server/db/checklist-repo';
-import { insertPointEntry } from '$lib/server/db/point-repo';
+} from '#lib/server/db/checklist-repo.ts';
+import { insertPointEntry } from '#lib/server/db/point-repo.ts';
 
 // ============================================================
 // Types
@@ -29,7 +29,7 @@ import { insertPointEntry } from '$lib/server/db/point-repo';
 // #3424 DSQL 移管: TimeSlot SSOT は $lib/domain/constants/checklist-time-slot に移設
 // (db 層の CHECK 生成 fitness#13 が参照するため、db → service の層逆転 import を回避)。
 // 既存 import 互換のため本 module から re-export する。
-import { type TimeSlot, VALID_TIME_SLOTS } from '$lib/domain/constants/checklist-time-slot';
+import { type TimeSlot, VALID_TIME_SLOTS } from '#lib/domain/constants/checklist-time-slot.ts';
 
 export type { TimeSlot };
 export { VALID_TIME_SLOTS };

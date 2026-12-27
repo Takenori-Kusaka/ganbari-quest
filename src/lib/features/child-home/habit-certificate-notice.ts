@@ -1,20 +1,20 @@
 // src/lib/features/child-home/habit-certificate-notice.ts
 //
 // #4261 ③ — 習慣化告知を「いつ出すか」の純関数。保存側は
-// `$lib/server/services/habit-certificate-notice-service` が持つ。
+// `#lib/server/services/habit-certificate-notice-service.ts` が持つ。
 //
 // 判定を component から出しているのは、ADR-0012 との両立条件 (1 回だけ / 演出を重ねない /
 // 閉じる操作を挟まない) を **DOM 無しで固定できる形**にしておくため。同じ理由で
 // #4313 (`ui-mode-change-notice.ts`) も純関数を切り出している。
 
-import { HABIT_CERTIFICATE_NOTICE_LABELS } from '$lib/domain/labels';
-import type { UiMode } from '$lib/domain/validation/age-tier';
+import { HABIT_CERTIFICATE_NOTICE_LABELS } from '#lib/domain/labels.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
 
 /**
  * 次回起動で 1 回だけ伝える内容。**顧客識別子は載せない** (#4174 / #4197 と同じ基準)。
  *
  * 型をここ (client 側) に置き、server service が import する。逆向き
- * (`$lib/server/**` を client から import) は SvelteKit の illegal import になるため。
+ * (`#lib/server/**` を client から import) は SvelteKit の illegal import になるため。
  */
 export interface HabitCertificateNotice {
 	/** 達成した月 (YYYY-MM) */

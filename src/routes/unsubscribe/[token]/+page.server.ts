@@ -12,8 +12,8 @@ import { fail } from '@sveltejs/kit';
 import {
 	isTenantUnsubscribed,
 	markTenantUnsubscribed,
-} from '$lib/server/services/lifecycle-email-service';
-import { verifyUnsubscribeToken } from '$lib/server/services/unsubscribe-token';
+} from '#lib/server/services/lifecycle-email-service.ts';
+import { verifyUnsubscribeToken } from '#lib/server/services/unsubscribe-token.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {

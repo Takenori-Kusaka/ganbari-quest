@@ -1,6 +1,6 @@
 <script lang="ts">
-import { ICON_STATUS } from '$lib/domain/icons';
-import { getChildActivityEmptyLabels, getChildNavModeLabels } from '$lib/domain/labels';
+import { ICON_STATUS } from '#lib/domain/icons.ts';
+import { getChildActivityEmptyLabels, getChildNavModeLabels } from '#lib/domain/labels.ts';
 
 interface Props {
 	uiMode: string;

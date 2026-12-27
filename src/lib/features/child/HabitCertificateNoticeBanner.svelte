@@ -1,7 +1,7 @@
 <script lang="ts">
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import { getHabitCertificateNoticeText } from '$lib/features/child-home/habit-certificate-notice';
-import Alert from '$lib/ui/primitives/Alert.svelte';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import { getHabitCertificateNoticeText } from '#lib/features/child-home/habit-certificate-notice.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
 
 /**
  * #4261 ③: 月間の習慣化で増えた残高の理由を、子に**次回起動で 1 回だけ**静かに伝える。

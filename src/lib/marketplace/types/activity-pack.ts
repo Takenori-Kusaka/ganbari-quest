@@ -16,11 +16,11 @@
  *   - $lib/marketplace/schemas/activity-pack-schema
  */
 
-import { marketplaceRegistry } from '$lib/marketplace/registry.js';
-import type { ActivityPackPayload } from '$lib/marketplace/schemas/activity-pack-schema.js';
-import { ActivityPackPayloadSchema } from '$lib/marketplace/schemas/activity-pack-schema.js';
-import { activityPackStrategy } from '$lib/marketplace/strategies/activity-pack-strategy.js';
-import type { MarketplaceTypeDescriptor } from '$lib/marketplace/types.js';
+import { marketplaceRegistry } from '#lib/marketplace/registry.js';
+import type { ActivityPackPayload } from '#lib/marketplace/schemas/activity-pack-schema.js';
+import { ActivityPackPayloadSchema } from '#lib/marketplace/schemas/activity-pack-schema.js';
+import { activityPackStrategy } from '#lib/marketplace/strategies/activity-pack-strategy.js';
+import type { MarketplaceTypeDescriptor } from '#lib/marketplace/types.js';
 
 /** activity-pack Descriptor (Registry に登録される本体) */
 export const activityPackDescriptor: MarketplaceTypeDescriptor<

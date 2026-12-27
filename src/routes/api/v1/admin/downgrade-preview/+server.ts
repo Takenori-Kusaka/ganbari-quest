@@ -1,11 +1,11 @@
 // GET /api/v1/admin/downgrade-preview?targetTier=free — ダウングレードプレビュー (#738)
 
 import { error, json } from '@sveltejs/kit';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { requireRole } from '$lib/server/auth/guards';
-import { getDowngradePreview } from '$lib/server/services/downgrade-service';
-import type { PlanTier } from '$lib/server/services/plan-limit-service';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { requireRole } from '#lib/server/auth/guards.ts';
+import { getDowngradePreview } from '#lib/server/services/downgrade-service.ts';
+import type { PlanTier } from '#lib/server/services/plan-limit-service.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { RequestHandler } from './$types';
 
 const VALID_TIERS: PlanTier[] = ['free', 'standard', 'family'];

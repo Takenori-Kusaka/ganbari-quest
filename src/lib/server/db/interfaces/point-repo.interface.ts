@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import type { Child, InsertPointLedgerInput, PointLedgerEntry } from '../types';
 
 export interface IPointRepo {

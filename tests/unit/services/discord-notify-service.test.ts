@@ -1,16 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Mock $env/dynamic/private
-vi.mock('$env/dynamic/private', () => ({
-	env: {
-		DISCORD_WEBHOOK_INCIDENT: 'https://discord.com/api/webhooks/test-incident',
-		DISCORD_WEBHOOK_INQUIRY: '',
-		FEEDBACK_DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/test-feedback',
-	},
+// Mock $app/env/private
+vi.mock('$app/env/private', () => ({
+	DISCORD_ALERT_WEBHOOK_URL: undefined,
+	DISCORD_WEBHOOK_INCIDENT: 'https://discord.com/api/webhooks/test-incident',
+	DISCORD_WEBHOOK_INQUIRY: '',
+	FEEDBACK_DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/test-feedback',
+	SES_SENDER_EMAIL: undefined,
+	SES_CONFIG_SET_NAME: undefined,
+	APP_BASE_URL: undefined,
+	PRICING_TRIGGER_MIN_PAID_USERS: undefined,
+	SKIP_LOCAL_EMAIL_PREVIEW: undefined,
 }));
 
 // Mock logger
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -23,7 +27,7 @@ import {
 	notifyIncident,
 	notifyInquiry,
 	sanitizeDiscordText,
-} from '$lib/server/services/discord-notify-service';
+} from '#lib/server/services/discord-notify-service.ts';
 
 describe('discord-notify-service', () => {
 	const fetchSpy = vi.fn().mockResolvedValue({ ok: true });

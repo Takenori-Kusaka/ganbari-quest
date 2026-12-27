@@ -35,11 +35,11 @@
 //     → 上記に加えて メンバーシップ / 招待 / Cognito / tenant レコード
 //        も削除する（`fullTenantDeletion` で実装）
 
-import type { ChildId } from '$lib/domain/ids';
-import { redactStorageKey, redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { invalidateRequestCaches } from '$lib/server/request-context';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { redactStorageKey, redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { invalidateRequestCaches } from '#lib/server/request-context.ts';
 import { deleteChildFiles } from './child-service';
 import { getSettingsKeysToKeepDuringDeletion } from './soft-delete-keys';
 

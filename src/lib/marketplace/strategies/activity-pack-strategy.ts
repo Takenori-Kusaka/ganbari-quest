@@ -22,22 +22,22 @@
  */
 
 import * as v from 'valibot';
-import type { ActivityPackItem } from '$lib/domain/activity-pack';
+import type { ActivityPackItem } from '#lib/domain/activity-pack.ts';
 import {
 	type ActivityPackPayload,
 	ActivityPackPayloadSchema,
-} from '$lib/marketplace/schemas/activity-pack-schema.js';
+} from '#lib/marketplace/schemas/activity-pack-schema.js';
 import type {
 	ImportContext,
 	ImportPreview,
 	ImportResult,
 	ImportStrategy,
-} from '$lib/marketplace/types.js';
+} from '#lib/marketplace/types.js';
 import {
 	ActivityImportTargetRequiredError,
 	importActivities,
 	previewActivityImport,
-} from '$lib/server/services/activity-import-service.js';
+} from '#lib/server/services/activity-import-service.js';
 
 /**
  * activity-pack Strategy 実装 (SSOT)。

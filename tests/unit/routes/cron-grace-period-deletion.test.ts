@@ -14,19 +14,19 @@ import {
 	CRON_TRIGGER_SCHEDULED,
 } from '../../../src/lib/server/cron/cron-trigger';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), critical: vi.fn() },
 }));
 
 const purgeMock = vi.fn();
-vi.mock('$lib/server/services/grace-period-service', () => ({
+vi.mock('#lib/server/services/grace-period-service.ts', () => ({
 	GRACE_PERIOD_PARTIAL_FAILURE_LOG_TERM: '[grace-period-deletion] partial failure',
 	purgeExpiredSoftDeletedTenants: (...args: unknown[]) => purgeMock(...args),
 }));
 
 type AlertPayload = { level: string; message: string; details?: string };
 const sendDiscordAlertMock = vi.fn(async (_payload: AlertPayload) => {});
-vi.mock('$lib/server/discord-alert', () => ({
+vi.mock('#lib/server/discord-alert.ts', () => ({
 	sendDiscordAlert: (payload: AlertPayload) => sendDiscordAlertMock(payload),
 }));
 

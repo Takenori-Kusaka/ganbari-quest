@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	signDevIdentityToken,
 	verifyDevIdentityToken,
-} from '$lib/server/auth/providers/cognito-dev-jwt';
+} from '#lib/server/auth/providers/cognito-dev-jwt.ts';
 
 describe('#820 dev JWT with cognito:groups', () => {
 	it('groups なしで sign → verify すると cognito:groups は undefined', async () => {

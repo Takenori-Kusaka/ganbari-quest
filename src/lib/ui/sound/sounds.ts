@@ -1,7 +1,7 @@
 // src/lib/ui/sound/sounds.ts
 // サウンド定義・年齢帯別設定
 
-import type { UiMode } from '$lib/domain/validation/age-tier';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
 
 // --- サウンドID ---
 

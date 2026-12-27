@@ -19,21 +19,21 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
 	},
 }));
 
-import { asChildId } from '$lib/domain/ids';
-import { children } from '$lib/server/db/schema';
+import { asChildId } from '#lib/domain/ids.ts';
+import { children } from '#lib/server/db/schema.ts';
 import {
 	findActiveOrUnclaimedByChildId,
 	findById,
 	insert,
 	markCelebrationShown,
-} from '$lib/server/db/sqlite/child-challenge-repo';
+} from '#lib/server/db/sqlite/child-challenge-repo.ts';
 
 const TENANT = 't-4410';
 const TODAY = '2026-06-24';

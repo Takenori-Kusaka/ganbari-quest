@@ -1,12 +1,12 @@
 import * as v from 'valibot';
-import { ACTIVITY_SOURCE_WIRE_VALUES } from '$lib/domain/activity-source';
+import { ACTIVITY_SOURCE_WIRE_VALUES } from '#lib/domain/activity-source.ts';
 import {
 	CATEGORY_CODES,
 	CATEGORIES as CATEGORY_SSOT,
 	type CategoryCode,
 	type CategoryName,
-} from '$lib/domain/categories';
-import { asActivityId, asCategoryId, asChildId, type CategoryId } from '$lib/domain/ids';
+} from '#lib/domain/categories.ts';
+import { asActivityId, asCategoryId, asChildId, type CategoryId } from '#lib/domain/ids.ts';
 
 export type { CategoryCode };
 // #3607: カテゴリ id↔code↔表示メタの SSOT は $lib/domain/categories.ts へ移設。
@@ -323,7 +323,7 @@ export function calcStreakBonus(consecutiveDays: number): number {
 
 /** Get today's date in YYYY-MM-DD format (JST) */
 // biome-ignore lint/performance/noBarrelFile: 後方互換 re-export のため維持、削除は別 Issue で検討
-export { todayDateJST as todayDate } from '$lib/domain/date-utils';
+export { todayDateJST as todayDate } from '#lib/domain/date-utils.ts';
 
 /** Cancel window in milliseconds (5 seconds) */
 export const CANCEL_WINDOW_MS = 5000;

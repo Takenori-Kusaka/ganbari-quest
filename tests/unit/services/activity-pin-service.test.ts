@@ -1,28 +1,28 @@
 import { describe, expect, it, vi } from 'vitest';
-import { type ActivityId, asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { type ActivityId, asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 
 // Mock the repos before importing the service
-vi.mock('$lib/server/db/activity-pref-repo', () => ({
+vi.mock('#lib/server/db/activity-pref-repo.ts', () => ({
 	findPinnedByChild: vi.fn(),
 	getUsageCounts: vi.fn(),
 	togglePin: vi.fn(),
 	countPinnedInCategory: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivityById: vi.fn(),
 }));
 
-import type { Activity } from '$lib/server/db/types';
+import type { Activity } from '#lib/server/db/types/index.ts';
 import {
 	sortActivitiesWithPreferences,
 	toggleActivityPin,
-} from '$lib/server/services/activity-pin-service';
+} from '#lib/server/services/activity-pin-service.ts';
 
 const { findPinnedByChild, getUsageCounts, countPinnedInCategory, togglePin } = await import(
-	'$lib/server/db/activity-pref-repo'
+	'#lib/server/db/activity-pref-repo.ts'
 );
-const { findActivityById } = await import('$lib/server/db/activity-repo');
+const { findActivityById } = await import('#lib/server/db/activity-repo.ts');
 
 function makeActivity(
 	overrides: Partial<Omit<Activity, 'id'>> & { id: ActivityId | number | string },

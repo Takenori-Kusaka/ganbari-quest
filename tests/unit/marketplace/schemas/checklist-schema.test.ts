@@ -4,7 +4,7 @@
 
 import * as v from 'valibot';
 import { describe, expect, test } from 'vitest';
-import { ChecklistPayloadSchema } from '$lib/marketplace/schemas/checklist-schema.js';
+import { ChecklistPayloadSchema } from '#lib/marketplace/schemas/checklist-schema.js';
 
 describe('ChecklistPayloadSchema', () => {
 	test('valid payload (morning timing) で success', () => {

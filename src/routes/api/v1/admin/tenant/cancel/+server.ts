@@ -18,16 +18,16 @@
 
 import type { RequestHandler } from '@sveltejs/kit';
 import { error, json } from '@sveltejs/kit';
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { OWNER_GATE_LABELS } from '$lib/domain/labels';
-import { ownerGateResponse } from '$lib/server/auth/owner-gate';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { sendCancellationEmail } from '$lib/server/services/email-service';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { OWNER_GATE_LABELS } from '#lib/domain/labels.ts';
+import { ownerGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { sendCancellationEmail } from '#lib/server/services/email-service.ts';
 import {
 	type ScheduleCancellationResult,
 	scheduleCancellationAtPeriodEnd,
-} from '$lib/server/services/stripe-service';
+} from '#lib/server/services/stripe-service.ts';
 
 export const POST: RequestHandler = async ({ locals }) => {
 	const context = locals.context;

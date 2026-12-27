@@ -2,19 +2,19 @@
 // クラウドエクスポートAPI（一覧取得 + 新規作成）
 
 import { json } from '@sveltejs/kit';
-import type { CloudExportStoredRow } from '$lib/domain/cloud-export-quota';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { requireRole } from '$lib/server/auth/factory';
-import type { CloudExportType } from '$lib/server/db/types';
-import { apiError, planLimitError, quotaLimitError, validationError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
+import type { CloudExportStoredRow } from '#lib/domain/cloud-export-quota.ts';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import type { CloudExportType } from '#lib/server/db/types/index.ts';
+import { apiError, planLimitError, quotaLimitError, validationError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	CloudExportPlanGateError,
 	CloudExportQuotaError,
 	createCloudExport,
 	listCloudExports,
-} from '$lib/server/services/cloud-export-service';
+} from '#lib/server/services/cloud-export-service.ts';
 import type { RequestHandler } from './$types';
 
 /** GET /api/v1/export/cloud — 自テナントのクラウドエクスポート一覧 */

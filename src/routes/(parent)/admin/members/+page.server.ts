@@ -1,14 +1,14 @@
 // /admin/members — メンバー管理（招待・一覧） (#0129, #0156, #371)
 
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
 // #4512: 解決できなかった値の表示は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
-import { UNRESOLVED_ENTITY_LABELS } from '$lib/domain/labels';
-import { getAuthMode, requireTenantId } from '$lib/server/auth/factory';
-import { getRepos } from '$lib/server/db/factory';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { listInvites } from '$lib/server/services/invite-service';
-import { checkFamilyMemberLimit } from '$lib/server/services/plan-limit-service';
-import { listViewerTokens } from '$lib/server/services/viewer-token-service';
+import { UNRESOLVED_ENTITY_LABELS } from '#lib/domain/labels.ts';
+import { getAuthMode, requireTenantId } from '#lib/server/auth/factory.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { listInvites } from '#lib/server/services/invite-service.ts';
+import { checkFamilyMemberLimit } from '#lib/server/services/plan-limit-service.ts';
+import { listViewerTokens } from '#lib/server/services/viewer-token-service.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, parent }) => {

@@ -1,6 +1,6 @@
 <script lang="ts">
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import { playSound } from '$lib/ui/sound/play-sound';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import { playSound } from '#lib/ui/sound/play-sound.ts';
 
 interface Props {
 	onInput: (digit: string) => void;

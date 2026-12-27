@@ -19,10 +19,10 @@ const { listAllTenants, expireOldRedemptions, countRedemptionRequestsByTenant } 
 	}),
 );
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ auth: { listAllTenants } }),
 }));
-vi.mock('$lib/server/db/reward-redemption-repo', () => ({
+vi.mock('#lib/server/db/reward-redemption-repo.ts', () => ({
 	expireOldRedemptions,
 	countRedemptionRequestsByTenant,
 	// 本 test が触らない facade export も module 解決のために形だけ用意する

@@ -1,10 +1,10 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
-import { asCategoryId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
+import { asCategoryId } from '#lib/domain/ids.ts';
 // src/lib/server/services/activity-import-service.ts
 // 活動単体インポートサービス（#0224）
 //
 // @deprecated #2365 (ADR-0052): activity-pack を新 `ImportStrategy` 経由に移行。
-//   本 service は `$lib/marketplace/strategies/activity-pack-strategy.ts` の内部実装として
+//   本 service は `#lib/marketplace/strategies/activity-pack-strategy.ts` の内部実装として
 //   並行稼働中だが、外部からの直接呼出は `+page.server.ts` 1 ヶ所のみに集約済 (Strangler Fig)。
 //   1 release 経過後 (別 Issue) に撤去予定。新規 callsite を増やさないこと。
 //
@@ -23,14 +23,14 @@ import { asCategoryId } from '$lib/domain/ids';
 //   その child へ instance を追加」する。imported は「いずれかの child に新規 instance を
 //   生んだ activity 数」、skipped は「全 target child で既存だった activity 数」。
 
-import type { ActivityPackItem } from '$lib/domain/activity-pack';
-import { ACTIVITY_SOURCES, PARENT_CREATED_SOURCE } from '$lib/domain/activity-source';
-import { toLegacyCategoryId } from '$lib/domain/categories';
-import type { ImportBlocked } from '$lib/marketplace/types';
-import { findActivities } from '$lib/server/db/activity-repo';
-import { getRepos } from '$lib/server/db/factory';
-import type { InsertChildActivityInput } from '$lib/server/db/types';
-import { logger } from '$lib/server/logger';
+import type { ActivityPackItem } from '#lib/domain/activity-pack.ts';
+import { ACTIVITY_SOURCES, PARENT_CREATED_SOURCE } from '#lib/domain/activity-source.ts';
+import { toLegacyCategoryId } from '#lib/domain/categories.ts';
+import type { ImportBlocked } from '#lib/marketplace/types.ts';
+import { findActivities } from '#lib/server/db/activity-repo.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { InsertChildActivityInput } from '#lib/server/db/types/index.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	type ActivityQuotaArchiveOutcome,
 	archiveActivityQuotaOverflow,
@@ -82,7 +82,7 @@ export interface ActivityImportResult {
  * インポート対象の活動をプレビュー（実際にはDBに書き込まない）
  *
  * @deprecated #2365 (ADR-0052): activity-pack Strategy 経由 (`dispatchImport`) を使用してください。
- *   `$lib/marketplace/strategies/activity-pack-strategy` 経由で本関数を呼び出し、
+ *   `#lib/marketplace/strategies/activity-pack-strategy.ts` 経由で本関数を呼び出し、
  *   戻り値は `ImportPreview` shape に正規化されます。1 release 経過後撤去予定。
  */
 export async function previewActivityImport(
@@ -140,7 +140,7 @@ export interface ImportActivitiesOptions {
  * 活動をインポート（mergeモード: 重複はスキップ）
  *
  * @deprecated #2365 (ADR-0052): activity-pack Strategy 経由 (`dispatchImport`) を使用してください。
- *   `$lib/marketplace/strategies/activity-pack-strategy` が本関数を内部 callee として参照中。
+ *   `#lib/marketplace/strategies/activity-pack-strategy.ts` が本関数を内部 callee として参照中。
  *   外部 callsite は `+page.server.ts` 1 ヶ所のみ (Strangler Fig)。1 release 経過後撤去予定。
  *
  * @param activities インポート対象の活動配列（marketplace activity-pack の payload.activities など）

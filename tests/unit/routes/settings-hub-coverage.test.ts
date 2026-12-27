@@ -17,7 +17,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { ADMIN_RULES_PAGE_LABELS, PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
+import { ADMIN_RULES_PAGE_LABELS, PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const SETTINGS_DIR = path.join(REPO_ROOT, 'src/routes/(parent)/admin/settings');

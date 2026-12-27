@@ -2,12 +2,15 @@
 // コホート別 LTV / チャーン率推移（リテンションカーブ）サービス (#838)
 // 12-事業計画書 §7.3 の LTV 計算式と整合する実測値を算出
 
-import { planMrrUnitYen } from '$lib/domain/constants/plan-price';
-import { isChurnedContract, SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { shiftMonthKey, utcMonthKey } from '$lib/domain/date-utils';
-import type { Tenant } from '$lib/server/auth/entities';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { planMrrUnitYen } from '#lib/domain/constants/plan-price.ts';
+import {
+	isChurnedContract,
+	SUBSCRIPTION_STATUS,
+} from '#lib/domain/constants/subscription-status.ts';
+import { shiftMonthKey, utcMonthKey } from '#lib/domain/date-utils.ts';
+import type { Tenant } from '#lib/server/auth/entities.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 
 // ============================================================
 // Types
@@ -59,7 +62,7 @@ const MIN_FREE_COHORT_SIZE = 30;
 
 /**
  * #3449: cohort 鍵・月列挙・churn 判定は全て **UTC 月**で揃える (鍵が `createdAt` = ISO UTC のため)。
- * 実装は暦 SSOT (`$lib/domain/date-utils`) の `utcMonthKey` 1 本。本 module では re-export のみ行い、
+ * 実装は暦 SSOT (`#lib/domain/date-utils.ts`) の `utcMonthKey` 1 本。本 module では re-export のみ行い、
  * 同じ月キー計算を持たない (#4120)。
  */
 export { utcMonthKey };
@@ -175,7 +178,7 @@ export async function getCohortAnalysis(monthsBack = 6): Promise<CohortAnalysisR
 	// 直近 N ヶ月分のコホートを抽出。
 	// #3449: cohort 鍵 (getSignupMonth = createdAt.slice(0,7) = UTC 月) と一致させるため、月列挙も
 	// **UTC 基準**で行う。ローカル TZ getter が環境ごとに違う日付を返す理由は
-	// `$lib/domain/date-utils.ts` 冒頭の「SSOT 宣言」を参照 (#4015)。本 module が JST ではなく
+	// `#lib/domain/date-utils.ts` 冒頭の「SSOT 宣言」を参照 (#4015)。本 module が JST ではなく
 	// UTC を月境界に選ぶのは、鍵が createdAt (ISO UTC) 由来だからで、ops-analytics-service の
 	// getMonthKey() もこの決定に揃えている。
 	const currentMonthKey = utcMonthKey(now);

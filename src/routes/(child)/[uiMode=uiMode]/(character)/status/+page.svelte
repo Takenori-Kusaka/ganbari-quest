@@ -4,14 +4,14 @@ import {
 	getCategoryDisplayName,
 	getChildNavModeLabels,
 	getChildStatusLabels,
-} from '$lib/domain/labels';
-import { CATEGORY_DEFS } from '$lib/domain/validation/activity';
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import { getModeVariant } from '$lib/features/child-home/variants';
-import RadarChart from '$lib/ui/components/RadarChart.svelte';
-import StatusBar from '$lib/ui/components/StatusBar.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import { setChildGuidePresence } from '$lib/ui/tutorial/tutorial-store.svelte';
+} from '#lib/domain/labels.ts';
+import { CATEGORY_DEFS } from '#lib/domain/validation/activity.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import { getModeVariant } from '#lib/features/child-home/variants/index.ts';
+import RadarChart from '#lib/ui/components/RadarChart.svelte';
+import StatusBar from '#lib/ui/components/StatusBar.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import { setChildGuidePresence } from '#lib/ui/tutorial/tutorial-store.svelte.ts';
 
 let { data } = $props();
 

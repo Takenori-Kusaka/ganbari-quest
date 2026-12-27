@@ -23,11 +23,11 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const settingsStore = new Map<string, string>();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		settings: {
 			getSetting: async (key: string) => settingsStore.get(key),
@@ -43,7 +43,7 @@ import {
 	getHabitCertificateNotice,
 	habitCertificateNoticeKey,
 	recordHabitCertificateNotice,
-} from '$lib/server/services/habit-certificate-notice-service';
+} from '#lib/server/services/habit-certificate-notice-service.ts';
 
 const CHILD_ID = asChildId('11111111-1111-4111-8111-111111111111');
 const TENANT = 't-habit-notice';

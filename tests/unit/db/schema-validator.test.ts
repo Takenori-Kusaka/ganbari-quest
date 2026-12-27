@@ -9,7 +9,7 @@ import {
 	deriveBackfillValue,
 	extractDefaultClause,
 	validateAndMigrate,
-} from '$lib/server/db/schema-validator';
+} from '#lib/server/db/schema-validator.ts';
 
 // ============================================================
 // extractDefaultClause / deriveBackfillValue の単体テスト

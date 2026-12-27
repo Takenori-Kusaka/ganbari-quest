@@ -17,8 +17,8 @@
 // #3805 設計判断: 旧 step ④ (first_reward_seen) は純 UI view event でデータ痕跡がなく DSQL から
 // 導出不能のため drop し、engagement 本質である「7 日 retention」を ④ に据える (PO 方針整合)。
 
-import { getRepos } from '$lib/server/db/factory';
-import type { CancellationReasonAggregation } from '$lib/server/db/interfaces/cancellation-reason-repo.interface';
+import { getRepos } from '#lib/server/db/factory.ts';
+import type { CancellationReasonAggregation } from '#lib/server/db/interfaces/cancellation-reason-repo.interface.ts';
 import { getCancellationReasonAggregation } from './cancellation-service';
 
 // ── Activation Funnel ─────────────────────────────────────────

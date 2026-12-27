@@ -1,16 +1,16 @@
 import { json } from '@sveltejs/kit';
 import * as v from 'valibot';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { isCustomRewardUnlocked } from '$lib/domain/custom-reward-gate';
-import { PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { rewardTemplatesArraySchema } from '$lib/domain/validation/special-reward';
-import { parentGateResponse } from '$lib/server/auth/owner-gate';
-import { planLimitError, validationError } from '$lib/server/errors';
-import { resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { isCustomRewardUnlocked } from '#lib/domain/custom-reward-gate.ts';
+import { PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { rewardTemplatesArraySchema } from '#lib/domain/validation/special-reward.ts';
+import { parentGateResponse } from '#lib/server/auth/owner-gate.ts';
+import { planLimitError, validationError } from '#lib/server/errors.ts';
+import { resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import {
 	getRewardTemplates,
 	saveRewardTemplates,
-} from '$lib/server/services/special-reward-service';
+} from '#lib/server/services/special-reward-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals }) => {

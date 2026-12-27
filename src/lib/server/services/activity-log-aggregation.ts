@@ -1,4 +1,4 @@
-import type { CategoryId, ChildId } from '$lib/domain/ids';
+import type { CategoryId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/activity-log-aggregation.ts
 // #2097 ADR-0048 week 4 / Fix 2: 循環依存解消のため、「期間内 activity_logs のカテゴリ別集計」を
 // 純粋関数として分離。consumer service は本 module を import するが、本 module は
@@ -15,7 +15,7 @@ import type { CategoryId, ChildId } from '$lib/domain/ids';
 import {
 	findActivityLogs,
 	sumPointLedgerAmountsByReferenceIds,
-} from '$lib/server/db/activity-repo';
+} from '#lib/server/db/activity-repo.ts';
 
 export interface ActivityLogEntry {
 	id: string;

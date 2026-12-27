@@ -15,11 +15,11 @@ import {
 	LP_LEGAL_PRIVACY_LABELS,
 	LP_LEGAL_TERMS_LABELS,
 	SIGNUP_LABELS,
-} from '$lib/domain/labels';
+} from '#lib/domain/labels.ts';
 import {
 	CURRENT_PRIVACY_VERSION,
 	CURRENT_TERMS_VERSION,
-} from '$lib/server/services/consent-service';
+} from '#lib/server/services/consent-service.ts';
 
 describe('#1638 #1590: LEGAL_LABELS', () => {
 	it('卒業（ポジティブな解約）に関するキー語彙が定義されている', () => {

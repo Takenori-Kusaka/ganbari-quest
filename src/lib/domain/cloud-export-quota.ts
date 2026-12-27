@@ -9,9 +9,9 @@
 //   - 枠が満杯のときに「消す候補」を名指しする順序
 // を 1 箇所で決め、service (403 文言) と画面 (一覧) が同じ判定を使う。
 
-import type { CloudExportStatus } from '$lib/domain/constants/cloud-export-status';
-import { daysBetweenJST, jstDateOfIso, toJSTDateString } from '$lib/domain/date-utils';
-import { SETTINGS_LABELS } from '$lib/domain/labels';
+import type { CloudExportStatus } from '#lib/domain/constants/cloud-export-status.ts';
+import { daysBetweenJST, jstDateOfIso, toJSTDateString } from '#lib/domain/date-utils.ts';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
 
 /** 一覧の 1 行に付く表示状態。`CloudExportStatus` (build 状態機械) に DL 回数の消費を重ねたもの。 */
 export type CloudExportRowState = 'downloadable' | 'exhausted' | 'failed' | 'pending' | 'building';

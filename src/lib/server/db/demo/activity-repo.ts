@@ -4,7 +4,7 @@ import {
 	asCategoryId,
 	type CategoryId,
 	type ChildId,
-} from '$lib/domain/ids';
+} from '#lib/domain/ids.ts';
 // Demo IActivityRepo implementation
 // ADR-0048 §決定 §2: stateless Fake (read) + Stub (write) hybrid.
 //
@@ -31,13 +31,13 @@ import {
 //   - ADR-0048 demo Lambda stateless 原則
 //   - docs/design/data-model-resource-scope.md §4.1
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import {
 	DEMO_ACTIVITIES,
 	DEMO_ACTIVITY_LOGS,
 	DEMO_CHILDREN,
 	DEMO_MARKETPLACE_ACTIVITIES,
-} from '$lib/server/demo/demo-data';
+} from '#lib/server/demo/demo-data.ts';
 import type {
 	Activity,
 	ActivityFilter,

@@ -10,7 +10,7 @@
  * 検証するのは配線 (click → callback 発火 / canInstall による CTA 出し分け) のみ。
  * 「一度閉じたら二度と出さない」判定は `tests/unit/features/pwa-install.test.ts` が持つ。
  */
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { expect, fn } from 'storybook/test';
 import PwaInstallBanner from './PwaInstallBanner.svelte';
 

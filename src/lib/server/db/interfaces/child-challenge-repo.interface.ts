@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/interfaces/child-challenge-repo.interface.ts
 // IChildChallengeRepo — per-child challenge instance CRUD (#2362 PR-7、ADR-0055、User §6)
 //

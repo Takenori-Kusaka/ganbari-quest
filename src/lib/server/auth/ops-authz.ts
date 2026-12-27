@@ -5,8 +5,8 @@
 // 将来の階層化（`ops-cs` / `ops-eng` など）に備え、名前は enum 化して 1 箇所で管理する。
 
 import { error } from '@sveltejs/kit';
-import { OPS_MFA_REQUIRED, OPS_MFA_REQUIRED_REASON } from '$lib/policy/capabilities';
-import { logger } from '$lib/server/logger';
+import { OPS_MFA_REQUIRED, OPS_MFA_REQUIRED_REASON } from '#lib/policy/capabilities.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { AuthContext, Identity } from './types';
 
 /**

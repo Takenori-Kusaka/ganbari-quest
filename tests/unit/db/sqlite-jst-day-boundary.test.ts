@@ -20,7 +20,7 @@ import { closeDb, createTestDb, resetDb, type TestDb, type TestSqlite } from '..
 let testDb: TestDb;
 let sqlite: TestSqlite;
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},

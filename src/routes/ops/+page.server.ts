@@ -1,11 +1,11 @@
 // src/routes/ops/+page.server.ts
 // KPI サマリーページ (#0176, #837 pricing triggers, #1201 admin bypass metrics)
 
-import { getAdminBypassMetrics } from '$lib/server/services/admin-bypass-metrics-service';
-import { auditContractStates } from '$lib/server/services/contract-state-audit-service';
-import { getKpiSummary } from '$lib/server/services/ops-service';
-import { getActiveTriggers } from '$lib/server/services/pricing-trigger-service';
-import { checkPlanResolution } from '$lib/server/services/stripe-plan-drift-service';
+import { getAdminBypassMetrics } from '#lib/server/services/admin-bypass-metrics-service.ts';
+import { auditContractStates } from '#lib/server/services/contract-state-audit-service.ts';
+import { getKpiSummary } from '#lib/server/services/ops-service.ts';
+import { getActiveTriggers } from '#lib/server/services/pricing-trigger-service.ts';
+import { checkPlanResolution } from '#lib/server/services/stripe-plan-drift-service.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

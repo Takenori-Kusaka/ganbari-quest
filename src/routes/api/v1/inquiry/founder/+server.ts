@@ -5,11 +5,11 @@
 // ('inquiry' チャネル) に転送する。SES 等の二重保管は YAGNI で導入しない。
 
 import { error, json } from '@sveltejs/kit';
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.ts';
 import {
 	notifyFounderInquiry,
 	validateFounderInquiry,
-} from '$lib/server/services/founder-inquiry-service';
+} from '#lib/server/services/founder-inquiry-service.ts';
 import type { RequestHandler } from './$types';
 
 // ============================================================

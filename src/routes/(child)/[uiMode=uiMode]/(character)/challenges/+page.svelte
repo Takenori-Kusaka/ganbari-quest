@@ -1,8 +1,8 @@
 <script lang="ts">
-import { APP_LABELS, formatChildDate, PAGE_TITLES, UI_LABELS } from '$lib/domain/labels';
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import { getModeVariant } from '$lib/features/child-home/variants';
-import Card from '$lib/ui/primitives/Card.svelte';
+import { APP_LABELS, formatChildDate, PAGE_TITLES, UI_LABELS } from '#lib/domain/labels.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import { getModeVariant } from '#lib/features/child-home/variants/index.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { data } = $props();
 

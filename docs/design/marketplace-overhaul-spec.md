@@ -425,7 +425,7 @@ src/routes/setup/packs/+page.server.ts
 src/lib/domain/activity-pack.ts
 ```
 
-すべて `$lib/data/activity-packs` → `$lib/data/marketplace` に書き換え、`getActivityPack(id)` → `getMarketplaceItem('activity-pack', id)` に置換。
+すべて `#lib/data/activity-packs` → `#lib/data/marketplace/index.ts` に書き換え、`getActivityPack(id)` → `getMarketplaceItem('activity-pack', id)` に置換。
 
 #### 6.3.4 ルート廃止 (4 ファイル + 2 ディレクトリ)
 

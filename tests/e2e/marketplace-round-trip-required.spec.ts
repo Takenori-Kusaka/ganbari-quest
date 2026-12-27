@@ -132,14 +132,15 @@ test.describe('#2374 marketplace round-trip 必須化 (export → import、PO �
 		//
 		// `fail(400, { error: ... })` (`@sveltejs/kit`) は Playwright `request.post` のような
 		// non-browser POST に対し以下の 2 層 envelope で response する:
-		//   - **wire layer (HTTP)**: status **200** (200 OK 固定、400 にはならない)
+		//   - **wire layer (HTTP)**: status **400** (SvelteKit 3 から ActionResult の status を HTTP
+		//     status にも載せる。SvelteKit 2 までは 200 固定だった、#5096)
 		//   - **business layer (body JSON)**: `{ type: 'failure', status: 400, data: { error: '...' } }`
 		//     — inner `status: 400` がアプリケーション意図 (400 Bad Request = バリデーション失敗) を担う
 		//
-		// 旧 spec は `expect(res.status()).toBe(400)` 単軸 assert だったが、wire status は常に
-		// 200 のため構造的に false。QM #2390 BLOCK [must-1] で 2 軸 assert (envelope=200 +
-		// inner business status=400) に修正。これにより:
-		//   1. HTTP wire envelope (200) が SvelteKit form action 仕様通りであることを assert
+		// QM #2390 BLOCK [must-1] で 2 軸 assert (wire envelope + inner business status) にした。
+		// アプリ側の判定は HTTP status ではなく ActionResult の type で行う (readAdminActionResult)。
+		// これにより:
+		//   1. HTTP wire envelope (400) が SvelteKit form action 仕様通りであることを assert
 		//   2. business-logic status (400) がアプリ意図通りであることを assert
 		//   3. failure type discriminant (`'failure'`) が明示されることで成功 path (`'success'`)
 		//      との混同を排除
@@ -150,7 +151,7 @@ test.describe('#2374 marketplace round-trip 必須化 (export → import、PO �
 		//
 		// コード経路: file-source.ts L65 `if (activities.length === 0) throw FileSourceError`
 		//   → +page.server.ts importFile action L282 `if (e instanceof FileSourceError) return fail(400, { error: e.message })`
-		//   → SvelteKit form action serialize で HTTP 200 + body に failure 構造を埋め込む
+		//   → SvelteKit form action serialize で HTTP 400 + body に failure 構造を埋め込む
 		const emptyPayload = JSON.stringify({ activities: [] });
 		const res = await request.post('/admin/activities?/importFile', {
 			multipart: {
@@ -163,8 +164,8 @@ test.describe('#2374 marketplace round-trip 必須化 (export → import、PO �
 			},
 		});
 
-		// (a) wire envelope: SvelteKit form action は常に HTTP 200 で返る
-		expect(res.status()).toBe(200);
+		// (a) wire envelope: SvelteKit 3 の form action は fail() の status を HTTP status でも返す
+		expect(res.status()).toBe(400);
 
 		// (b) body envelope: JSON.parse で型付き field を取得
 		const body = JSON.parse(await res.text()) as {

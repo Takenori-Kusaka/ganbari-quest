@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { getEnv, resetEnvForTesting } from '$lib/runtime/env';
+import { getEnv, resetEnvForTesting } from '#lib/runtime/env.ts';
 
 describe('runtime/env Typed Config Object (ADR-0040 P1)', () => {
 	const originalEnv = { ...process.env };

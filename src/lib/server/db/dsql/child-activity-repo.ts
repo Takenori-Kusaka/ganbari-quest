@@ -18,8 +18,8 @@
 //     に一本化したため、本 repo は copy 専用 method を持たない。
 
 import { sql } from 'drizzle-orm';
-import { ACTIVITY_SOURCES } from '$lib/domain/activity-source';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { ACTIVITY_SOURCES } from '#lib/domain/activity-source.ts';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import type { IChildActivityRepo } from '../interfaces/child-activity-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type {

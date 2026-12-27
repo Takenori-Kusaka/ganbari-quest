@@ -1,4 +1,4 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/db/interfaces/reward-redemption-repo.interface.ts
 
 export interface RedemptionRequestRow {

@@ -14,13 +14,13 @@
 //   401 Unauthorized / 404 secret 未設定 / 500 Internal Error
 
 import { json } from '@sveltejs/kit';
-import { redactStorageKeysInText } from '$lib/domain/storage-key-redaction';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
+import { redactStorageKeysInText } from '#lib/domain/storage-key-redaction.ts';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	drainPendingExports,
 	previewPendingExports,
-} from '$lib/server/services/cloud-export-service';
+} from '#lib/server/services/cloud-export-service.ts';
 import type { RequestHandler } from './$types';
 
 const DEFAULT_LIMIT = 5;

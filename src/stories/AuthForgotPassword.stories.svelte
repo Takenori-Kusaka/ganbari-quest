@@ -2,7 +2,7 @@
 // #4702: パスワード再設定画面の dead-end 2 件 (再送ボタン無し / Google 登録ユーザ向け案内無し) の
 // 視認用 story。/auth/forgot-password は dev / local モードで /auth/login に redirect される
 // (本番 Cognito 専用) ため実サーバでは描画できない。action が返す form をそのまま渡す。
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import ForgotPasswordPage from '../routes/auth/forgot-password/+page.svelte';
 
 const { Story } = defineMeta({

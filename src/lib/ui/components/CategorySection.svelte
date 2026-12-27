@@ -1,10 +1,10 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { CARD_SIZE_CSS, type CardSize } from '$lib/domain/display-config';
-import type { CategoryId } from '$lib/domain/ids';
-import { getCategoryDisplayName, UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import { CONCEPT_ICONS } from '$lib/domain/terms';
-import { getCategoryById } from '$lib/domain/validation/activity';
+import { CARD_SIZE_CSS, type CardSize } from '#lib/domain/display-config.ts';
+import type { CategoryId } from '#lib/domain/ids.ts';
+import { getCategoryDisplayName, UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import { CONCEPT_ICONS } from '#lib/domain/terms.ts';
+import { getCategoryById } from '#lib/domain/validation/activity.ts';
 
 /** #3333: 今週のチャレンジ対象カテゴリの進捗（旧 ChallengeBanner の代替表示）。非対象は null。 */
 interface ChallengeTarget {

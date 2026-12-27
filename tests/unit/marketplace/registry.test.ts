@@ -6,8 +6,8 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
-import { MarketplaceTypeRegistry } from '$lib/marketplace/registry';
+import { asChildId } from '#lib/domain/ids.ts';
+import { MarketplaceTypeRegistry } from '#lib/marketplace/registry.ts';
 import type {
 	ImportContext,
 	ImportPreview,
@@ -15,8 +15,8 @@ import type {
 	ImportStrategy,
 	MarketplaceTypeCode,
 	MarketplaceTypeDescriptor,
-} from '$lib/marketplace/types';
-import { MARKETPLACE_TYPE_CODES } from '$lib/marketplace/types';
+} from '#lib/marketplace/types.ts';
+import { MARKETPLACE_TYPE_CODES } from '#lib/marketplace/types.ts';
 
 // ── テスト用ダミー Strategy / Descriptor factory ─────────────────
 

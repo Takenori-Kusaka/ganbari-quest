@@ -2,11 +2,11 @@
 // Eager Batch Migration + 統計サービス
 
 import { eq, isNull, lt, or, sql } from 'drizzle-orm';
-import { db } from '$lib/server/db/client';
-import { ENTITY_VERSIONS, hydrate } from '$lib/server/db/migration';
-import { SCHEMA_VERSION_FIELD } from '$lib/server/db/migration/types';
-import { children, statuses } from '$lib/server/db/schema';
-import { logger } from '$lib/server/logger';
+import { db } from '#lib/server/db/client.ts';
+import { ENTITY_VERSIONS, hydrate } from '#lib/server/db/migration/index.ts';
+import { SCHEMA_VERSION_FIELD } from '#lib/server/db/migration/types.ts';
+import { children, statuses } from '#lib/server/db/schema.ts';
+import { logger } from '#lib/server/logger.ts';
 
 /** エンティティ→テーブルのマッピング */
 const ENTITY_TABLE_MAP = {

@@ -7,9 +7,9 @@ import {
 	OPS_CANCELLATION_LABELS,
 	OPS_GRADUATION_LABELS,
 	OPS_PRESET_DISTRIBUTION_LABELS,
-} from '$lib/domain/labels';
-import type { PresetBucketKey } from '$lib/server/services/ops-analytics-service';
-import Card from '$lib/ui/primitives/Card.svelte';
+} from '#lib/domain/labels.ts';
+import type { PresetBucketKey } from '#lib/server/services/ops-analytics-service.ts';
+import Card from '#lib/ui/primitives/Card.svelte';
 
 let { data } = $props();
 const a = $derived(data.analytics);

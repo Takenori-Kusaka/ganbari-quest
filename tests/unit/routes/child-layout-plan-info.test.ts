@@ -16,11 +16,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // ---------- service mocks ----------
 
 const mockResolveFullPlanTier = vi.fn();
-vi.mock('$lib/server/services/plan-limit-service', async () => {
+vi.mock('#lib/server/services/plan-limit-service.ts', async () => {
 	// 実体の getPlanLimits / isPaidTier をそのまま使いたいので動的 import で取得する。
 	// resolveFullPlanTier のみ差し替える。
-	const actual = await vi.importActual<typeof import('$lib/server/services/plan-limit-service')>(
-		'$lib/server/services/plan-limit-service',
+	const actual = await vi.importActual<typeof import('#lib/server/services/plan-limit-service.ts')>(
+		'#lib/server/services/plan-limit-service.ts',
 	);
 	return {
 		...actual,
@@ -30,11 +30,11 @@ vi.mock('$lib/server/services/plan-limit-service', async () => {
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service など
 // 直接 auth-mode を import する側にも同じ値が見えるよう、両方を差し替える。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: vi.fn(() => 'cognito'),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
@@ -42,7 +42,7 @@ vi.mock('$lib/server/auth/factory', () => ({
 	getAuthMode: vi.fn(() => 'cognito'),
 }));
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getChildById: vi.fn().mockResolvedValue({
 		id: '1',
 		nickname: 'たろうくん',
@@ -53,7 +53,7 @@ vi.mock('$lib/server/services/child-service', () => ({
 	getAllChildren: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSettings: vi.fn().mockResolvedValue({
 		point_unit_mode: 'point',
 		point_currency: 'JPY',
@@ -61,22 +61,22 @@ vi.mock('$lib/server/db/settings-repo', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/services/point-service', () => ({
+vi.mock('#lib/server/services/point-service.ts', () => ({
 	getPointBalance: vi.fn().mockResolvedValue({ balance: 100 }),
 }));
 
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getChildStatus: vi.fn().mockResolvedValue({ level: 3, levelTitle: 'かけだし' }),
 }));
 
-vi.mock('$lib/server/services/stamp-card-service', () => ({
+vi.mock('#lib/server/services/stamp-card-service.ts', () => ({
 	getStampCardStatus: vi.fn().mockResolvedValue({
 		filledSlots: 2,
 		totalSlots: 10,
 	}),
 }));
 
-vi.mock('$lib/server/services/onboarding-service', () => ({
+vi.mock('#lib/server/services/onboarding-service.ts', () => ({
 	markChildScreenVisited: vi.fn().mockResolvedValue(undefined),
 }));
 

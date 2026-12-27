@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { CategoryId } from '$lib/domain/ids';
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import { soundService } from '$lib/ui/sound';
+import type { CategoryId } from '#lib/domain/ids.ts';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { soundService } from '#lib/ui/sound/index.ts';
 
 interface LevelUpData {
 	oldLevel: number;

@@ -15,14 +15,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OFFSITE_MARKER_FILENAME } from '$lib/domain/backup-offsite';
+import { OFFSITE_MARKER_FILENAME } from '#lib/domain/backup-offsite.ts';
 
 // getEnv() を差し替えて BACKUP_OFFSITE_EXPECTED を制御する。
 // process.env 直接参照は ADR-0040 P1 で禁止されているため、env module 経由で注入する。
 const envMock = vi.hoisted(() => ({ value: {} as Record<string, unknown> }));
-vi.mock('$lib/runtime/env', () => ({ getEnv: () => envMock.value }));
+vi.mock('#lib/runtime/env.ts', () => ({ getEnv: () => envMock.value }));
 
-const { runPgliteBackup } = await import('$lib/server/services/pglite-backup-service');
+const { runPgliteBackup } = await import('#lib/server/services/pglite-backup-service.ts');
 
 let backupDir: string;
 let client: PGlite;

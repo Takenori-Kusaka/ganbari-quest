@@ -10,7 +10,7 @@
 //   1. **循環依存**: `db/dsql/invite-accept.ts` → `services/plan-limit-service.ts` →
 //      `db/factory.ts` → `db/dsql/auth-repo.ts` → `db/dsql/invite-accept.ts`
 //      (dependency-cruiser `no-circular` が 6 件 error)
-//   2. **`$app` の CLI 流入**: service は `server/debug-plan.ts` 経由で `$app/environment` を
+//   2. **`$app` の CLI 流入**: service は `server/debug-plan.ts` 経由で `$app/env` を
 //      import する。SvelteKit の外 (tsx で動く NUC cutover CLI) から repo 層を読むと
 import { SUBSCRIPTION_PLAN, type SubscriptionPlan } from './constants/subscription-plan';
 //      `Cannot find package '$app'` で落ちる

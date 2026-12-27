@@ -1,30 +1,30 @@
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
-import { asCategoryId } from '$lib/domain/ids';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
+import { asCategoryId } from '#lib/domain/ids.ts';
 
 // src/lib/server/services/import-service.ts
 // 家族データインポートサービス（Phase 2 / #1254）
 
-import { sanitizeActivitySource } from '$lib/domain/activity-source';
-import { toLegacyCategoryId } from '$lib/domain/categories';
-import { sanitizeChecklistOverrideRestore } from '$lib/domain/checklist-override';
+import { sanitizeActivitySource } from '#lib/domain/activity-source.ts';
+import { toLegacyCategoryId } from '#lib/domain/categories.ts';
+import { sanitizeChecklistOverrideRestore } from '#lib/domain/checklist-override.ts';
 import {
 	EXPORT_FORMAT,
 	type ExportData,
 	isExportableSettingKey,
 	isValidSettingValue,
-} from '$lib/domain/export-format';
-import { MIGRATABLE_VERSIONS, migrateExportData } from '$lib/domain/export-migrations';
-import { IMPORT_LABELS, type ImportSkipReason } from '$lib/domain/labels';
-import { sanitizeActivityNameField, sanitizeDailyLimit } from '$lib/domain/validation/activity';
-import { isLegacyCompatibleDateTime } from '$lib/domain/validation/datetime';
-import { MESSAGE_TEXT_MAX_LENGTH, MESSAGE_TYPES } from '$lib/domain/validation/message';
-import { normalizeRedemptionQuantity } from '$lib/domain/validation/special-reward';
+} from '#lib/domain/export-format.ts';
+import { MIGRATABLE_VERSIONS, migrateExportData } from '#lib/domain/export-migrations.ts';
+import { IMPORT_LABELS, type ImportSkipReason } from '#lib/domain/labels.ts';
+import { sanitizeActivityNameField, sanitizeDailyLimit } from '#lib/domain/validation/activity.ts';
+import { isLegacyCompatibleDateTime } from '#lib/domain/validation/datetime.ts';
+import { MESSAGE_TEXT_MAX_LENGTH, MESSAGE_TYPES } from '#lib/domain/validation/message.ts';
+import { normalizeRedemptionQuantity } from '#lib/domain/validation/special-reward.ts';
 import {
 	findActivities,
 	findActivityLogs,
 	insertActivityLog,
 	insertPointLedger,
-} from '$lib/server/db/activity-repo';
+} from '#lib/server/db/activity-repo.ts';
 import {
 	assignTemplateToChildren,
 	findLogsByChild,
@@ -33,20 +33,20 @@ import {
 	insertTemplate,
 	insertTemplateItem,
 	upsertLog,
-} from '$lib/server/db/checklist-repo';
-import { insertChild } from '$lib/server/db/child-repo';
-import { findEvaluationsByChild, insertEvaluation } from '$lib/server/db/evaluation-repo';
-import { getRepos } from '$lib/server/db/factory';
-import { updateChildAvatarUrl } from '$lib/server/db/image-repo';
-import { upsertStreak } from '$lib/server/db/login-bonus-repo';
-import { insertRedemptionForRestore } from '$lib/server/db/reward-redemption-repo';
-import { setSetting } from '$lib/server/db/settings-repo';
-import { findSpecialRewards, insertSpecialReward } from '$lib/server/db/special-reward-repo';
-import { insertStatusHistory, upsertStatus } from '$lib/server/db/status-repo';
-import type { InsertChildActivityInput } from '$lib/server/db/types';
-import { logger } from '$lib/server/logger';
-import { fileExists, saveFile } from '$lib/server/storage';
-import { storageKeyToPublicUrl, tenantPrefix } from '$lib/server/storage-keys';
+} from '#lib/server/db/checklist-repo.ts';
+import { insertChild } from '#lib/server/db/child-repo.ts';
+import { findEvaluationsByChild, insertEvaluation } from '#lib/server/db/evaluation-repo.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { updateChildAvatarUrl } from '#lib/server/db/image-repo.ts';
+import { upsertStreak } from '#lib/server/db/login-bonus-repo.ts';
+import { insertRedemptionForRestore } from '#lib/server/db/reward-redemption-repo.ts';
+import { setSetting } from '#lib/server/db/settings-repo.ts';
+import { findSpecialRewards, insertSpecialReward } from '#lib/server/db/special-reward-repo.ts';
+import { insertStatusHistory, upsertStatus } from '#lib/server/db/status-repo.ts';
+import type { InsertChildActivityInput } from '#lib/server/db/types/index.ts';
+import { logger } from '#lib/server/logger.ts';
+import { fileExists, saveFile } from '#lib/server/storage.ts';
+import { storageKeyToPublicUrl, tenantPrefix } from '#lib/server/storage-keys.ts';
 // #4693: 型のみ import (値の import は `$app` 依存を tsx の CLI に持ち込むため動的 import のまま)
 import type { ActivityQuotaArchiveOutcome } from './activity-quota';
 

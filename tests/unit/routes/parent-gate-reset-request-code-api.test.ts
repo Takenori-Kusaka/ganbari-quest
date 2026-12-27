@@ -13,7 +13,7 @@ const mockCheckRateLimit = vi.fn();
 const mockSendPinResetCodeEmail = vi.fn();
 const mockIssuePinResetOtp = vi.fn();
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		const tenantId = locals.context?.tenantId;
 		if (!tenantId) throw new Error('no tenant');
@@ -21,21 +21,21 @@ vi.mock('$lib/server/auth/factory', () => ({
 	},
 }));
 
-vi.mock('$lib/server/security/rate-limiter', () => ({
+vi.mock('#lib/server/security/rate-limiter.ts', () => ({
 	checkRateLimit: mockCheckRateLimit,
 }));
 
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendPinResetCodeEmail: mockSendPinResetCodeEmail,
 }));
 
-vi.mock('$lib/server/services/pin-reset-otp', () => ({
+vi.mock('#lib/server/services/pin-reset-otp.ts', () => ({
 	PIN_RESET_OTP_COOKIE_NAME: 'pin_reset_otp',
 	PIN_RESET_OTP_COOKIE_MAX_AGE_SEC: 600,
 	issuePinResetOtp: mockIssuePinResetOtp,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

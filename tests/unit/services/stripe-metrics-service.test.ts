@@ -10,13 +10,13 @@ const mockListAllTenants = vi.fn<() => Promise<Tenant[]>>();
 const mockIsStripeEnabled = vi.fn<() => boolean>();
 const mockGetStripeClient = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: { listAllTenants: mockListAllTenants },
 	}),
 }));
 
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => mockIsStripeEnabled(),
 	getStripeClient: () => mockGetStripeClient(),
 }));
@@ -24,7 +24,7 @@ vi.mock('$lib/server/stripe/client', () => ({
 // #2719 (Phase 7 PR-3b prerequisite): yearly 経路廃止に伴い `getPlans()` mock を monthly 2 種に絞る。
 // historical yearly tenant の MRR 計算は `HISTORICAL_YEARLY_AMOUNTS` (stripe-metrics-service 内)
 // による fallback で継続する (本 test の `calculateMRR` 期待値はこれを前提とする)。
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getPlans: () => ({
 		monthly: {
 			priceId: 'price_monthly',
@@ -43,7 +43,7 @@ vi.mock('$lib/server/stripe/config', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

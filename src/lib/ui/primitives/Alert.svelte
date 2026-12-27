@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import { UI_PRIMITIVES_LABELS } from '$lib/domain/labels';
+import { UI_PRIMITIVES_LABELS } from '#lib/domain/labels.ts';
 
 /**
  * 重大度は色 + アイコンだけでなく、視覚的に隠れたラベル (sr-only) でも伝える (#4572)。

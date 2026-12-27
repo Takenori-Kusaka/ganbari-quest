@@ -17,7 +17,7 @@
 //
 // ## この test file が既存 stripe-service.test.ts と別なのはなぜか
 //
-// 既存 file は `$lib/server/stripe/config` を**丸ごと mock** している。そのため
+// 既存 file は `#lib/server/stripe/config.ts` を**丸ごと mock** している。そのため
 // 「config が env をどう読むか」「flag がどちらの経路を選ぶか」を一切検証できない
 // （まさにこの欠陥を見逃した理由）。本 file は **config を実物のまま使い**、
 // env と flag の組合せだけを動かす。
@@ -26,7 +26,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockFindTenantById = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findTenantById: mockFindTenantById,
@@ -45,33 +45,33 @@ vi.mock('$lib/server/db/factory', () => ({
 }));
 
 const mockSessionCreate = vi.fn();
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => true,
 	getStripeClient: () => ({ checkout: { sessions: { create: mockSessionCreate } } }),
 }));
 
 /** lookup_key → priceId 解決（Stripe API 相当）。失敗させると kill switch 経路に入る。 */
 const mockGetPriceByLookupKey = vi.fn();
-vi.mock('$lib/server/stripe/price-cache', () => ({
+vi.mock('#lib/server/stripe/price-cache.ts', () => ({
 	getPriceByLookupKey: (...args: unknown[]) => mockGetPriceByLookupKey(...args),
 }));
 
 const mockNotifyStripeAlert = vi.fn();
-vi.mock('$lib/server/stripe/alert', () => ({
+vi.mock('#lib/server/stripe/alert.ts', () => ({
 	notifyStripeAlert: (...args: unknown[]) => mockNotifyStripeAlert(...args),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyBillingEvent: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/request-context', () => ({ invalidateRequestCaches: vi.fn() }));
+vi.mock('#lib/server/request-context.ts', () => ({ invalidateRequestCaches: vi.fn() }));
 
-import { createCheckoutSession } from '$lib/server/services/stripe-service';
+import { createCheckoutSession } from '#lib/server/services/stripe-service.ts';
 
 const ENV_KEYS = [
 	'USE_LOOKUP_KEY',

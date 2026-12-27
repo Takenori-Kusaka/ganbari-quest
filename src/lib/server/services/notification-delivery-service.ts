@@ -26,7 +26,7 @@
 // - quiet hours / 日次上限は `sendPushNotification` が内部で `canSendNotification` を通すので
 //   ここでは重複判定しない。
 
-import { formatChildName, formatChildNames } from '$lib/domain/child-display';
+import { formatChildName, formatChildNames } from '#lib/domain/child-display.ts';
 import {
 	jstDayOfWeek,
 	jstHour,
@@ -34,12 +34,12 @@ import {
 	prevDateJST,
 	toJSTDateString,
 	weekStartJST,
-} from '$lib/domain/date-utils';
-import { isHhMmTimeSetting } from '$lib/domain/export-format';
-import type { ChildId } from '$lib/domain/ids';
-import { createTimeBudget, type TimeBudget } from '$lib/server/cron/time-budget';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+} from '#lib/domain/date-utils.ts';
+import { isHhMmTimeSetting } from '#lib/domain/export-format.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { createTimeBudget, type TimeBudget } from '#lib/server/cron/time-budget.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import { sendWeeklyReportEmail, type WeeklyReportData } from './email-service';
 import { getLicenseInfo } from './license-service';
 import { sendPushNotification } from './notification-service';

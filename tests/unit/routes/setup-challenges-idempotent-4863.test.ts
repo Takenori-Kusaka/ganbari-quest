@@ -33,7 +33,7 @@ const mockInsertBulk = vi.fn(async (inputs: FakeChallenge[]) => {
 	return inputs;
 });
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		childChallenge: {
 			findAllByTenant: vi.fn(async () => stored),
@@ -42,7 +42,7 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
@@ -50,12 +50,14 @@ vi.mock('$lib/server/logger', () => ({
 const fakeChildren: { id: string; nickname: string; age: number; uiMode: string }[] = [
 	{ id: 'c-1', nickname: 'まさと', age: 7, uiMode: 'elementary' },
 ];
-vi.mock('$lib/server/auth/factory', () => ({ requireTenantId: () => 't-1' }));
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({ requireTenantId: () => 't-1' }));
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn(async () => fakeChildren),
 }));
-vi.mock('$lib/server/db/child-repo', () => ({ findAllChildren: vi.fn(async () => fakeChildren) }));
-vi.mock('$lib/server/services/setup-funnel-service', () => ({ trackSetupFunnel: vi.fn() }));
+vi.mock('#lib/server/db/child-repo.ts', () => ({
+	findAllChildren: vi.fn(async () => fakeChildren),
+}));
+vi.mock('#lib/server/services/setup-funnel-service.ts', () => ({ trackSetupFunnel: vi.fn() }));
 
 const { findAppliedSetupPresetChildIds, SETUP_PRESET_SOURCE_PREFIX } = await import(
 	'../../../src/lib/server/services/child-challenge-service'

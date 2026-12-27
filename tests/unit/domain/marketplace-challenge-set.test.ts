@@ -14,13 +14,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getMarketplaceCounts, getMarketplaceItem } from '$lib/data/marketplace';
+import { getMarketplaceCounts, getMarketplaceItem } from '#lib/data/marketplace/index.ts';
 import {
 	type ChallengeSetPayload,
 	MARKETPLACE_TYPE_ICONS,
 	MARKETPLACE_TYPE_LABELS,
 	type MarketplaceItemType,
-} from '$lib/domain/marketplace-item';
+} from '#lib/domain/marketplace-item.ts';
 
 describe('marketplace challenge-set 型 (互換のため残置)', () => {
 	it('MarketplaceItemType に challenge-set を含む 5 type が存在する', () => {

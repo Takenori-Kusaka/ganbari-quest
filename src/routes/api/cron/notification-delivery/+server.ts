@@ -17,9 +17,9 @@
 // 設計 SSOT: docs/design/07-API設計書.md / docs/operations/notification-runbook.md
 
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { logger } from '$lib/server/logger';
-import { runNotificationDelivery } from '$lib/server/services/notification-delivery-service';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { logger } from '#lib/server/logger.ts';
+import { runNotificationDelivery } from '#lib/server/services/notification-delivery-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

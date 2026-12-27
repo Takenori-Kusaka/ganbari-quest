@@ -9,7 +9,7 @@
 //   - 非 uuid の id / childId は 22P02 を避けて not-found 扱い (#3709 と同方針)。
 
 import { sql } from 'drizzle-orm';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import type { IUsageLogRepo, UsageLog } from '../interfaces/usage-log-repo.interface';
 import { isUuidFormat, warnInvalidUuidId } from './pg-uuid';
 import type { SqlExecutor } from './sql-executor';

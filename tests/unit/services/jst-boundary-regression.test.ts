@@ -15,7 +15,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
@@ -23,18 +23,18 @@ const mockFindAllChildren = vi.fn();
 const mockGetSetting = vi.fn();
 const mockFindActivityLogs = vi.fn();
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 }));
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	getSetting: (...args: unknown[]) => mockGetSetting(...args),
 }));
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivityLogs: (...args: unknown[]) => mockFindActivityLogs(...args),
 }));
 
 const mockTrialInsert = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		trialHistory: {
 			findLatestByTenant: vi.fn(async () => undefined),
@@ -43,12 +43,15 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-import { resolvePresetChallengeDates } from '$lib/data/preset-challenges';
-import { getWeekRange } from '$lib/server/services/evaluation-service';
-import { getMonthKey } from '$lib/server/services/ops-analytics-service';
-import { getCurrentRound } from '$lib/server/services/pmf-survey-service';
-import { getMonthlyRanking, getWeeklyRanking } from '$lib/server/services/sibling-ranking-service';
-import { startTrial } from '$lib/server/services/trial-service';
+import { resolvePresetChallengeDates } from '#lib/data/preset-challenges.ts';
+import { getWeekRange } from '#lib/server/services/evaluation-service.ts';
+import { getMonthKey } from '#lib/server/services/ops-analytics-service.ts';
+import { getCurrentRound } from '#lib/server/services/pmf-survey-service.ts';
+import {
+	getMonthlyRanking,
+	getWeeklyRanking,
+} from '#lib/server/services/sibling-ranking-service.ts';
+import { startTrial } from '#lib/server/services/trial-service.ts';
 
 /** 指定 UTC 時刻に固定する。TZ の影響を受けない ISO 文字列で与える。 */
 function freezeUtc(iso: string): void {

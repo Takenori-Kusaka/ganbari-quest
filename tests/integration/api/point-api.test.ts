@@ -85,12 +85,12 @@ const SQL_TABLES = `
 	CREATE INDEX idx_point_ledger_child ON point_ledger(child_id, created_at);
 `;
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db', () => ({
 	get db() {
 		return testDb;
 	},
 }));
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		return testDb;
 	},

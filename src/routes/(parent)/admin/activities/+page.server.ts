@@ -1,34 +1,34 @@
 import { fail } from '@sveltejs/kit';
 // #3669: 親手動作成の source は SSOT 定数 'custom' で保存する (quota / カウンタ集計と整合)
-import { PARENT_CREATED_SOURCE } from '$lib/domain/activity-source';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { createPlanLimitError } from '$lib/domain/errors';
-import { formIdString } from '$lib/domain/form-value';
-import { asActivityId, asCategoryId, asChildId, type ChildId } from '$lib/domain/ids';
+import { PARENT_CREATED_SOURCE } from '#lib/domain/activity-source.ts';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { createPlanLimitError } from '#lib/domain/errors.ts';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asActivityId, asCategoryId, asChildId, type ChildId } from '#lib/domain/ids.ts';
 // #4512: form action のエラー文言は labels SSOT 経由 (docs/DESIGN.md §6 / ADR-0045)
 import {
 	ADMIN_ACTIVITIES_PAGE_LABELS,
 	ADMIN_CHILD_SCOPE_LABELS,
 	ADMIN_FORM_ERROR_LABELS,
 	PLAN_GATE_LABELS,
-} from '$lib/domain/labels';
+} from '#lib/domain/labels.ts';
 import {
 	CATEGORY_DEFS,
 	getCategoryById,
 	sanitizeDailyLimit,
-} from '$lib/domain/validation/activity';
+} from '#lib/domain/validation/activity.ts';
 // #2767 Fix Round 1 B3 (Adversarial security): indexes query を Zod ベース input validation
 // 経由でパースし、NaN / 負数 / 非整数 / 空文字 / 重複の 4 edge case を回帰固定する。
-import { parseImportIndexes } from '$lib/domain/validation/marketplace-import-params';
+import { parseImportIndexes } from '#lib/domain/validation/marketplace-import-params.ts';
 // #2365 (ADR-0052): activity-pack を新 Strategy + dispatchImport 経由に移行。
-// `$lib/marketplace` の eager-load (`./types/activity-pack`) で Registry 登録される。
-import { dispatchImport } from '$lib/marketplace';
-import { FileSourceError, loadActivityPackFromFile } from '$lib/marketplace/sources/file-source';
-import { loadFromMarketplace } from '$lib/marketplace/sources/marketplace-source';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+// `#lib/marketplace/index.ts` の eager-load (`./types/activity-pack`) で Registry 登録される。
+import { dispatchImport } from '#lib/marketplace/index.ts';
+import { FileSourceError, loadActivityPackFromFile } from '#lib/marketplace/sources/file-source.ts';
+import { loadFromMarketplace } from '#lib/marketplace/sources/marketplace-source.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	createActivity,
 	deleteActivityWithCleanup,
@@ -41,18 +41,18 @@ import {
 	setActivityVisibility,
 	setMainQuest,
 	updateActivity,
-} from '$lib/server/services/activity-service';
+} from '#lib/server/services/activity-service.ts';
 import {
 	copyChildActivitiesToSibling,
 	copyChildActivitiesToSiblings,
-} from '$lib/server/services/child-activity-copy-service';
+} from '#lib/server/services/child-activity-copy-service.ts';
 // #2362 PR-3 Phase 4: per-child instance 取得 + 兄弟共通化 copy
-import { getAllChildren } from '$lib/server/services/child-service';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
 import {
 	checkActivityLimit,
 	isPaidTier,
 	resolveFullPlanTier,
-} from '$lib/server/services/plan-limit-service';
+} from '#lib/server/services/plan-limit-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**
@@ -714,4 +714,4 @@ export const actions: Actions = withParentGate({
 	},
 } satisfies Actions);
 
-// #2365 (ADR-0052): 旧 parseCsvActivities は `$lib/marketplace/sources/file-source.ts` に移管
+// #2365 (ADR-0052): 旧 parseCsvActivities は `#lib/marketplace/sources/file-source.ts` に移管

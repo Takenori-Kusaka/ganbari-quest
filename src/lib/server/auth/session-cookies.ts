@@ -15,8 +15,8 @@ import {
 	INVITE_COOKIE_NAME,
 	REFRESH_COOKIE_NAME,
 	SESSION_COOKIE_NAME,
-} from '$lib/domain/validation/auth';
-import { PARENT_SESSION_COOKIE_NAME } from '$lib/server/services/parent-gate-session';
+} from '#lib/domain/validation/auth.ts';
+import { PARENT_SESSION_COOKIE_NAME } from '#lib/server/services/parent-gate-session.ts';
 
 /**
  * ログアウトで破棄する cookie 名の一覧 (path=/ で set されるもの)。

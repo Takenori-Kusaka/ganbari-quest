@@ -17,10 +17,10 @@ const mockStorageRepo = {
 	readFile: vi.fn(),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ cloudExport: mockCloudExportRepo, storage: mockStorageRepo }),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

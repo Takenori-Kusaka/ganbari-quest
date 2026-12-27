@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { type Capability, can, ensureCan } from '$lib/policy/capabilities';
+import { type Capability, can, ensureCan } from '#lib/policy/capabilities.ts';
 import {
 	buildEvaluationContext,
 	type EvaluationContext,
 	type EvaluationPlan,
 	type EvaluationUser,
-} from '$lib/runtime/evaluation-context';
+} from '#lib/runtime/evaluation-context.ts';
 
 const owner: EvaluationUser = { id: 'u-owner', role: 'owner', groups: [] };
 const parent: EvaluationUser = { id: 'u-parent', role: 'parent', groups: [] };

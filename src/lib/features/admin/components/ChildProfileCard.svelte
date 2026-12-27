@@ -1,30 +1,30 @@
 <script lang="ts">
-import { enhance } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
-import { calculateAgeFromBirthDate } from '$lib/domain/date-utils';
-import type { ChildId } from '$lib/domain/ids';
+import { calculateAgeFromBirthDate } from '#lib/domain/date-utils.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	CHILD_PROFILE_CARD_LABELS,
 	formatJstDate,
 	getAgeTierLabel,
 	getThemeOptions,
-} from '$lib/domain/labels';
-import type { CurrencyCode, PointUnitMode } from '$lib/domain/point-display';
+} from '#lib/domain/labels.ts';
+import type { CurrencyCode, PointUnitMode } from '#lib/domain/point-display.ts';
 import {
 	formatPointValue,
 	formatPointValueWithSign,
 	getUnitLabel,
-} from '$lib/domain/point-display';
-import type { CategoryDef } from '$lib/domain/validation/activity';
-import { imageError } from '$lib/ui/actions/image-error';
-import Alert from '$lib/ui/primitives/Alert.svelte';
-import BirthdayInput from '$lib/ui/primitives/BirthdayInput.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Card from '$lib/ui/primitives/Card.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
-import FormField from '$lib/ui/primitives/FormField.svelte';
-import NativeSelect from '$lib/ui/primitives/NativeSelect.svelte';
-import Select from '$lib/ui/primitives/Select.svelte';
+} from '#lib/domain/point-display.ts';
+import type { CategoryDef } from '#lib/domain/validation/activity.ts';
+import { enhance } from '#lib/ui/actions/enhance.ts';
+import { imageError } from '#lib/ui/actions/image-error.ts';
+import Alert from '#lib/ui/primitives/Alert.svelte';
+import BirthdayInput from '#lib/ui/primitives/BirthdayInput.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Card from '#lib/ui/primitives/Card.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import FormField from '#lib/ui/primitives/FormField.svelte';
+import NativeSelect from '#lib/ui/primitives/NativeSelect.svelte';
+import Select from '#lib/ui/primitives/Select.svelte';
+import { invalidateAll } from '$app/navigation';
 
 interface PointSettings {
 	mode: PointUnitMode;

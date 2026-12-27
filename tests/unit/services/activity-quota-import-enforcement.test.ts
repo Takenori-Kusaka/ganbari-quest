@@ -7,16 +7,16 @@
 // 119 件が入り「たろう (122)」になった (#4693 実測)。取込の実書き込み直前で切る。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ActivityPackItem } from '$lib/domain/activity-pack';
-import { asCategoryId, asChildId, type ChildId } from '$lib/domain/ids';
-import type { InsertChildActivityInput } from '$lib/server/db/types';
+import type { ActivityPackItem } from '#lib/domain/activity-pack.ts';
+import { asCategoryId, asChildId, type ChildId } from '#lib/domain/ids.ts';
+import type { InsertChildActivityInput } from '#lib/server/db/types/index.ts';
 
 const mockFindAllChildren = vi.fn();
 const mockFindActivitiesByChild = vi.fn();
 const mockInsertActivitiesBulk = vi.fn();
 const mockResolveTenantEntitlement = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		child: { findAllChildren: mockFindAllChildren },
 		childActivity: {
@@ -26,33 +26,33 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 }));
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: vi.fn(async () => []),
 }));
 
-vi.mock('$lib/server/auth/tenant-entitlement', () => ({
+vi.mock('#lib/server/auth/tenant-entitlement.ts', () => ({
 	resolveTenantEntitlement: (...args: unknown[]) => mockResolveTenantEntitlement(...args),
 }));
 
 // #4723: モード判定の実体は auth-mode.ts (factory は re-export)。plan-limit-service は
 // 実体を直接 import するため、両方を差し替えないと selfhost 扱い (上限なし) になる。
-vi.mock('$lib/server/auth/auth-mode', () => ({
+vi.mock('#lib/server/auth/auth-mode.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthMode: () => 'cognito',
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	getTrialStatus: async () => ({
 		isTrialActive: false,
 		trialUsed: false,
@@ -65,8 +65,8 @@ vi.mock('$lib/server/services/trial-service', () => ({
 	}),
 }));
 
-import { importActivities } from '$lib/server/services/activity-import-service';
-import { enforceActivityQuota } from '$lib/server/services/activity-quota';
+import { importActivities } from '#lib/server/services/activity-import-service.ts';
+import { enforceActivityQuota } from '#lib/server/services/activity-quota.ts';
 
 const TENANT = 'tenant-1';
 const CHILD = asChildId(1);

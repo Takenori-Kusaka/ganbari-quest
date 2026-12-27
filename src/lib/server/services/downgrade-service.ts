@@ -1,18 +1,18 @@
-import { countsTowardActivityQuota } from '$lib/domain/activity-source';
-import type { ActivityId, ChildId } from '$lib/domain/ids';
+import { countsTowardActivityQuota } from '#lib/domain/activity-source.ts';
+import type { ActivityId, ChildId } from '#lib/domain/ids.ts';
 // src/lib/server/services/downgrade-service.ts
 // #738: ダウングレード前の超過リソースプレビュー・選択アーカイブ
 
-import type { ArchivedReason } from '$lib/domain/archive-types';
+import type { ArchivedReason } from '#lib/domain/archive-types.ts';
 import type {
 	ActivityPreview,
 	ChecklistTemplatePreview,
 	ChildPreview,
 	DowngradePreview,
-} from '$lib/domain/downgrade-types';
-import { archiveActivities, findActivities } from '$lib/server/db/activity-repo';
-import { archiveChecklistTemplates, findTemplatesByChild } from '$lib/server/db/checklist-repo';
-import { archiveChildren, findAllChildren } from '$lib/server/db/child-repo';
+} from '#lib/domain/downgrade-types.ts';
+import { archiveActivities, findActivities } from '#lib/server/db/activity-repo.ts';
+import { archiveChecklistTemplates, findTemplatesByChild } from '#lib/server/db/checklist-repo.ts';
+import { archiveChildren, findAllChildren } from '#lib/server/db/child-repo.ts';
 import type { PlanTier } from './plan-limit-service';
 import { getPlanLimits } from './plan-limit-service';
 

@@ -38,8 +38,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { LP_LEGAL_PRIVACY_LABELS, LP_LEGAL_TERMS_LABELS } from '../../../src/lib/domain/labels';
 
 // consent-service は import 時に db factory / logger を引くため、定数だけ読むのに必要な最小 mock。
-vi.mock('$lib/server/db/factory', () => ({ getRepos: () => ({ auth: {} }) }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({ getRepos: () => ({ auth: {} }) }));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 

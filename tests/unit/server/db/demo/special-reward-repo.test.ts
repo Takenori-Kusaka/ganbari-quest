@@ -6,7 +6,7 @@
 // - insertSpecialReward: stateless stub (returning input echo)
 
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import * as specialRewardRepo from '../../../../../src/lib/server/db/demo/special-reward-repo';
 import { getDemoMarketplaceSpecialRewardsByChild } from '../../../../../src/lib/server/demo/demo-data';
 

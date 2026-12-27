@@ -9,11 +9,11 @@
 //
 // **調査の導線は失っていない**: 各 callsite は同じ内容を `logger.error` / `logger.warn` に
 // tenantId 付きで出しており、alert に載る `requestId` から CloudWatch Logs で引ける。
-// redaction の実装は `$lib/server/notify-privacy` に単一化してある (callsite 依存にしない)。
+// redaction の実装は `#lib/server/notify-privacy.ts` に単一化してある (callsite 依存にしない)。
 
-import { env } from '$env/dynamic/private';
-import { logger } from '$lib/server/logger';
-import { redactNotificationText, redactPathIds } from '$lib/server/notify-privacy';
+import { logger } from '#lib/server/logger.ts';
+import { redactNotificationText, redactPathIds } from '#lib/server/notify-privacy.ts';
+import { DISCORD_ALERT_WEBHOOK_URL, DISCORD_WEBHOOK_INCIDENT } from '$app/env/private';
 
 export interface AlertOptions {
 	level: 'error' | 'critical';
@@ -71,7 +71,7 @@ export function _getThrottleMap(): Map<
 }
 
 function getAlertWebhookUrl(): string | undefined {
-	return env.DISCORD_ALERT_WEBHOOK_URL ?? env.DISCORD_WEBHOOK_INCIDENT;
+	return DISCORD_ALERT_WEBHOOK_URL ?? DISCORD_WEBHOOK_INCIDENT;
 }
 
 /**

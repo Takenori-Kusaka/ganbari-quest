@@ -28,7 +28,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/pglite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 
 const FAMILY = '00000000-0000-4000-8000-0000000000e1';
 const NOW = '2026-07-02T10:00:00+00:00';

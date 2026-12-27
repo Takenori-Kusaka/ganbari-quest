@@ -6,14 +6,14 @@
 // 何らかの理由で archive が残った場合の手動復元 (運用 / E2E のクリーンアップ) 用。
 
 import { json } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { FEATURE_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { requireRole } from '$lib/server/auth/guards';
-import { planLimitError } from '$lib/server/errors';
-import { logger } from '$lib/server/logger';
-import { isPaidTier, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
-import { restoreArchivedResources } from '$lib/server/services/resource-archive-service';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { FEATURE_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { requireRole } from '#lib/server/auth/guards.ts';
+import { planLimitError } from '#lib/server/errors.ts';
+import { logger } from '#lib/server/logger.ts';
+import { isPaidTier, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
+import { restoreArchivedResources } from '#lib/server/services/resource-archive-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ locals }) => {

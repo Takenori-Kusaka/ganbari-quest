@@ -2,7 +2,7 @@
 // チェックリストサービスのユニットテスト
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import { assertError, assertSuccess } from '../helpers/assert-result';
 
 // --- モック定義 ---
@@ -23,7 +23,7 @@ const mockAssignTemplateToChildren = vi.fn();
 const mockFindAssignmentsByChild = vi.fn();
 const mockInsertPointEntry = vi.fn();
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplateById: (...args: unknown[]) => mockFindTemplateById(...args),
 	findTemplateItems: (...args: unknown[]) => mockFindTemplateItems(...args),
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...args),
@@ -43,7 +43,7 @@ vi.mock('$lib/server/db/checklist-repo', () => ({
 	findAssignmentsByChild: (...args: unknown[]) => mockFindAssignmentsByChild(...args),
 }));
 
-vi.mock('$lib/server/db/point-repo', () => ({
+vi.mock('#lib/server/db/point-repo.ts', () => ({
 	insertPointEntry: (...args: unknown[]) => mockInsertPointEntry(...args),
 }));
 
@@ -116,7 +116,7 @@ beforeEach(() => {
 // ============================================================
 describe('getTodayChecklist', () => {
 	it('当日のチェックリストを正しく生成する', async () => {
-		const { getTodayChecklist } = await import('$lib/server/services/checklist-service');
+		const { getTodayChecklist } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertSuccess(await getTodayChecklist(CHILD_ID, TEMPLATE_ID, DATE, TENANT));
 
 		expect(result.templateName).toBe('がっこう');
@@ -130,7 +130,7 @@ describe('getTodayChecklist', () => {
 
 	it('テンプレートが見つからない場合 NOT_FOUND を返す', async () => {
 		mockFindTemplateById.mockResolvedValue(null);
-		const { getTodayChecklist } = await import('$lib/server/services/checklist-service');
+		const { getTodayChecklist } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertError(await getTodayChecklist(CHILD_ID, TEMPLATE_ID, DATE, TENANT));
 
 		expect(result.error).toBe('NOT_FOUND');
@@ -140,7 +140,7 @@ describe('getTodayChecklist', () => {
 	// #1755 (#1709-A): kind 削除 — TodayChecklist は kind を持たない（持ち物純化）
 	it('#1755: TodayChecklist は kind を返さない（持ち物純化）', async () => {
 		mockFindTemplateById.mockResolvedValue(baseTemplate);
-		const { getTodayChecklist } = await import('$lib/server/services/checklist-service');
+		const { getTodayChecklist } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertSuccess(await getTodayChecklist(CHILD_ID, TEMPLATE_ID, DATE, TENANT));
 		// kind プロパティは存在しない
 		expect((result as { kind?: unknown }).kind).toBeUndefined();
@@ -149,7 +149,7 @@ describe('getTodayChecklist', () => {
 	it('child に template が配信されていない場合 NOT_FOUND を返す (#2362 PR-5 assignments 判定)', async () => {
 		// 999 child の assignments は空 (default mock は CHILD_ID 配信先のみ)
 		mockFindAssignmentsByChild.mockResolvedValue([]);
-		const { getTodayChecklist } = await import('$lib/server/services/checklist-service');
+		const { getTodayChecklist } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertError(await getTodayChecklist(asChildId(999), TEMPLATE_ID, DATE, TENANT));
 
 		expect(result.error).toBe('NOT_FOUND');
@@ -160,7 +160,7 @@ describe('getTodayChecklist', () => {
 			itemsJson: JSON.stringify([1, 3]),
 			pointsAwarded: 4,
 		});
-		const { getTodayChecklist } = await import('$lib/server/services/checklist-service');
+		const { getTodayChecklist } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertSuccess(await getTodayChecklist(CHILD_ID, TEMPLATE_ID, DATE, TENANT));
 
 		expect(result.checkedCount).toBe(2);
@@ -194,7 +194,7 @@ describe('getTodayChecklist', () => {
 				tenantId: TENANT,
 			},
 		]);
-		const { getTodayChecklist } = await import('$lib/server/services/checklist-service');
+		const { getTodayChecklist } = await import('#lib/server/services/checklist-service.ts');
 		// 2026-04-01 は水曜日
 		const result = assertSuccess(await getTodayChecklist(CHILD_ID, TEMPLATE_ID, DATE, TENANT));
 
@@ -207,7 +207,7 @@ describe('getTodayChecklist', () => {
 		mockFindOverrides.mockResolvedValue([
 			{ id: '100', action: 'remove', itemName: 'ティッシュ', icon: '🧻' },
 		]);
-		const { getTodayChecklist } = await import('$lib/server/services/checklist-service');
+		const { getTodayChecklist } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertSuccess(await getTodayChecklist(CHILD_ID, TEMPLATE_ID, DATE, TENANT));
 
 		expect(result.items).toHaveLength(2);
@@ -218,7 +218,7 @@ describe('getTodayChecklist', () => {
 		mockFindOverrides.mockResolvedValue([
 			{ id: '200', action: 'add', itemName: 'えんぴつ', icon: '✏️' },
 		]);
-		const { getTodayChecklist } = await import('$lib/server/services/checklist-service');
+		const { getTodayChecklist } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertSuccess(await getTodayChecklist(CHILD_ID, TEMPLATE_ID, DATE, TENANT));
 
 		expect(result.items).toHaveLength(4);
@@ -234,7 +234,7 @@ describe('getTodayChecklist', () => {
 // ============================================================
 describe('toggleCheckItem', () => {
 	it('アイテムをチェックし結果を返す', async () => {
-		const { toggleCheckItem } = await import('$lib/server/services/checklist-service');
+		const { toggleCheckItem } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertSuccess(
 			await toggleCheckItem(CHILD_ID, TEMPLATE_ID, '1', DATE, true, TENANT),
 		);
@@ -254,7 +254,7 @@ describe('toggleCheckItem', () => {
 			itemsJson: JSON.stringify([1, 2]),
 			pointsAwarded: 4,
 		});
-		const { toggleCheckItem } = await import('$lib/server/services/checklist-service');
+		const { toggleCheckItem } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertSuccess(
 			await toggleCheckItem(CHILD_ID, TEMPLATE_ID, '3', DATE, true, TENANT),
 		);
@@ -281,7 +281,7 @@ describe('toggleCheckItem', () => {
 			pointsAwarded: 11,
 			completedAll: 1,
 		});
-		const { toggleCheckItem } = await import('$lib/server/services/checklist-service');
+		const { toggleCheckItem } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertSuccess(
 			await toggleCheckItem(CHILD_ID, TEMPLATE_ID, '3', DATE, false, TENANT),
 		);
@@ -302,7 +302,7 @@ describe('toggleCheckItem', () => {
 
 	it('存在しないテンプレートで NOT_FOUND', async () => {
 		mockFindTemplateById.mockResolvedValue(null);
-		const { toggleCheckItem } = await import('$lib/server/services/checklist-service');
+		const { toggleCheckItem } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertError(
 			await toggleCheckItem(CHILD_ID, TEMPLATE_ID, '1', DATE, true, TENANT),
 		);
@@ -311,7 +311,7 @@ describe('toggleCheckItem', () => {
 	});
 
 	it('存在しないアイテムIDで NOT_FOUND', async () => {
-		const { toggleCheckItem } = await import('$lib/server/services/checklist-service');
+		const { toggleCheckItem } = await import('#lib/server/services/checklist-service.ts');
 		const result = assertError(
 			await toggleCheckItem(CHILD_ID, TEMPLATE_ID, '999', DATE, true, TENANT),
 		);
@@ -326,7 +326,7 @@ describe('toggleCheckItem', () => {
 // ============================================================
 describe('getChecklistsForChild', () => {
 	it('子供の全チェックリストを返す', async () => {
-		const { getChecklistsForChild } = await import('$lib/server/services/checklist-service');
+		const { getChecklistsForChild } = await import('#lib/server/services/checklist-service.ts');
 		const result = await getChecklistsForChild(CHILD_ID, DATE, TENANT);
 
 		expect(result).toHaveLength(1);
@@ -335,7 +335,7 @@ describe('getChecklistsForChild', () => {
 
 	it('テンプレートがない場合は空配列を返す', async () => {
 		mockFindTemplatesByChild.mockResolvedValue([]);
-		const { getChecklistsForChild } = await import('$lib/server/services/checklist-service');
+		const { getChecklistsForChild } = await import('#lib/server/services/checklist-service.ts');
 		const result = await getChecklistsForChild(CHILD_ID, DATE, TENANT);
 
 		expect(result).toHaveLength(0);
@@ -352,7 +352,7 @@ describe('createTemplate', () => {
 
 	it('デフォルト値でテンプレートを作成 + child に assignment 自動付与する (#2362 PR-5)', async () => {
 		mockInsertTemplate.mockResolvedValue({ id: '20' });
-		const { createTemplate } = await import('$lib/server/services/checklist-service');
+		const { createTemplate } = await import('#lib/server/services/checklist-service.ts');
 		await createTemplate({ childId: CHILD_ID, name: 'おでかけ' }, TENANT);
 
 		// family master template は childId 列を持たない
@@ -371,7 +371,7 @@ describe('createTemplate', () => {
 
 	it('カスタム値でテンプレートを作成する', async () => {
 		mockInsertTemplate.mockResolvedValue({ id: '21' });
-		const { createTemplate } = await import('$lib/server/services/checklist-service');
+		const { createTemplate } = await import('#lib/server/services/checklist-service.ts');
 		await createTemplate(
 			{ childId: CHILD_ID, name: 'ならいごと', icon: '🎹', pointsPerItem: 5, completionBonus: 10 },
 			TENANT,
@@ -390,7 +390,7 @@ describe('createTemplate', () => {
 
 	it('childIds で複数 child に配信できる (#2362 PR-5)', async () => {
 		mockInsertTemplate.mockResolvedValue({ id: '22' });
-		const { createTemplate } = await import('$lib/server/services/checklist-service');
+		const { createTemplate } = await import('#lib/server/services/checklist-service.ts');
 		await createTemplate(
 			{ childIds: [asChildId(10), asChildId(11), asChildId(12)], name: '家族の決まり' },
 			TENANT,
@@ -400,7 +400,7 @@ describe('createTemplate', () => {
 
 	it('childId / childIds どちらも未指定なら assignment 作成なし (#2362 PR-5)', async () => {
 		mockInsertTemplate.mockResolvedValue({ id: '23' });
-		const { createTemplate } = await import('$lib/server/services/checklist-service');
+		const { createTemplate } = await import('#lib/server/services/checklist-service.ts');
 		await createTemplate({ name: '空の master' }, TENANT);
 		expect(mockAssignTemplateToChildren).not.toHaveBeenCalled();
 	});
@@ -409,7 +409,7 @@ describe('createTemplate', () => {
 describe('addTemplateItem', () => {
 	it('デフォルト値でアイテムを追加する', async () => {
 		mockInsertTemplateItem.mockResolvedValue({ id: '50' });
-		const { addTemplateItem } = await import('$lib/server/services/checklist-service');
+		const { addTemplateItem } = await import('#lib/server/services/checklist-service.ts');
 		await addTemplateItem({ templateId: TEMPLATE_ID, name: 'ノート' }, TENANT);
 
 		expect(mockInsertTemplateItem).toHaveBeenCalledWith(

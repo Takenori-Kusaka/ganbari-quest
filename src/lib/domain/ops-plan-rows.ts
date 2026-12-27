@@ -16,11 +16,11 @@
 // **組み立てを呼ぶのは集計側 (ops-service) だけ**で、画面は返ってきた行を描くだけにする
 // (画面が自分で単価を掛け直すと、それ自体が 2 つ目の集計になる)。
 
-import { isRecurringPlan, PLAN_MRR_UNIT_YEN } from '$lib/domain/constants/plan-price';
+import { isRecurringPlan, PLAN_MRR_UNIT_YEN } from '#lib/domain/constants/plan-price.ts';
 import {
 	ALL_SUBSCRIPTION_PLANS,
 	type SubscriptionPlan,
-} from '$lib/domain/constants/subscription-plan';
+} from '#lib/domain/constants/subscription-plan.ts';
 
 /** `/ops` プラン内訳の 1 行。 */
 export interface OpsPlanRow {

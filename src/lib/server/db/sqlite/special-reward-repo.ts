@@ -1,5 +1,5 @@
 import { and, desc, eq, isNull, sql } from 'drizzle-orm';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import { db } from '../client';
 import type { UpdateSpecialRewardInput } from '../interfaces/special-reward-repo.interface';
 import { rewardRedemptionRequests, specialRewards } from '../schema';

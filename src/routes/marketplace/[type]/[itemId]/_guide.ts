@@ -1,5 +1,5 @@
-import { PAGE_GUIDE_LABELS } from '$lib/domain/labels';
-import type { GuideStep, PageGuide } from '$lib/ui/tutorial/page-guide-types';
+import { PAGE_GUIDE_LABELS } from '#lib/domain/labels.ts';
+import type { GuideStep, PageGuide } from '#lib/ui/tutorial/page-guide-types.ts';
 
 // #3269 (EPIC #3260 C5) / #4678 (EPIC #4650): みんなのテンプレート詳細（取込 CTA ページ）の dedicated guide。
 // 一覧から開いた 1 件の詳細。AdminLayout 非使用のため marketplace/+layout.svelte が独自配線する。

@@ -55,7 +55,7 @@ describe('#4556 ② ショップ 2 画面が同じ整形関数を通る', () => 
 		expect(
 			inlineConcat.map((m) => m[0]),
 			'amount / unit を template literal で自前連結しています。' +
-				'$lib/domain/point-display の formatPointDisplayText を使ってください (#4556)',
+				'#lib/domain/point-display の formatPointDisplayText を使ってください (#4556)',
 		).toEqual([]);
 	});
 });

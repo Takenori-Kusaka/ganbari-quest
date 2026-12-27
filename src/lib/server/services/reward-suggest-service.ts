@@ -1,9 +1,9 @@
 // src/lib/server/services/reward-suggest-service.ts
 // 自然言語からごほうび情報を推定するサービス (#719, #987: provider 層移行)
 
-import { PRESET_REWARD_GROUPS } from '$lib/data/preset-rewards';
-import { getAiProvider, isAiAvailable } from '$lib/server/ai/factory';
-import { logger } from '$lib/server/logger';
+import { PRESET_REWARD_GROUPS } from '#lib/data/preset-rewards.ts';
+import { getAiProvider, isAiAvailable } from '#lib/server/ai/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 
 export interface SuggestedReward {
 	title: string;

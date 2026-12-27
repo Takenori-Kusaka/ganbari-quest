@@ -4,9 +4,9 @@
  * 子供の日々の活動がRPGステータスに反映され、毎日の敵とバトルする機能。
  * カテゴリ別XPをRPGステータスに変換し、ターン制自動バトルで勝敗を決する。
  */
-import type { CategoryCode } from '$lib/domain/categories';
-import type { ChildId } from '$lib/domain/ids';
-import { normalizeUiMode } from '$lib/domain/validation/age-tier-types';
+import type { CategoryCode } from '#lib/domain/categories.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { normalizeUiMode } from '#lib/domain/validation/age-tier-types.ts';
 
 // ============================================================
 // RPG ステータス

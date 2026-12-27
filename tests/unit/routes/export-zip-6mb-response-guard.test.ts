@@ -10,15 +10,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // ---------- mocks ----------
 const mockExportFamilyData = vi.fn();
 const mockExportFamilyDataForZip = vi.fn();
-vi.mock('$lib/server/services/export-service', () => ({
+vi.mock('#lib/server/services/export-service.ts', () => ({
 	exportFamilyData: (...args: unknown[]) => mockExportFamilyData(...args),
 	// #3518-1: ZIP 経路は checksum 計算文字列を data.json に流用する exportFamilyDataForZip を使う。
 	exportFamilyDataForZip: (...args: unknown[]) => mockExportFamilyDataForZip(...args),
 }));
 
 const mockBuildFullBackupZip = vi.fn();
-vi.mock('$lib/server/services/backup-archive', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/server/services/backup-archive')>();
+vi.mock('#lib/server/services/backup-archive.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/server/services/backup-archive.ts')>();
 	return {
 		...actual,
 		buildFullBackupZip: (...args: unknown[]) => mockBuildFullBackupZip(...args),
@@ -27,16 +27,16 @@ vi.mock('$lib/server/services/backup-archive', async (importOriginal) => {
 
 const mockResolveFullPlanTier = vi.fn();
 const mockGetPlanLimits = vi.fn();
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 	getPlanLimits: (...args: unknown[]) => mockGetPlanLimits(...args),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireRole: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

@@ -3,7 +3,7 @@
 // Discord webhook (inquiry チャネル) に転送する
 
 import { error, json } from '@sveltejs/kit';
-import { notifyInquiry } from '$lib/server/services/discord-notify-service';
+import { notifyInquiry } from '#lib/server/services/discord-notify-service.ts';
 import type { RequestHandler } from './$types';
 
 const CATEGORY_VALUES = ['opinion', 'bug', 'feature', 'other'] as const;

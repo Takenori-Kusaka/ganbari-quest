@@ -12,8 +12,8 @@
 // request-side の ZIP import 上限 (raw binary) は import-limit.ts が SSOT (AWS_MAX_IMPORT_BYTES)。
 // 本 module は response-side (export ZIP) と base64 JSON body (OCR) の実効上限を追加で担う。
 
-import { getEnv, type TypedEnv } from '$lib/runtime/env';
-import { resolveRuntimeMode } from '$lib/runtime/runtime-mode';
+import { getEnv, type TypedEnv } from '#lib/runtime/env.ts';
+import { resolveRuntimeMode } from '#lib/runtime/runtime-mode.ts';
 
 /** Function URL (BUFFERED) の request/response hard cap = 6 MiB (AWS 固定値、platform 上限)。 */
 export const FUNCTION_URL_PAYLOAD_CAP_BYTES = 6 * 1024 * 1024;

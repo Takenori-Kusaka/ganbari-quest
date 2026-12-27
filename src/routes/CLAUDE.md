@@ -1,6 +1,6 @@
 # src/routes/ — UI 実装ルール
 
-**SSOT**: デザイン → @docs/DESIGN.md / 用語 → labels 層 (`$lib/domain/labels` から import、置き場所は docs/DESIGN.md §6) / 並行実装 → @docs/design/parallel-implementations.md
+**SSOT**: デザイン → @docs/DESIGN.md / 用語 → labels 層 (`#lib/domain/labels.ts` から import、置き場所は docs/DESIGN.md §6) / 並行実装 → @docs/design/parallel-implementations.md
 
 ## デザインシステム
 
@@ -13,7 +13,7 @@
 
 ## 用語管理
 
-UI ラベル・用語は labels 層 (`src/lib/domain/labels/` の画面・機能ごとのファイル) が SSOT。import は入口の `$lib/domain/labels` から。新しい namespace を置くファイルは docs/DESIGN.md §6 の配置規則で決まる (表示先 → ファイル)。デモと本番で同じラベル使用必須。変更時は `grep -rn` で `src/` 全体の出現箇所を確認。
+UI ラベル・用語は labels 層 (`src/lib/domain/labels/` の画面・機能ごとのファイル) が SSOT。import は入口の `#lib/domain/labels.ts` から。新しい namespace を置くファイルは docs/DESIGN.md §6 の配置規則で決まる (表示先 → ファイル)。デモと本番で同じラベル使用必須。変更時は `grep -rn` で `src/` 全体の出現箇所を確認。
 
 ### 年齢帯 variant
 
@@ -72,7 +72,7 @@ LP SS 撮影用に **全 route** で本番一致演出を強制 ON + demo 固有
 
 ```svelte
 <script>
-import { getScreenshotMode, getScreenshotModeKind } from '$lib/features/demo/screenshot-mode.js';
+import { getScreenshotMode, getScreenshotModeKind } from '#lib/features/demo/screenshot-mode.js';
 
 const isScreenshot = getScreenshotMode();        // 'noise-only' | 'all' で true
 const kind = getScreenshotModeKind();            // 'off' | 'noise-only' | 'all'

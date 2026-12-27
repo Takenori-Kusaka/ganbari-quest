@@ -10,13 +10,13 @@
 // v1 export 出力自体は本 PR で停止し、新規出力は v2 envelope のみ。
 
 import { json } from '@sveltejs/kit';
-import { toCategoryCode } from '$lib/domain/categories';
-import { asChildId } from '$lib/domain/ids';
-import { ADMIN_CHILD_SCOPE_LABELS } from '$lib/domain/labels';
-import { dispatchExportToJson } from '$lib/marketplace/export-dispatcher';
-import type { ActivityPackPayload } from '$lib/marketplace/schemas/activity-pack-schema';
-import { requireRole } from '$lib/server/auth/factory';
-import { getChildActivities } from '$lib/server/services/activity-service';
+import { toCategoryCode } from '#lib/domain/categories.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { ADMIN_CHILD_SCOPE_LABELS } from '#lib/domain/labels.ts';
+import { dispatchExportToJson } from '#lib/marketplace/export-dispatcher.ts';
+import type { ActivityPackPayload } from '#lib/marketplace/schemas/activity-pack-schema.ts';
+import { requireRole } from '#lib/server/auth/factory.ts';
+import { getChildActivities } from '#lib/server/services/activity-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals, url }) => {

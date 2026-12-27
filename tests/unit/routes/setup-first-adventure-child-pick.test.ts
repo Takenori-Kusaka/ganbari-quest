@@ -20,22 +20,22 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockGetAllChildren = vi.fn();
 const mockGetChildActivities = vi.fn();
 
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: (...args: unknown[]) => mockGetAllChildren(...args),
 }));
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getChildActivities: (...args: unknown[]) => mockGetChildActivities(...args),
 }));
-vi.mock('$lib/server/services/activity-log-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({
 	recordActivity: vi.fn(),
 }));
-vi.mock('$lib/server/services/setup-funnel-service', () => ({
+vi.mock('#lib/server/services/setup-funnel-service.ts', () => ({
 	trackSetupFunnel: vi.fn(),
 }));
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 't-1',
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 

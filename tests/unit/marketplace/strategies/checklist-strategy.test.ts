@@ -21,25 +21,25 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockPreviewChecklistImport = vi.fn();
 const mockImportChecklistTemplateForFamily = vi.fn();
 
-vi.mock('$lib/server/services/checklist-template-import-service', () => ({
+vi.mock('#lib/server/services/checklist-template-import-service.ts', () => ({
 	previewChecklistImport: (...args: unknown[]) => mockPreviewChecklistImport(...args),
 	importChecklistTemplateForFamily: (...args: unknown[]) =>
 		mockImportChecklistTemplateForFamily(...args),
 }));
 
 // activity-pack の Strategy も同時 eager-load されるため activity-repo を mock しておく
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: vi.fn().mockResolvedValue([]),
 	insertActivity: vi.fn().mockResolvedValue({ id: '1' }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
 // ---------- Import after mocks ----------
 
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import { checklistStrategy } from '../../../../src/lib/marketplace/strategies/checklist-strategy';
 
 const TENANT = 'test-tenant-001';
@@ -361,7 +361,7 @@ describe('checklistStrategy.apply', () => {
 
 describe('marketplace dispatcher + checklist', () => {
 	// #2362 PR-4 (2026-05-25): reward-set-strategy.test.ts に dispatcher integration が
-	// 追加され、`$lib/marketplace` の eager-load 経路が増えたことで本テストの
+	// 追加され、`#lib/marketplace/index.ts` の eager-load 経路が増えたことで本テストの
 	// import が並列実行時に default 5000ms を超えるようになった (ADR-0006 §3.1
 	// 「PR 改変による負荷増」整合)。timeout を 15000ms に引き上げる。
 	it('Registry 経由で checklist が解決でき、dispatchImport が成立', {

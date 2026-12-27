@@ -11,7 +11,7 @@
 //   両方がここから引く (plan-retention.ts #4477 / plan-tier.ts #3963 と同型)。
 //
 // 置き場所の判断:
-//   labels.ts / terms.ts は domain 層であり `$lib/server/**` を import できない。
+//   labels.ts / terms.ts は domain 層であり `#lib/server/**` を import できない。
 //   plan-limit-service.ts は server 専用 module。値を domain leaf に降ろし、server 側が import する。
 
 /**

@@ -17,8 +17,8 @@
  *   - ADR-0052
  */
 
-import type { ActivityPackItem } from '$lib/domain/activity-pack';
-import { CATEGORY_CODES } from '$lib/domain/validation/activity';
+import type { ActivityPackItem } from '#lib/domain/activity-pack.ts';
+import { CATEGORY_CODES } from '#lib/domain/validation/activity.ts';
 import { parseAnyExportEnvelope } from '../export-schema.js';
 import type { ChecklistPayload } from '../schemas/checklist-schema.js';
 import type { RewardSetPayload } from '../schemas/reward-set-schema.js';

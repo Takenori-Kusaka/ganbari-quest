@@ -293,7 +293,7 @@ rm tmp/pr-bodies/<num>-<slug>.md
 |---|---|---|
 | `default` | 通常の feat / refactor / docs / infra | （PR template の標準セクションのみ） |
 | `lp` | `site/**` を変更する PR | `lp-metrics 結果` 欄（mobileHeight / desktopHeight / forbiddenTerms） |
-| `critical-fix` | `priority:critical` / hotfix の bug fix | `ADR-0002 5 要件チェック` 欄 + **hotfix runbook 5 項目チェックリスト (#2343)** (Skill 雛形使用 / `refactor:internal-no-doc-impact` ラベル判断 / env 配布 4 経路 / `$lib/runtime/env` 経由化 / pre-ready 3 種 check) |
+| `critical-fix` | `priority:critical` / hotfix の bug fix | `ADR-0002 5 要件チェック` 欄 + **hotfix runbook 5 項目チェックリスト (#2343)** (Skill 雛形使用 / `refactor:internal-no-doc-impact` ラベル判断 / env 配布 4 経路 / `#lib/runtime/env.ts` 経由化 / pre-ready 3 種 check) |
 | `refactor-ssot` | SSOT 化 / ファイル移動を伴う refactor | `移動先対応マップ` 欄（旧 path → 新 path、import 更新件数） |
 
 ### hotfix PR (priority:critical) で必ず `--kind critical-fix` を使う (#2343)
@@ -307,7 +307,7 @@ rm tmp/pr-bodies/<num>-<slug>.md
 | 必須セクション（`PR_TEMPLATE_SECTIONS.json`）のうち複数欠落 (#2342) | hotfix runbook checklist の Step 1 (Skill 雛形必須) |
 | `refactor:internal-no-doc-impact` ラベル未付与で design-doc-check fail (#2318 / #2340)。**design-doc-check は #4322 で削除済** | Step 2 (ラベル判断 + 起票時付与) |
 | 新規 env / secret 配布証跡が 4 経路揃わず new-env-distribution-check fail | Step 3 (4 経路明示) |
-| `process.env.X` 直接参照で lint-and-test fail (#2342) | Step 4 (`$lib/runtime/env` 経由) |
+| `process.env.X` 直接参照で lint-and-test fail (#2342) | Step 4 (`#lib/runtime/env.ts` 経由) |
 | 設計書同期忘れで design-doc-check fail。**#4322 で削除済のため現在は機械検出されない（目視で確認）** | Step 5 (pre-ready 3 種 check) |
 
 `--kind` を省略すると `default`。Issue label から推定する自動選択は導入しない（曖昧さによる事故回避、Agent が明示指定する）。

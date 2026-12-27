@@ -645,7 +645,7 @@ describe('[F2] 外へ出す口は redact を通す', () => {
 	it('redacted 宣言の file は実際に redact を import している', () => {
 		for (const [file] of redactedFiles) {
 			expect(
-				/from '\$lib\/domain\/storage-key-redaction'/.test(readSource(file)),
+				/from '[$#]lib\/domain\/storage-key-redaction(?:\.ts)?'/.test(readSource(file)),
 				`${file} が redact を import していないのに 'redacted' と宣言している`,
 			).toBe(true);
 		}

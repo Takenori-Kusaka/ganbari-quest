@@ -22,11 +22,11 @@ const DSQL_DIR = resolve(REPO_ROOT, 'src/lib/server/db/dsql');
 // 将来の dsql client factory / backend 固有 client)。repo は tx handle を引数で受ける。
 const FORBIDDEN_IMPORT_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
 	{
-		pattern: /\$lib\/server\/db\/client|['"`]\.\.\/client['"`]/,
+		pattern: /[$#]lib\/server\/db\/client|['"`]\.\.\/client(?:\.ts)?['"`]/,
 		reason: 'sqlite 生 client (db/client) を dsql repo で import',
 	},
 	{
-		pattern: /\$lib\/server\/db\/dsql\/client|['"`]\.\/client['"`]/,
+		pattern: /[$#]lib\/server\/db\/dsql\/client|['"`]\.\/client(?:\.ts)?['"`]/,
 		reason:
 			'dsql client (module-level db) を repo で直結 import (tx は必須引数で受ける、fitness#8)',
 	},
@@ -94,10 +94,10 @@ describe('fitness#8 (lint): dsql write-path repo の module db 直結 import 禁
 	it('静的 / 動的 import の違反 fixture を検出する (guard 自体の動作確認)', () => {
 		const samples = [
 			"import { db } from './client';",
-			"import { db } from '$lib/server/db/client';",
-			"import { db } from '$lib/server/db/dsql/client';",
+			"import { db } from '#lib/server/db/client.ts';",
+			"import { db } from '#lib/server/db/dsql/client';",
 			"const { db } = await import('./client');",
-			"const { db } = require('$lib/server/db/dsql/client');",
+			"const { db } = require('#lib/server/db/dsql/client');",
 		];
 		for (const sample of samples) {
 			expect(isImportLike(sample), `走査対象から漏れている: ${sample}`).toBe(true);

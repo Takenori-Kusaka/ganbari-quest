@@ -6,7 +6,7 @@
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId } from '$lib/domain/ids';
+import { asCategoryId } from '#lib/domain/ids.ts';
 import { getChildParentMessageLabels } from '../../../src/lib/domain/labels';
 
 const gotoCalls: string[] = [];
@@ -16,7 +16,7 @@ vi.mock('$app/navigation', () => ({
 		return Promise.resolve();
 	},
 }));
-vi.mock('$lib/ui/sound', () => ({
+vi.mock('#lib/ui/sound/index.ts', () => ({
 	soundService: { play: vi.fn(), configure: vi.fn(), preload: vi.fn() },
 }));
 

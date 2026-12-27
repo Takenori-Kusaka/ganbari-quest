@@ -1,9 +1,9 @@
 // src/lib/server/services/loyalty-service.ts
 // サブスク継続特典・ロイヤルティシステム
 
-import { monthKeyJST, shiftMonthKey } from '$lib/domain/date-utils';
-import { getSetting, setSetting } from '$lib/server/db/settings-repo';
-import { logger } from '$lib/server/logger';
+import { monthKeyJST, shiftMonthKey } from '#lib/domain/date-utils.ts';
+import { getSetting, setSetting } from '#lib/server/db/settings-repo.ts';
+import { logger } from '#lib/server/logger.ts';
 
 // ============================================================
 // Settings Keys

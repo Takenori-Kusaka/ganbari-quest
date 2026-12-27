@@ -23,7 +23,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
-import type { OffsiteVerdict } from '$lib/domain/backup-offsite';
+import type { OffsiteVerdict } from '#lib/domain/backup-offsite.ts';
 
 /** バックアップファイル名の prefix。既存 SQLite backup (`ganbari-quest-*.db`) と同居しても区別できる。 */
 export const PGLITE_BACKUP_PREFIX = 'pglite-';

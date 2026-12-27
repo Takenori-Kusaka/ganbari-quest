@@ -4,7 +4,7 @@
 
 import { sql } from 'drizzle-orm';
 import { index, integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
-import { ARCHIVED_REASONS } from '$lib/domain/archive-types';
+import { ARCHIVED_REASONS } from '#lib/domain/archive-types.ts';
 
 // ============================================================
 // categories - カテゴリマスタ

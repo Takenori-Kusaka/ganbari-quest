@@ -4,15 +4,15 @@
 // 設計原則:
 // - ADR-0012 Anti-engagement: 演出時間 1-2 秒以内で完了、滞在延伸させない
 // - ADR-0014 OSS 先調査: canvas-confetti (24k stars, 5KB gzipped, MIT) 採用
-// - 既存 soundService (`$lib/ui/sound`) を活用、新規サウンドファイル追加なし
+// - 既存 soundService (`#lib/ui/sound/index.ts`) を活用、新規サウンドファイル追加なし
 //   - `purchase` (ショップ購入) と `special-reward` (特別報酬) を順次再生
 // - Vibration API は navigator.vibrate ガード付きでモバイルのみ発火 (200ms 単発)
 // - SSR 互換: 動的 import + browser ガードで サーバーサイドビルド時の参照を回避
 //
 // 関連 Issue: #2154 EPIC / #2158 RS-4
 
-import { browser } from '$app/environment';
-import { soundService } from '$lib/ui/sound';
+import { soundService } from '#lib/ui/sound/index.ts';
+import { browser } from '$app/env';
 
 interface CelebrationOptions {
 	/** 視覚演出を発火するか (デフォルト true) */

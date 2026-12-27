@@ -24,23 +24,23 @@
  */
 
 import * as v from 'valibot';
-import { asChildId, type ChildId } from '$lib/domain/ids';
+import { asChildId, type ChildId } from '#lib/domain/ids.ts';
 import {
 	type RewardSetPayload,
 	RewardSetPayloadSchema,
-} from '$lib/marketplace/schemas/reward-set-schema.js';
+} from '#lib/marketplace/schemas/reward-set-schema.js';
 import type {
 	ImportContext,
 	ImportPreview,
 	ImportResult,
 	ImportStrategy,
-} from '$lib/marketplace/types.js';
+} from '#lib/marketplace/types.js';
 import {
 	importRewardSet,
 	importRewardSetToChildren,
 	previewRewardSetImport,
 	type RewardSetItem,
-} from '$lib/server/services/reward-set-import-service.js';
+} from '#lib/server/services/reward-set-import-service.js';
 
 /**
  * reward-set Strategy 固有の per-child context narrowing (#2362 PR-4、ADR-0055)。

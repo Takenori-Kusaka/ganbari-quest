@@ -37,14 +37,14 @@ import {
 	publicBirthDate,
 	resolveBirthDateForInsert,
 	resolveBirthDateForUpdate,
-} from '$lib/domain/child-age';
-import { ADMIN_CHILDREN_PAGE_LABELS, CHILD_PROFILE_CARD_LABELS } from '$lib/domain/labels';
-import { getDefaultUiMode, recalcUiMode } from '$lib/domain/validation/age-tier';
+} from '#lib/domain/child-age.ts';
+import { ADMIN_CHILDREN_PAGE_LABELS, CHILD_PROFILE_CARD_LABELS } from '#lib/domain/labels.ts';
+import { getDefaultUiMode, recalcUiMode } from '#lib/domain/validation/age-tier.ts';
 
 const mockFindChildById = vi.fn();
 const mockUpdateChild = vi.fn();
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: vi.fn(async () => []),
 	findArchivedChildren: vi.fn(async () => []),
 	findChildById: (...args: unknown[]) => mockFindChildById(...args),
@@ -54,7 +54,7 @@ vi.mock('$lib/server/db/child-repo', () => ({
 	deleteChild: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/image-repo', () => ({
+vi.mock('#lib/server/db/image-repo.ts', () => ({
 	findCachedImage: vi.fn(),
 	findChildForImage: vi.fn(),
 	insertCharacterImage: vi.fn(),
@@ -62,7 +62,7 @@ vi.mock('$lib/server/db/image-repo', () => ({
 	updateChildAvatarUrlIfMatches: vi.fn(async () => true),
 }));
 
-vi.mock('$lib/server/storage', () => ({
+vi.mock('#lib/server/storage.ts', () => ({
 	saveFile: vi.fn(),
 	readFile: vi.fn(),
 	fileExists: vi.fn(),
@@ -71,21 +71,21 @@ vi.mock('$lib/server/storage', () => ({
 	deleteByPrefix: vi.fn(async () => 0),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: () => 't-test',
 }));
 
-vi.mock('$lib/server/services/setup-funnel-service', () => ({
+vi.mock('#lib/server/services/setup-funnel-service.ts', () => ({
 	trackSetupFunnel: vi.fn(),
 }));
 
 // --- /admin/children が module 読み込み時に掴む周辺 service ---
 
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	applyRetentionFilter: vi.fn((rows: unknown) => rows),
 	checkChildLimit: vi.fn(async () => ({ allowed: true, max: null })),
 	getPlanLimits: vi.fn(() => ({ historyRetentionDays: null })),
@@ -93,13 +93,13 @@ vi.mock('$lib/server/services/plan-limit-service', () => ({
 	resolveFullPlanTier: vi.fn(async () => 'free'),
 }));
 
-vi.mock('$lib/server/services/activity-log-service', () => ({ getActivityLogs: vi.fn() }));
-vi.mock('$lib/server/services/point-service', () => ({ getPointBalance: vi.fn() }));
-vi.mock('$lib/server/services/status-service', () => ({
+vi.mock('#lib/server/services/activity-log-service.ts', () => ({ getActivityLogs: vi.fn() }));
+vi.mock('#lib/server/services/point-service.ts', () => ({ getPointBalance: vi.fn() }));
+vi.mock('#lib/server/services/status-service.ts', () => ({
 	getChildStatus: vi.fn(),
 	updateStatus: vi.fn(),
 }));
-vi.mock('$lib/server/services/voice-service', () => ({
+vi.mock('#lib/server/services/voice-service.ts', () => ({
 	activateVoice: vi.fn(),
 	deleteVoice: vi.fn(),
 	listVoices: vi.fn(),
@@ -142,7 +142,7 @@ vi.mock('$app/forms', () => ({
 	},
 }));
 vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn(async () => {}) }));
-vi.mock('$lib/ui/primitives/Toast.svelte', () => ({ showToast: vi.fn(), default: () => {} }));
+vi.mock('#lib/ui/primitives/Toast.svelte', () => ({ showToast: vi.fn(), default: () => {} }));
 
 const route = await import('../../../src/routes/(parent)/admin/children/+page.server');
 const ChildrenPage = (await import('../../../src/routes/(parent)/admin/children/+page.svelte'))

@@ -2,8 +2,8 @@
 // SQLite implementation of ICancellationReasonRepo (#1596 / ADR-0023 §3.8 / I3)
 
 import { and, desc, eq, gte, like, sql } from 'drizzle-orm';
-import type { CancellationCategory } from '$lib/domain/labels';
-import { CANCELLATION_CATEGORIES } from '$lib/domain/labels';
+import type { CancellationCategory } from '#lib/domain/labels.ts';
+import { CANCELLATION_CATEGORIES } from '#lib/domain/labels.ts';
 import { db } from '../client';
 import type {
 	CancellationReasonAggregation,

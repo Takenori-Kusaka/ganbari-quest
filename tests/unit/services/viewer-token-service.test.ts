@@ -7,7 +7,7 @@ const mockInsert = vi.fn();
 const mockRevoke = vi.fn();
 const mockDeleteById = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		viewerToken: {
 			findByTenant: (...args: unknown[]) => mockFindByTenant(...args),
@@ -25,7 +25,7 @@ import {
 	listViewerTokens,
 	resolveViewerToken,
 	revokeViewerToken,
-} from '$lib/server/services/viewer-token-service';
+} from '#lib/server/services/viewer-token-service.ts';
 
 describe('viewer-token-service', () => {
 	beforeEach(() => {

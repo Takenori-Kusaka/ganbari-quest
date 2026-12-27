@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { executeBattle, scaleEnemyStats } from '$lib/domain/battle-engine';
-import type { BattleStats } from '$lib/domain/battle-types';
+import { executeBattle, scaleEnemyStats } from '#lib/domain/battle-engine.ts';
+import type { BattleStats } from '#lib/domain/battle-types.ts';
 
 /** テスト用の固定乱数生成器 */
 function createFixedRandom(values: number[]): () => number {

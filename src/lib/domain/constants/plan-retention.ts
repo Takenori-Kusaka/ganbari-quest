@@ -9,7 +9,7 @@
 //   実装 (plan-limit-service) と表示 (terms.ts → labels.ts → LP) の両方がここから引く。
 //
 // 置き場所の判断:
-//   labels.ts / terms.ts は domain 層であり `$lib/server/**` を import できない。
+//   labels.ts / terms.ts は domain 層であり `#lib/server/**` を import できない。
 //   一方 plan-limit-service.ts は server 専用 module。したがって値を domain leaf に降ろし、
 //   plan-limit-service 側がここから import する (型 SSOT を domain leaf に降ろした #3963 と同型)。
 //

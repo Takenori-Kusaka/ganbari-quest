@@ -2,8 +2,13 @@
 // MigrationPipeline のリポジトリ統合テスト
 
 import { describe, expect, it } from 'vitest';
-import { ENTITY_VERSIONS, getPipeline, hydrate, withVersion } from '$lib/server/db/migration';
-import { SCHEMA_VERSION_FIELD } from '$lib/server/db/migration/types';
+import {
+	ENTITY_VERSIONS,
+	getPipeline,
+	hydrate,
+	withVersion,
+} from '#lib/server/db/migration/index.ts';
+import { SCHEMA_VERSION_FIELD } from '#lib/server/db/migration/types.ts';
 
 describe('MigrationPipeline リポジトリ統合', () => {
 	describe('hydrate() — 読み取り時の自動マイグレーション', () => {

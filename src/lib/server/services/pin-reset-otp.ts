@@ -14,7 +14,7 @@
 
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import cookieSignature from 'cookie-signature';
-import { PIN_RESET_OTP_LENGTH } from '$lib/domain/constants/pin-reset-otp';
+import { PIN_RESET_OTP_LENGTH } from '#lib/domain/constants/pin-reset-otp.ts';
 import { getParentGateCookieSecret } from './parent-gate-session';
 
 /** OTP cookie 名 (#3070 SSOT) */

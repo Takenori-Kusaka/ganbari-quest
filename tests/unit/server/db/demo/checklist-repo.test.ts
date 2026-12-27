@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/server/db/demo/checklist-repo.test.ts
 
 import { describe, expect, it } from 'vitest';

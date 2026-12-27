@@ -1,6 +1,6 @@
 <script lang="ts">
-import type { ChildId } from '$lib/domain/ids';
-import { CHILD_SELECTION_LABELS } from '$lib/domain/labels';
+import type { ChildId } from '#lib/domain/ids.ts';
+import { CHILD_SELECTION_LABELS } from '#lib/domain/labels.ts';
 import Button from './Button.svelte';
 import Dialog from './Dialog.svelte';
 

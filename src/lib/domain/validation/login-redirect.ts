@@ -11,7 +11,7 @@
 //   送り側の値はここで列挙し、未知の値でも汎用文言で黙らない。
 
 import { z } from 'zod';
-import { LOGIN_LABELS } from '$lib/domain/labels';
+import { LOGIN_LABELS } from '#lib/domain/labels.ts';
 
 /** ログイン後の戻り先として受け付ける query 名 (CTA 側もこれに統一する)。 */
 export const LOGIN_NEXT_PARAM = 'next';

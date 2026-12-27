@@ -12,7 +12,7 @@
 //     本 repo の upsert は呼び出し側が算出済みの totalCount/level を書く CRUD 契約。
 
 import { sql } from 'drizzle-orm';
-import { asActivityId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asChildId } from '#lib/domain/ids.ts';
 import type { IActivityMasteryRepo } from '../interfaces/activity-mastery-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type { ActivityMastery } from '../types';

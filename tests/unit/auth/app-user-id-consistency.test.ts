@@ -20,7 +20,7 @@ const mockCreateTenant = vi.fn();
 const mockCreateMembership = vi.fn();
 const mockFindChildByUserId = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			findUserByEmail: mockFindUserByEmail,
@@ -34,19 +34,19 @@ vi.mock('$lib/server/db/factory', () => ({
 	}),
 }));
 
-vi.mock('$lib/server/services/invite-service', () => ({
+vi.mock('#lib/server/services/invite-service.ts', () => ({
 	acceptInvite: vi.fn(),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 
-vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-oauth.ts', () => ({
 	refreshCognitoIdToken: vi.fn(async () => null),
 }));
 
-vi.mock('$lib/server/auth/providers/cognito-jwt', () => ({
+vi.mock('#lib/server/auth/providers/cognito-jwt.ts', () => ({
 	verifyIdentityToken: vi.fn(async () => null),
 	hasMfaAmr: vi.fn(() => false),
 }));

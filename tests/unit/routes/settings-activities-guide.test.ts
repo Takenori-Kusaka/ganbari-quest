@@ -16,8 +16,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '$lib/domain/labels';
-import { PLAN_FULL_TERMS } from '$lib/domain/terms';
+import { PAGE_GUIDE_LABELS, SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { PLAN_FULL_TERMS } from '#lib/domain/terms.ts';
 import { SETTINGS_ACTIVITIES_GUIDE } from '../../../src/routes/(parent)/admin/settings/activities/_guide';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');

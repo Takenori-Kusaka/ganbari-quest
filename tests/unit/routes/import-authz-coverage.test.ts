@@ -19,7 +19,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // activities/import は marketplace registry / dispatchImport を使う。owner/parent の gate 通過を
 // preview で確認するため軽量スタブに差し替える (DB 非依存)。
 const mockPreview = vi.fn();
-vi.mock('$lib/marketplace', () => ({
+vi.mock('#lib/marketplace/index.ts', () => ({
 	marketplaceRegistry: {
 		get: () => ({
 			strategy: {

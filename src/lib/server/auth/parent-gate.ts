@@ -31,13 +31,13 @@
 // 描画のための読み取りではない。
 
 import { fail } from '@sveltejs/kit';
-import { OYAKAGI_LABELS } from '$lib/domain/labels';
-import { getEnv } from '$lib/runtime/env';
-import { apiError } from '$lib/server/errors';
+import { OYAKAGI_LABELS } from '#lib/domain/labels.ts';
+import { getEnv } from '#lib/runtime/env.ts';
+import { apiError } from '#lib/server/errors.ts';
 import {
 	PARENT_SESSION_COOKIE_NAME,
 	verifyParentSession,
-} from '$lib/server/services/parent-gate-session';
+} from '#lib/server/services/parent-gate-session.ts';
 // `./factory` ではなく `./auth-mode` から取る (#4723 と同じ理由)。factory は provider 実体を
 // 芋づるで引くため、gate の判定だけが要る本 module から見ると過剰で、循環 import も招く。
 import { getAuthMode, isCognitoDevMode } from './auth-mode';

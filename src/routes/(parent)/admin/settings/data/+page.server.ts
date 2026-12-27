@@ -2,20 +2,20 @@
 // 旧 /admin/settings/+page.server.ts から data / cloud / clear 関連を移行。
 
 import { fail } from '@sveltejs/kit';
-import { AUTH_LICENSE_STATUS } from '$lib/domain/constants/auth-license-status';
-import { isCustomRewardUnlocked } from '$lib/domain/custom-reward-gate';
-import type { ChildId } from '$lib/domain/ids';
+import { AUTH_LICENSE_STATUS } from '#lib/domain/constants/auth-license-status.ts';
+import { isCustomRewardUnlocked } from '#lib/domain/custom-reward-gate.ts';
+import type { ChildId } from '#lib/domain/ids.ts';
 // #4512: 確認テキストの合言葉と文言は labels SSOT (画面側と同じ定数を見る)
-import { SETTINGS_LABELS } from '$lib/domain/labels';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { withParentGate } from '$lib/server/auth/parent-gate';
-import { notYetExportedSourceLabels } from '$lib/server/db/backup-entity-registry';
-import { findAllChildren } from '$lib/server/db/child-repo';
-import { logger } from '$lib/server/logger';
-import { getActivityQuotaArchiveNotice } from '$lib/server/services/activity-quota';
-import { clearAllFamilyData, getDataSummary } from '$lib/server/services/data-service';
-import { resolveMaxImportBytes } from '$lib/server/services/import-limit';
-import { getPlanLimits, resolveFullPlanTier } from '$lib/server/services/plan-limit-service';
+import { SETTINGS_LABELS } from '#lib/domain/labels.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { withParentGate } from '#lib/server/auth/parent-gate.ts';
+import { notYetExportedSourceLabels } from '#lib/server/db/backup-entity-registry.ts';
+import { findAllChildren } from '#lib/server/db/child-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getActivityQuotaArchiveNotice } from '#lib/server/services/activity-quota.ts';
+import { clearAllFamilyData, getDataSummary } from '#lib/server/services/data-service.ts';
+import { resolveMaxImportBytes } from '#lib/server/services/import-limit.ts';
+import { getPlanLimits, resolveFullPlanTier } from '#lib/server/services/plan-limit-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

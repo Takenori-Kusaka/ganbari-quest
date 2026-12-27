@@ -2,7 +2,7 @@
 // #738: ダウングレードプレビュー・アーカイブサービスのユニットテスト
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 
 // --- モック定義 ---
 const mockFindAllChildren = vi.fn();
@@ -12,17 +12,17 @@ const mockArchiveActivities = vi.fn();
 const mockFindTemplatesByChild = vi.fn();
 const mockArchiveChecklistTemplates = vi.fn();
 
-vi.mock('$lib/server/db/child-repo', () => ({
+vi.mock('#lib/server/db/child-repo.ts', () => ({
 	findAllChildren: (...args: unknown[]) => mockFindAllChildren(...args),
 	archiveChildren: (...args: unknown[]) => mockArchiveChildren(...args),
 }));
 
-vi.mock('$lib/server/db/activity-repo', () => ({
+vi.mock('#lib/server/db/activity-repo.ts', () => ({
 	findActivities: (...args: unknown[]) => mockFindActivities(...args),
 	archiveActivities: (...args: unknown[]) => mockArchiveActivities(...args),
 }));
 
-vi.mock('$lib/server/db/checklist-repo', () => ({
+vi.mock('#lib/server/db/checklist-repo.ts', () => ({
 	findTemplatesByChild: (...args: unknown[]) => mockFindTemplatesByChild(...args),
 	archiveChecklistTemplates: (...args: unknown[]) => mockArchiveChecklistTemplates(...args),
 }));

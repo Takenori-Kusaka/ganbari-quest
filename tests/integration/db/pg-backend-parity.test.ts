@@ -13,7 +13,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { asCategoryId, type asChildId } from '../../../src/lib/domain/ids';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 
@@ -49,7 +49,7 @@ afterAll(async () => {
 
 describe('#4719 pg-core backend parity (PGlite 実 migration)', () => {
 	it('[U1] 使用時間ログが pg に記録され、本日 / 今週サマリーに分が入る (WARN なし)', async () => {
-		const { logger } = await import('$lib/server/logger');
+		const { logger } = await import('#lib/server/logger.ts');
 		const svc = await import('../../../src/lib/server/services/usage-log-service');
 
 		const started = await svc.startUsageSession(TENANT, childId);

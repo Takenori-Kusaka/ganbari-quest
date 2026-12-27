@@ -1,10 +1,10 @@
 <script module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import {
 	AUTH_JOIN_LABELS,
 	getInviteJoinBlockedMessage,
 	INVITE_JOIN_BLOCKED_MESSAGES,
-} from '$lib/domain/labels';
+} from '#lib/domain/labels.ts';
 import JoinBlockedCard from './JoinBlockedCard.svelte';
 
 const { Story } = defineMeta({

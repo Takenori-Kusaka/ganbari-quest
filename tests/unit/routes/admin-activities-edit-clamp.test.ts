@@ -11,22 +11,22 @@
 // updateActivity の呼出引数を検証する。
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { asCategoryId } from '$lib/domain/ids';
+import { asCategoryId } from '#lib/domain/ids.ts';
 
 const mockRequireTenantId = vi.fn();
 const mockUpdateActivity = vi.fn();
 const mockGetActivityById = vi.fn();
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: mockRequireTenantId,
 }));
 
-vi.mock('$lib/server/services/activity-service', () => ({
+vi.mock('#lib/server/services/activity-service.ts', () => ({
 	getActivityById: mockGetActivityById,
 	updateActivity: mockUpdateActivity,
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

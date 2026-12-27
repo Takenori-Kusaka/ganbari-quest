@@ -7,10 +7,10 @@
 // 実行タイミング: lifecycle-emails cron (毎日 09:30 JST、cron-dispatcher 経由)。
 // 詳細仕様: ADR-0023 §3.2 / §3.3 / §5 I11。
 
-import { SUBSCRIPTION_STATUS } from '$lib/domain/constants/subscription-status';
-import { getSubscriptionPlanLabel } from '$lib/domain/labels';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+import { SUBSCRIPTION_STATUS } from '#lib/domain/constants/subscription-status.ts';
+import { getSubscriptionPlanLabel } from '#lib/domain/labels.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import {
 	sendDormantReactivationEmail,
 	sendLicenseRenewalReminderEmail,

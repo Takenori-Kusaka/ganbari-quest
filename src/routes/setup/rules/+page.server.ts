@@ -10,17 +10,17 @@
 //   非表示にして bonus + exchange のみ提示する (Pre-PMF UX 単純化)。
 
 import { fail, redirect } from '@sveltejs/kit';
-import { getMarketplaceIndex, getMarketplaceItem } from '$lib/data/marketplace';
-import { asChildId } from '$lib/domain/ids';
-import { SETUP_RULES_LABELS } from '$lib/domain/labels';
-import type { RulePresetPayload } from '$lib/domain/marketplace-item';
+import { getMarketplaceIndex, getMarketplaceItem } from '#lib/data/marketplace/index.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { SETUP_RULES_LABELS } from '#lib/domain/labels.ts';
+import type { RulePresetPayload } from '#lib/domain/marketplace-item.ts';
 // #2368 (ADR-0052 P3): Strategy 経由 (Registry 経由) で 4 ruleType sub-dispatcher を呼ぶ
-import { marketplaceRegistry } from '$lib/marketplace';
-import type { rulePresetStrategy } from '$lib/marketplace/strategies/rule-preset-strategy';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { logger } from '$lib/server/logger';
-import { getAllChildren } from '$lib/server/services/child-service';
-import { trackSetupFunnel } from '$lib/server/services/setup-funnel-service';
+import { marketplaceRegistry } from '#lib/marketplace/index.ts';
+import type { rulePresetStrategy } from '#lib/marketplace/strategies/rule-preset-strategy.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { getAllChildren } from '#lib/server/services/child-service.ts';
+import { trackSetupFunnel } from '#lib/server/services/setup-funnel-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

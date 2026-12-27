@@ -69,7 +69,7 @@ describe('#4500 家族メンバー上限 — 合計と招待可能数', () => {
 	});
 
 	describe('サーバ実装との一致', () => {
-		// #4704: 上限値の表 (PLAN_LIMITS) は domain leaf (`$lib/domain/plan-limits.ts`) に移した
+		// #4704: 上限値の表 (PLAN_LIMITS) は domain leaf (`#lib/domain/plan-limits.ts`) に移した
 		// (repo 層 → service 層の循環と、CLI からの `$app` 流入を断つため)。検査対象も移す。
 		it('PLAN_LIMITS は数値を直書きせず値 SSOT を参照する', () => {
 			const src = repoFile('src/lib/domain/plan-limits.ts');

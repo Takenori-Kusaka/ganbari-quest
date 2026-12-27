@@ -13,11 +13,11 @@
 // 実挙動と矛盾しないことを表明する。表・認可・文言のいずれか 1 つを変えると落ちる。
 
 import { describe, expect, it } from 'vitest';
-import { SUBSCRIPTION_PLAN } from '$lib/domain/constants/subscription-plan';
+import { SUBSCRIPTION_PLAN } from '#lib/domain/constants/subscription-plan.ts';
 import {
 	SUBSCRIPTION_STATUS,
 	type SubscriptionStatus,
-} from '$lib/domain/constants/subscription-status';
+} from '#lib/domain/constants/subscription-status.ts';
 import {
 	ALL_CONTRACT_STATES,
 	CONTRACT_STATE,
@@ -27,11 +27,11 @@ import {
 	hasActiveContract,
 	resolveContractState,
 	WRITE_DENIAL_PHRASES,
-} from '$lib/domain/contract-state-view';
-import { SUBSCRIPTION_PAGE_LABELS } from '$lib/domain/labels';
-import { authorizeCognito } from '$lib/server/auth/authorization';
-import type { Tenant } from '$lib/server/auth/entities';
-import { deriveTenantEntitlement } from '$lib/server/auth/tenant-entitlement';
+} from '#lib/domain/contract-state-view.ts';
+import { SUBSCRIPTION_PAGE_LABELS } from '#lib/domain/labels.ts';
+import { authorizeCognito } from '#lib/server/auth/authorization.ts';
+import type { Tenant } from '#lib/server/auth/entities.ts';
+import { deriveTenantEntitlement } from '#lib/server/auth/tenant-entitlement.ts';
 
 /** 各契約状態を表す `families` 行 (contract-state-matrix.md §4 の組み合わせ) */
 const TENANT_FIXTURES: Record<

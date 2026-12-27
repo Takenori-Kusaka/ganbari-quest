@@ -16,11 +16,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // requireRole seam の spy: 実装 (throw error(401/403)) はそのまま使い、呼び出しを観測する
 const requireRoleSpy = vi.fn();
-vi.mock('$lib/server/auth/guards', async () => {
-	const actual =
-		await vi.importActual<typeof import('../../../src/lib/server/auth/guards')>(
-			'$lib/server/auth/guards',
-		);
+vi.mock('#lib/server/auth/guards.ts', async () => {
+	const actual = await vi.importActual<typeof import('../../../src/lib/server/auth/guards')>(
+		'#lib/server/auth/guards.ts',
+	);
 	return {
 		...actual,
 		requireRole: (...args: Parameters<typeof actual.requireRole>) => {
@@ -40,11 +39,11 @@ const mockRepos = {
 		findTenantById: vi.fn(),
 	},
 };
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => mockRepos,
 }));
 
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendMemberJoinedEmail: vi.fn().mockResolvedValue(undefined),
 	sendMemberRemovedEmail: vi.fn().mockResolvedValue(undefined),
 	// #4507: オーナー移譲は sendMemberJoinedEmail の流用をやめ専用文面になった
@@ -54,19 +53,19 @@ vi.mock('$lib/server/services/email-service', () => ({
 // #3549 決裁 (a): invites 作成・取消の owner 専用化のための service mocks
 const mockCreateInvite = vi.fn();
 const mockRevokeInvite = vi.fn();
-vi.mock('$lib/server/services/invite-service', () => ({
+vi.mock('#lib/server/services/invite-service.ts', () => ({
 	createInvite: (...args: unknown[]) => mockCreateInvite(...args),
 	revokeInvite: (...args: unknown[]) => mockRevokeInvite(...args),
 	listInvites: vi.fn().mockResolvedValue([]),
 }));
 
 const mockCheckFamilyMemberLimit = vi.fn();
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	checkFamilyMemberLimit: (...args: unknown[]) => mockCheckFamilyMemberLimit(...args),
 }));
 
 const mockLoggerWarn = vi.fn();
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: (...a: unknown[]) => mockLoggerWarn(...a), error: vi.fn() },
 }));
 
@@ -83,9 +82,9 @@ const { DELETE: revokeInviteDelete } = await import(
 
 // #4507: 移譲通知の宛先文言を検証するために mock 実体と role ラベル SSOT を取る
 const { sendMemberJoinedEmail, sendOwnershipTransferredEmail } = await import(
-	'$lib/server/services/email-service'
+	'#lib/server/services/email-service.ts'
 );
-const { MEMBERS_LABELS } = await import('$lib/domain/labels');
+const { MEMBERS_LABELS } = await import('#lib/domain/labels.ts');
 
 // ---------- helpers ----------
 

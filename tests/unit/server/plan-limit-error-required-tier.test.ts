@@ -9,8 +9,8 @@
 // AC3 と同じ性質: 「言っていること」と「実際の条件」が別々の真実になっていた。
 
 import { describe, expect, it } from 'vitest';
-import { FEATURE_LABELS, PLAN_GATE_LABELS } from '$lib/domain/labels';
-import { planLimitError } from '$lib/server/errors';
+import { FEATURE_LABELS, PLAN_GATE_LABELS } from '#lib/domain/labels.ts';
+import { planLimitError } from '#lib/server/errors.ts';
 
 async function bodyOf(res: Response) {
 	return (await res.json()) as {

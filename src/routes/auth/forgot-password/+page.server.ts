@@ -3,11 +3,11 @@
 // Step 2: 確認コード + 新パスワード入力 → Cognito ConfirmForgotPassword API でリセット
 
 import { fail, redirect } from '@sveltejs/kit';
-import { getAuthMode, isCognitoDevMode } from '$lib/server/auth/factory';
+import { getAuthMode, isCognitoDevMode } from '#lib/server/auth/factory.ts';
 import {
 	confirmForgotPassword,
 	forgotPassword,
-} from '$lib/server/auth/providers/cognito-direct-auth';
+} from '#lib/server/auth/providers/cognito-direct-auth.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

@@ -1,18 +1,18 @@
 <script lang="ts">
-import { resolve } from '$app/paths';
-import type { CategoryId } from '$lib/domain/ids';
-import { normalizeUiMode } from '$lib/domain/validation/age-tier-types';
-import BirthdayModal from '$lib/features/birthday/BirthdayModal.svelte';
-import type { DialogType } from '$lib/features/child-home/dialog-state-machine';
+import type { CategoryId } from '#lib/domain/ids.ts';
+import { normalizeUiMode } from '#lib/domain/validation/age-tier-types.ts';
+import BirthdayModal from '#lib/features/birthday/BirthdayModal.svelte';
+import type { DialogType } from '#lib/features/child-home/dialog-state-machine.ts';
 import {
 	resolveUiModeChangeMessage,
 	type UiModeChangeNotice,
-} from '$lib/features/child-home/ui-mode-change-notice';
-import LevelUpOverlay from '$lib/ui/components/LevelUpOverlay.svelte';
-import SpecialRewardOverlay from '$lib/ui/components/SpecialRewardOverlay.svelte';
-import StampPressOverlay from '$lib/ui/components/StampPressOverlay.svelte';
-import Button from '$lib/ui/primitives/Button.svelte';
-import Dialog from '$lib/ui/primitives/Dialog.svelte';
+} from '#lib/features/child-home/ui-mode-change-notice.ts';
+import LevelUpOverlay from '#lib/ui/components/LevelUpOverlay.svelte';
+import SpecialRewardOverlay from '#lib/ui/components/SpecialRewardOverlay.svelte';
+import StampPressOverlay from '#lib/ui/components/StampPressOverlay.svelte';
+import Button from '#lib/ui/primitives/Button.svelte';
+import Dialog from '#lib/ui/primitives/Dialog.svelte';
+import { resolve } from '$app/paths';
 
 interface StampCardEntry {
 	slot: number;
@@ -50,7 +50,6 @@ interface LatestReward {
 	points: number;
 	icon: string | null;
 }
-
 interface BirthdayBonus {
 	newAge: number | null;
 	totalPoints: number | null;
@@ -181,10 +180,16 @@ let uiModeChangeMsg = $derived(
 	>
 		<div class="flex flex-col items-center gap-3 py-2 text-center">
 			<p class="text-4xl" aria-hidden="true">{uiModeChangeMsg.emoji}</p>
-			<p class="text-lg font-black text-[var(--color-text)]" data-testid="ui-mode-change-heading">
-				{uiModeChangeMsg.heading}
-			</p>
-			<p class="text-sm leading-relaxed text-[var(--color-text)]">{uiModeChangeMsg.body}</p>
+
+			<p
+				class="text-lg font-black text-[var(--color-text)]"
+				data-testid="ui-mode-change-heading"
+			>{uiModeChangeMsg.heading}</p>
+
+			<p
+				class="text-sm leading-relaxed text-[var(--color-text)]"
+			>{uiModeChangeMsg.body}</p>
+
 			<p
 				class="w-full rounded-[var(--radius-md)] bg-[var(--color-surface-muted)] p-3 text-left text-xs leading-relaxed text-[var(--color-text-muted)]"
 				data-testid="ui-mode-change-parent-note"
@@ -193,10 +198,9 @@ let uiModeChangeMsg = $derived(
 			</p>
 			<a
 				class="text-xs font-bold text-[var(--color-text-link)] underline"
-				href={resolve('/admin/children')}
-			>
-				{uiModeChangeMsg.settingsLabel}
-			</a>
+				href={resolve('admin/children')}
+			>{uiModeChangeMsg.settingsLabel}</a>
+
 			<Button
 				variant="primary"
 				class="w-full"
@@ -213,10 +217,10 @@ let uiModeChangeMsg = $derived(
 {#if birthdayBonus && birthdayModalOpen}
 	<BirthdayModal
 		open={birthdayModalOpen}
-		{nickname}
+		nickname={nickname}
 		newAge={birthdayBonus.newAge ?? 0}
 		totalPoints={birthdayBonus.totalPoints ?? 0}
-		{uiMode}
+		uiMode={uiMode}
 		onClose={onBirthdayClose}
 	/>
 {/if}

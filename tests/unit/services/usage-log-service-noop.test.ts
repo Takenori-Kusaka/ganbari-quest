@@ -1,4 +1,4 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 /**
  * tests/unit/services/usage-log-service-noop.test.ts
  *
@@ -15,7 +15,7 @@ import { asChildId } from '$lib/domain/ids';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 
@@ -32,7 +32,7 @@ describe('usage-log-service × factory backend (#4719)', () => {
 		if (originalDataSource === undefined) delete process.env.DATA_SOURCE;
 		else process.env.DATA_SOURCE = originalDataSource;
 		vi.resetModules();
-		vi.doUnmock('$lib/server/db/usage-log-repo');
+		vi.doUnmock('#lib/server/db/usage-log-repo.ts');
 	});
 
 	describe('DATA_SOURCE=demo (demo stub repo、ADR-0048)', () => {
@@ -91,7 +91,7 @@ describe('usage-log-service × factory backend (#4719)', () => {
 		beforeEach(async () => {
 			vi.resetModules();
 			process.env.DATA_SOURCE = 'sqlite';
-			vi.doMock('$lib/server/db/usage-log-repo', () => ({
+			vi.doMock('#lib/server/db/usage-log-repo.ts', () => ({
 				insertUsageLog: vi.fn(),
 				updateUsageLogEnd: vi.fn(),
 				closeOpenSessions: vi.fn(),

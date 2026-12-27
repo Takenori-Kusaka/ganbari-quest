@@ -142,7 +142,7 @@ export const SETUP_FIRST_ADVENTURE_LABELS = {
  *
  * `satisfies Record<RecordActivityErrorCode, string>` が網羅性を担保する。**service が
  * 失敗コードを増やすと、ここに文言を足すまでビルドが通らない** (domain SSOT
- * `$lib/domain/activity-record-failure` 経由で 3 service の戻り型と結ばれている)。
+ * `#lib/domain/activity-record-failure.ts` 経由で 3 service の戻り型と結ばれている)。
  */
 const SETUP_FIRST_ADVENTURE_RECORD_ERRORS = {
 	ALREADY_RECORDED: SETUP_FIRST_ADVENTURE_LABELS.errorAlreadyRecorded,

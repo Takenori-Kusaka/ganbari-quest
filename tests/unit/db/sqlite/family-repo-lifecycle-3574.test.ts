@@ -14,26 +14,26 @@ const dbHolder: { sqlite: TestSqlite | null; db: ReturnType<typeof createTestDb>
 	db: null,
 };
 
-vi.mock('$lib/server/db/client', () => ({
+vi.mock('#lib/server/db/client.ts', () => ({
 	get db() {
 		if (!dbHolder.db) throw new Error('test db not initialized');
 		return dbHolder.db;
 	},
 }));
 
-import { findByPin, insert as insertExport } from '$lib/server/db/sqlite/cloud-export-repo';
+import { findByPin, insert as insertExport } from '#lib/server/db/sqlite/cloud-export-repo.ts';
 // import after mock
 import {
 	deleteByEndpoint,
 	findByEndpoint,
 	insert as insertPush,
-} from '$lib/server/db/sqlite/push-subscription-repo';
+} from '#lib/server/db/sqlite/push-subscription-repo.ts';
 import {
 	findByToken,
 	insert as insertToken,
 	revoke as revokeToken,
-} from '$lib/server/db/sqlite/viewer-token-repo';
-import type { InsertCloudExportInput } from '$lib/server/db/types';
+} from '#lib/server/db/sqlite/viewer-token-repo.ts';
+import type { InsertCloudExportInput } from '#lib/server/db/types/index.ts';
 
 const FAMILY = 't-3574-a';
 const OTHER = 't-3574-b';

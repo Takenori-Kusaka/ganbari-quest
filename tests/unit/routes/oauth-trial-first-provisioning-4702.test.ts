@@ -11,7 +11,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockVerifyOAuthState = vi.fn();
 const mockExchangeCodeForTokens = vi.fn();
-vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-oauth.ts', () => ({
 	buildAuthorizeUrl: vi.fn(() => 'https://cognito.example.com/authorize'),
 	exchangeCodeForTokens: mockExchangeCodeForTokens,
 	setIdentityCookie: vi.fn(),
@@ -20,7 +20,7 @@ vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
 }));
 
 const mockResolveIdentity = vi.fn();
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthProvider: () => ({ resolveIdentity: mockResolveIdentity }),
 }));
 
@@ -28,7 +28,7 @@ vi.mock('$lib/server/auth/factory', () => ({
 // その副作用を mock でも再現し (landing 解決後は findUserByEmail が行を返す)、
 // 「初回 provisioning 判定を landing より前に評価する」順序契約を固定する (adv-4748 再検証の must)。
 let provisionedByLanding = false;
-vi.mock('$lib/server/auth/post-login-landing', () => ({
+vi.mock('#lib/server/auth/post-login-landing.ts', () => ({
 	resolvePostLoginLanding: vi.fn(async () => {
 		provisionedByLanding = true;
 		return '/admin';
@@ -36,17 +36,17 @@ vi.mock('$lib/server/auth/post-login-landing', () => ({
 }));
 
 const mockFindUserByEmail = vi.fn();
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ auth: { findUserByEmail: mockFindUserByEmail } }),
 }));
 
 const mockStartTrial = vi.fn();
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	startTrial: mockStartTrial,
 	TRIAL_TIER: 'family',
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

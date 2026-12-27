@@ -15,7 +15,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mockSetSetting = vi.fn();
 const mockGetSetting = vi.fn();
 const mockGetSettings = vi.fn();
-vi.mock('$lib/server/db/settings-repo', () => ({
+vi.mock('#lib/server/db/settings-repo.ts', () => ({
 	setSetting: (...args: unknown[]) => mockSetSetting(...args),
 	getSetting: (...args: unknown[]) => mockGetSetting(...args),
 	getSettings: (...args: unknown[]) => mockGetSettings(...args),
@@ -23,12 +23,12 @@ vi.mock('$lib/server/db/settings-repo', () => ({
 
 const mockResolveFullPlanTier = vi.fn();
 const mockGetPlanLimits = vi.fn();
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: (...args: unknown[]) => mockResolveFullPlanTier(...args),
 	getPlanLimits: (...args: unknown[]) => mockGetPlanLimits(...args),
 }));
 
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	requireTenantId: (locals: { context?: { tenantId?: string } }) => {
 		if (!locals.context?.tenantId) throw new Error('Unauthorized');
 		return locals.context.tenantId;
@@ -36,31 +36,31 @@ vi.mock('$lib/server/auth/factory', () => ({
 }));
 
 // Other dependencies the page.server.ts imports but we don't exercise in these tests.
-vi.mock('$lib/server/services/data-service', () => ({
+vi.mock('#lib/server/services/data-service.ts', () => ({
 	clearAllFamilyData: vi.fn(),
 	getDataSummary: vi.fn(),
 }));
-vi.mock('$lib/server/services/child-service', () => ({
+vi.mock('#lib/server/services/child-service.ts', () => ({
 	getAllChildren: vi.fn(),
 }));
-vi.mock('$lib/server/services/default-child-service', () => ({
+vi.mock('#lib/server/services/default-child-service.ts', () => ({
 	getDefaultChildId: vi.fn(),
 	setDefaultChildId: vi.fn(),
 }));
-vi.mock('$lib/server/services/auth-service', () => ({
+vi.mock('#lib/server/services/auth-service.ts', () => ({
 	changePin: vi.fn(),
 }));
-vi.mock('$lib/server/services/discord-notify-service', () => ({
+vi.mock('#lib/server/services/discord-notify-service.ts', () => ({
 	notifyInquiry: vi.fn(),
 }));
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendInquiryConfirmationEmail: vi.fn(),
 }));
-vi.mock('$lib/server/db/inquiry-repo', () => ({
+vi.mock('#lib/server/db/inquiry-repo.ts', () => ({
 	generateInquiryId: vi.fn().mockResolvedValue('INQ-TEST'),
 	saveInquiry: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

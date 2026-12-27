@@ -2,23 +2,23 @@
 // ごほうびショップ 子供側 (#1337)
 
 import { fail, redirect } from '@sveltejs/kit';
-import { formIdString } from '$lib/domain/form-value';
-import { asChildId } from '$lib/domain/ids';
-import { getChildShopLabels } from '$lib/domain/labels';
-import { deriveShopCategory } from '$lib/domain/shop-category';
+import { formIdString } from '#lib/domain/form-value.ts';
+import { asChildId } from '#lib/domain/ids.ts';
+import { getChildShopLabels } from '#lib/domain/labels.ts';
+import { deriveShopCategory } from '#lib/domain/shop-category.ts';
 // #4685 (ADR-0011): 年齢帯ごとの機能可否は age-tier.ts の 1 箇所で判定する (散在 if を作らない)
-import { hasAgeTierCapability } from '$lib/domain/validation/age-tier';
-import { requireValidChildCookieFormat } from '$lib/server/auth/child-cookie-guard';
-import { requireTenantId } from '$lib/server/auth/factory';
-import { getBalance } from '$lib/server/db/point-repo';
-import { getChildById } from '$lib/server/services/child-service';
-import { NO_RETENTION_FILTER } from '$lib/server/services/plan-limit-service';
+import { hasAgeTierCapability } from '#lib/domain/validation/age-tier.ts';
+import { requireValidChildCookieFormat } from '#lib/server/auth/child-cookie-guard.ts';
+import { requireTenantId } from '#lib/server/auth/factory.ts';
+import { getBalance } from '#lib/server/db/point-repo.ts';
+import { getChildById } from '#lib/server/services/child-service.ts';
+import { NO_RETENTION_FILTER } from '#lib/server/services/plan-limit-service.ts';
 import {
 	getRedemptionRequestsForChild,
 	isRewardAutoApproveEnabled,
 	requestRedemption,
-} from '$lib/server/services/reward-redemption-service';
-import { getChildSpecialRewards } from '$lib/server/services/special-reward-service';
+} from '#lib/server/services/reward-redemption-service.ts';
+import { getChildSpecialRewards } from '#lib/server/services/special-reward-service.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent, locals, params }) => {

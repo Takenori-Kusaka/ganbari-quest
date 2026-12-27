@@ -3,11 +3,11 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('$lib/runtime/env', () => ({
+vi.mock('#lib/runtime/env.ts', () => ({
 	getEnv: () => ({
 		APP_BASE_URL: 'http://localhost:5173',
 		OPS_SECRET_KEY: 'test-survey-secret-key-32-bytes!',
@@ -30,7 +30,7 @@ const mockSetSetting = vi.fn(async (key: string, value: string, tenantId: string
 	settingsStore.set(`${tenantId}:${key}`, value);
 });
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			listAllTenants: mockListAllTenants,

@@ -1,6 +1,6 @@
 <script lang="ts">
-import { formatChildName } from '$lib/domain/child-display';
-import { FEATURES_LABELS } from '$lib/domain/labels';
+import { formatChildName } from '#lib/domain/child-display.ts';
+import { FEATURES_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	nickname: string;

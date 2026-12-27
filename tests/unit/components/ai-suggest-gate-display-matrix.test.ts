@@ -22,11 +22,11 @@
 
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { isAiSuggestUnlocked } from '$lib/domain/ai-suggest-gate';
-import type { PlanTier } from '$lib/domain/constants/plan-tier';
-import AiSuggestChecklistPanel from '$lib/features/admin/components/AiSuggestChecklistPanel.svelte';
-import AiSuggestPanel from '$lib/features/admin/components/AiSuggestPanel.svelte';
-import AiSuggestRewardPanel from '$lib/features/admin/components/AiSuggestRewardPanel.svelte';
+import { isAiSuggestUnlocked } from '#lib/domain/ai-suggest-gate.ts';
+import type { PlanTier } from '#lib/domain/constants/plan-tier.ts';
+import AiSuggestChecklistPanel from '#lib/features/admin/components/AiSuggestChecklistPanel.svelte';
+import AiSuggestPanel from '#lib/features/admin/components/AiSuggestPanel.svelte';
+import AiSuggestRewardPanel from '#lib/features/admin/components/AiSuggestRewardPanel.svelte';
 
 const TIERS: readonly PlanTier[] = ['free', 'standard', 'family'];
 

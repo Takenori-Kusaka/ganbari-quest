@@ -1,12 +1,12 @@
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 import {
 	buildPlaceholderAvatarSvg,
 	PLACEHOLDER_AVATAR_CONTENT_TYPE,
 	PLACEHOLDER_AVATAR_EXTENSION,
 	placeholderAvatarVersion,
-} from '$lib/domain/placeholder-avatar';
-import type { UiMode } from '$lib/domain/validation/age-tier';
-import { getDefaultUiMode, recalcUiMode } from '$lib/domain/validation/age-tier';
+} from '#lib/domain/placeholder-avatar.ts';
+import type { UiMode } from '#lib/domain/validation/age-tier.ts';
+import { getDefaultUiMode, recalcUiMode } from '#lib/domain/validation/age-tier.ts';
 import {
 	deleteChild,
 	findAllChildren,
@@ -15,17 +15,17 @@ import {
 	findChildByUserId,
 	insertChild,
 	updateChild,
-} from '$lib/server/db/child-repo';
-import { updateChildAvatarUrlIfMatches } from '$lib/server/db/image-repo';
-import { logger } from '$lib/server/logger';
-import { deleteByPrefix, deleteFile, listFiles, saveFile } from '$lib/server/storage';
+} from '#lib/server/db/child-repo.ts';
+import { updateChildAvatarUrlIfMatches } from '#lib/server/db/image-repo.ts';
+import { logger } from '#lib/server/logger.ts';
+import { deleteByPrefix, deleteFile, listFiles, saveFile } from '#lib/server/storage.ts';
 import {
 	assertTenantScopedStorageKey,
 	childPrefix,
 	placeholderAvatarKey,
 	publicUrlToStorageKey,
 	storageKeyToPublicUrl,
-} from '$lib/server/storage-keys';
+} from '#lib/server/storage-keys.ts';
 
 export async function getAllChildren(tenantId: string) {
 	return await findAllChildren(tenantId);

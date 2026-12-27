@@ -6,18 +6,18 @@ import {
 	LOGIN_NEXT_PARAM,
 	OAUTH_NEXT_COOKIE_NAME,
 	resolveSafeNextPath,
-} from '$lib/domain/validation/login-redirect';
-import { OAUTH_PLAN_COOKIE_NAME } from '$lib/domain/validation/signup-plan';
-import { getAuthProvider } from '$lib/server/auth/factory';
-import { resolvePostLoginLanding } from '$lib/server/auth/post-login-landing';
+} from '#lib/domain/validation/login-redirect.ts';
+import { OAUTH_PLAN_COOKIE_NAME } from '#lib/domain/validation/signup-plan.ts';
+import { getAuthProvider } from '#lib/server/auth/factory.ts';
+import { resolvePostLoginLanding } from '#lib/server/auth/post-login-landing.ts';
 import {
 	exchangeCodeForTokens,
 	setIdentityCookie,
 	setRefreshCookie,
 	verifyOAuthState,
-} from '$lib/server/auth/providers/cognito-oauth';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
+} from '#lib/server/auth/providers/cognito-oauth.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {

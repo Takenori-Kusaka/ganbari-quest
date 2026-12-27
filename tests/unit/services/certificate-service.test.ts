@@ -1,17 +1,17 @@
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 // tests/unit/services/certificate-service.test.ts
 // 証明書サービスのユニットテスト（certificate-repo をモックして純粋にサービス層ロジックを検証）
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Certificate } from '../../../src/lib/server/db/types';
 
-vi.mock('$lib/server/db/certificate-repo', () => ({
+vi.mock('#lib/server/db/certificate-repo.ts', () => ({
 	hasCertificate: vi.fn(),
 	issueCertificate: vi.fn(),
 	findCertificates: vi.fn(),
 	findCertificateById: vi.fn(),
 }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

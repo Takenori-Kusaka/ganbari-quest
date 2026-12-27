@@ -64,13 +64,13 @@ const mockTrialHistoryRepo = {
 	),
 };
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		trialHistory: mockTrialHistoryRepo,
 	}),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -78,8 +78,8 @@ vi.mock('$lib/server/logger', () => ({
 	},
 }));
 
-import { toJSTDateString } from '$lib/domain/date-utils';
-import type { TrialStatus } from '$lib/server/services/trial-service';
+import { toJSTDateString } from '#lib/domain/date-utils.ts';
+import type { TrialStatus } from '#lib/server/services/trial-service.ts';
 import {
 	applyLicenseToTrialStatus,
 	endTrialOnConversion,
@@ -89,7 +89,7 @@ import {
 	isTrialActive,
 	startTrial,
 	TRIAL_TIER,
-} from '$lib/server/services/trial-service';
+} from '#lib/server/services/trial-service.ts';
 
 describe('trial-service (#314)', () => {
 	beforeEach(() => {

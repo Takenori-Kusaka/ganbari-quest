@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
-import { asChildId } from '$lib/domain/ids';
-import { requireChildAccess } from '$lib/server/auth/factory';
-import { notFound, validationError } from '$lib/server/errors';
-import { getPointBalance } from '$lib/server/services/point-service';
+import { asChildId } from '#lib/domain/ids.ts';
+import { requireChildAccess } from '#lib/server/auth/factory.ts';
+import { notFound, validationError } from '#lib/server/errors.ts';
+import { getPointBalance } from '#lib/server/services/point-service.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, locals }) => {

@@ -334,7 +334,7 @@
   },
   "src/routes/(child)/[uiMode=uiMode]/(character)/history/+page.svelte": {
     "svelte/no-navigation-without-resolve": {
-      "count": 2
+      "count": 1
     },
     "svelte/no-useless-children-snippet": {
       "count": 1

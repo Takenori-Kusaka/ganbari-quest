@@ -21,9 +21,9 @@
 //   - **Pre-PMF Bucket A 整合 (ADR-0010)**: Sentry SaaS 統合は別 Issue (現状 logger 経由のみ)、
 //     本 module は Discord webhook + structured logger の 2 系統で最小カバレッジ
 
-import { sendDiscordAlert } from '$lib/server/discord-alert';
-import { logger } from '$lib/server/logger';
-import { redactPii, redactPiiInTags } from '$lib/server/stripe/pii-redaction';
+import { sendDiscordAlert } from '#lib/server/discord-alert.ts';
+import { logger } from '#lib/server/logger.ts';
+import { redactPii, redactPiiInTags } from '#lib/server/stripe/pii-redaction.ts';
 
 /**
  * Stripe 領域の Discord alert kind (Phase 6 子 5 §3 §6 SSOT)。

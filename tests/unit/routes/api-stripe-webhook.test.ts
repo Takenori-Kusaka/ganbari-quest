@@ -20,7 +20,7 @@ const WEBHOOK_SECRET = 'whsec_test_for_unit_tests_only_1497';
 // ---------- Mocks ----------
 
 // #2719 (Phase 7 PR-3b prerequisite): yearly 経路廃止に伴い `getPlans()` mock を monthly 2 種に絞る。
-vi.mock('$lib/server/stripe/config', () => ({
+vi.mock('#lib/server/stripe/config.ts', () => ({
 	getWebhookSecret: () => WEBHOOK_SECRET,
 	getPlans: () => ({
 		monthly: { priceId: 'price_monthly_123', amount: 500, interval: 'month', label: '月額' },
@@ -42,7 +42,7 @@ vi.mock('$lib/server/stripe/config', () => ({
 
 const mockHandleWebhookEvent = vi.fn().mockResolvedValue(undefined);
 
-vi.mock('$lib/server/services/stripe-service', async () => {
+vi.mock('#lib/server/services/stripe-service.ts', async () => {
 	// verifyWebhookSignature は Stripe の constructEvent を使った実装をインライン化する
 	// （getStripeClient() のモックを避けるため直接 Stripe インスタンスを生成）
 	const StripeImport = (await import('stripe')).default;
@@ -62,7 +62,7 @@ vi.mock('$lib/server/services/stripe-service', async () => {
 	};
 });
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
 

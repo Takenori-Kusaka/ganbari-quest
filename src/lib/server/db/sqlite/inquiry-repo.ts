@@ -1,7 +1,7 @@
 // SQLite implementation of IInquiryRepo
 // settings テーブルに inquiry: プレフィックスで問い合わせを保存
 
-import { todayDateJST } from '$lib/domain/date-utils';
+import { todayDateJST } from '#lib/domain/date-utils.ts';
 import { db } from '../client';
 import type { InquiryRecord } from '../interfaces/inquiry-repo.interface';
 import { settings } from '../schema';

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { getScreenshotMode } from '$lib/features/demo/screenshot-mode.js';
+import { getScreenshotMode } from '#lib/features/demo/screenshot-mode.js';
 
 interface Props {
 	message?: string;

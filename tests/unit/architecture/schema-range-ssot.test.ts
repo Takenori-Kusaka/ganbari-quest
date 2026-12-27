@@ -19,14 +19,14 @@
 //       と wire Valibot
 //       (ActivityPackItemSchema / RewardSetItemSchema / ChecklistItemSchema / ChallengeSetItemSchema /
 //       RulePresetItemSchema) が値域 SSOT 定数
-//       (`$lib/domain/validation/{activity,special-reward,checklist,challenge-set,rule-preset}.ts`)
+//       (`#lib/domain/validation/{activity,special-reward,checklist,challenge-set,rule-preset}.ts`)
 //       の同一境界で受理/拒否する (boundary probe による behavior-level の同値表明)。実 validator を
 //       oracle として呼ぶため、どちらか一方が SSOT 定数を離れて literal を直書き (再ドリフト) すると
 //       必ず fail する (#3153 oracle 方式の拡張)。
 
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
-import { asChildId } from '$lib/domain/ids';
+import { asChildId } from '#lib/domain/ids.ts';
 import {
 	ACTIVITY_AGE_MAX,
 	ACTIVITY_AGE_MIN,
@@ -37,7 +37,7 @@ import {
 	ACTIVITY_NAME_MAX,
 	ACTIVITY_TRIGGER_HINT_MAX,
 	createActivitySchema,
-} from '$lib/domain/validation/activity';
+} from '#lib/domain/validation/activity.ts';
 import {
 	CHALLENGE_BASE_TARGET_MAX,
 	CHALLENGE_BASE_TARGET_MIN,
@@ -49,13 +49,13 @@ import {
 	CHALLENGE_REWARD_POINTS_MIN,
 	CHALLENGE_TITLE_MAX,
 	challengeSetItemSchema,
-} from '$lib/domain/validation/challenge-set';
+} from '#lib/domain/validation/challenge-set.ts';
 import {
 	CHECKLIST_ICON_MAX_GRAPHEMES,
 	CHECKLIST_LABEL_MAX,
 	CHECKLIST_ORDER_MIN,
 	checklistItemSchema,
-} from '$lib/domain/validation/checklist';
+} from '#lib/domain/validation/checklist.ts';
 import {
 	RULE_DESCRIPTION_MAX,
 	RULE_ICON_MAX_GRAPHEMES,
@@ -63,7 +63,7 @@ import {
 	RULE_POINT_MIN,
 	RULE_TITLE_MAX,
 	rulePresetItemSchema,
-} from '$lib/domain/validation/rule-preset';
+} from '#lib/domain/validation/rule-preset.ts';
 import {
 	grantSpecialRewardSchema,
 	REWARD_CATEGORIES,
@@ -72,13 +72,13 @@ import {
 	REWARD_POINTS_MAX,
 	REWARD_POINTS_MIN,
 	REWARD_TITLE_MAX,
-} from '$lib/domain/validation/special-reward';
-import { ActivityPackItemSchema } from '$lib/marketplace/schemas/activity-pack-schema';
-import { ChallengeSetItemSchema } from '$lib/marketplace/schemas/challenge-set-schema';
-import { ChecklistItemSchema } from '$lib/marketplace/schemas/checklist-schema';
-import { RewardSetItemSchema } from '$lib/marketplace/schemas/reward-set-schema';
-import { RulePresetItemSchema } from '$lib/marketplace/schemas/rule-preset-schema';
-import { MARKETPLACE_TYPE_CODES, type MarketplaceTypeCode } from '$lib/marketplace/types';
+} from '#lib/domain/validation/special-reward.ts';
+import { ActivityPackItemSchema } from '#lib/marketplace/schemas/activity-pack-schema.ts';
+import { ChallengeSetItemSchema } from '#lib/marketplace/schemas/challenge-set-schema.ts';
+import { ChecklistItemSchema } from '#lib/marketplace/schemas/checklist-schema.ts';
+import { RewardSetItemSchema } from '#lib/marketplace/schemas/reward-set-schema.ts';
+import { RulePresetItemSchema } from '#lib/marketplace/schemas/rule-preset-schema.ts';
+import { MARKETPLACE_TYPE_CODES, type MarketplaceTypeCode } from '#lib/marketplace/types.ts';
 
 // ── (1) no-silent-gap 分類 ──────────────────────────────────────────
 

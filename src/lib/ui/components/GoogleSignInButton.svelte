@@ -7,7 +7,7 @@
  * - フォント: Roboto 500 (medium)
  * - 最小サイズ・パディング・角丸はガイドライン準拠
  */
-import { UI_COMPONENTS_LABELS } from '$lib/domain/labels';
+import { UI_COMPONENTS_LABELS } from '#lib/domain/labels.ts';
 
 interface Props {
 	/** ボタンテキスト（デフォルト: "Google でログイン"） */

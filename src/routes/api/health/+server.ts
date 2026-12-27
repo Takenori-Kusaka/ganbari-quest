@@ -3,20 +3,20 @@ import {
 	type BackupHealthVerdict,
 	evaluateBackupHealth,
 	isBackupNotificationConfigured,
-} from '$lib/domain/backup-health';
+} from '#lib/domain/backup-health.ts';
 import {
 	evaluateSchedulerHealth,
 	expectedIntervalMinutes,
 	type SchedulerHealthVerdict,
-} from '$lib/domain/scheduler-health';
-import { isHeartbeatTrustworthy, readCronHeartbeat } from '$lib/server/cron/cron-heartbeat';
-import { scheduleRegistry } from '$lib/server/cron/schedule-registry';
-import { probePg, probeSqlite, type SqliteProbeResult } from '$lib/server/db/probe';
+} from '#lib/domain/scheduler-health.ts';
+import { isHeartbeatTrustworthy, readCronHeartbeat } from '#lib/server/cron/cron-heartbeat.ts';
+import { scheduleRegistry } from '#lib/server/cron/schedule-registry.ts';
+import { probePg, probeSqlite, type SqliteProbeResult } from '#lib/server/db/probe.ts';
 import {
 	getPgliteBackupStatus,
 	type PgliteBackupStatus,
-} from '$lib/server/services/pglite-backup-service';
-import { APP_VERSION } from '$lib/version';
+} from '#lib/server/services/pglite-backup-service.ts';
+import { APP_VERSION } from '#lib/version.ts';
 import type { RequestHandler } from './$types';
 
 const DATA_SOURCE = process.env.DATA_SOURCE ?? 'sqlite';

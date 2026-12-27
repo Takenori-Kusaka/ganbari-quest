@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as v from 'valibot';
 import { describe, expect, test } from 'vitest';
-import { ChallengeSetPayloadSchema } from '$lib/marketplace/schemas/challenge-set-schema.js';
+import { ChallengeSetPayloadSchema } from '#lib/marketplace/schemas/challenge-set-schema.js';
 
 describe('ChallengeSetPayloadSchema', () => {
 	test('ひな祭り型 challenge (monthDay 03-03 / categoryId=3 / durationDays=3) で success', () => {

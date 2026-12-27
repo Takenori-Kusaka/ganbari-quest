@@ -16,8 +16,8 @@ import {
 } from '../../../src/lib/server/services/ops-service';
 
 // ops-service は repo / Stripe を import するため、文面の組み立てだけを見る本 test では外す
-vi.mock('$lib/server/db/factory', () => ({ getRepos: vi.fn() }));
-vi.mock('$lib/server/stripe/client', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({ getRepos: vi.fn() }));
+vi.mock('#lib/server/stripe/client.ts', () => ({
 	isStripeEnabled: () => false,
 	getStripeClient: vi.fn(),
 }));

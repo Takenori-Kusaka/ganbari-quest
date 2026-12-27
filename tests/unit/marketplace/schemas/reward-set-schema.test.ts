@@ -4,7 +4,7 @@
 
 import * as v from 'valibot';
 import { describe, expect, test } from 'vitest';
-import { RewardSetPayloadSchema } from '$lib/marketplace/schemas/reward-set-schema.js';
+import { RewardSetPayloadSchema } from '#lib/marketplace/schemas/reward-set-schema.js';
 
 describe('RewardSetPayloadSchema', () => {
 	test('valid payload で success', () => {

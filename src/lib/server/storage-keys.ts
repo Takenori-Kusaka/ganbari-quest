@@ -2,7 +2,7 @@
 // テナントプレフィックス付きストレージキー生成ユーティリティ
 
 import { randomUUID } from 'node:crypto';
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 
 /** テナントルートプレフィックス（一括削除用） */
 export function tenantPrefix(tenantId: string): string {

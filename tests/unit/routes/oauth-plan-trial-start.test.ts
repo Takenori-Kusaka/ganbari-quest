@@ -14,7 +14,7 @@ const mockExchangeCodeForTokens = vi.fn();
 const mockVerifyOAuthState = vi.fn();
 const mockStartTrial = vi.fn();
 
-vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
+vi.mock('#lib/server/auth/providers/cognito-oauth.ts', () => ({
 	buildAuthorizeUrl: mockBuildAuthorizeUrl,
 	exchangeCodeForTokens: mockExchangeCodeForTokens,
 	setIdentityCookie: vi.fn(),
@@ -23,7 +23,7 @@ vi.mock('$lib/server/auth/providers/cognito-oauth', () => ({
 }));
 // #4702 (QM #4748): callback は「このログインで初めてアカウントが作られる」ときだけ trial-start へ回す。
 // 本 file は plan cookie の往復と trial-start 本体を見るため、identity あり + 既存アカウント無しで固定する。
-vi.mock('$lib/server/auth/factory', () => ({
+vi.mock('#lib/server/auth/factory.ts', () => ({
 	getAuthProvider: () => ({
 		resolveIdentity: vi.fn(async () => ({
 			type: 'cognito',
@@ -33,17 +33,17 @@ vi.mock('$lib/server/auth/factory', () => ({
 		})),
 	}),
 }));
-vi.mock('$lib/server/auth/post-login-landing', () => ({
+vi.mock('#lib/server/auth/post-login-landing.ts', () => ({
 	resolvePostLoginLanding: vi.fn(async (_e: unknown, _i: unknown, path: string) => path),
 }));
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({ auth: { findUserByEmail: vi.fn(async () => null) } }),
 }));
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
-vi.mock('$lib/server/services/trial-service', () => ({
+vi.mock('#lib/server/services/trial-service.ts', () => ({
 	startTrial: mockStartTrial,
 	// #4501: tier は呼び出し側が選ばず、この定数で固定される (FR-2 premium 固定)。
 	// 'family' は DB / 内部 tier コードに残る旧名で、顧客向け表示名が 'premium'。

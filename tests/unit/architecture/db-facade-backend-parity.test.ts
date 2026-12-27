@@ -27,7 +27,7 @@ const DB_DIR = resolve(REPO_ROOT, 'src/lib/server/db');
 const STATIC_IMPORT_SPECIFIER = /\b(?:import|export)\b[^;'"]*?\bfrom\s*(['"])([^'"\n]+)\1/g;
 const DYNAMIC_IMPORT_SPECIFIER = /\b(?:import|require)\s*\(\s*(['"`])([^'"`\n]+)\1\s*\)/g;
 const FORBIDDEN =
-	/^(?:\.\/(?:sqlite|dsql|demo)\/|\.\/client$|\$lib\/server\/db\/(?:sqlite|dsql|demo)\/|\$lib\/server\/db\/client$)/;
+	/^(?:\.\/(?:sqlite|dsql|demo)\/|\.\/client(?:\.ts)?$|[$#]lib\/server\/db\/(?:sqlite|dsql|demo)\/|[$#]lib\/server\/db\/client(?:\.ts)?$)/;
 
 function importSpecifiers(source: string): string[] {
 	const out: string[] = [];

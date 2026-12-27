@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	buildPlaceholderAvatarSvg,
 	PLACEHOLDER_AVATAR_CONTENT_TYPE,
-} from '$lib/domain/placeholder-avatar';
+} from '#lib/domain/placeholder-avatar.ts';
 
 describe('buildPlaceholderAvatarSvg (#4413)', () => {
 	it('ニックネームの頭文字を SVG のテキストに埋める', () => {

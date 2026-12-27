@@ -32,7 +32,7 @@
 //     複数 child 家庭で本 facade を使うのは legacy path のみ。
 
 import { sql } from 'drizzle-orm';
-import { type ActivityId, asActivityId, asCategoryId, asChildId } from '$lib/domain/ids';
+import { type ActivityId, asActivityId, asCategoryId, asChildId } from '#lib/domain/ids.ts';
 import type { IActivityRepo } from '../interfaces/activity-repo.interface';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
 import type { Activity, ActivityLog, ActivityLogSummary, ActivityPriority } from '../types';

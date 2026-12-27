@@ -32,21 +32,21 @@ const { mockSendPush, mockSendWeeklyEmail, mockGetLicenseInfo, mockResolvePlanTi
 		mockGenerate: vi.fn(),
 	}));
 
-vi.mock('$lib/server/db/factory', () => ({ getRepos: () => mockRepos }));
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({ getRepos: () => mockRepos }));
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
-vi.mock('$lib/server/services/notification-service', () => ({
+vi.mock('#lib/server/services/notification-service.ts', () => ({
 	sendPushNotification: mockSendPush,
 }));
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendWeeklyReportEmail: mockSendWeeklyEmail,
 }));
-vi.mock('$lib/server/services/license-service', () => ({ getLicenseInfo: mockGetLicenseInfo }));
-vi.mock('$lib/server/services/plan-limit-service', () => ({
+vi.mock('#lib/server/services/license-service.ts', () => ({ getLicenseInfo: mockGetLicenseInfo }));
+vi.mock('#lib/server/services/plan-limit-service.ts', () => ({
 	resolveFullPlanTier: mockResolvePlanTier,
 }));
-vi.mock('$lib/server/services/weekly-report-service', () => ({
+vi.mock('#lib/server/services/weekly-report-service.ts', () => ({
 	generateWeeklyReport: mockGenerate,
 }));
 

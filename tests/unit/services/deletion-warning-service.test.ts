@@ -21,7 +21,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // Mocks
 // ============================================================
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
 	logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), critical: vi.fn() },
 }));
 
@@ -29,7 +29,7 @@ vi.mock('$lib/server/logger', () => ({
 const { mockEnv } = vi.hoisted(() => ({
 	mockEnv: {} as Record<string, string | undefined>,
 }));
-vi.mock('$lib/runtime/env', () => ({ env: mockEnv }));
+vi.mock('#lib/runtime/env.ts', () => ({ env: mockEnv }));
 
 /** settings KV (tenantId 込みの複合キーで保持する) */
 const settingsStore = new Map<string, string>();
@@ -50,7 +50,7 @@ const mockListAllTenants = vi.fn();
 const mockFindTenantMembers = vi.fn();
 const mockFindUserById = vi.fn();
 
-vi.mock('$lib/server/db/factory', () => ({
+vi.mock('#lib/server/db/factory.ts', () => ({
 	getRepos: () => ({
 		auth: {
 			listAllTenants: mockListAllTenants,
@@ -66,13 +66,13 @@ vi.mock('$lib/server/db/factory', () => ({
 }));
 
 const mockSendWarning = vi.fn(async (_params: unknown) => true);
-vi.mock('$lib/server/services/email-service', () => ({
+vi.mock('#lib/server/services/email-service.ts', () => ({
 	sendDeletionWarningEmail: (params: unknown) => mockSendWarning(params),
 }));
 
 // restore の副作用 (sent_at クリア) を実物で検証するため grace-period-service は mock しない。
 // purge 経路 (dynamic import) には触れないが、import 解決のため spy を置く。
-vi.mock('$lib/server/services/account-deletion-service', () => ({
+vi.mock('#lib/server/services/account-deletion-service.ts', () => ({
 	deleteOwnerOnlyAccount: vi.fn(),
 	deleteOwnerFullDelete: vi.fn(),
 }));
@@ -81,11 +81,11 @@ import {
 	DELETION_WARNING_DAYS_BEFORE,
 	DELETION_WARNING_SENT_KEY,
 	runDeletionWarningEmails,
-} from '$lib/server/services/deletion-warning-service';
+} from '#lib/server/services/deletion-warning-service.ts';
 import {
 	DELETION_GRACE_PERIOD_DAYS,
 	restoreSoftDeletedTenant,
-} from '$lib/server/services/grace-period-service';
+} from '#lib/server/services/grace-period-service.ts';
 
 // ============================================================
 // Helpers

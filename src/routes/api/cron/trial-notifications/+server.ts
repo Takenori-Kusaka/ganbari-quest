@@ -11,10 +11,10 @@
 // tenantIds を省略した場合はアクティブなトライアルを持つ全テナントを対象にする。
 
 import { json } from '@sveltejs/kit';
-import { verifyCronAuth } from '$lib/server/auth/cron-auth';
-import { getRepos } from '$lib/server/db/factory';
-import { logger } from '$lib/server/logger';
-import { processTrialNotifications } from '$lib/server/services/trial-notification-service';
+import { verifyCronAuth } from '#lib/server/auth/cron-auth.ts';
+import { getRepos } from '#lib/server/db/factory.ts';
+import { logger } from '#lib/server/logger.ts';
+import { processTrialNotifications } from '#lib/server/services/trial-notification-service.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

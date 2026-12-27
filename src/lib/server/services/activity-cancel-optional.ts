@@ -10,13 +10,13 @@
 // 各巻き戻しは runOptionalWrite で隔離し、失敗は optional-write-alert に emit する (記録経路と同じ
 // 観測の形)。core (log-cancel / ledger 返金 / status / mastery) は既に確定済のため rollback しない。
 
-import type { ActivityId, CategoryId, ChildId } from '$lib/domain/ids';
-import { runOptionalWrite } from '$lib/server/db/dsql/optional-write-guard';
-import { revertMustCompletionBonusIfBroken } from '$lib/server/services/activity-service';
-import { revertChildChallengeProgress } from '$lib/server/services/child-challenge-service';
-import { reconcileComboBonus } from '$lib/server/services/combo-service';
-import { revertMissionCompletion } from '$lib/server/services/daily-mission-service';
-import { createOptionalWriteFailureHandler } from '$lib/server/services/optional-write-alert';
+import type { ActivityId, CategoryId, ChildId } from '#lib/domain/ids.ts';
+import { runOptionalWrite } from '#lib/server/db/dsql/optional-write-guard.ts';
+import { revertMustCompletionBonusIfBroken } from '#lib/server/services/activity-service.ts';
+import { revertChildChallengeProgress } from '#lib/server/services/child-challenge-service.ts';
+import { reconcileComboBonus } from '#lib/server/services/combo-service.ts';
+import { revertMissionCompletion } from '#lib/server/services/daily-mission-service.ts';
+import { createOptionalWriteFailureHandler } from '#lib/server/services/optional-write-alert.ts';
 
 export interface CancelOptionalRevertResult {
 	/** コンボ差分 (負 = 巻き戻し、0 = 変化なし) */
@@ -81,10 +81,10 @@ export async function revertOptionalAwardsOnCancel(input: {
 		'focus_bonus_revert',
 		async () => {
 			const { revertFocusBonusIfBroken, selectRecommendations } = await import(
-				'$lib/server/services/recommendation-service'
+				'#lib/server/services/recommendation-service.ts'
 			);
-			const { getChildActivities } = await import('$lib/server/services/activity-service');
-			const { getChildById } = await import('$lib/server/services/child-service');
+			const { getChildActivities } = await import('#lib/server/services/activity-service.ts');
+			const { getChildById } = await import('#lib/server/services/child-service.ts');
 			const child = await getChildById(childId, tenantId);
 			if (!child) return 0;
 			const childActs = await getChildActivities(childId, tenantId, { childAge: child.age });

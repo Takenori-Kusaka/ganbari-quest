@@ -2,7 +2,7 @@
 // #4719: 使用時間ログ (#1292) の backend 共通 interface。
 // facade (usage-log-repo.ts) は factory (getRepos().usageLog) 経由で backend を選ぶ
 // (sqlite 固定 import を残さない、#4680 class)。
-import type { ChildId } from '$lib/domain/ids';
+import type { ChildId } from '#lib/domain/ids.ts';
 
 export interface UsageLog {
 	/** backend の行 id (sqlite: 数値 id の文字列 / pg: uuid)。 */
