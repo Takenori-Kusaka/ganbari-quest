@@ -242,6 +242,10 @@ workflow が渡す口・アプリ側のチャネル定義まで持たない（�
 anti-engagement の運用者版）。復活させる場合は決裁をやり直すこと — 配線だけ戻すと
 `tests/unit/architecture/notification-channels-not-owned.test.ts` が CI で落ちる。
 
+**営業レポートは別経路で送る。** 運用 AI ボットが処理するため、`sales-report.yml` が前日（JST）の新規登録・
+無料体験の開始を 1 日 1 通にまとめ、SNS topic `ganbari-quest-ops-alerts` に流す（運用メールと incident
+チャネルに届く）。1 件ごとの通知はしない。動きが無い日は送らず、本文は件数だけにする（§4.6）。
+
 ### 4.6 通知 payload に顧客識別子を載せない（#4174 Q3 の PO 決裁）
 
 Discord は運用者の機器ではなく外部 SaaS で、embed は**チャットログとして永続化される**。

@@ -188,6 +188,7 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 | `cost-audit.yml` | N/A（schedule monthly / dispatch） | — | — | 定期監査 |
 | `code-quality-weekly.yml` | N/A（schedule weekly / dispatch） | — | — | 定期監査 |
 | `security-scan.yml` | N/A（schedule quarterly / dispatch） | — | — | 定期監査 |
+| `sales-report.yml` | N/A（schedule daily / dispatch） | — | — | 定期レポート |
 | `weekly-report.yml` | N/A（schedule weekly / dispatch） | — | — | 定期レポート |
 | `close-leak-report.yml` | N/A（schedule weekly / dispatch、main 反映済 open issue の close漏れ候補を job summary へ report。auto-close なし = `issues: read` のみ） | — | — | 定期レポート（#3459、検出 SSOT は `scripts/audit/close-leak-report.mjs`） |
 
