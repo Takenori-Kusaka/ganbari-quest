@@ -229,7 +229,12 @@ export class OpsStack extends cdk.Stack {
 		});
 		opsAlertForwarder.node.addDependency(opsAlertForwarderLogGroup);
 
-		opsTopic.addSubscription(new subscriptions.LambdaSubscription(opsAlertForwarder));
+		// `emailOnly` 付き (ヘルスチェック) は送り手が Discord へ直接出すため転送しない。
+		opsTopic.addSubscription(
+			new subscriptions.LambdaSubscription(opsAlertForwarder, {
+				filterPolicy: { emailOnly: sns.SubscriptionFilter.notExistsFilter() },
+			}),
+		);
 
 		const alarmAction = new cw_actions.SnsAction(opsTopic);
 
@@ -822,8 +827,8 @@ export class OpsStack extends cdk.Stack {
 
 		// #1214: CloudFront は geoRestriction('JP') を掛けているため、us-east-1 Lambda
 		// からは常時 403 になる。Function URL (authType: NONE) を直叩きして Lambda/DB の
-		// 生存確認に用途を限定する。CloudFront 層の障害は本 Lambda では検知できない
-		// （別途 CloudWatch Synthetics 等で補完する方針 — 本 Issue のスコープ外）。
+		// 生存確認をする。公開 URL は EDGE_CHECK_URL で別に確認し、403 を「DNS / TLS / CloudFront は
+		// 生きている」と読む。
 		// #1469: 週次実行統計を保持する SSM パラメータ
 		const weeklyStatsParam = new ssm.StringParameter(this, 'HealthCheckWeeklyStats', {
 			parameterName: '/ganbari-quest/health-check/weekly-stats',
@@ -840,9 +845,12 @@ export class OpsStack extends cdk.Stack {
 			runtime: lambda.Runtime.NODEJS_22_X,
 			architecture: lambda.Architecture.ARM_64,
 			memorySize: 128,
-			timeout: cdk.Duration.seconds(30),
+			// 確認 10s + 待ち 10s + 再確認 10s + 通知。30s だと全断時に通知前に打ち切られる。
+			timeout: cdk.Duration.seconds(60),
 			environment: {
 				HEALTH_CHECK_URL: props.functionUrl.url,
+				EDGE_CHECK_URL: 'https://ganbari-quest.com/',
+				OPS_TOPIC_ARN: opsTopic.topicArn,
 				SSM_WEEKLY_STATS_PARAM: weeklyStatsParam.parameterName,
 				...(discordWebhookHealth ? { DISCORD_WEBHOOK_HEALTH: discordWebhookHealth } : {}),
 			},
@@ -852,6 +860,7 @@ export class OpsStack extends cdk.Stack {
 			},
 		});
 		healthCheckFn.node.addDependency(healthCheckLogGroup);
+		opsTopic.grantPublish(healthCheckFn);
 
 		// #1470: 前回通知ステータス永続化用 SSM パラメータ（初期値 "normal"）
 		const lastNotifiedStatusParam = new ssm.StringParameter(this, 'HealthCheckLastNotifiedStatus', {

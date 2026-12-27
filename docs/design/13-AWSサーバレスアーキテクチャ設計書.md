@@ -282,13 +282,15 @@ dashboard `ganbari-quest-ops` には SLO 行（直近 30 日の可用性とレ�
 | 層 | 実装 | 対象 | 検知できる障害 | 検知できない障害 |
 |----|------|------|--------------|----------------|
 | L1: アプリ層 | Health Check Lambda (`ganbari-quest-health-check`) → **Lambda Function URL** を 1 時間ごとに GET | Lambda / DSQL / アプリケーションコード | 500 / タイムアウト / DB 接続失敗 | CloudFront 障害 / WAF 誤検知 / DNS 障害 / TLS 証明書期限切れ |
-| L2: エッジ層 | （別 Issue で補完予定。CloudWatch Synthetics を JP 許可リージョンで、または UptimeRobot 等を `ganbari-quest.com` 宛に設定） | CloudFront / Route 53 / ACM / geoRestriction | L1 で検知できないエッジ層の失敗 | アプリ層の内部障害（L1 の役割） |
+| L2: エッジ層 | 同じ Lambda → 公開 URL（`https://ganbari-quest.com/`）を同時に GET。us-east-1 からは地理制限の 403 が正常な応答のため、**500 未満なら生存**とみなす | DNS / TLS 証明書 / CloudFront | 名前解決の失敗 / 証明書期限切れ / 接続不可 / 5xx | 日本からのアクセスだけに起きる障害（CloudFront → Lambda 間の不通、WAF 誤検知など） |
 
 **なぜ L1 が Function URL 直叩きなのか（#1214）**: CloudFront に `geoRestriction('JP')` (`infra/lib/network-stack.ts`) が掛かっているため、us-east-1 の Lambda IP から `https://ganbari-quest.com/api/health` を叩くと常時 403 になる（#1121 導入時の盲点）。Function URL (`authType: NONE`) を直接叩くことで地理制限を迂回し、「L1 = アプリ層の生存確認」という責務に集中させる。Function URL は CloudFront 背後の実体なので公開 URL としては露出しない方針を維持する。
 
 **Lambda 環境変数**:
 - `HEALTH_CHECK_URL`: `compute.functionUrl.url`（CDK cross-stack 参照）。末尾スラッシュは Lambda 側で trim するため、何が来ても `/api/health` 連結が破綻しない
 - `DISCORD_WEBHOOK_HEALTH`: 通知先 webhook（`-c discordWebhookHealth=...`、未設定時は通知スキップ）
+- `EDGE_CHECK_URL`: 公開 URL。未設定なら L2 を確認しない
+- `OPS_TOPIC_ARN`: 運用メールの SNS topic（`ganbari-quest-ops-alerts`）。障害・復旧・週次サマリーを Discord と同じ内容で送る。属性 `emailOnly` を付け、Discord 転送 Lambda には渡さない（二重投稿の防止）
 
 ### 3.5 NetworkStack
 

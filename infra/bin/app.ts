@@ -122,7 +122,7 @@ new OpsStack(app, `${appName}Ops`, {
 	opsEmail,
 	discordWebhookHealth,
 	// #4189: CloudWatch アラームの転送先 (オーナー決裁 2026-08-03、案 B)。
-	// **メール subscription はもう張らない**ため、これが空だと alarm が鳴っても誰にも届かない。
+	// メール (`opsEmail`) と併用する。空だと Discord に出ないため、
 	// deploy.yml 側で空を検出して deploy を止める。
 	discordWebhookIncident: app.node.tryGetContext('discordWebhookIncident') as string | undefined,
 });
