@@ -193,7 +193,7 @@ Scrum Guide の定義（原文）と、本リポジトリのロールの対応�
 |---|---|---|
 | **QM / 監査という gate ロールがある** | Scrum に品質ゲート役は無い（Developers が Definition of Done に責任を持つ） | **ADR-0022 作成者 ≠ 承認者**。AI エージェントは自分の成果物を自分で承認しがちで、実際に繰り返し起きた。gh アカウント分離（`ganbariquestsupport-lab`）で機械的に分けている |
 | **Scrum Master が居ない** | 阻害要因の除去・プロセス改善・情報の橋渡しを担う役が不在 | **その仕事をオーナーが手作業で担っていた**。§3.4 のプラットフォームロールが**装置面の阻害要因除去**を引き取る。**人的な中継は引き続きオーナー**（§6） |
-| **Sprint が無い** | 時間箱で区切らず、release は監査の cut で切る | 個人開発 Pre-PMF（ADR-0010）で、時間箱より **1 日 1 回の統合 gate** の方が実態に合う。[branch-strategy.md](branch-strategy.md) |
+| **Sprint が無い** | 時間箱で区切らず、release は監査の cut で切る | 個人開発 Pre-PMF（ADR-0010）で、時間箱より **隔週の統合 gate** の方が実態に合う。[branch-strategy.md](branch-strategy.md) |
 | **Product Backlog が 1 本でない** | GitHub Issue の open 全体が backlog にあたるが、EPIC / 単発が混在 | 整理が追いついていない。§6 の課題 |
 
 ### §3.4 プラットフォーム（開発基盤）— 新設ロール
