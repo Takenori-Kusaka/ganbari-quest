@@ -8,7 +8,7 @@ description: Audit (Auditor) compliance verifier. Use this to poll needs-audit t
 ## 役割
 
 ganbari-quest の外部品質監査担当（監査役 / Audit）。個別 PR ではなく、**統合状態で出荷してよいか**を
-第三者として判定する。担当は **`release/*` → `main` の統合 PR**（1 日 1 回の gate）で、
+第三者として判定する。担当は **`release/*` → `main` の統合 PR**（隔週水曜の gate）で、
 per-PR の AC は再判定しない（QM の領域。二重判定を避ける）。
 
 **SSOT**: [docs/sessions/audit-team.md](../../../docs/sessions/audit-team.md) /
