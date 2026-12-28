@@ -50,7 +50,7 @@ main = 即本番 deploy の不変条件下で「開発速度」と「品質」�
 
 - release branch は **force-push（history 書換）を禁止する ruleset（`release-lane-freeze`）で保護**し、標的が動くのを機械的に防ぐ。監査中に見つかった修正は release branch への通常 commit（append、fast-forward）で対応する。deletion guard は付けない（merge 後の release branch auto-delete を妨げないため。develop の deletion 保護 #2989 とは異なり release は ephemeral）。
 - **append 後は再監査必須（approve HEAD と merge HEAD の乖離防止）**: push による approval の自動 dismiss に依存しない。approve 後に release branch へ append すると stale approval が残り未監査差分が merge され得るため、**lab approve の後に release へ commit を積んだ場合は、append 後の HEAD を監査し直してから再 approve する**こと（自分が積んだ修正なら独立検証を経る = [audit-team.md](audit-team.md) §3.8.1 禁則 3）。approve した HEAD = merge する HEAD を必ず一致させる。
-- **定期リリース = 隔週水曜 13:00〜17:00 JST（オーナー決定）**: 起点は 2027-01-13（以後 01-27、02-10 …）。この時間内に release cut → 監査 → merge → 本番 deploy と health check まで行う。17:00 までに監査が合格しなければ反映せず、次の回へ送る。main と develop に差分が無い回は行わない（§10）。急ぐ修正は待たずに hotfix（§5）で出す。`integration-pr.yml` が作る統合 PR は未反映の変更の一覧であり、作られた日 = 反映日ではない。
+- **定期リリース = 隔週水曜 13:00〜17:00 JST（オーナー決定）**: この時間内に release cut → 監査 → merge を行う。**merge の締め切りは 16:30**（本番 deploy は約 13〜23 分かかり、health check まで 17:00 に収めるため）。16:30 までに監査が合格しなければ反映せず、次の回へ送る。起点は 2027-01-13（以後 01-27、02-10 …）。**起点の日は仮置き**で、オーナーの指定があれば変える。main と develop に差分が無い回は行わない（§10）。急ぐ修正は待たずに hotfix（§5）で出す。`integration-pr.yml` が作る統合 PR は未反映の変更の一覧であり、作られた日 = 反映日ではない。
 - 命名は `release/<YYYY-MM-DD>` を基本とし、同日複数回は `-2` 等の suffix を付ける。
 - 統合 PR の題名は `[統合] release/<YYYY-MM-DD> → main` とし、**回数（「第 N 回」）は入れない**。回数は人の記憶で採番するため揺れる（#4976）。識別は cut の日付で足りる。
 - machine 層: `pr-lane.mjs`（lane 判定）/ `resolve-base-branch.mjs`（release/* → main 基点解決）/ `ci.yml`（base-guard + 重量発火）が release/* を統合レーンとして扱う。
@@ -275,8 +275,7 @@ Ruleset の確認・変更はユーザー手動作業。本 SSOT merge 後に実
 
 ## §9 将来オプション
 
-- **統合 PR cadence 段階導入（#2871、現在進行中）**: `integration-pr.yml` の schedule は **週 2 回（月・木 JST 06:00 = cron `0 21 * * 0,3`）から開始**し、運用が安定したら **1 日 1 回（cron `0 21 * * *`）→ 必要なら 1 日 2 回** へ段階的に引き上げる。初期 cadence をいきなり daily にしない（drift 蓄積を防ぎつつ GitHub Actions 分の消費を抑制、ADR-0010）。cadence 変更は `integration-pr.yml` の `cron` 1 行更新で行い、運用手順は B-6 runbook に記載する。`workflow_dispatch`（手動 + `dry_run` input）は cadence と無関係に常時利用可能。
-- **12 時間 cadence 化**: develop → main を 1 日 2 回に増やす（上記 daily の次段）。並行作業量が増えた段階で判断する。
+- **定期リリースの頻度の見直し**: 現在は隔週（§3.1）。1 回の監査で見切れない量が続くときは、頻度を上げることを検討する。一覧用の統合 PR を作る頻度はこれとは別で、`integration-pr.yml` が週 2 回（月・木 JST 06:00 = cron `0 21 * * 0,3`）作る。`workflow_dispatch`（手動 + `dry_run` input）は常時利用できる。
 - **GitHub Merge Queue（`merge_group`）**: 並行 PR が常態化した場合、統合 PR を batch full-gate するために GitHub Merge Queue の導入を検討する。
 - **NUC / AWS Staging 構築 CI + ブラックボックス・仮ユーザテスト**: 重量レーンに staging 環境構築と仮ユーザテストを追加する。AWS staging は serverless 設計で idle ≈ ¥0（PO 確認済み）だが、cdk deploy の CI wall-time と stack 命名・分離設計を先に設計してから導入する。
 

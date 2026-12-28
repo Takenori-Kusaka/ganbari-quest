@@ -23,10 +23,8 @@
 #   - deploy.yml / pages.yml の trigger に触れない (main 不変条件、#2949 no-go / AC7)。
 #     本 workflow は deploy 系と独立した別 workflow として schedule / dispatch を購読する。
 #
-# cadence 段階導入 (AC6、branch-strategy.md §9):
-#   初期 = 週 1-2 回 cron (月・木の UTC 21:00 = JST 06:00) から開始。運用安定後に daily へ引き上げる
-#   (daily 化は cron を '0 21 * * *' に変更するだけ、B-6 runbook に手順記載)。
-#   段階導入の意図: drift 蓄積を防ぎつつ GitHub Actions 分の消費を抑制 (Pre-PMF、ADR-0010)。
+# 統合 PR を作る頻度 (監査・反映の日程ではない。日程は branch-strategy.md §3.1):
+#   週 2 回 cron (月・木の JST 06:00)。未反映の変更の一覧を新しく保ちつつ GitHub Actions 分の消費を抑制 (Pre-PMF、ADR-0010)。
 #
 # no-diff 早期 exit ガード (branch-strategy.md §10、tracker #3399):
 #   develop==main (git rev-list --count origin/main..origin/develop = 0) の日は upsert / 重量 step を
@@ -38,7 +36,7 @@ name: integration-pr
 
 on:
   schedule:
-    # 週 2 回 (月・木) JST 06:00 = UTC 前日 21:00。daily 化は '0 21 * * *' へ変更 (B-6 runbook)。
+    # 週 2 回 (月・木) JST 06:00 = UTC 前日 21:00。
     - cron: '0 21 * * 0,3'
   workflow_dispatch:
     inputs:
@@ -303,11 +301,11 @@ jobs:
 
       # ----------------------------------------------------------------------
       # 7b. drift 通知 (Discord) — 前回統合から DRIFT_NOTIFY_DAYS 日を超えたら出す (#4976)
-      #     統合の cadence は週 1。cut / 監査 / merge は人の手番のため、手番が止まった日を
+      #     統合の cadence は隔週 (branch-strategy.md §3.1)。cut / 監査 / merge は人の手番のため、手番が止まった日を
       #     機械で知らせる。PR 本数ではなく経過日数で見る (AI 駆動の開発では本数が意味を持たない)。
       #     dry_run でも通知する: dry_run が止めるのは PR の発行であって、drift の事実の通知ではない。
       # ----------------------------------------------------------------------
-      - name: Notify drift (前回統合から 7 日超)
+      - name: Notify drift (前回統合から 14 日超)
         if: >-
           always() &&
           steps.diff.outputs.has_diff == 'true' &&
@@ -317,7 +315,7 @@ jobs:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DRIFT_DAYS: ${{ steps.collect.outputs.drift_days }}
           AHEAD: ${{ steps.diff.outputs.ahead }}
-          DRIFT_NOTIFY_DAYS: '7'
+          DRIFT_NOTIFY_DAYS: '14'
         run: |
           set -euo pipefail
           if ! [[ "$DRIFT_DAYS" =~ ^[0-9]+$ ]]; then
@@ -361,7 +359,7 @@ jobs:
             echo "### develop→main 統合 PR (#2871)"
             echo ""
             echo "- develop 先行 commit 数: ${AHEAD}"
-            echo "- 前回統合からの経過日数: ${DRIFT_DAYS:-不明} 日（7 日超で Discord 通知、#4976）"
+            echo "- 前回統合からの経過日数: ${DRIFT_DAYS:-不明} 日（14 日超で Discord 通知、#4976）"
             if [ "${DRY_RUN}" = "true" ]; then
               echo "- 状態: 🔍 dry-run (PR 未発行、生成 body は上の job summary 参照)"
             elif [ "${CREDS_PRESENT}" = "false" ]; then

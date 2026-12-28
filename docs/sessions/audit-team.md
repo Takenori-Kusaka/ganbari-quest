@@ -145,7 +145,7 @@ ADR-0056 §E が定義する「subagent ≠ QM（役割分離 SSOT）」を、�
 | 項目 | QM（毎時 gate） | 外部品質監査チーム（隔週水曜 gate） |
 |---|---|---|
 | レビュー対象 PR | feature/fix/docs/* → develop | release/* → main 統合 PR（§3.1） |
-| cadence | 毎時 | 隔週水曜 13:00〜17:00 JST（[branch-strategy.md §3.1](branch-strategy.md)） |
+| cadence | 毎時 | 隔週水曜 13:00〜17:00 JST、merge は 16:30 まで（[branch-strategy.md §3.1](branch-strategy.md)） |
 | gate レーン | 軽量レーン（[branch-strategy.md](branch-strategy.md) §4） | 最重厚レーン（同 §4） |
 | 判定の主眼 | per-PR の機能正しさ（AC 充足 / SS / CI 緑 / 場当たり対応検出） | 統合状態の CUJ 横断品質（画面間整合 / 第三者 CUJ 通し体験 / 8 領域監査） |
 | **判定すること** | その PR の AC・実装・テスト・UI の正しさ | 統合後の顧客体験・8 領域 finding・competitive gap・マージ判定エビデンス表 |
