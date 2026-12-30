@@ -173,13 +173,33 @@ export class OpsStack extends cdk.Stack {
 			displayName: 'がんばりクエスト 運用通知',
 		});
 
-		// #4189: 宛先は **Discord に寄せる**。メール subscription は張らない。転送は下記
-		// OpsAlertForwarder が担い、alarm ごとに出す / 出さないを `ops-alert-policy.ts` で
-		// 判定する（**既定は出す**。抑止は恒常発火の是正が進行中の alarm に限った例外）。
-		//
-		// `opsEmail` は DsqlStack の Budget 通知（EMAIL 固定の AWS 仕様）でまだ使うため
-		// props 自体は残すが、**本 topic には subscribe しない**。
-		void opsEmail;
+		// EventBridge の SnsTopic target が topic policy を作ると、同一アカウントからの送信を許す
+		// SNS 既定の policy が置き換わる。CloudWatch Alarms も明示しないと alarm は 1 通も届かない。
+		opsTopic.addToResourcePolicy(
+			new iam.PolicyStatement({
+				sid: 'AllowCloudWatchAlarms',
+				principals: [new iam.ServicePrincipal('cloudwatch.amazonaws.com')],
+				actions: ['sns:Publish'],
+				resources: [opsTopic.topicArn],
+				conditions: { StringEquals: { 'aws:SourceAccount': this.account } },
+			}),
+		);
+
+		// 宛先は 2 系統。
+		//   - メール (`opsEmail`): 運用 AI ボットが受信して処理する。SNS の原文がそのまま届き、
+		//     `ops-alert-policy.ts` の抑止は掛からない
+		//   - Discord (#4189): 人が読む。下記 OpsAlertForwarder が転送し、alarm ごとに出す /
+		//     出さないを `ops-alert-policy.ts` で判定する（**既定は出す**）
+		// メールは受信者が AWS の確認リンクを開くまで配信されない（PendingConfirmation）。
+		// EmailSubscription は使わない。アドレス由来の論理 ID が cdk diff / deploy の公開ログに出て、
+		// secret と完全一致しないため GitHub の伏せ字も効かない。
+		if (opsEmail) {
+			new sns.Subscription(this, 'OpsEmailSubscription', {
+				topic: opsTopic,
+				protocol: sns.SubscriptionProtocol.EMAIL,
+				endpoint: opsEmail,
+			});
+		}
 
 		const discordWebhookIncident =
 			props.discordWebhookIncident ??
@@ -272,6 +292,7 @@ export class OpsStack extends cdk.Stack {
 				threshold: 3,
 				evaluationPeriods: 1,
 				comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+				treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
 			});
 		lambdaErrors.addAlarmAction(alarmAction);
 		lambdaErrors.addOkAction(alarmAction);
@@ -294,6 +315,7 @@ export class OpsStack extends cdk.Stack {
 			threshold: 5,
 			evaluationPeriods: 1,
 			comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+			treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
 		});
 		lambdaUrl5xx.addAlarmAction(alarmAction);
 		lambdaUrl5xx.addOkAction(alarmAction);
@@ -315,6 +337,7 @@ export class OpsStack extends cdk.Stack {
 			threshold: 5,
 			evaluationPeriods: 1,
 			comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+			treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
 		});
 		cf5xx.addAlarmAction(alarmAction);
 		cf5xx.addOkAction(alarmAction);
@@ -591,15 +614,21 @@ export class OpsStack extends cdk.Stack {
 
 		// P0: Cron Dispatcher Lambda Errors (#1376 AC6)
 		// CronDispatcherFn が prop として渡された場合のみアラームを作成する（最小構成）
+		//
+		// Errors ではなく AsyncEventsDropped を見る。EventBridge からの非同期呼び出しは、失敗すると
+		// Lambda が 1 分後と 2 分後に自動で再試行する。Errors は 1 回目の失敗で増えるため、再試行で
+		// 回復した一時的な失敗でも鳴る (2026-12-23 / 12-27 の 2 件とも回復済みだった)。
+		// AsyncEventsDropped は再試行を使い切った分だけ増える = その回の cron が実行できなかった。
 		if (props.cronDispatcherFn) {
 			const cronDispatcherErrors = props.cronDispatcherFn
-				.metricErrors({ period: cdk.Duration.minutes(5) })
+				.metric('AsyncEventsDropped', { period: cdk.Duration.minutes(5), statistic: 'Sum' })
 				.createAlarm(this, 'CronDispatcherErrors', {
 					alarmName: 'ganbari-quest-cron-dispatcher-errors',
-					alarmDescription: 'Cron Dispatcher Lambda エラー: 5分間に1回以上 (#1376)',
+					alarmDescription: 'Cron が自動の再試行を使い切っても失敗した: 5分間に1回以上 (#1376)',
 					threshold: 1,
 					evaluationPeriods: 1,
 					comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+					treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
 				});
 			cronDispatcherErrors.addAlarmAction(alarmAction);
 			cronDispatcherErrors.addOkAction(alarmAction);
@@ -719,7 +748,8 @@ export class OpsStack extends cdk.Stack {
 		// ================================================================
 		new budgets.CfnBudget(this, 'MonthlyBudget', {
 			budget: {
-				budgetName: 'ganbari-quest-monthly',
+				// budgetName は固定しない。通知先の変更は CloudFormation では置換になり、
+				// 固定名だと新旧が同名で衝突して deploy が失敗する。
 				budgetLimit: { amount: 5, unit: 'USD' },
 				budgetType: 'COST',
 				timeUnit: 'MONTHLY',
@@ -797,8 +827,8 @@ export class OpsStack extends cdk.Stack {
 
 		// #1214: CloudFront は geoRestriction('JP') を掛けているため、us-east-1 Lambda
 		// からは常時 403 になる。Function URL (authType: NONE) を直叩きして Lambda/DB の
-		// 生存確認に用途を限定する。CloudFront 層の障害は本 Lambda では検知できない
-		// （別途 CloudWatch Synthetics 等で補完する方針 — 本 Issue のスコープ外）。
+		// 生存確認をする。公開 URL は EDGE_CHECK_URL で別に確認し、403 を「DNS / TLS / CloudFront は
+		// 生きている」と読む。
 		// #1469: 週次実行統計を保持する SSM パラメータ
 		const weeklyStatsParam = new ssm.StringParameter(this, 'HealthCheckWeeklyStats', {
 			parameterName: '/ganbari-quest/health-check/weekly-stats',
@@ -815,9 +845,12 @@ export class OpsStack extends cdk.Stack {
 			runtime: lambda.Runtime.NODEJS_22_X,
 			architecture: lambda.Architecture.ARM_64,
 			memorySize: 128,
-			timeout: cdk.Duration.seconds(30),
+			// 確認 10s + 待ち 10s + 再確認 10s + 通知。30s だと全断時に通知前に打ち切られる。
+			timeout: cdk.Duration.seconds(60),
 			environment: {
 				HEALTH_CHECK_URL: props.functionUrl.url,
+				EDGE_CHECK_URL: 'https://ganbari-quest.com/',
+				OPS_TOPIC_ARN: opsTopic.topicArn,
 				SSM_WEEKLY_STATS_PARAM: weeklyStatsParam.parameterName,
 				...(discordWebhookHealth ? { DISCORD_WEBHOOK_HEALTH: discordWebhookHealth } : {}),
 			},
@@ -827,6 +860,7 @@ export class OpsStack extends cdk.Stack {
 			},
 		});
 		healthCheckFn.node.addDependency(healthCheckLogGroup);
+		opsTopic.grantPublish(healthCheckFn);
 
 		// #1470: 前回通知ステータス永続化用 SSM パラメータ（初期値 "normal"）
 		const lastNotifiedStatusParam = new ssm.StringParameter(this, 'HealthCheckLastNotifiedStatus', {

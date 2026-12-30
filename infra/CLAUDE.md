@@ -253,15 +253,21 @@ cron-dispatcher は **CRON_SECRET** または **OPS_SECRET_KEY** 最低 1 本必
 
 ### CloudWatch Alarm
 
-`ganbari-quest-cron-dispatcher-errors` (`ops-stack.ts`) が dispatcher Lambda Errors metric 監視。5 分内 1 回以上で SNS topic `ganbari-quest-ops-alerts` 通知。
+`ganbari-quest-cron-dispatcher-errors` (`ops-stack.ts`) が dispatcher Lambda の `AsyncEventsDropped` metric を監視。Lambda の自動再試行（1 分後・2 分後）を使い切った cron が 5 分内に 1 回以上あれば SNS topic `ganbari-quest-ops-alerts` 通知。再試行で回復した失敗では鳴らない（回数は Errors metric で見る）。手動の同期 invoke の失敗は対象外。
 
 **alarm は CloudWatch の無料枠 (10 alarm-metric) に収める (#5109)。** alarm は `ActionsEnabled=false` でも課金される。全 stack の alarm は 10 本で、本数と名前は `tests/unit/infra/cloudwatch-alarm-budget.test.ts` が synth 結果で固定する。足すときは同じ PR で 1 本減らす (11 本目からは課金が始まるため、増やす判断はオーナーが行う)。staging の DSQL stack には alarm を作らない。
 
-### 自動リトライを切るのは非冪等な cron だけ (#4327)
+### 自動リトライ (#4327)
 
-既定は Lambda 非同期呼び出しのリトライ (最大 2 回) を**維持**する。切るのは `CRON_JOBS` に `disableRetry: true` を持つ job のみで、現状 `grace-period-deletion` 1 本だけ (途中まで削除されたテナントに purge が再走するため)。
+cron が失敗すると、Lambda が dispatcher を**自動で最大 2 回再試行する**（1 分後・2 分後）。現在の全 cron がこの既定のまま動く。
 
-**一律 0 にしない**。冪等な job ではリトライが「1 回の失敗で取りこぼす」ことへの防御であり、`deletion-warning-emails` は 1 失敗が「予告のないまま削除される」に、`pmf-survey` は年 2 回起動のため 1 失敗が 6 ヶ月欠測になる。新規 job に `disableRetry` を付けるのは**再実行が壊す状態を持つ場合だけ**。不変条件は `tests/unit/infra/grace-period-deletion-safety.test.ts` [C1]-[C3] が固定する。
+**EventBridge target の `retryAttempts` では止まらない**。あれは「Lambda に届けられなかったとき」の再送回数で、dispatcher が受け取った後の失敗には効かない。関数の失敗の再試行を決めるのは、Lambda 側の `MaximumRetryAttempts`（CDK では関数の `retryAttempts` / `configureAsyncInvoke`）。
+
+**共有の dispatcher を 0 にしない**。全 cron の再試行が一緒に止まる。冪等な job では再試行が「1 回の失敗で取りこぼす」ことへの防御であり、`deletion-warning-emails` は 1 失敗が「予告のないまま削除される」に、`pmf-survey` は年 2 回起動のため 1 失敗が 6 ヶ月欠測になる。
+
+再試行を切るのは**再実行が壊す状態を持つ job だけ**で、該当するのは `grace-period-deletion`（途中まで削除されたテナントに purge が再走する）。Rule が無いため現在は動いていない。復活させるときは専用の関数に分け、その関数の再試行を 0 にする。0 にしても同じ event が 2 回以上届くことはあり、429 / 5xx による再実行も別に残るため、重複実行に耐えることの確認は別途要る。手順は [runbook §4](../docs/runbooks/grace-period-deletion-operations.md)、不変条件は `tests/unit/infra/grace-period-deletion-safety.test.ts` [C1]-[C4] が固定する。
+
+出典: [Lambda 非同期呼び出しのエラー処理](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html) / [EventBridge の再試行ポリシー](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html)
 
 ### 顧客データ物理削除 (grace-period-deletion) の緊急停止 (#4327)
 

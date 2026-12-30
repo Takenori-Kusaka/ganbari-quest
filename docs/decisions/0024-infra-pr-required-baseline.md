@@ -88,7 +88,10 @@ dryRun mode は Lambda 側で「実 HTTP POST せず env 確認のみ」にす�
 ```typescript
 new cw.Alarm(this, 'CronDispatcherErrorAlarm', {
   alarmName: 'ganbari-quest-cron-dispatcher-errors',
-  metric: this.cronDispatcherFn.metricErrors({ period: cdk.Duration.minutes(5) }),
+  metric: this.cronDispatcherFn.metric('AsyncEventsDropped', {
+    period: cdk.Duration.minutes(5),
+    statistic: 'Sum',
+  }),
   threshold: 1,
   evaluationPeriods: 1,
   comparisonOperator: cw.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
@@ -96,6 +99,8 @@ new cw.Alarm(this, 'CronDispatcherErrorAlarm', {
 });
 // → 既存 ops SNS topic / Discord webhook に紐付け
 ```
+
+非同期で起動する Lambda は失敗すると自動で再試行されるため、再試行を使い切った数（`AsyncEventsDropped`）を見る。`Errors` は回復した一時的な失敗でも増える。
 
 scheduled / cron / queue consumer 等、ユーザー操作以外で起動する Lambda 全て対象。
 

@@ -139,7 +139,7 @@ logger.warn('[deletion-warning] carried over remaining tenants to next run', { r
 
 | Alarm 名 | メトリクス | 閾値 | 既存 / 新規 |
 |---------|----------|------|-----------|
-| `CronDispatcherErrors` (既存) | `cron-dispatcher` Lambda Errors | ≥ 1回/5分 | 既存 (#1376 で導入済) |
+| `CronDispatcherErrors` (既存) | `cron-dispatcher` Lambda AsyncEventsDropped（自動再試行を使い切った失敗） | ≥ 1回/5分 | 既存 (#1376 で導入済) |
 | `DeletionWarningEmailFailures` | CloudWatch metric filter on `[deletion-warning] send failed` log | ≥ 3回/24h | **設けない**。送信失敗はフラグを書かないため翌日の実行で自動再試行され、恒常的な失敗は `CronDispatcherErrors` と SES bounce 監視で表面化する。ARR ≥ ¥100万/月 到達時に再評価する |
 
 ### 4.3 DLQ 方針

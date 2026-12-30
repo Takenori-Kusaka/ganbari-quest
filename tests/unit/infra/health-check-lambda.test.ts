@@ -60,6 +60,28 @@ vi.mock('@aws-sdk/client-ssm', () => {
 	return { SSMClient: MockSSMClient, GetParameterCommand, PutParameterCommand, ParameterNotFound };
 });
 
+interface PublishedMail {
+	TopicArn: string;
+	Subject: string;
+	Message: string;
+	MessageAttributes?: Record<string, { StringValue: string }>;
+}
+const snsStore: { published: PublishedMail[]; fail: boolean } = { published: [], fail: false };
+
+vi.mock('@aws-sdk/client-sns', () => {
+	class PublishCommand {
+		constructor(public input: PublishedMail) {}
+	}
+	class SNSClient {
+		send(cmd: PublishCommand): Promise<unknown> {
+			if (snsStore.fail) return Promise.reject(new Error('sns down'));
+			snsStore.published.push(cmd.input);
+			return Promise.resolve({});
+		}
+	}
+	return { SNSClient, PublishCommand };
+});
+
 // ----------------------------------------------------------------
 // Test harness
 // ----------------------------------------------------------------
@@ -187,6 +209,10 @@ describe('#1257 health-check Lambda Phase 1', () => {
 		delete process.env.DEGRADED_THRESHOLD_MS;
 		delete process.env.HEALTH_CHECK_RETRY_DELAY_MS;
 		delete process.env.HEALTH_CHECK_ENVIRONMENT;
+		delete process.env.EDGE_CHECK_URL;
+		delete process.env.OPS_TOPIC_ARN;
+		snsStore.published = [];
+		snsStore.fail = false;
 		ssmStore.params = {};
 		ssmStore.putCalls = [];
 	});
@@ -473,6 +499,112 @@ describe('#1257 health-check Lambda Phase 1', () => {
 			expect(written5.total).toBe(1);
 			expect(written5.degraded).toBe(1);
 			expect(written5.normal).toBe(0);
+		});
+	});
+
+	describe('G5. 運用メール (SNS)', () => {
+		const OPS_TOPIC_ARN = 'arn:aws:sns:us-east-1:000000000000:ops';
+		const down: ProbeBehavior = { kind: 'down', statusCode: 500 };
+
+		it('障害を Discord とメールの両方に出し、メールは転送 Lambda の対象外にする', async () => {
+			harness = await startHarness([down, down]);
+			const handler = await loadHandler(harness, { OPS_TOPIC_ARN });
+
+			await handler();
+
+			expect(harness.discordPosts).toHaveLength(1);
+			expect(snsStore.published).toHaveLength(1);
+			const mail = snsStore.published[0];
+			expect(mail?.TopicArn).toBe(OPS_TOPIC_ARN);
+			expect(mail?.Subject).toBe('[ganbari-quest] Health check: down');
+			expect(mail?.Message).toContain('App Lambda (/api/health)');
+			expect(mail?.Message).not.toMatch(/127\.0\.0\.1/);
+			expect(mail?.MessageAttributes?.emailOnly?.StringValue).toBe('true');
+		});
+
+		it('復旧もメールで届く', async () => {
+			harness = await startHarness([down, down, { kind: 'ok' }]);
+			const handler = await loadHandler(harness, { OPS_TOPIC_ARN });
+
+			await handler();
+			await handler();
+
+			expect(snsStore.published.map((m) => m.Subject)).toEqual([
+				'[ganbari-quest] Health check: down',
+				'[ganbari-quest] Health check: recovered',
+			]);
+		});
+
+		it('正常が続く間はメールを出さない', async () => {
+			harness = await startHarness([{ kind: 'ok' }]);
+			const handler = await loadHandler(harness, { OPS_TOPIC_ARN });
+
+			await handler();
+
+			expect(snsStore.published).toHaveLength(0);
+		});
+
+		it('メール送信が失敗しても Discord には届き、Lambda は落ちない', async () => {
+			snsStore.fail = true;
+			harness = await startHarness([down, down]);
+			const handler = await loadHandler(harness, { OPS_TOPIC_ARN });
+
+			await expect(handler()).resolves.toMatchObject({ status: 'down' });
+			expect(harness.discordPosts).toHaveLength(1);
+		});
+	});
+
+	describe('G6. 公開 URL の確認 (DNS / TLS / CloudFront)', () => {
+		/** 公開 URL 役のサーバ。閉じた port を返すと「接続できない」を再現できる。 */
+		async function startEdge(
+			statusCode: number,
+		): Promise<{ url: string; close: () => Promise<void> }> {
+			const server = http.createServer((_req, res) => {
+				res.statusCode = statusCode;
+				res.end();
+			});
+			await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+			const addr = server.address();
+			if (typeof addr === 'string' || addr === null) throw new Error('edge address');
+			return {
+				url: `http://127.0.0.1:${addr.port}/`,
+				close: () => new Promise<void>((resolve) => server.close(() => resolve())),
+			};
+		}
+
+		it('地理制限の 403 は正常とみなす (us-east-1 からは常に 403)', async () => {
+			harness = await startHarness([{ kind: 'ok' }]);
+			const edge = await startEdge(403);
+			const handler = await loadHandler(harness, { EDGE_CHECK_URL: edge.url });
+
+			const result = await handler();
+			await edge.close();
+
+			expect(result.status).toBe('normal');
+			expect(harness.discordPosts).toHaveLength(0);
+		});
+
+		it('アプリが正常でも公開 URL が 5xx なら down を通知する', async () => {
+			harness = await startHarness([{ kind: 'ok' }, { kind: 'ok' }]);
+			const edge = await startEdge(503);
+			const handler = await loadHandler(harness, { EDGE_CHECK_URL: edge.url });
+
+			const result = await handler();
+			await edge.close();
+
+			expect(result.status).toBe('down');
+			const post = harness.discordPosts[0] as { embeds: Array<{ description: string }> };
+			expect(post.embeds[0]?.description).toContain('Public site');
+		});
+
+		it('公開 URL に接続できなければ down を通知する', async () => {
+			harness = await startHarness([{ kind: 'ok' }, { kind: 'ok' }]);
+			const edge = await startEdge(200);
+			await edge.close();
+			const handler = await loadHandler(harness, { EDGE_CHECK_URL: edge.url });
+
+			expect((await handler()).status).toBe('down');
+			expect(harness.discordPosts).toHaveLength(1);
 		});
 	});
 });

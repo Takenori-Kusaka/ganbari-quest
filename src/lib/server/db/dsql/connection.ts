@@ -43,6 +43,7 @@ import { AuroraDSQLPool } from '@aws/aurora-dsql-node-postgres-connector';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { getEnv } from '#lib/runtime/env.ts';
 import type { TransactionRunner } from '../interfaces/transaction.interface';
+import { logDriverErrors } from './driver-error-log';
 import { createDsqlTransactionRunner } from './run-in-transaction';
 import * as schema from './schema';
 
@@ -99,7 +100,9 @@ function buildDsqlPoolConfig(): ConstructorParameters<typeof AuroraDSQLPool>[0] 
  */
 export function getDsqlPool(): AuroraDSQLPool {
 	if (_pool) return _pool;
-	_pool = new AuroraDSQLPool(buildDsqlPoolConfig());
+	const pool = new AuroraDSQLPool(buildDsqlPoolConfig());
+	logDriverErrors(pool);
+	_pool = pool;
 	return _pool;
 }
 

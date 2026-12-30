@@ -370,6 +370,7 @@ jobs:
           -c vapidPublicKey=${{ secrets.VAPID_PUBLIC_KEY }}
           -c vapidPrivateKey=${{ secrets.VAPID_PRIVATE_KEY }}
           -c discordWebhookHealth=${{ secrets.DISCORD_WEBHOOK_HEALTH }}
+          -c opsEmail=${{ secrets.OPS_ALERT_EMAIL }}
           ${{ secrets.GOOGLE_OAUTH_CLIENT_ID && format('-c googleClientId={0}', secrets.GOOGLE_OAUTH_CLIENT_ID) || '' }}
           ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET && format('-c googleClientSecret={0}', secrets.GOOGLE_OAUTH_CLIENT_SECRET) || '' }}
 
@@ -447,6 +448,7 @@ jobs:
             -c vapidPrivateKey=${{ secrets.VAPID_PRIVATE_KEY }} \
             -c discordWebhookHealth=${{ secrets.DISCORD_WEBHOOK_HEALTH }} \
             -c discordWebhookIncident=${{ secrets.DISCORD_WEBHOOK_INCIDENT }} \
+            -c opsEmail=${{ secrets.OPS_ALERT_EMAIL }} \
             ${{ secrets.GOOGLE_OAUTH_CLIENT_ID && format('-c googleClientId={0}', secrets.GOOGLE_OAUTH_CLIENT_ID) || '' }} \
             ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET && format('-c googleClientSecret={0}', secrets.GOOGLE_OAUTH_CLIENT_SECRET) || '' }} \
             2>&1 | tee /dev/stderr | COMMIT_MSG="$COMMIT_MSG" node ../scripts/check-cdk-replacement.mjs
@@ -478,6 +480,7 @@ jobs:
           -c vapidPrivateKey=${{ secrets.VAPID_PRIVATE_KEY }}
           -c discordWebhookHealth=${{ secrets.DISCORD_WEBHOOK_HEALTH }}
           -c discordWebhookIncident=${{ secrets.DISCORD_WEBHOOK_INCIDENT }}
+          -c opsEmail=${{ secrets.OPS_ALERT_EMAIL }}
           ${{ secrets.GOOGLE_OAUTH_CLIENT_ID && format('-c googleClientId={0}', secrets.GOOGLE_OAUTH_CLIENT_ID) || '' }}
           ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET && format('-c googleClientSecret={0}', secrets.GOOGLE_OAUTH_CLIENT_SECRET) || '' }}
 
@@ -609,6 +612,36 @@ jobs:
             echo "::error::転送 Lambda に DISCORD_WEBHOOK_INCIDENT がありません。alarm は SNS までは届きますが Discord には出ません (#4189)"
             exit 1
           fi
+
+      # 運用メール (OPS_ALERT_EMAIL) の宛先を実物で見る。確認リンクが未クリックの購読は
+      # PendingConfirmation のまま配信されないため warning を出す (受信者の操作待ちなので止めない)。
+      # アドレス (Endpoint) は取り出さない。
+      - name: Ops email subscription verification (production)
+        env:
+          OPS_ALERT_EMAIL: ${{ secrets.OPS_ALERT_EMAIL }}
+        run: |
+          if [ -z "$OPS_ALERT_EMAIL" ]; then
+            echo "::warning::OPS_ALERT_EMAIL secret が空です。AWS Budgets と DSQL バックアップ失敗の通知は誰にも届きません"
+            exit 0
+          fi
+          for name in ':ganbari-quest-ops-alerts' ':GanbariQuestDsql-DsqlAlerts'; do
+            TOPIC_ARN=$(aws sns list-topics --region "$AWS_REGION" \
+              --query "Topics[?contains(TopicArn, '${name}')].TopicArn | [0]" --output text)
+            if [ -z "$TOPIC_ARN" ] || [ "$TOPIC_ARN" = "None" ]; then
+              echo "::error::SNS topic '${name}' が見つかりません"
+              exit 1
+            fi
+            SUBS=$(aws sns list-subscriptions-by-topic --topic-arn "$TOPIC_ARN" --region "$AWS_REGION" \
+              --query "Subscriptions[?Protocol=='email'].SubscriptionArn" --output text)
+            if [ -z "$SUBS" ]; then
+              echo "::error::${name} に email subscription がありません。secret は登録済のため配線不良です"
+              exit 1
+            elif echo "$SUBS" | grep -q "arn:aws:sns:"; then
+              echo "::notice::${name} の email subscription は確認済みです"
+            else
+              echo "::warning::${name} の email subscription は確認待ちです。受信箱の AWS 確認メールのリンクを開くまで届きません"
+            fi
+          done
 
       # ADR-0048 hotfix #6 (2026-05-16): demo Lambda は `latest` タグで CDK 管理されるため
       # CloudFormation が新しい image push を検知できない (production と同じ問題)。

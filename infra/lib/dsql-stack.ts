@@ -8,7 +8,6 @@ import * as events from 'aws-cdk-lib/aws-events';
 import * as eventsTargets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as sns from 'aws-cdk-lib/aws-sns';
-import * as subscriptions from 'aws-cdk-lib/aws-sns-subscriptions';
 import type { Construct } from 'constructs';
 import { assetsBucketArn, PROD_ENV_CONFIG } from './env-config';
 
@@ -60,8 +59,23 @@ export class DsqlStack extends cdk.Stack {
 		const topic = new sns.Topic(this, 'DsqlAlerts', {
 			displayName: 'GanbariQuest DSQL alerts',
 		});
+		// SNS 既定の policy は EventBridge target の追加で置き換わるため明示する（ops-stack.ts と同じ）。
+		topic.addToResourcePolicy(
+			new iam.PolicyStatement({
+				sid: 'AllowCloudWatchAlarms',
+				principals: [new iam.ServicePrincipal('cloudwatch.amazonaws.com')],
+				actions: ['sns:Publish'],
+				resources: [topic.topicArn],
+				conditions: { StringEquals: { 'aws:SourceAccount': this.account } },
+			}),
+		);
+		// 論理 ID にアドレスを入れない（公開ログ対策。ops-stack.ts の OpsEmailSubscription と同じ）。
 		if (props?.opsEmail) {
-			topic.addSubscription(new subscriptions.EmailSubscription(props.opsEmail));
+			new sns.Subscription(this, 'OpsEmailSubscription', {
+				topic,
+				protocol: sns.SubscriptionProtocol.EMAIL,
+				endpoint: props.opsEmail,
+			});
 		}
 		const alarmAction = new cw_actions.SnsAction(topic);
 

@@ -15,10 +15,10 @@ main = 即本番 deploy の不変条件下で「開発速度」と「品質」�
 
 ## §2 設計原則
 
-`feature/fix/docs/* → (PR) → develop → (PR, 1 日 1 回) → main` の develop 二層と、それに対応する gate 二層を採用する。
+`feature/fix/docs/* → (PR) → develop → (PR, 隔週) → main` の develop 二層と、それに対応する gate 二層を採用する。
 
 - **gate 二層**: 個別 PR（→ develop）は軽量レーン、統合 PR（develop → main）は最重厚レーン。ADR-0007 §5 が定義する「2 層 cadence（per-PR の軽量 targeted 検証 / EPIC-merge・顧客レビュー直前の総合検証）」を **branch 軸で実装** したものが本戦略である。
-- **責務分担の二層**: feature → develop の品質責任は QM（毎時レビュー）、develop → main の品質責任は外部品質監査チーム（1 日 1 回）。両者はいずれも gh アカウント `ganbariquestsupport-lab` で、role（レビュー scope・gate 範囲）で区別する。
+- **責務分担の二層**: feature → develop の品質責任は QM（毎時レビュー）、develop → main の品質責任は外部品質監査チーム（隔週水曜（§3.1））。両者はいずれも gh アカウント `ganbariquestsupport-lab` で、role（レビュー scope・gate 範囲）で区別する。
 - **main 不変条件の保全**: develop 導入後も「main = 本番」を崩さない。deploy トリガー（main push）には一切手を入れない。develop は本番反映前の集約・検証バッファであり、deploy 経路を持たない。
 - **外部品質監査チームの責務境界**: develop → main 統合 PR の発行・最重厚 gate 判定・merge を担う。問題は 1 件で即棄却せず**全件を発露させてから** Issue 起票 + 棄却する（Pre-PMF の「最初の 5 人」レビュー枠を最大活用する NN/G 思想）。ロール定義の詳細は外部品質監査チーム EPIC で整備し、本ファイルでは責務境界のみを定める。
 - **統合 PR の自動発行 + merge 戦略 = merge commit（#2871）**: develop → main 統合 PR は `integration-pr.yml`（schedule + dispatch、release PR パターン）が **GitHub App ボット名義**で自動発行・常時更新する（手動発行は廃止、作成者≠承認者分離は「ボット作成 → 人間/lab 承認」で担保、ADR-0022 Amendment 5、#3067。認証は `actions/create-github-app-token` の短命トークン、§7）。本文（含有 PR 一覧・統合サマリ）は `scripts/integration-pr-body.mjs`（pure function SSOT）が develop の merge 履歴から自動生成し、散文 self-report 退化（ADR-0056）を防ぐ。**統合 PR の merge は merge commit を採り、squash は採らない** — develop 上の各 feature PR は QM 取込時に既に squash 済で、統合 PR を squash すると含有 PR の commit 粒度が潰れ、B-4 の in-toto 構成 link / DORA per-PR instability 計測（audit-team.md §3.5）が成立しなくなる（release-please も「atomic commit を保持したい場合は merge / rebase 可」と明記）。発行は `integration-pr.yml` までで、approve / merge は audit-manager 専権（ADR-0056 §E、本 workflow は不可逆 action をしない）。
@@ -50,6 +50,7 @@ main = 即本番 deploy の不変条件下で「開発速度」と「品質」�
 
 - release branch は **force-push（history 書換）を禁止する ruleset（`release-lane-freeze`）で保護**し、標的が動くのを機械的に防ぐ。監査中に見つかった修正は release branch への通常 commit（append、fast-forward）で対応する。deletion guard は付けない（merge 後の release branch auto-delete を妨げないため。develop の deletion 保護 #2989 とは異なり release は ephemeral）。
 - **append 後は再監査必須（approve HEAD と merge HEAD の乖離防止）**: push による approval の自動 dismiss に依存しない。approve 後に release branch へ append すると stale approval が残り未監査差分が merge され得るため、**lab approve の後に release へ commit を積んだ場合は、append 後の HEAD を監査し直してから再 approve する**こと（自分が積んだ修正なら独立検証を経る = [audit-team.md](audit-team.md) §3.8.1 禁則 3）。approve した HEAD = merge する HEAD を必ず一致させる。
+- **定期リリース = 隔週水曜 13:00〜17:00 JST（オーナー決定）**: この時間内に release cut → 監査 → merge を行う。**merge の締め切りは 16:30**（本番 deploy は約 13〜23 分かかり、health check まで 17:00 に収めるため）。16:30 までに監査が合格しなければ反映せず、次の回へ送る。起点は 2027-01-13（以後 01-27、02-10 …）。**起点の日は仮置き**で、オーナーの指定があれば変える。main と develop に差分が無い回は行わない（§10）。急ぐ修正は待たずに hotfix（§5）で出す。`integration-pr.yml` が作る統合 PR は未反映の変更の一覧であり、作られた日 = 反映日ではない。
 - 命名は `release/<YYYY-MM-DD>` を基本とし、同日複数回は `-2` 等の suffix を付ける。
 - 統合 PR の題名は `[統合] release/<YYYY-MM-DD> → main` とし、**回数（「第 N 回」）は入れない**。回数は人の記憶で採番するため揺れる（#4976）。識別は cut の日付で足りる。
 - machine 層: `pr-lane.mjs`（lane 判定）/ `resolve-base-branch.mjs`（release/* → main 基点解決）/ `ci.yml`（base-guard + 重量発火）が release/* を統合レーンとして扱う。
@@ -176,7 +177,7 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 | `app-visual-regression.yml` | integration+hotfix（`branches:[main]`）+ push[main] | — | なし（develop PR で skip、VR warn） | 重量 |
 | `deploy-aws-staging.yml` | integration+hotfix（`branches:[main]` PR、paths filter 撤去で常時発火） | `deploy-aws-staging`（required 化の手順は [runbooks/staging-gate-required-checks.md](../runbooks/staging-gate-required-checks.md)） | なし（main 向け PR で発火、actor allowlist） | 重量 |
 | `deploy-nuc-staging.yml` | integration+hotfix（`branches:[main]` PR） | — | なし（actor allowlist） | 重量 |
-| `codeql.yml` | integration+hotfix（`branches:[main]` PR）+ push[main]+schedule | `CodeQL`（required にはしない方針。代替条件は下記「CodeQL の扱い」） | なし（develop PR で skip、main 経路で coverage 維持、#2931） | 重量 |
+| `codeql.yml` | integration+hotfix（`branches:[main]` PR、paths filter なしで常時発火）+ push[main]（paths filter あり）+schedule | `CodeQL`（required にはしない方針。代替条件は下記「CodeQL の扱い」） | なし（develop PR で skip、main 経路で coverage 維持、#2931） | 重量 |
 | `deploy.yml` | N/A（push[main] / tags / dispatch） | — | — | 本番 deploy |
 | `deploy-nuc.yml` | N/A（push[main] / dispatch） | — | — | 本番 deploy |
 | `pages.yml` | N/A（push[main] / dispatch、LP 配信 + SS 撮影） | — | — | 本番 deploy |
@@ -188,6 +189,7 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 | `cost-audit.yml` | N/A（schedule monthly / dispatch） | — | — | 定期監査 |
 | `code-quality-weekly.yml` | N/A（schedule weekly / dispatch） | — | — | 定期監査 |
 | `security-scan.yml` | N/A（schedule quarterly / dispatch） | — | — | 定期監査 |
+| `sales-report.yml` | N/A（schedule daily / dispatch） | — | — | 定期レポート |
 | `weekly-report.yml` | N/A（schedule weekly / dispatch） | — | — | 定期レポート |
 | `close-leak-report.yml` | N/A（schedule weekly / dispatch、main 反映済 open issue の close漏れ候補を job summary へ report。auto-close なし = `issues: read` のみ） | — | — | 定期レポート（#3459、検出 SSOT は `scripts/audit/close-leak-report.mjs`） |
 
@@ -215,7 +217,7 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 
 - **`ci.yml`**: `pull_request: branches: [main, develop]` 化。重量 job（`storybook-test` / `e2e-test` / `a11y` / `e2e-cognito-dev` / `docker-build` / `e2e-demo-lambda`）は `github.base_ref != 'develop'` 条件で develop 向け PR では skip。`ci-gate` の required status check context 名は互換維持（skip job は gate を block しない）。
 - **#2874 拡張**: 統合 PR（base==main && head==develop、`scripts/pr-lane.mjs` rule 2 が判定 SSOT）では重量 job 6 種を paths filter に依らず**保証発火**（inline `if:` OR）。`e2e-matrix`（mode×plan matrix 4 project）を重量レーンに新設し `ci-gate` needs へ追加。`integration-evidence` job が §3.5 #3/#4 エビデンスを artifact `integration-pr-evidence-<run_id>` として自動生成（`if: always()`、ci-gate needs 非所属 = gate ではない）。`deploy-aws-staging.yml` は paths filter を撤去し main 向け PR で常時発火（required 化前提、段階導入は [runbooks/staging-gate-required-checks.md](../runbooks/staging-gate-required-checks.md)）。
-- **`codeql.yml`**: 改修なし = 重量レーン扱い。develop 向け PR では発火せず、develop → main 統合 PR（pull_request → main）+ main push で coverage を維持する（per-PR の数分のスキャンコストを軽量レーンから排除する判断、#2931）。
+- **`codeql.yml`**: 重量レーン扱い。main 向け PR には paths filter を置かない（`integration-evidence` が未スキャンを fail にするため、絞ると対象外の file だけの release が必ず止まる）。develop 向け PR では発火せず、develop → main 統合 PR（pull_request → main）+ main push で coverage を維持する（per-PR の数分のスキャンコストを軽量レーンから排除する判断、#2931）。
 
 ## §5 hotfix 経路
 
@@ -232,7 +234,7 @@ stale develop 基点ズレ（single-branch refspec で `origin/develop` が更�
 | レビュー対象 | 担当 role | cadence | gh アカウント |
 |---|---|---|---|
 | feature → develop PR | QM | 毎時 | `ganbariquestsupport-lab` |
-| release/* → main 統合 PR（§3.1） | 外部品質監査チーム | 1 日 1 回 | `ganbariquestsupport-lab`（role 区別） |
+| release/* → main 統合 PR（§3.1） | 外部品質監査チーム | 隔週水曜（§3.1） | `ganbariquestsupport-lab`（role 区別） |
 
 - QM と外部品質監査チームは同一 gh アカウントを使い、**担当する PR の種別（base branch）で role を区別**する。QM = feature → develop の軽量レーン approve / merge、外部品質監査チーム = release/* → main（§3.1）の最重厚レーン発行・判定・merge。
 - ADR-0022（admin bypass 禁止 / `ganbariquestsupport-lab` QM Approve 体制）との関係: 本戦略は ADR-0022 の「Takenori-Kusaka 作成 / ganbariquestsupport-lab approve」役割分離を二層に拡張する。ADR-0022 本文への amendment（base branch 別の required reviews 適用）は workflow 改修 PR と同期して別 PR で行う。
@@ -273,8 +275,7 @@ Ruleset の確認・変更はユーザー手動作業。本 SSOT merge 後に実
 
 ## §9 将来オプション
 
-- **統合 PR cadence 段階導入（#2871、現在進行中）**: `integration-pr.yml` の schedule は **週 2 回（月・木 JST 06:00 = cron `0 21 * * 0,3`）から開始**し、運用が安定したら **1 日 1 回（cron `0 21 * * *`）→ 必要なら 1 日 2 回** へ段階的に引き上げる。初期 cadence をいきなり daily にしない（drift 蓄積を防ぎつつ GitHub Actions 分の消費を抑制、ADR-0010）。cadence 変更は `integration-pr.yml` の `cron` 1 行更新で行い、運用手順は B-6 runbook に記載する。`workflow_dispatch`（手動 + `dry_run` input）は cadence と無関係に常時利用可能。
-- **12 時間 cadence 化**: develop → main を 1 日 2 回に増やす（上記 daily の次段）。並行作業量が増えた段階で判断する。
+- **定期リリースの頻度の見直し**: 現在は隔週（§3.1）。1 回の監査で見切れない量が続くときは、頻度を上げることを検討する。一覧用の統合 PR を作る頻度はこれとは別で、`integration-pr.yml` が週 2 回（月・木 JST 06:00 = cron `0 21 * * 0,3`）作る。`workflow_dispatch`（手動 + `dry_run` input）は常時利用できる。
 - **GitHub Merge Queue（`merge_group`）**: 並行 PR が常態化した場合、統合 PR を batch full-gate するために GitHub Merge Queue の導入を検討する。
 - **NUC / AWS Staging 構築 CI + ブラックボックス・仮ユーザテスト**: 重量レーンに staging 環境構築と仮ユーザテストを追加する。AWS staging は serverless 設計で idle ≈ ¥0（PO 確認済み）だが、cdk deploy の CI wall-time と stack 命名・分離設計を先に設計してから導入する。
 

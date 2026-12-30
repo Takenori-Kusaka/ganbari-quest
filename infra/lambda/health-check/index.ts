@@ -2,28 +2,29 @@
  * External Health Check Prober Lambda
  *
  * Runs independently from the app (via EventBridge Scheduler, every 1 hour).
- * Checks /api/health and reports failures/degradation to Discord webhook.
+ * Checks /api/health and the public site, and reports to Discord webhook + ops email (SNS).
  *
  * Monitoring layer (#1214):
  * - **This Lambda targets the Lambda Function URL directly**, not the public
  *   CloudFront domain. CloudFront has `geoRestriction('JP')` configured
  *   (infra/lib/network-stack.ts), so requests originating from us-east-1
  *   Lambda IPs are rejected with 403 before ever reaching Lambda.
- * - Scope: Lambda + DynamoDB liveness (the app tier).
- * - Out of scope: CloudFront / WAF / edge-layer failures — these need a
- *   complementary monitor (CloudWatch Synthetics from a JP-allowed IP, or
- *   an external service like UptimeRobot). Tracked separately from #1214.
+ * - Scope: Lambda + DB liveness (the app tier).
+ * - Edge probe (EDGE_CHECK_URL): the public domain is also requested. From us-east-1 the normal
+ *   answer is the geo-restriction 403, so any status below 500 means DNS / TLS / CloudFront are
+ *   alive. It cannot see failures that only affect viewers in Japan (e.g. CloudFront -> origin).
  *
  * Design:
  * - Uses Node.js built-in https module (no dependencies)
  * - Notifies Discord only on failure/degraded (v1: no state tracking)
- * - Timeout: 10s per check, 30s total Lambda timeout
+ * - Timeout: 10s per check (both probes run in parallel), 60s total Lambda timeout
  * - #1470 Phase 2: SSM Parameter Store で前回通知ステータスを記憶し、復旧時に通知
  * - #1469: SSM Parameter Store で週次実行統計を記憶し、週次ハートビートを Discord 通知
  */
 
 import * as http from 'node:http';
 import * as https from 'node:https';
+import { PublishCommand, SNSClient } from '@aws-sdk/client-sns';
 import {
 	GetParameterCommand,
 	ParameterNotFound,
@@ -36,6 +37,7 @@ import {
 // ----------------------------------------------------------------
 
 interface HealthCheckResult {
+	label: string;
 	endpoint: string;
 	status: 'ok' | 'degraded' | 'down';
 	responseTimeMs: number;
@@ -72,7 +74,12 @@ const HEALTH_CHECK_URL = (process.env.HEALTH_CHECK_URL ?? 'https://ganbari-quest
 	/\/+$/,
 	'',
 );
+// 公開 URL (CloudFront 経由)。未設定ならエッジ層は確認しない。
+const EDGE_CHECK_URL = process.env.EDGE_CHECK_URL ?? '';
+const EDGE_CHECK_LABEL = 'Public site (DNS / TLS / CloudFront)';
 const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_HEALTH ?? '';
+// 運用メールの SNS topic。同じ topic の Discord 転送とは属性 `emailOnly` で分ける (二重投稿の防止)。
+const OPS_TOPIC_ARN = process.env.OPS_TOPIC_ARN ?? '';
 const REQUEST_TIMEOUT_MS = 10_000;
 // #1257 G2: コールドスタート実態との乖離を解消
 // Lambda init (1-2s) + SvelteKit 初期化 (1-2s) + DynamoDB DescribeTable 初回 SDK init (0.5-1s)
@@ -93,6 +100,7 @@ const SSM_WEEKLY_STATS_PARAM =
 	process.env.SSM_WEEKLY_STATS_PARAM ?? '/ganbari-quest/health-check/weekly-stats';
 
 const ssmClient = new SSMClient({});
+const snsClient = new SNSClient({});
 
 // ----------------------------------------------------------------
 // Handler
@@ -104,30 +112,24 @@ export async function handler(): Promise<OverallStatus> {
 
 	// #1257 G3: 二段プローブで一時的な blip を通知しない
 	// 1 回目が degraded/down なら 10s 待って 2 回目を打ち、2 回目も非正常なら通知。
-	const firstCheck = await checkEndpoint(target);
-	let finalCheck = firstCheck;
+	const firstChecks = await runChecks(target);
+	let checks = firstChecks;
 	let retried = false;
 
-	if (firstCheck.status !== 'ok') {
+	if (overallOf(firstChecks) !== 'normal') {
 		console.warn(
 			JSON.stringify({
 				level: 'warn',
 				message: 'first probe non-ok, retrying',
-				firstCheck,
+				firstChecks,
 			}),
 		);
 		await sleep(RETRY_DELAY_MS);
-		finalCheck = await checkEndpoint(target);
+		checks = await runChecks(target);
 		retried = true;
 	}
 
-	const checks = [finalCheck];
-	const overallStatus: OverallStatus['status'] =
-		finalCheck.status === 'down'
-			? 'down'
-			: finalCheck.status === 'degraded'
-				? 'degraded'
-				: 'normal';
+	const overallStatus = overallOf(checks);
 
 	const result: OverallStatus = {
 		status: overallStatus,
@@ -139,12 +141,12 @@ export async function handler(): Promise<OverallStatus> {
 	const lastNotifiedStatus = await getLastNotifiedStatus();
 
 	if (overallStatus !== 'normal') {
-		// 2 回連続で非正常なときだけ Discord 通知 (silent on transient blip)
-		await notifyDiscord(result);
+		// 2 回連続で非正常なときだけ通知 (silent on transient blip)
+		await notifyIncident(result);
 		await setLastNotifiedStatus(overallStatus);
 	} else if (lastNotifiedStatus !== null && lastNotifiedStatus !== 'normal') {
 		// degraded/down → normal 遷移: 復旧通知を送る
-		await notifyDiscordRecovery(result, lastNotifiedStatus);
+		await notifyRecovery(result, lastNotifiedStatus);
 		await setLastNotifiedStatus('normal');
 	} else if (retried) {
 		// 一時的な blip から自然回復（SSM に "normal" が入っているか未設定）
@@ -152,19 +154,36 @@ export async function handler(): Promise<OverallStatus> {
 			JSON.stringify({
 				level: 'info',
 				message: 'second probe recovered, suppressing notification',
-				firstCheck,
-				finalCheck,
+				firstChecks,
+				checks,
 			}),
 		);
 	}
 
 	// #1469: 週次統計を更新し、週が変わったらハートビートを送信
-	await updateWeeklyStats(overallStatus, finalCheck.responseTimeMs);
+	await updateWeeklyStats(overallStatus, checks[0].responseTimeMs);
 
 	// Always log result for CloudWatch (生 URL は調査用に残す)
 	console.log(JSON.stringify(result));
 
 	return result;
+}
+
+/** 先頭は必ずアプリ層 (週次統計の応答時間に使う)。 */
+async function runChecks(target: string): Promise<[HealthCheckResult, ...HealthCheckResult[]]> {
+	const [app, edge] = await Promise.all([
+		checkEndpoint(HEALTH_CHECK_LABEL, target, (code) => code === 200),
+		EDGE_CHECK_URL
+			? checkEndpoint(EDGE_CHECK_LABEL, EDGE_CHECK_URL, (code) => code > 0 && code < 500)
+			: null,
+	]);
+	return edge ? [app, edge] : [app];
+}
+
+function overallOf(checks: HealthCheckResult[]): OverallStatus['status'] {
+	if (checks.some((c) => c.status === 'down')) return 'down';
+	if (checks.some((c) => c.status === 'degraded')) return 'degraded';
+	return 'normal';
 }
 
 function sleep(ms: number): Promise<void> {
@@ -275,7 +294,7 @@ async function updateWeeklyStats(
 
 	if (prevStats !== null && prevStats.weekStart !== currentWeekStart) {
 		// 週が切り替わった → 前週のサマリーをハートビートとして送信してからリセット
-		await notifyDiscordHeartbeat(prevStats);
+		await notifyHeartbeat(prevStats);
 		const newStats: WeeklyStats = {
 			weekStart: currentWeekStart,
 			total: 1,
@@ -302,15 +321,20 @@ async function updateWeeklyStats(
 // Health Check
 // ----------------------------------------------------------------
 
-async function checkEndpoint(url: string): Promise<HealthCheckResult> {
+async function checkEndpoint(
+	label: string,
+	url: string,
+	isAlive: (statusCode: number) => boolean,
+): Promise<HealthCheckResult> {
 	const start = Date.now();
 
 	try {
 		const { statusCode } = await httpGet(url, REQUEST_TIMEOUT_MS);
 		const responseTimeMs = Date.now() - start;
 
-		if (statusCode !== 200) {
+		if (!isAlive(statusCode)) {
 			return {
+				label,
 				endpoint: url,
 				status: 'down',
 				responseTimeMs,
@@ -321,6 +345,7 @@ async function checkEndpoint(url: string): Promise<HealthCheckResult> {
 
 		if (responseTimeMs > DEGRADED_THRESHOLD_MS) {
 			return {
+				label,
 				endpoint: url,
 				status: 'degraded',
 				responseTimeMs,
@@ -329,6 +354,7 @@ async function checkEndpoint(url: string): Promise<HealthCheckResult> {
 		}
 
 		return {
+			label,
 			endpoint: url,
 			status: 'ok',
 			responseTimeMs,
@@ -339,6 +365,7 @@ async function checkEndpoint(url: string): Promise<HealthCheckResult> {
 		const errorMessage = err instanceof Error ? err.message : String(err);
 
 		return {
+			label,
 			endpoint: url,
 			status: 'down',
 			responseTimeMs,
@@ -377,15 +404,10 @@ function httpGet(url: string, timeoutMs: number): Promise<{ statusCode: number; 
 }
 
 // ----------------------------------------------------------------
-// Discord Notification
+// Notification (Discord + 運用メール)
 // ----------------------------------------------------------------
 
-async function notifyDiscord(result: OverallStatus): Promise<void> {
-	if (!DISCORD_WEBHOOK_URL) {
-		console.log('DISCORD_WEBHOOK_HEALTH not set, skipping notification');
-		return;
-	}
-
+async function notifyIncident(result: OverallStatus): Promise<void> {
 	const statusEmoji = result.status === 'down' ? '\u{1F534}' : '\u{1F7E1}'; // Red or Yellow circle
 	const statusLabel = result.status === 'down' ? 'down' : 'degraded';
 
@@ -393,12 +415,12 @@ async function notifyDiscord(result: OverallStatus): Promise<void> {
 	const checkDetails = result.checks
 		.map((c) => {
 			if (c.status === 'ok') {
-				return `\u{1F7E2} ${HEALTH_CHECK_LABEL} | ${c.responseTimeMs}ms`;
+				return `\u{1F7E2} ${c.label} | ${c.responseTimeMs}ms`;
 			}
 			if (c.status === 'degraded') {
-				return `\u{1F7E1} ${HEALTH_CHECK_LABEL} | ${c.responseTimeMs}ms (slow)`;
+				return `\u{1F7E1} ${c.label} | ${c.responseTimeMs}ms (slow)`;
 			}
-			return `\u{1F534} ${HEALTH_CHECK_LABEL} | ${c.error ?? `HTTP ${c.statusCode}`}`;
+			return `\u{1F534} ${c.label} | ${c.error ?? `HTTP ${c.statusCode}`}`;
 		})
 		.join('\n');
 
@@ -421,23 +443,17 @@ async function notifyDiscord(result: OverallStatus): Promise<void> {
 		timestamp: result.timestamp,
 	};
 
-	await postDiscordEmbed(embed);
+	await notify(`Health check: ${statusLabel}`, embed);
 }
 
 // #1470: degraded/down → normal 復旧通知
-async function notifyDiscordRecovery(
+async function notifyRecovery(
 	result: OverallStatus,
 	previousStatus: NotifiedStatus,
 ): Promise<void> {
-	if (!DISCORD_WEBHOOK_URL) {
-		console.log('DISCORD_WEBHOOK_HEALTH not set, skipping recovery notification');
-		return;
-	}
-
-	const check = result.checks[0];
-	const checkDetails = check
-		? `\u{1F7E2} ${HEALTH_CHECK_LABEL} | ${check.responseTimeMs}ms`
-		: `\u{1F7E2} ${HEALTH_CHECK_LABEL}`;
+	const checkDetails = result.checks
+		.map((c) => `\u{1F7E2} ${c.label} | ${c.responseTimeMs}ms`)
+		.join('\n');
 
 	const embed = {
 		title: '✅ Health Check: recovered',
@@ -472,16 +488,11 @@ async function notifyDiscordRecovery(
 		}),
 	);
 
-	await postDiscordEmbed(embed);
+	await notify('Health check: recovered', embed);
 }
 
 // #1469: 週次ハートビート通知
-async function notifyDiscordHeartbeat(stats: WeeklyStats): Promise<void> {
-	if (!DISCORD_WEBHOOK_URL) {
-		console.log('DISCORD_WEBHOOK_HEALTH not set, skipping heartbeat notification');
-		return;
-	}
-
+async function notifyHeartbeat(stats: WeeklyStats): Promise<void> {
 	const avgResponseMs = stats.total > 0 ? Math.round(stats.totalResponseMs / stats.total) : 0;
 	const weekEndDate = new Date(`${stats.weekStart}T00:00:00Z`);
 	weekEndDate.setUTCDate(weekEndDate.getUTCDate() + 6);
@@ -518,10 +529,53 @@ async function notifyDiscordHeartbeat(stats: WeeklyStats): Promise<void> {
 		}),
 	);
 
-	await postDiscordEmbed(embed);
+	await notify('Health check: weekly summary', embed);
 }
 
-async function postDiscordEmbed(embed: object): Promise<void> {
+interface NotificationEmbed {
+	title: string;
+	description: string;
+	color: number;
+	fields: Array<{ name: string; value: string; inline: boolean }>;
+	timestamp: string;
+}
+
+/** 片方の失敗でもう片方を止めない。subject は SNS の制約で ASCII のみ。 */
+async function notify(subject: string, embed: NotificationEmbed): Promise<void> {
+	await Promise.all([postDiscordEmbed(embed), publishOpsMail(subject, embed)]);
+}
+
+async function publishOpsMail(subject: string, embed: NotificationEmbed): Promise<void> {
+	if (!OPS_TOPIC_ARN) {
+		console.log('OPS_TOPIC_ARN not set, skipping email notification');
+		return;
+	}
+	const lines = [
+		embed.title,
+		'',
+		embed.description,
+		'',
+		...embed.fields.map((f) => `${f.name}: ${f.value}`),
+	];
+	try {
+		await snsClient.send(
+			new PublishCommand({
+				TopicArn: OPS_TOPIC_ARN,
+				Subject: `[ganbari-quest] ${subject}`,
+				Message: lines.join('\n'),
+				MessageAttributes: { emailOnly: { DataType: 'String', StringValue: 'true' } },
+			}),
+		);
+	} catch (err) {
+		console.error('SNS publish error:', err);
+	}
+}
+
+async function postDiscordEmbed(embed: NotificationEmbed): Promise<void> {
+	if (!DISCORD_WEBHOOK_URL) {
+		console.log('DISCORD_WEBHOOK_HEALTH not set, skipping Discord notification');
+		return;
+	}
 	try {
 		const payload = JSON.stringify({ embeds: [embed] });
 

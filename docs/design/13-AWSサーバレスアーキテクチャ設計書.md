@@ -238,13 +238,13 @@ cron endpoint が実際に呼ばれた時刻を記録し、想定間隔の 3 倍
 - **他ジョブ**: retention-cleanup / analytics・challenge aggregate 系もテナント数比例だが、現規模 (Pre-PMF、~100 tenants) では 30 秒内に収まる。顕在化 (CronDispatcherErrors alarm での 504 / timeout 検出) 時に本規約を同パターンで適用する
 - **代替案と発動条件**: dispatcher からの専用長時間 Lambda 直接 invoke (案 B) は関数分離 + コード配布 2 系統の運用負荷、Step Functions (案 C) は Pre-PMF 過剰 (ADR-0010) のため不採用。**self-limiting でも 1 スケジュールスパン内に消化しきれないバックログが定常化した時点** (例: export-build の pending 滞留が 1 時間超 / grace-period の持ち越しが 3 日連続) **で案 B を再検討**する
 - **新規ジョブ追加時**: `schedule-registry.ts` 冒頭の checklist に従う (本規約 + KNOWN_ENDPOINTS / CRON_JOBS 並行登録)
-- **自動リトライは「非冪等な job だけ」切る (#4327)**: 既定は Lambda 非同期呼び出しのリトライ (最大 2 回) を**維持**する。切るのは `grace-period-deletion` のみ (`compute-stack.ts` の `CRON_JOBS` に `disableRetry: true`)。理由は「途中まで削除されたテナントに purge が再走する」非冪等性で、そこだけ再送より再走回避が勝つ。**一律 0 にしてはならない** — 冪等な job ではリトライが「1 回の失敗で取りこぼす」ことへの防御として働いており、とくに `deletion-warning-emails` は送信済フラグで冪等かつ 1 度の失敗が「予告のないまま削除される」に直結し、`pmf-survey` は年 2 回起動のため 1 失敗が 6 ヶ月の欠測になる。不変条件は `tests/unit/infra/grace-period-deletion-safety.test.ts` [C1]-[C3] が固定する (切っている job が grace-period-deletion 1 本だけであることまで assert)
+- **自動リトライ (#4327)**: 失敗した cron は、Lambda が dispatcher を自動で最大 2 回再試行する。現在の全ジョブがこの既定のまま動く。EventBridge target の `retryAttempts` は「Lambda に届けられなかったとき」の再送回数であり、この再試行は止めない。止めるのは Lambda 側の `MaximumRetryAttempts` だが、**共有の dispatcher を 0 にしてはならない** (全 cron の再試行が止まり、`deletion-warning-emails` は 1 度の失敗が「予告のないまま削除される」に、`pmf-survey` は 6 ヶ月の欠測になる)。途中まで削除されたテナントに purge が再走する `grace-period-deletion` は、Rule を復活させるときに専用の関数へ分け、その関数だけ 0 にする。詳細は [`infra/CLAUDE.md` §自動リトライ](../../infra/CLAUDE.md)、不変条件は `tests/unit/infra/grace-period-deletion-safety.test.ts` [C1]-[C4] が固定する
 
 ### 3.4 OpsStack（監視・コスト防衛）
 
 **SNS 通知基盤:**
 - トピック名: `ganbari-quest-ops-alerts`
-- サブスクリプション: メール（`-c opsEmail=xxx` で指定）
+- サブスクリプション: メール（運用 AI ボット宛。GitHub Secret `OPS_ALERT_EMAIL` → `-c opsEmail`）+ Discord 転送 Lambda
 
 **CloudWatch Alarms / Dashboard / Budgets:** alarm 名・メトリクス・閾値・評価窓、dashboard の widget 構成、Budget の金額と通知段階は **`infra/lib/ops-stack.ts` が SSOT**（本書に値を複製しない。複製すると CDK の変更に追随しない）。通知方針（どの alarm が Discord / メールに届くか）の SSOT は `infra/lib/ops-alert-policy.ts`。DSQL の alarm と Budget は `infra/lib/dsql-stack.ts`。
 
@@ -282,13 +282,15 @@ dashboard `ganbari-quest-ops` には SLO 行（直近 30 日の可用性とレ�
 | 層 | 実装 | 対象 | 検知できる障害 | 検知できない障害 |
 |----|------|------|--------------|----------------|
 | L1: アプリ層 | Health Check Lambda (`ganbari-quest-health-check`) → **Lambda Function URL** を 1 時間ごとに GET | Lambda / DSQL / アプリケーションコード | 500 / タイムアウト / DB 接続失敗 | CloudFront 障害 / WAF 誤検知 / DNS 障害 / TLS 証明書期限切れ |
-| L2: エッジ層 | （別 Issue で補完予定。CloudWatch Synthetics を JP 許可リージョンで、または UptimeRobot 等を `ganbari-quest.com` 宛に設定） | CloudFront / Route 53 / ACM / geoRestriction | L1 で検知できないエッジ層の失敗 | アプリ層の内部障害（L1 の役割） |
+| L2: エッジ層 | 同じ Lambda → 公開 URL（`https://ganbari-quest.com/`）を同時に GET。us-east-1 からは地理制限の 403 が正常な応答のため、**500 未満なら生存**とみなす | DNS / TLS 証明書 / CloudFront | 名前解決の失敗 / 証明書期限切れ / 接続不可 / 5xx | 日本からのアクセスだけに起きる障害（CloudFront → Lambda 間の不通、WAF 誤検知など）/ 地理制限以外の原因で CloudFront が 4xx を返す障害（正常時の 403 と区別できない） |
 
 **なぜ L1 が Function URL 直叩きなのか（#1214）**: CloudFront に `geoRestriction('JP')` (`infra/lib/network-stack.ts`) が掛かっているため、us-east-1 の Lambda IP から `https://ganbari-quest.com/api/health` を叩くと常時 403 になる（#1121 導入時の盲点）。Function URL (`authType: NONE`) を直接叩くことで地理制限を迂回し、「L1 = アプリ層の生存確認」という責務に集中させる。Function URL は CloudFront 背後の実体なので公開 URL としては露出しない方針を維持する。
 
 **Lambda 環境変数**:
 - `HEALTH_CHECK_URL`: `compute.functionUrl.url`（CDK cross-stack 参照）。末尾スラッシュは Lambda 側で trim するため、何が来ても `/api/health` 連結が破綻しない
 - `DISCORD_WEBHOOK_HEALTH`: 通知先 webhook（`-c discordWebhookHealth=...`、未設定時は通知スキップ）
+- `EDGE_CHECK_URL`: 公開 URL。未設定なら L2 を確認しない
+- `OPS_TOPIC_ARN`: 運用メールの SNS topic（`ganbari-quest-ops-alerts`）。障害・復旧・週次サマリーを Discord と同じ内容で送る。属性 `emailOnly` を付け、Discord 転送 Lambda には渡さない（二重投稿の防止）
 
 ### 3.5 NetworkStack
 
