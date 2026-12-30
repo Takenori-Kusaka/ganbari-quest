@@ -102,8 +102,8 @@ describe('buildAttachmentContentDisposition property (#3847、RFC 5987/6266)', (
 	// grapheme unit: 絵文字 / ZWJ / 結合文字を含む Unicode-aware な任意ファイル名 (lone surrogate なし)。
 	const filenameArb = fc.string({ unit: 'grapheme', minLength: 1, maxLength: 40 });
 
-	it('任意 Unicode 名で: ASCII fallback (filename=) と filename*=UTF-8 の両方を必ず含む', () => {
-		fc.assert(
+	it('任意 Unicode 名で: ASCII fallback (filename=) と filename*=UTF-8 の両方を必ず含む', async () => {
+		await fc.assert(
 			fc.property(filenameArb, (name) => {
 				const cd = buildAttachmentContentDisposition(name);
 				expect(cd.startsWith('attachment;')).toBe(true);
@@ -113,8 +113,8 @@ describe('buildAttachmentContentDisposition property (#3847、RFC 5987/6266)', (
 		);
 	});
 
-	it('任意 Unicode 名で: 出力は常に ByteString 安全 (new Response が throw しない = 500 にならない)', () => {
-		fc.assert(
+	it('任意 Unicode 名で: 出力は常に ByteString 安全 (new Response が throw しない = 500 にならない)', async () => {
+		await fc.assert(
 			fc.property(filenameArb, (name) => {
 				const cd = buildAttachmentContentDisposition(name);
 				expect(isByteStringSafe(cd)).toBe(true);
@@ -123,8 +123,8 @@ describe('buildAttachmentContentDisposition property (#3847、RFC 5987/6266)', (
 		);
 	});
 
-	it('任意 Unicode 名で: filename* を decode すると元のファイル名が完全復元される (RFC 5987 round-trip)', () => {
-		fc.assert(
+	it('任意 Unicode 名で: filename* を decode すると元のファイル名が完全復元される (RFC 5987 round-trip)', async () => {
+		await fc.assert(
 			fc.property(filenameArb, (name) => {
 				const cd = buildAttachmentContentDisposition(name);
 				const ext = cd.match(/filename\*=UTF-8''(.*)$/)?.[1] ?? '';
@@ -134,8 +134,8 @@ describe('buildAttachmentContentDisposition property (#3847、RFC 5987/6266)', (
 		);
 	});
 
-	it('任意 Unicode 名で: ASCII fallback は printable ASCII のみ + " \\ ; = を含まない (injection 安全)', () => {
-		fc.assert(
+	it('任意 Unicode 名で: ASCII fallback は printable ASCII のみ + " \\ ; = を含まない (injection 安全)', async () => {
+		await fc.assert(
 			fc.property(filenameArb, (name) => {
 				const cd = buildAttachmentContentDisposition(name);
 				const fallback = cd.match(/filename="([^"]*)"/)?.[1] ?? '';

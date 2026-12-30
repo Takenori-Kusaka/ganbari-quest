@@ -113,7 +113,9 @@ export async function createCheckoutSession(
 	// #928: Stripe SDK v22 の `create(params?, requestOptions?)` オーバーロードにより
 	// `Parameters<>[0]` が `SessionCreateParams | RequestOptions | undefined` になる。
 	// Stripe.Checkout.SessionCreateParams を直接指定して型安全性を確保する。
-	const sessionParams: Stripe.Checkout.SessionCreateParams = {
+	// SDK v23 の型からは payment_method_types が消えたが、送信先は client.ts で固定した apiVersion なので
+	// 従来どおり送る。後継の allowed_payment_method_types へは apiVersion を上げるときに移す。
+	const sessionParams: Stripe.Checkout.SessionCreateParams & { payment_method_types: ['card'] } = {
 		mode: 'subscription',
 		payment_method_types: ['card'],
 		line_items: [{ price: priceId, quantity: 1 }],

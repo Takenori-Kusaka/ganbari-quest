@@ -63,8 +63,8 @@ describe('#3847 generator validity (SSOT 境界を逸脱しない self-check)', 
 
 describe('#3847 export → import round-trip property (fast-check、5 type right-inverse)', () => {
 	for (const typeCode of Object.keys(PAYLOAD_ARBITRARIES) as MarketplaceTypeId[]) {
-		it(`${typeCode}: import(export(x)) == x を SSOT 値域から導出した任意 payload で表明`, () => {
-			fc.assert(
+		it(`${typeCode}: import(export(x)) == x を SSOT 値域から導出した任意 payload で表明`, async () => {
+			await fc.assert(
 				fc.property(PAYLOAD_ARBITRARIES[typeCode], (payload) => {
 					// export: dispatchExport は内部で schema parse するため env.payload = parse(x)。
 					// generator は canonical payload のみ生成するので parse は identity → env.payload == x。
