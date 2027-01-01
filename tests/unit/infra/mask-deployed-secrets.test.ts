@@ -46,6 +46,19 @@ describe('collectSecretValues', () => {
 	});
 });
 
+describe('運用通知の宛先', () => {
+	it('SNS の購読と Budget の通知先にあるメールアドレスを拾い、メール以外の宛先は拾わない', () => {
+		const template = {
+			Resources: {
+				Email: { Properties: { Protocol: 'email', Endpoint: 'a@example.com' } },
+				Lambda: { Properties: { Protocol: 'lambda', Endpoint: 'arn:aws:lambda:example' } },
+				Budget: { Properties: { Subscribers: [{ Address: 'b@example.com' }] } },
+			},
+		};
+		expect(collectSecretValues(template)).toEqual(['a@example.com', 'b@example.com']);
+	});
+});
+
 describe('main', () => {
 	function run(templateCommand: string) {
 		const dir = mkdtempSync(join(tmpdir(), 'mask-'));
