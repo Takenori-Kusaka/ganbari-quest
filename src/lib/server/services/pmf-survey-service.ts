@@ -24,7 +24,11 @@ import { getEnv } from '#lib/runtime/env.ts';
 import { getRepos } from '#lib/server/db/factory.ts';
 import { logger } from '#lib/server/logger.ts';
 import { sendPmfSurveyEmail } from './email-service';
-import { canSendMarketingEmail, incrementMarketingEmailCount } from './marketing-email-counter';
+import {
+	canSendMarketingEmail,
+	getCurrentYearKey,
+	incrementMarketingEmailCount,
+} from './marketing-email-counter';
 import { generateSurveyToken } from './survey-token';
 
 // ============================================================
@@ -185,7 +189,7 @@ export async function runPmfSurveyDistribution(
 			}
 
 			// 4) 年 6 回上限チェック (lifecycle-emails と共有)
-			const canSend = await canSendMarketingEmail(tenant.tenantId);
+			const canSend = await canSendMarketingEmail(tenant.tenantId, getCurrentYearKey(now));
 			if (!canSend) {
 				result.skippedRateLimit++;
 				continue;
@@ -213,7 +217,7 @@ export async function runPmfSurveyDistribution(
 				continue;
 			}
 
-			await incrementMarketingEmailCount(tenant.tenantId);
+			await incrementMarketingEmailCount(tenant.tenantId, getCurrentYearKey(now));
 			await repos.settings.setSetting(sentKey, now.toISOString(), tenant.tenantId);
 			result.sent++;
 		} catch (err) {

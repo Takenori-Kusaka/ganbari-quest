@@ -42,6 +42,8 @@ gh api repos/Takenori-Kusaka/ganbari-quest/contents/src/lib/server/security/orig
   --jq '.content' | base64 -d | grep -c countMatchingSecrets    # 1 以上なら OK
 ```
 
+main の `deploy.yml` に `Mask deployed secrets` step があることも確認する。無いと、段 3 の `cdk diff` が旧値を公開ログに平文で出す。
+
 `0` なら **ローテーションしてはならない**。origin が単一値受理のままであり、値を変えた瞬間に `/admin` が落ちる。
 
 ### 段 1 — 旧値を「並行受理」に載せる（header はまだ変えない）

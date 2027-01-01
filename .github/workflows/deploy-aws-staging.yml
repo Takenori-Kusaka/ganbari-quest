@@ -208,6 +208,12 @@ jobs:
             echo "::notice::SSM $PARAM_NAME created"
           fi
 
+      # 秘密値を差し替えた deploy で、cdk diff が旧い値を公開ログに出さないようにする。
+      # 新しい値は secrets.* なので伏せ字になるが、旧い値は対象外のため、deploy 済みの
+      # テンプレート (cdk diff の比較元) から拾って add-mask で登録する。読めなければ止める。
+      - name: Mask deployed secrets (CloudFormation templates)
+        run: node scripts/mask-deployed-secrets.mjs
+
       # #5064: cdk diff が context cookie の署名鍵 (CONTEXT_TOKEN_SECRET) を公開ログに出さない。
       # この値は SSM から CFN parameter 経由で解決されるため secrets.* ではなく、SSM と Lambda env が
       # 食い違うと `cdk diff` が `[-] 旧値` / `[+] 新値` を平文で出す (このリポジトリの Actions ログは公開)。
