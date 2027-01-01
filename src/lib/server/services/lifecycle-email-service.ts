@@ -16,7 +16,11 @@ import {
 	sendLicenseRenewalReminderEmail,
 	sendPaymentFailedNoticeEmail,
 } from './email-service';
-import { canSendMarketingEmail, incrementMarketingEmailCount } from './marketing-email-counter';
+import {
+	canSendMarketingEmail,
+	getCurrentYearKey,
+	incrementMarketingEmailCount,
+} from './marketing-email-counter';
 import {
 	DORMANT_REACTIVATION_SENT_KEY,
 	MARKETING_UNSUBSCRIBED_KEY,
@@ -120,6 +124,7 @@ async function sendRenewalReminder(
 	ctx: TenantContext,
 	daysRemaining: number,
 	marker: string,
+	now: Date,
 ): Promise<'renewal-sent' | 'error'> {
 	const ok = await sendLicenseRenewalReminderEmail({
 		email: ctx.email,
@@ -134,7 +139,7 @@ async function sendRenewalReminder(
 	// 失敗した回はマーカーを立てない (次回実行で再試行される)
 	if (!ok) return 'error';
 	await getRepos().settings.setSetting(RENEWAL_REMINDER_SENT_KEY, marker, ctx.tenantId);
-	await incrementMarketingEmailCount(ctx.tenantId);
+	await incrementMarketingEmailCount(ctx.tenantId, getCurrentYearKey(now));
 	return 'renewal-sent';
 }
 
@@ -373,7 +378,7 @@ async function processTenant(
 	}
 
 	// 4) 年 6 回上限チェック
-	const canSend = await canSendMarketingEmail(ctx.tenantId);
+	const canSend = await canSendMarketingEmail(ctx.tenantId, getCurrentYearKey(now));
 	if (!canSend) return 'skipped-rate-limit';
 
 	if (dryRun) {
@@ -387,7 +392,7 @@ async function processTenant(
 
 	// 5) 送信実行 (renewal を優先。両方該当しても 1 通だけ。年 6 回枠の節約)
 	if (renewalEligible) {
-		return sendRenewalReminder(ctx, daysRemaining as number, renewalMarker as string);
+		return sendRenewalReminder(ctx, daysRemaining as number, renewalMarker as string, now);
 	}
 
 	// dormant
@@ -398,7 +403,7 @@ async function processTenant(
 		daysSinceLastActive: dormantDays,
 	});
 	if (!ok) return 'error';
-	await incrementMarketingEmailCount(ctx.tenantId);
+	await incrementMarketingEmailCount(ctx.tenantId, getCurrentYearKey(now));
 	await repos.settings.setSetting(DORMANT_SENT_KEY, now.toISOString(), ctx.tenantId);
 	return 'dormant-sent';
 }
