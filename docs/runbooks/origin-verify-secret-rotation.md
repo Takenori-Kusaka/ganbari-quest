@@ -111,14 +111,15 @@ aws cloudformation describe-stacks --stack-name GanbariQuestNetwork --region us-
 ### 段 3 — 旧値を落とす（受理を新値 1 本に戻す）
 
 ```bash
-gh secret set ORIGIN_VERIFY_SECRET_PREVIOUS --body "" --repo Takenori-Kusaka/ganbari-quest
+# 空文字の登録 (`gh secret set … --body ""`) は入力待ちで止まるので、secret ごと削除する
+gh secret delete ORIGIN_VERIFY_SECRET_PREVIOUS --repo Takenori-Kusaka/ganbari-quest
 ```
 
 deploy する。
 
 - **この段の状態**: CloudFront は新値を送出 / Lambda は新値のみ受理
 - **窓が開かない理由**: 送出値は新値のまま変わらず、落とすのは「もう誰も送っていない旧値」だけ
-- 空文字を渡すと Lambda env `ORIGIN_VERIFY_SECRET_PREVIOUS` 自体が作られない (CDK が条件付き注入する)
+- secret が無いと context は空文字になり、Lambda env `ORIGIN_VERIFY_SECRET_PREVIOUS` 自体が作られない (CDK が条件付き注入する)
 
 段 3 まで完了して**初めてローテーションが終わる**。旧値には TTL も有効期限も無いため、**残したまま放置すると漏れた旧値が無期限に有効なまま** = ローテーションの目的が達成されない。
 

@@ -19,6 +19,8 @@ import { isMain } from './lib/is-main.mjs';
 const SECRET_KEY = /secret|private_?key|webhook|^HeaderValue$/i;
 /** これより短い値は秘密値ではないとみなす ("true" 等を伏せるとログが読めなくなる)。 */
 const MIN_LENGTH = 16;
+/** 運用通知の宛先 (OPS_ALERT_EMAIL)。SNS の購読は Endpoint、Budget の通知先は Address に入る。 */
+const EMAIL_KEY = /^(endpoint|address)$/i;
 
 /**
  * テンプレートの Resources から、秘密値とみなす文字列を重複なしで返す。
@@ -32,6 +34,7 @@ export function collectSecretValues(template) {
 		for (const [key, value] of Object.entries(node)) {
 			if (typeof value === 'string') {
 				if (SECRET_KEY.test(key) && value.length >= MIN_LENGTH) found.add(value);
+				if (EMAIL_KEY.test(key) && value.includes('@')) found.add(value);
 			} else walk(value);
 		}
 	};
