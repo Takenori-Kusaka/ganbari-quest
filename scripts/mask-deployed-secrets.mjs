@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { isMain } from './lib/is-main.mjs';
 
 /** HeaderValue は CloudFront が origin に送る ORIGIN_VERIFY_SECRET。 */
-const SECRET_KEY = /secret|private_?key|webhook|^headervalue$/i;
+const SECRET_KEY = /secret|private_?key|webhook|^HeaderValue$/i;
 /** これより短い値は秘密値ではないとみなす ("true" 等を伏せるとログが読めなくなる)。 */
 const MIN_LENGTH = 16;
 
@@ -27,7 +27,7 @@ const MIN_LENGTH = 16;
  */
 export function collectSecretValues(template) {
 	const found = new Set();
-	const walk = (node) => {
+	const walk = (/** @type {unknown} */ node) => {
 		if (!node || typeof node !== 'object') return;
 		for (const [key, value] of Object.entries(node)) {
 			if (typeof value === 'string') {
@@ -39,6 +39,7 @@ export function collectSecretValues(template) {
 	return [...found];
 }
 
+/** @param {...string} args */
 function aws(...args) {
 	// stderr は捨てずに流す。stdout (テンプレート本体) は例外に含めないよう呼び出し側で握る。
 	const out = execFileSync('aws', ['cloudformation', ...args, '--output', 'json'], {
@@ -51,8 +52,8 @@ function aws(...args) {
 
 function main() {
 	// staging は本番と同じ secret を一部共有するため、環境で分けず全 stack を見る。
-	const stacks = aws('describe-stacks', '--query', 'Stacks[].StackName').filter((name) =>
-		name.startsWith('GanbariQuest'),
+	const stacks = aws('describe-stacks', '--query', 'Stacks[].StackName').filter(
+		(/** @type {string} */ name) => name.startsWith('GanbariQuest'),
 	);
 	const values = new Set();
 	for (const stack of stacks) {
