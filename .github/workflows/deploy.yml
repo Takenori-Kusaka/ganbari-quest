@@ -155,6 +155,12 @@ jobs:
           role-to-assume: ${{ secrets.AWS_OIDC_IAMROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+      # 秘密値を差し替えた deploy で、cdk diff が旧い値を公開ログに出さないようにする。
+      # 新しい値は secrets.* なので伏せ字になるが、旧い値は対象外のため、deploy 済みの
+      # テンプレート (cdk diff の比較元) から拾って add-mask で登録する。読めなければ止める。
+      - name: Mask deployed secrets (CloudFormation templates)
+        run: node scripts/mask-deployed-secrets.mjs
+
       # #4706: VAPID 鍵を差し替えた deploy で、旧い秘密鍵を公開ログに出さない。
       # 下の `cdk diff --all | tee` は Lambda env の変更を `[-] 旧値` / `[+] 新値` で出す。新値は
       # secrets.* なので伏せ字になるが、旧値はもう secret ではないので伏せ字にならない
