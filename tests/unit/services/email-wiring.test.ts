@@ -36,6 +36,7 @@ const mockIncrementMarketing = vi.fn().mockResolvedValue(undefined);
 
 vi.mock('#lib/server/services/marketing-email-counter.ts', () => ({
 	canSendMarketingEmail: () => mockCanSendMarketing(),
+	getCurrentYearKey: () => '2026',
 	incrementMarketingEmailCount: (id: string) => mockIncrementMarketing(id),
 }));
 
