@@ -152,38 +152,28 @@ test.describe('#2157 / #2160: ごほうびショップ 3 系統タブ + カテ�
 		await page.goto('/preschool/shop');
 		await expect(page.getByTestId('shop-page')).toBeVisible();
 
-		// physical タブ: もの系のみ表示される
-		await page.getByTestId('tab-physical').click();
-		// すべての可視 reward-card が data-shop-category="physical" になっている
-		await expect(page.locator('[data-testid^="reward-card-"]:visible').first()).toBeVisible();
-		const visibleCategoriesPhysical = await page
-			.locator('[data-testid^="reward-card-"]:visible')
-			.evaluateAll((els) => els.map((e) => (e as HTMLElement).getAttribute('data-shop-category')));
-		// E2E TAB seed の physical 2 件 (シール / おもちゃ) + 既存 shop_e2e seed 3 件 (全 physical) が含まれる
-		expect(visibleCategoriesPhysical.length).toBeGreaterThan(0);
-		for (const c of visibleCategoriesPhysical) {
-			expect(c).toBe('physical');
-		}
+		// タブ切替の途中は前のタブのカードも一瞬見えるため、表示が落ち着くまで読み直す。
+		const expectOnlyCategory = (category: string) =>
+			expect
+				.poll(() =>
+					page
+						.locator('[data-testid^="reward-card-"]:visible')
+						.evaluateAll((els) => [
+							...new Set(els.map((e) => e.getAttribute('data-shop-category'))),
+						]),
+				)
+				.toEqual([category]);
 
-		// money タブ: お小遣い系のみ
+		await page.getByTestId('tab-physical').click();
+		await expectOnlyCategory('physical');
+
 		await page.getByTestId('tab-money').click();
 		await expect(page.getByText('E2E TAB おこづかい 100')).toBeVisible();
-		const visibleCategoriesMoney = await page
-			.locator('[data-testid^="reward-card-"]:visible')
-			.evaluateAll((els) => els.map((e) => (e as HTMLElement).getAttribute('data-shop-category')));
-		for (const c of visibleCategoriesMoney) {
-			expect(c).toBe('money');
-		}
+		await expectOnlyCategory('money');
 
-		// privilege タブ: 特権系のみ
 		await page.getByTestId('tab-privilege').click();
 		await expect(page.getByText('E2E TAB ゲーム時間 +30分')).toBeVisible();
-		const visibleCategoriesPrivilege = await page
-			.locator('[data-testid^="reward-card-"]:visible')
-			.evaluateAll((els) => els.map((e) => (e as HTMLElement).getAttribute('data-shop-category')));
-		for (const c of visibleCategoriesPrivilege) {
-			expect(c).toBe('privilege');
-		}
+		await expectOnlyCategory('privilege');
 	});
 
 	test('#2160 AC1: ポイント範囲フィルタ (low) が機能する', async ({ page }) => {

@@ -92,7 +92,7 @@ export const ALARM_NOTIFY_POLICY: Record<string, AlarmNotifyPolicy> = {
 	'ganbari-quest-cron-dispatcher-errors': {
 		notify: true,
 		reason:
-			'cron 失敗は顧客影響が出るまで時間差がある = 失敗した時点で気付ければ影響が出る前に直せる。時間差は抑止の理由ではなく届ける理由',
+			'cron 失敗は顧客影響が出るまで時間差がある = 失敗した時点で気付ければ影響が出る前に直せる。時間差は抑止の理由ではなく届ける理由。自動の再試行で回復した一時的な失敗では鳴らず、使い切ったときだけ鳴る',
 	},
 	'ganbari-quest-ops-access-denied': {
 		notify: true,

@@ -33,6 +33,9 @@ const CRON_JOBS = [
 	// #4327 が「予告なし・観測不能・停止不能・復旧不能」の 4 条件を検出したため。
 	// PR #4340 で 4 条件のうち 3 つ (宙吊り行 / 観測不能 / 停止不能) は解消済。復活は残る復旧不能 (#4338) と
 	// dry-run の件数を出したオーナー承認が揃ってから。
+	// 復活時は**この配列に戻すだけでは足りない**。dispatcher は失敗すると Lambda が自動で 2 回
+	// 再試行するため、専用の関数に分けて再試行を 0 にし、Rule は無効の状態で作る (手順: 下記 runbook §4)。
+	// docs/runbooks/grace-period-deletion-operations.md
 	// (dispatcher の KNOWN_ENDPOINTS には残す — Rule が無ければ発火しないため無害で、
 	//  復活時に endpoint 側の追従漏れを起こさない)
 	// #2399: 猶予期間中のテナントへ削除予定日を予告する (grace-period-deletion の前段通知)
@@ -713,16 +716,10 @@ export class ComputeStack extends cdk.Stack {
 				rule.addTarget(
 					new eventsTargets.LambdaFunction(this.cronDispatcherFn, {
 						event: events.RuleTargetInput.fromObject({ cronJob: job.name }),
-						// #4327: 非冪等な job だけリトライを切る (既定は Lambda 非同期の 2 回リトライを維持)。
-						//
-						// 一律 0 にしてはならない。ほとんどの cron は冪等で、リトライは
-						// 「1 回の失敗で取りこぼす」ことへの防御として働いている:
-						//   - deletion-warning-emails … 送信済フラグ (settings) で冪等。ここで retry を
-						//     切ると 1 度の失敗で **予告のないまま削除される** (#4327 が塞ごうとしている状態そのもの)
-						//   - pmf-survey … 年 2 回起動。1 回の失敗が 6 ヶ月の欠測になる
-						// 一方 grace-period-deletion は「途中まで削除されたテナントに purge が再走する」
-						// 非冪等性を持つため、再送より再走回避を優先する。
-						...('disableRetry' in job && job.disableRetry ? { retryAttempts: 0 } : {}),
+						// ここで `retryAttempts` を渡さない。EventBridge target の RetryPolicy は
+						// 「Lambda に届けられなかったとき」の再送だけを決め、dispatcher が受け取った後に
+						// 失敗したときの再試行 (Lambda 非同期呼び出し、既定 2 回) は止めない。
+						// 再試行を切る必要がある job の扱い: infra/CLAUDE.md §自動リトライ
 					}),
 				);
 			}

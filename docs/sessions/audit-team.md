@@ -62,7 +62,7 @@ main = 本番（push 即 deploy、不変条件）であるにもかかわらず�
 
 - **マネージャ orchestrator 専権 + subagent は evidence 生成まで（ADR-0056 §E 継承）**: 不可逆 side-effect（統合 PR の approve / merge、Issue 起票の実行）は audit-manager orchestrator が直接実行する。8 チーム・ポリシー準拠判定の各 agent は finding（structured JSON evidence）を生成・報告するまでが責務で、approve / merge / 起票 action を肩代わりしない。これは QM lead 本体の専権（[qm-session.md](qm-session.md) §「全手順 Pass → approve & merge」）と同型。
 - **self-report 単独信頼の禁止（PO 判断 5）**: 各 agent の「問題なし」自己申告だけでは merge しない。merge 判定は、各領域 agent の structured JSON evidence（finding）を audit-manager が verify し、§3.5 のエビデンス表に集約して行う。Adversarial Reviewer の反対理由（Echoing（arXiv:2511.09710）と Persona Drift の抑制）は判断材料として使うが、**merge の前提条件ではない**（ADR-0068。approve を物理的に止める hook は外してあり、手順はロール定義の遵守で保つ）。例外は §3.8.1 禁則 3（自分が append した修正を承認するとき）。
-- **2 段 gate の責務分離（PO 判断 6）**: QM = feature → develop（per-PR の機能正、毎時）、監査チーム = release/* → main（統合前の CUJ 横断、1 日 1 回。release ブランチ方式 = branch-strategy.md §3.1）。両者は同一 gh アカウント `ganbariquestsupport-lab` を base branch（= レビュー対象 PR の種別）で role 区別する（[branch-strategy.md](branch-strategy.md) §6 継承）。二重判定が起きないよう §3.4 の境界表で「監査チームが判定しないこと」を明示する。
+- **2 段 gate の責務分離（PO 判断 6）**: QM = feature → develop（per-PR の機能正、毎時）、監査チーム = release/* → main（統合前の CUJ 横断、隔週水曜。release ブランチ方式 = branch-strategy.md §3.1）。両者は同一 gh アカウント `ganbariquestsupport-lab` を base branch（= レビュー対象 PR の種別）で role 区別する（[branch-strategy.md](branch-strategy.md) §6 継承）。二重判定が起きないよう §3.4 の境界表で「監査チームが判定しないこと」を明示する。
 - **全件発露 → filter → 起票/棄却（PO 判断 7）**: 問題は 1 件で即棄却せず、まず全件を発露させる。その後 (1) 重複統合、(2) severity 閾値、(3) ポリシー準拠判定 filter を順に通し、残ったものを Issue 起票 + 棄却判定する。「あえてそうしている」プロダクトポリシー由来の挙動を誤起票しないことが filter の主目的。
 - **Pre-PMF 整合（ADR-0010）**: 監査体制は Bucket A（顧客品質の構造的担保）。ただし staging stack / 最重厚テスト束ねは過剰防衛にならぬよう各 sub-issue で個別 bucket 判断する（本ファイルは役割定義のみで AWS コスト影響なし）。
 
@@ -142,10 +142,10 @@ ADR-0056 §E が定義する「subagent ≠ QM（役割分離 SSOT）」を、�
 
 「誰が・いつ・何を判定し・何を判定しないか」を表で固定し、二重判定を防ぐ。
 
-| 項目 | QM（毎時 gate） | 外部品質監査チーム（1 日 1 回 gate） |
+| 項目 | QM（毎時 gate） | 外部品質監査チーム（隔週水曜 gate） |
 |---|---|---|
 | レビュー対象 PR | feature/fix/docs/* → develop | release/* → main 統合 PR（§3.1） |
-| cadence | 毎時 | 1 日 1 回（段階導入として週 1〜2 回から開始し、daily 自動化は C 系 sub-issue で確立） |
+| cadence | 毎時 | 隔週水曜 13:00〜17:00 JST、merge は 16:30 まで（[branch-strategy.md §3.1](branch-strategy.md)） |
 | gate レーン | 軽量レーン（[branch-strategy.md](branch-strategy.md) §4） | 最重厚レーン（同 §4） |
 | 判定の主眼 | per-PR の機能正しさ（AC 充足 / SS / CI 緑 / 場当たり対応検出） | 統合状態の CUJ 横断品質（画面間整合 / 第三者 CUJ 通し体験 / 8 領域監査） |
 | **判定すること** | その PR の AC・実装・テスト・UI の正しさ | 統合後の顧客体験・8 領域 finding・competitive gap・マージ判定エビデンス表 |
@@ -264,7 +264,7 @@ audit-manager が統合 PR の merge を判定する際に揃えるべき人間�
 
 ### §3.8 毎回 run の標準 9 ステップ（release/* → main 統合監査サイクル、branch-strategy.md §3.1）
 
-事前準備ゲート（§3.7）充足後、各 run（1 日 1 回 gate）は以下 9 ステップを実行する。audit-manager が orchestrate し、deep research / テスト追加 / 起票は subagent へ dispatch、不可逆 action（PR 発行 / merge / 起票実行）は orchestrator 専権（§3.3）。
+事前準備ゲート（§3.7）充足後、各 run（隔週水曜 gate）は以下 9 ステップを実行する。audit-manager が orchestrate し、deep research / テスト追加 / 起票は subagent へ dispatch、不可逆 action（PR 発行 / merge / 起票実行）は orchestrator 専権（§3.3）。
 
 > **step 番号は依存関係であって実行順ではない（#4171）。** step N は「step N-1 の**出力を必要とする**」ことだけを意味する。依存が無いものは**並列に起動してよい**。
 >

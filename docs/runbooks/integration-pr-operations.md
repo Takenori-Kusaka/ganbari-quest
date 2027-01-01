@@ -23,24 +23,24 @@
 
 ## §2 drift アラート閾値（develop ⇔ main 乖離）
 
-統合の cadence は **週 1 回**。develop が main より先行し続けると、統合時の diff が肥大し監査の欠陥検出力が落ちる（§3）。
+統合の cadence は **隔週水曜**（[branch-strategy.md §3.1](../sessions/branch-strategy.md)）。develop が main より先行し続けると、統合時の diff が肥大し監査の欠陥検出力が落ちる（§3）。
 
 乖離は **前回統合からの経過日数**で見る。**PR 本数・ファイル数は閾値にしない** — AI 駆動の開発では 1 本の PR が小さく本数が多くなりやすく、本数は「統合すべき量」を表さない。統合が止まる原因は量ではなく、cut・監査・merge の手番が止まることで、それは経過日数に現れる（#4976）。
 
 | 指標 | 閾値 | 対応 |
 |---|---|---|
-| **前回統合からの経過日数**（main 上の直近の統合 merge から） | **7 日超** | 週 1 の cadence を逃している。`integration-pr.yml` が Discord（deploy-log）に通知する。その週のうちに release cut → 統合 run を行う |
-| **`main..develop` の commit 数**（非常口） | **50 超** | 週 1 を待たずに release cut を提案する（[audit-team.md §0](../sessions/audit-team.md)）。develop が動き続けて凍結できなくなるのを防ぐ |
+| **前回統合からの経過日数**（main 上の直近の統合 merge から） | **14 日超** | 隔週の cadence を逃している。`integration-pr.yml` が Discord（deploy-log）に通知する。その週のうちに release cut → 統合 run を行う |
+| **`main..develop` の commit 数**（非常口） | **50 超** | 次の回を待たずに release cut を提案する（[audit-team.md §0](../sessions/audit-team.md)）。develop が動き続けて凍結できなくなるのを防ぐ |
 | **未取込 hotfix（back-merge drift）** | 1 件（即） | `label:back-merge` の open PR は main の hotfix が develop 未反映 = main/develop の論理 drift。即 merge（軽量レーン）して解消。統合 PR §6 がこれを「未取込 hotfix」として読む |
 
-- 経過日数の通知は `integration-pr.yml` の `Notify drift (前回統合から 7 日超)` step が出す（cron 実行のたび。`dry_run` でも出す）。経過日数そのものは job summary に毎回残る
+- 経過日数の通知は `integration-pr.yml` の `Notify drift (前回統合から 14 日超)` step が出す（cron 実行のたび。`dry_run` でも出す）。経過日数そのものは job summary に毎回残る
 - App 認証（`INTEGRATION_BOT_*`）未設定環境では統合 PR が自動発行されない（[branch-strategy.md §7](../sessions/branch-strategy.md)）。その場合も経過日数の通知は出る
 
 ---
 
 ## §3 統合 PR 肥大時の分割手順
 
-1 統合 PR の diff が大きすぎると監査の欠陥検出力が低下する（EPIC #2861 設計原則 2）。分割するかどうかは **行数・ファイル数・PR 本数の閾値では決めない**（§2 と同じ理由）。**audit-manager が「1 回の監査 run で実査しきれない」と判断したら**分割する。§2 の cadence（週 1 / 50 commit の非常口）を守っていれば、通常は分割を要しない。
+1 統合 PR の diff が大きすぎると監査の欠陥検出力が低下する（EPIC #2861 設計原則 2）。分割するかどうかは **行数・ファイル数・PR 本数の閾値では決めない**（§2 と同じ理由）。**audit-manager が「1 回の監査 run で実査しきれない」と判断したら**分割する。§2 の cadence（隔週 / 50 commit の非常口）を守っていれば、通常は分割を要しない。
 
 **分割手順（release ブランチ方式で時系列 / 領域別に切る）**:
 
@@ -55,7 +55,7 @@
 
 ## §4 daily run コスト・triage 負荷概算（cadence 引き上げ成立性）
 
-統合 run 1 回の wall-clock と月次コスト、ソロ PO の triage 所要を概算し、cadence 段階引き上げ（週 1-2 回 → daily → 1 日 2 回、[branch-strategy.md §9](../sessions/branch-strategy.md)）の成立性を評価する。
+統合 run 1 回の wall-clock と月次コスト、ソロ PO の triage 所要を概算し、cadence を上げる場合（週 1-2 回 → daily → 1 日 2 回、現在は隔週、[branch-strategy.md §9](../sessions/branch-strategy.md)）の成立性を評価する。
 
 ### 統合 PR 1 本あたりの CI wall-clock（重量レーン、[branch-strategy.md §4](../sessions/branch-strategy.md) 実測値）
 
